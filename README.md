@@ -9,7 +9,7 @@ The code in this repository is the result of reverse-engineering, source reconst
 
 ## Status
 
-Version 2.00 is **complete** and demo game is fully playable. Next milestone would be 2.05 since it's the first version that can be tested against a "real" game: LassiQuest.
+Multiple early versions are **complete**, demo and other games are playable. Next milestone would be 2.20 since it's the version that switched from SeeR to AGSScript (SCOM3, custom implementation).
 
 For more information refer to [STATUS](./STATUS.md).
 
