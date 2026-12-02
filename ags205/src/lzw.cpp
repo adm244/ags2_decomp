@@ -178,6 +178,8 @@ void lzwcompress(FILE * f, FILE * out)
   free(lzbuffer);
 }
 
+int expand_to_mem = 0;
+unsigned char *membfptr = NULL;
 void myputc(int ccc, FILE * ooo)
 {
   if (maxsize > 0) {
@@ -187,7 +189,11 @@ void myputc(int ccc, FILE * ooo)
   }
 
   outbytes++;
-  fputc(ccc, ooo);
+  if (expand_to_mem) {
+    membfptr[0] = ccc;
+    membfptr++;
+  } else
+    fputc(ccc, ooo);
 }
 
 #undef putc
@@ -228,4 +234,14 @@ void lzwexpand(FILE * f, FILE * out)
   }
 
   free(lzbuffer);
+  expand_to_mem = 0;
+}
+
+unsigned char *lzwexpand_to_mem(FILE * ii)
+{
+  expand_to_mem = 1;
+  unsigned char *membuff = (unsigned char *)malloc(maxsize + 10);
+  membfptr = membuff;
+  lzwexpand(ii, NULL);
+  return membuff;
 }

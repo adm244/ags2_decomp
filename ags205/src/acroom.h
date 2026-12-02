@@ -284,6 +284,7 @@ struct InterfaceElement {
 #define MAXANIMS 10
 #define MAX_FLAGS 15
 #define MAXOBJNAMELEN 30
+#define MAX_BSCENE    5   // max number of frames in animating bg scene
 struct roomstruct {
   block bscene,walls,object,lookat;  // 'object' is the walk-behind
   block shading;  // specifies different view number to be used
@@ -324,6 +325,8 @@ struct roomstruct {
   char   *scripts;
   scScript compiled_script;
   int    cscriptsize;
+  int    num_bscenes,bscene_anim_speed;
+  block  ebscene[MAX_BSCENE];
   roomstruct() {
     bscene = NULL; walls = NULL; object = NULL; lookat = NULL; nummes = 0;
     left = 0; right = 317; top = 40; bottom = 199; numobj = MAX_OBJ; numsprs = 0; password[0] = 0;
@@ -333,7 +336,8 @@ struct roomstruct {
     width = 320; height = 200; scripts = NULL; compiled_script = NULL;
     cscriptsize = 0;
     memset(&walk_area_zoom[0], 0, sizeof(short) * MAX_WALK_AREAS);
-    resolution = 1;
+    resolution = 1; num_bscenes = 1; ebscene[0] = NULL;
+    bscene_anim_speed = 5;
     }
   void allocall();
   void freeall();
@@ -375,6 +379,7 @@ struct room_file_header {
 #if defined(DJGPP) || defined(_MSC_VER)
 extern void lzwcompress(FILE*,FILE*);
 extern void lzwexpand(FILE*,FILE*);
+extern unsigned char *lzwexpand_to_mem(FILE*);
 extern long maxsize,outbytes,putbytes;
 char*lztempfnm="~aclzw.tmp";
 long save_lzw(char*fnn,BITMAP* bmpp,color*pall,long offe) {
@@ -409,26 +414,19 @@ long load_lzw(char*fnn,BITMAP*bmm,color*pall,long ooff) {
   long uncompsiz;
   fread(&uncompsiz,4,1,iii);
   uncompsiz+=ftell(iii);
-//  long maxswas=ooff+maxsize+256*sizeof(color)+4;
-  FILE*ooo=fopen(lztempfnm,"wb");
   outbytes=0; putbytes=0;
-  lzwexpand(iii,ooo);
-//  long maxswas=ftell(iii);
-  long maxswas=uncompsiz;
-  fclose(ooo);
+  unsigned char*membuffer=lzwexpand_to_mem(iii);
+  long*loptr=(long*)&membuffer[0];
+  membuffer+=8;
+  if (bmm!=NULL)
+    destroy_bitmap(bmm);
+  bmm=create_bitmap(loptr[0],loptr[1]);
+  recalced=bmm;
+  int arin;
+  for (arin=0;arin<loptr[1];arin++)
+    memcpy(&bmm->line[arin][0],&membuffer[arin*loptr[0]],loptr[0]);
   fclose(iii);
-  iii=fopen(lztempfnm,"rb");
-  int neww=getw(iii),newh; newh=getw(iii);
-  if ((neww!=bmm->w) | (newh!=bmm->h)) {
-//    quit("load_lzw: wrong size");
-    destroy_bitmap(bmm); bmm=create_bitmap(neww,newh);
-    recalced=bmm;
-    }
-  bmm->w=neww; bmm->h=newh;
-  fread(&bmm->line[0][0],bmm->w,bmm->h,iii);
-  fclose(iii);
-  unlink(lztempfnm);
-  return maxswas;
+  return uncompsiz;
   }
 
 long savecompressed_allegro(char*fnn,BITMAP* bmpp,color*pall,long ooo) {
@@ -475,6 +473,7 @@ long loadcompressed_allegro(FILE *fpp, BITMAP **bimpp, color *pall, long ooo) {
 #define BLOCKTYPE_COMPSCRIPT  3
 #define BLOCKTYPE_COMPSCRIPT2 4
 #define BLOCKTYPE_OBJECTNAMES 5
+#define BLOCKTYPE_ANIMBKGRND  6
 #define BLOCKTYPE_EOF         0xff
 
 extern void load_script_configuration(FILE*);
@@ -623,6 +622,26 @@ void save_room(char*files,roomstruct rstruc) {
       fwrite(&lee, 4, 1, opty);
       fputc(rstruc.numsprs, opty);
       fwrite(&rstruc.objectnames[0][0], MAXOBJNAMELEN, rstruc.numsprs, opty);
+    }
+
+    if (rstruc.num_bscenes > 1) {
+      fputc(BLOCKTYPE_ANIMBKGRND, opty);
+      long gobacto = ftell(opty);
+      long bloklen = 0;
+      fwrite(&bloklen, 4, 1, opty);
+      fputc(rstruc.num_bscenes, opty);
+      fputc(rstruc.bscene_anim_speed, opty);
+      fclose(opty);
+      int ff;
+      long fpos = gobacto + 6;
+      for (ff = 1; ff < rstruc.num_bscenes; ff++) {
+        fpos = save_lzw(files, rstruc.ebscene[ff], rstruc.pal, fpos);
+      }
+      opty = fopen(files, "r+b");
+      bloklen = (fpos - gobacto) - 4;
+      fseek(opty, gobacto, SEEK_SET);
+      fwrite(&bloklen, 4, 1, opty);
+      fseek(opty, 0, SEEK_END);
     }
 
     fputc(BLOCKTYPE_EOF, opty);
@@ -878,6 +897,8 @@ void load_main_block(roomstruct *rstruc, char *files, FILE *opty, room_file_head
   else
     tesl = loadcompressed_allegro(opty, &rstruc->bscene, rstruc->pal, ftell(opty));
 
+  rstruc->ebscene[0] = rstruc->bscene;
+
   if ((rstruc->bscene->w > 320) & (rfh.version < 11))
     rstruc->resolution = 2;
 
@@ -899,9 +920,6 @@ void load_main_block(roomstruct *rstruc, char *files, FILE *opty, room_file_head
 }
 
 void load_room(char *files, roomstruct *rstruc) {
-  FILE *opty;
-  room_file_header rfh;
-
   rstruc->freemessage();
   /*  rstruc->allocall(); */
   if (rstruc->scripts != NULL) {
@@ -914,12 +932,24 @@ void load_room(char *files, roomstruct *rstruc) {
     rstruc->compiled_script = NULL;
   }
 
+  if (rstruc->num_bscenes > 1) {
+    int ff;
+
+    for (ff = 1; ff < rstruc->num_bscenes; ff++) {
+      wfreeblock(rstruc->ebscene[ff]);
+      rstruc->ebscene[ff] = NULL;
+    }
+  }
+
+  rstruc->num_bscenes = 1;
+  rstruc->bscene_anim_speed = 5;
   memset (&rstruc->objectnames[0][0], 0, MAX_INIT_SPR * MAXOBJNAMELEN);
 
-  opty = clibfopen(files, "rb");
+  FILE *opty = clibfopen(files, "rb");
   if (opty == NULL)
     quit("Load_Room: File not found");
 
+  room_file_header rfh;
   fread(&rfh, sizeof(rfh), 1, opty);
   rstruc->wasversion = rfh.version;
 
@@ -972,6 +1002,23 @@ void load_room(char *files, roomstruct *rstruc) {
           quit("Load_room: inconsistent blocks for object names");
 
         fread(&rstruc->objectnames[0][0], MAXOBJNAMELEN, rstruc->numsprs, opty);
+      }
+      else if (thisblock == BLOCKTYPE_ANIMBKGRND) {
+        int   ct;
+        long  fpos;
+
+        rstruc->num_bscenes = fgetc(opty);
+        rstruc->bscene_anim_speed = fgetc(opty);
+
+        fpos = ftell(opty);
+        fclose(opty);
+
+        for (ct = 1; ct < rstruc->num_bscenes; ct++) {
+          fpos = load_lzw(files,rstruc->ebscene[ct],rstruc->pal,fpos);
+          rstruc->ebscene[ct] = recalced;
+        }
+        opty = clibfopen(files, "rb");
+        fseek(opty, fpos, SEEK_SET);
       }
       else
         quit("Load_room: Unknown block type encountered");

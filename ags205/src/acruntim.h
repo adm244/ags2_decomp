@@ -90,6 +90,8 @@ struct GameState {
   int  messagetime;      // time left for auto-remove messages
   int  usedinv;          // inventory item last used
   int  inv_top,inv_numdisp,inv_numorder,inv_numinline;
+  int  text_speed;       // how quickly text is removed
+  int  bg_frame,bg_anim_delay;  // for animating backgrounds
   short inv_order[100];
 };
 

@@ -202,6 +202,7 @@ char cd_driveletters[26],cddrive;
 
 char pexbuf[STD_BUFFER_SIZE];
 
+void mainloop();
 void set_mouse_cursor(int);
 int  run_text_script(scInstance*,char*);
 void run_graph_script(int);
@@ -694,9 +695,14 @@ void load_new_room(int newnum,CharacterInfo*forchar) {
   }
   // convert background to current res
   if (thisroom.resolution==sxmult) ;
-  else thisroom.bscene=fix_bitmap_size(thisroom.bscene);
+  else {
+    for (cc=0;cc<thisroom.num_bscenes;cc++) {
+      thisroom.ebscene[cc]=fix_bitmap_size(thisroom.ebscene[cc]);
+    }
+  }
     // fix walk-behinds to current screen resolution
   thisroom.object=fix_bitmap_size(thisroom.object);
+  thisroom.bscene=thisroom.ebscene[0];
   troom.beenhere=0;
   if ((newnum>=0) & (newnum<MAX_ROOMS))
     croom=&roomstats[newnum];
@@ -1536,7 +1542,7 @@ void draw_screen_background() {
     if (offsety+scrnhit>thisroom.height*symult)
       offsety=thisroom.height*symult-scrnhit;
   }
-  wputblock(-offsetx,-offsety,thisroom.bscene,0);
+  wputblock(-offsetx,-offsety,thisroom.ebscene[play.bg_frame],0);
   clear_sprite_list();
   if ((debug_flags & DBG_NOOBJECTS)==0) {
     int useindx;
@@ -2047,7 +2053,7 @@ void DisplayAt(int xxp,int yyp,int widd,char*texx, ...) {
 #define CHANIM_SPEED 5
 void DisplaySpeech(char*texx,int askip,int aschar) {
   if (askip!=0)
-    play.messagetime=(strlen(texx)/15+1)*frames_per_second;
+    play.messagetime=(strlen(texx)/play.text_speed+1)*frames_per_second;
   int textcol=(game.chars[aschar].flags & OCHF_SPEECHCOL) >> OCHF_SPEECHCOLSHIFT;
   textcol&=0xff;
   int widd=scrnwid/2+scrnwid/4;
@@ -2078,10 +2084,9 @@ void DisplaySpeech(char*texx,int askip,int aschar) {
       facetalkframe=0;
       facetalkwait=viptr->frames[0][0].speed+5;
       facetalkview=game.chars[aschar].talkview;
-      tdxp=bigx+15;
-      tdyp=23;
-      if (widd>315-tdxp)
-        widd=315-tdxp;
+      tdxp=bigx+15; tdyp=23;
+      if (widd>scrnwid-5-tdxp)
+        widd=scrnwid-5-tdxp;
     }
     else if (game.chars[aschar].talkview>=0) {
       // Lucasarts-style speech
@@ -2258,6 +2263,19 @@ void SetObjectGraphic(int obn,int slott) {
   objs[obn].num=slott;
   objs[obn].cycling=0;
   }
+
+int AreObjectsColliding(int obj1,int obj2) {
+  if ((!is_valid_object(obj1)) | (!is_valid_object(obj2)))
+    quit("!AreObjectsColliding: invalid object specified");
+  int y1=objs[obj1].y-spriteheight[objs[obj1].num]/symult;
+  int y2=objs[obj2].y-spriteheight[objs[obj2].num]/symult;
+  if (objs[obj2].x>=(objs[obj1].x-spritewidth[objs[obj2].num]/sxmult)
+    && (objs[obj2].x<=(objs[obj1].x+spritewidth[objs[obj1].num]/sxmult))
+    && (y2>=(y1-spriteheight[objs[obj2].num]/symult))
+    && (y2<=(y1+spriteheight[objs[obj1].num]/symult))) ;
+  else return 0;
+  return 1;
+}
 
 char bname[40],bne[40];
 char* make_ts_func_name(char*base,int iii,int subd) {
@@ -2441,7 +2459,7 @@ int isposinbox(int mmx,int mmy,int lf,int tp,int rt,int bt) {
 // xx,yy is the position in room co-ordinates that we are checking
 // arx,ary is the sprite x/y co-ordinates
 int is_pos_in_sprite(int xx,int yy,int arx,int ary,int pic) {
-  if (isposinbox(xx,yy,arx,ary,(arx-1)+spritewidth[pic]/sxmult,(ary-1)+spriteheight[pic]/symult)==FALSE)
+  if (isposinbox(xx,yy,arx,ary,arx+(spritewidth[pic]/sxmult-1),ary+(spriteheight[pic]/symult-1))==FALSE)
     return FALSE;
 
   if (game.options[OPT_PIXPERFECT]==0) ;
@@ -2515,12 +2533,20 @@ int check_click_on_character(int xx,int yy,int mood) {
 }
 
 void move_object(int objj,int tox,int toy,int spee,int ignwal) {
-  move_speed=spee;
+  if (!is_valid_object(objj))
+    quit("!MoveObject: invalid object number");
   if (objj>=9)
     quit("Object 9 can't move. Use a lower object number");
-  int mslot=find_route(objs[objj].x,objs[objj].y,tox,toy,thisroom.walls,objj+1,1,ignwal);
-  if (mslot>0) {
-    objs[objj].moving=mslot;
+  if (spee==-1) {
+    objs[objj].x=tox;
+    objs[objj].y=toy;
+  }
+  else {
+    move_speed=spee;
+    int mslot=find_route(objs[objj].x,objs[objj].y,tox,toy,thisroom.walls,objj+1,1,ignwal);
+    if (mslot>0) {
+      objs[objj].moving=mslot;
+    }
   }
 }
 
@@ -2823,12 +2849,12 @@ void SetPalRGB(int inndx,int rr,int gg,int bb) {
   wsetrgb(inndx,rr,gg,bb,palette);
   wsetpalette(inndx,inndx,palette);
 }
-/*void scSetPal(color*pptr) {
+void scSetPal(color*pptr) {
   wsetpalette(0,255,pptr);
   }
 void scGetPal(color*pptr) {
   get_palette(pptr);
-  }*/
+  }
 void FadeIn(int sppd) {
   my_fade_in(palette,sppd);
 }
@@ -3598,6 +3624,12 @@ start_actinv:
         evblocknum=dii[clickedon].num;
         if (cmode==MODE_LOOK) {
           run_event_block_inv(&game.invcond[dii[clickedon].num],0);
+          // in case the script did anything to the screen, redraw it
+          domouse(2);
+          cremovemenu();
+          mainloop();
+          write_screen();
+          goto start_actinv;
           continue;
           }
         else if (cmode==MODE_USE) {
@@ -3666,6 +3698,7 @@ void sc_invscreen() {
 void setup_script_exports() {
   scAdd_External_Symbol("AddInventory",(void *)add_inventory);
   scAdd_External_Symbol("AnimateObject",(void *)AnimateObject);
+  scAdd_External_Symbol("AreObjectsColliding",(void *)AreObjectsColliding);
   scAdd_External_Symbol("CapturedPrint",(void *)CapturedPrint);
   scAdd_External_Symbol("CaptureScreen",(void *)CaptureScreen);
   scAdd_External_Symbol("CDAudio",(void *)cd_player_control);
@@ -3690,6 +3723,7 @@ void setup_script_exports() {
   scAdd_External_Symbol("GetInvName",(void *)GetInvName);
   scAdd_External_Symbol("GetLanguageString",(void *)GetLanguageString);
   scAdd_External_Symbol("GetLocationName",(void *)GetLocationName);
+  scAdd_External_Symbol("GetPalette",(void *)scGetPal);
   scAdd_External_Symbol("GetPlayerCharacter",(void *)GetPlayerCharacter);
   scAdd_External_Symbol("GiveScore",(void *)GiveScore);
   scAdd_External_Symbol("InterfaceOff",(void *)InterfaceOff);
@@ -3726,6 +3760,7 @@ void setup_script_exports() {
   scAdd_External_Symbol("SetObjectFrame",(void *)SetObjectFrame);
   scAdd_External_Symbol("SetObjectGraphic",(void *)SetObjectGraphic);
   scAdd_External_Symbol("SetObjectView",(void *)SetObjectView);
+  scAdd_External_Symbol("SetPalette",(void *)scSetPal);
   scAdd_External_Symbol("SetPalRGB",(void *)SetPalRGB);
   scAdd_External_Symbol("SetPlayerCharacter",(void *)SetPlayerCharacter);
   scAdd_External_Symbol("StopMoving",(void *)StopMoving);
@@ -3781,6 +3816,13 @@ void mainloop() {
   numevents=0;
   our_eip=7;
   poll_mp3();
+  if (play.bg_anim_delay>0) play.bg_anim_delay--;
+  else {
+    play.bg_anim_delay=thisroom.bscene_anim_speed;
+    play.bg_frame++;
+    if (play.bg_frame>=thisroom.num_bscenes)
+      play.bg_frame=0;
+  }
   loopcounter++;
 #ifndef WINDOWS_VERSION
   gettime(&t2);
@@ -4185,6 +4227,9 @@ int main(int argc,char*argv[]) {
   play.inv_top=0;
   play.inv_numdisp=0;
   play.inv_numorder=-1;
+  play.text_speed=15;
+  play.bg_frame=0;
+  play.bg_anim_delay=0;
   scsystem.width=scrnwid;
   scsystem.height=scrnhit;
   scsystem.coldepth=8;
