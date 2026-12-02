@@ -2441,7 +2441,7 @@ int isposinbox(int mmx,int mmy,int lf,int tp,int rt,int bt) {
 // xx,yy is the position in room co-ordinates that we are checking
 // arx,ary is the sprite x/y co-ordinates
 int is_pos_in_sprite(int xx,int yy,int arx,int ary,int pic) {
-  if (isposinbox(xx,yy,arx,ary,(arx-1)+spritewidth[pic]/sxmult,(ary-1)+spriteheight[pic]/symult)==FALSE)
+  if (isposinbox(xx,yy,arx,ary,arx+(spritewidth[pic]/sxmult-1),ary+(spriteheight[pic]/symult-1))==FALSE)
     return FALSE;
 
   if (game.options[OPT_PIXPERFECT]==0) ;

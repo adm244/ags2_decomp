@@ -83,6 +83,28 @@ movzx eax,dx  ; <-- dx is unsigned
 movsx eax,dx  ; <-- dx is signed
 ```
 
+## Operations and order
+
+Compiler can change operations and their order (even with -O0).
+
+Here `m` is a memory reference and `x` is a local variable (on stack).
+
+Example 1:
+```c
+// source
+int v = m - 5 - x;
+// code gen output
+int v = m - (x + 5);
+```
+
+Example 2:
+```c
+// source
+int v = x + (m - 1);
+// code gen output
+int v = m + (x - 1);
+```
+
 ## Empty if-else statements
 
 Empty `if` case (`cmp, j<cond>, jmp`):
