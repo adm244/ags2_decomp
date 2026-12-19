@@ -2847,16 +2847,16 @@
    "note": "unmeasured: the object is missing ()"
   },
   {
-   "name": "GameStruct",
+   "name": "OriGameStruct",
    "start": "146880",
    "end": "147015",
-   "note": "unmeasured: the object is missing ()"
+   "note": "unmeasured: the object is missing (); 0x23dc0 = base OriGameStruct constructor: 50 insns, initialises 9 elements stride 0x334 at +0x534 (call 0x24ee4) and 9 elements stride 0x18 at +0x2544 (call 0x24cc8), returns this; both callees are element constructors (store defaults, return this); normalized instruction stream is IDENTICAL to 2.07 117616-117751; the built 2.05 AC.O has ___13OriGameStruct exactly on this body (work/RESOLVE_EXTERNALS_REPORT.md:91-94,132). Renamed from GameStruct (duplicate name): the name GameStruct belongs to the derived-ctor wrapper at 147016-147040."
   },
   {
    "name": "GameStruct",
    "start": "147016",
    "end": "147040",
-   "note": "unmeasured: the object is missing ()"
+   "note": "unmeasured: the object is missing (); 0x23e48 = derived GameStruct constructor wrapper: 12 insns, push ebp/mov ebp,esp/push ebx, calls 0x23dc0 (146880) and returns this; normalized instruction stream is IDENTICAL to 2.07 117752-117776 and differs from the 146880 body (12 vs 50 insns, not a duplicate); struct GameStruct : public OriGameStruct adds no members (ags220/src/acroom.h), and the built 2.05 AC.O has ___10GameStruct exactly on this 12-insn wrapper (RESOLVE_EXTERNALS_REPORT.md:91-94). Name GameStruct kept here; the 146880-147015 entry is renamed OriGameStruct."
   },
   {
    "name": "GameSetup",

@@ -195,3 +195,26 @@ evidence; never delete one.
       'make -k' because the gate reads objects.
     - tools/run2.c added: the source of RUN2.EXE found at /workspace/doswork/RUN2.C
       (build with DJGPP gcc inside DOSBox; judge.py uses DOSWORK/run2.exe when present).
+
+44. MEASURED 2026-12-19: an anchored symbol table can carry the SAME name on two
+    consecutive ranges, and the target lists inherited the duplicate: 2.07
+    DisplaySpeech at 61164-62942 (494-insn body) AND 63140-63196 (20-insn
+    wrapper); 2.20 GameStruct at 146880-147015 (50-insn body) AND 147016-147040
+    (12-insn wrapper). A drafter that keys a target by NAME collapses both to the
+    first range (and writes draft files named after the function), so the second
+    range is never drafted. Fix the LIST, not the schema: rename the second entry
+    to its true symbol. Evidence from the ORIGINAL images:
+    - 2.07 0xf6a4 (63140): arg guard then call 0xeeec (= 61164), add esp,4, ret;
+      ags207/orig/ac_symbols.txt line 118 already has __sc_displayspeech;63140;63196
+      and sweep_207_anchored matched built ___sc_displayspeech__FiPc 20/20.
+    - 2.20 0x23dc0 (146880) loops 9x stride 0x334 at +0x534 (call 0x24ee4 = elem
+      ctor returning this) and 9x stride 0x18 at +0x2544 (call 0x24cc8 = elem ctor
+      returning this): a constructor, normalized stream IDENTICAL to 2.07
+      117616-117751; 0x23e48 (147016) calls 0x23dc0 and returns this, identical to
+      2.07 117752-117776. The built 2.05 object /workspace/work/ags205/obj/AC.O has
+      ___13OriGameStruct exactly on the 50-insn body and ___10GameStruct on the
+      12-insn wrapper (work/RESOLVE_EXTERNALS_REPORT.md:91-94,132); ags220/src/
+      acroom.h defines `struct GameStruct : public OriGameStruct` with no members.
+      So 146880 is OriGameStruct's ctor and 147016 is GameStruct's wrapper (the
+      name GameStruct truly belongs to 147016). 2.50 has only the 136-byte body
+      (249236-249371, next symbol MouseCursor at 249372): no duplicate there.

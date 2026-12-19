@@ -293,7 +293,7 @@
    "note": "the real 494-insn DisplaySpeech body; built DisplaySpeech has 427 insns"
   },
   {
-   "name": "DisplaySpeech",
+   "name": "__sc_displayspeech",
    "start": "63140",
    "end": "63196",
    "target_insns": 20,
@@ -310,7 +310,7 @@
      "norm": "sub esp,0x34"
     }
    },
-   "note": "anchored table has two DisplaySpeech entries: 63140 is the 20-insn script wrapper (built as __sc_displayspeech); the 494-insn body at 61164 is the real function"
+   "note": "__sc_displayspeech wrapper (0xf6a4): 20 insns, push ebp/mov ebp,esp, arg guard (cmp [ebp+0x8],0 / jl), then call 0xeeec = 61164 (the real 494-insn DisplaySpeech body) + add esp,4, leave, ret; normalized stream differs from the 61164 body (20 vs 494 insns, not a duplicate); anchored table line 118 already has __sc_displayspeech;63140;63196; 2.07 anchored sweep matched the built ___sc_displayspeech__FiPc 20/20 insns (work/sweep_207_anchored.json). Renamed from DisplaySpeech so the two entries no longer share a name; the 61164-62942 entry stays DisplaySpeech."
   },
   {
    "name": "AreCharObjColliding",
