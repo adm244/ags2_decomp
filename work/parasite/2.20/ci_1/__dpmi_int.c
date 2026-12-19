@@ -1,0 +1,48 @@
+void __dpmi_int(unsigned int int_num, void *int_data) {
+  unsigned short temp_ax;
+  unsigned char lock_var = 0;
+
+  __asm__ __volatile__("push %%ebp\n\t"
+                       "mov %%esp, %%ebp\n\t"
+                       "push %%ebx\n\t"
+                       "push %%edi\n\t"
+                       "push %%es\n\t"
+                       "mov 0x93fa8, %%ax\n\t"
+                       "mov %%ax, %%es\n\t"
+                       "mov 0x8(%%ebp), %%ebx\n\t"
+                       "mov $0x0, %%ecx\n\t"
+                       "mov 0xc(%%ebp), %%edi\n\t"
+                       "incb 0x124db4\n\t"
+                       "cmpb $0x1, 0x124db4\n\t"
+                       "jne 1f\n\t"
+                       "mov 0x13a292, %%ax\n\t"
+                       "mov %%ax, 0x20(%%edi)\n\t"
+                       "mov 0x13a28c, %%ax\n\t"
+                       "mov %%ax, 0x2e(%%edi)\n\t"
+                       "mov 0x13a28e, %%ax\n\t"
+                       "mov %%ax, 0x30(%%edi)\n\t"
+                       "jmp 2f\n"
+                       "1:\n\t"
+                       "movw $0x0, 0x20(%%edi)\n\t"
+                       "movw $0x0, 0x2e(%%edi)\n\t"
+                       "movw $0x0, 0x30(%%edi)\n\t"
+                       "2:\n\t"
+                       "mov $0x300, %%ax\n\t"
+                       "int $0x31\n\t"
+                       "jae 3f\n\t"
+                       "mov %%ax, 0x13a290\n\t"
+                       "mov $0xffffffff, %%eax\n\t"
+                       "jmp 4f\n\t"
+                       "3:\n\t"
+                       "xor %%eax, %%eax\n\t"
+                       "4:\n\t"
+                       "decb 0x124db4\n\t"
+                       "pop %%es\n\t"
+                       "pop %%edi\n\t"
+                       "pop %%ebx\n\t"
+                       "mov %%ebp, %%esp\n\t"
+                       "pop %%ebp"
+                       : "=a"(temp_ax)
+                       : "b"(int_num), "D"(int_data)
+                       : "memory", "cc");
+}
