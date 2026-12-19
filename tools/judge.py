@@ -305,7 +305,15 @@ def build_engine(force=False, verbose=False):
     # without -k make stops there and NO object is built: the whole
     # version measures 0. With -k every other file is compiled and every
     # function that is not defined in the broken file is measured.
-    t = _run_dosbox(['cd d:\\%s\\src' % VER, 'run2 d:\\jbuild.log make -k -f ..\\build.mk'],
+    # run2.exe captures stdout+stderr of the build in ONE log. It is not in
+    # the repository, so a fresh runner uses the DOS shell redirect: the
+    # diagnostics of gcc go to stderr and are LOST, but the OBJECTS are
+    # what the gate reads.
+    if os.path.exists(os.path.join(DOSWORK, 'run2.exe')):
+        build = 'run2 d:\\jbuild.log make -k -f ..\\build.mk'
+    else:
+        build = 'make -k -f ..\\build.mk > d:\\jbuild.log'
+    t = _run_dosbox(['cd d:\\%s\\src' % VER, build],
                     timeout=900.0)
     log = ''
     for cand in ('JBUILD.LOG', 'jbuild.log'):
