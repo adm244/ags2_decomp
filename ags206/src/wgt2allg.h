@@ -358,6 +358,7 @@ extern "C"
   // text output stuff
   int texttrans = 0;
   int textbgcol = 0;
+  int text_scale = 1;
   void wtextbackground(int coll)
   {
     textbgcol = coll;
@@ -383,17 +384,25 @@ extern "C"
     actdata = (unsigned char *)&tabaddr[2];
 
     int tt,ss;
+    int startx=xxx;
     int bytewid=((tabaddr[0] - 1) / 8) + 1;
 
     for (tt = 0; tt < tabaddr[1]; tt++) {
       for (ss = 0; ss < tabaddr[0]; ss++) {
-        if (((actdata[tt * bytewid + (ss / 8)] & (0x80 >> (ss % 8))) != 0) & (texttrans != TEXTBG))
-          fastputpix(xxx + ss, yyy + tt);
+        if (((actdata[tt * bytewid + (ss / 8)] & (0x80 >> (ss % 8))) != 0) & (texttrans != TEXTBG)) {
+          if (text_scale > 1)
+            rectfill(abuf, xxx + ss, yyy + tt, xxx + ss + (text_scale - 1), yyy + tt + (text_scale - 1), textcol);
+          else
+            fastputpix(xxx + ss, yyy + tt);
+        }
         else if (texttrans != TEXTFG)
           putpixel(abuf, xxx + ss, yyy + tt, textbgcol);
+        xxx = xxx + (text_scale - 1);
       }
+      yyy = yyy + (text_scale - 1);
+      xxx = startx;
     }
-    return tabaddr[0];
+    return tabaddr[0] * text_scale;
   }
 
   int wgettextwidth(char *texx, wgtfont foon)
@@ -408,7 +417,7 @@ extern "C"
       tabaddr = (short *)&foon[tabaddr[texx[dd]]];      // use table to find character
       totlen += tabaddr[0];
     }
-    return totlen;
+    return totlen * text_scale;
   }
 
   int wgettextheight(char *texx, wgtfont foon) {
@@ -424,7 +433,7 @@ extern "C"
       if (tabaddr[1] > highest)
         highest = tabaddr[1];
     }
-    return highest;
+    return highest * text_scale;
   }
 
   void wouttextxy(int xxx, int yyy, wgtfont fonn, char *texx)
@@ -463,7 +472,7 @@ extern "C"
     int jj;
     unsigned char color_mapped_table[256];
 
-    for (jj = 1; jj < 256; jj++)
+    for (jj = 0; jj < 256; jj++)
       color_mapped_table[jj] = bestfit_color(pal2, pal1[jj].r, pal1[jj].g, pal1[jj].b);
 
     if (__wremap_keep_transparent > 0)

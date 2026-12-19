@@ -1193,7 +1193,7 @@ void check_controls() {
 
 MoveList mls[60];
 int fix_player_sprite(MoveList*cmls) {
-  int want_horiz=1,useloop=-1;
+  int want_horiz=1,useloop=0;
   if (abs(fixtoi(cmls->ypermove[cmls->onstage]))>abs(fixtoi(cmls->xpermove[cmls->onstage])))
     want_horiz=0;
   if ((want_horiz==1) & (fixtoi(cmls->xpermove[cmls->onstage])>0))
@@ -1549,6 +1549,7 @@ void draw_screen_background() {
   int onarea,sppic;
   int atxp,atyp;
   if (is_complete_overlay!=0) return;
+  our_eip=30;
   if ((thisroom.width>320) | (thisroom.height>200)) {
     offsetx=playerchar->x*sxmult-scrnwid/2;
     offsety=playerchar->y*symult-scrnhit/2;
@@ -1559,10 +1560,12 @@ void draw_screen_background() {
     if (offsety+scrnhit>thisroom.height*symult)
       offsety=thisroom.height*symult-scrnhit;
   }
+  our_eip=31;
   wputblock(-offsetx,-offsety,thisroom.ebscene[play.bg_frame],0);
   clear_sprite_list();
   if ((debug_flags & DBG_NOOBJECTS)==0) {
     int useindx;
+    our_eip=32;
     // draw objects
     for (aa=0;aa<croom->numobj;aa++) {
       if (objs[aa].on==0) continue;
@@ -1576,6 +1579,7 @@ void draw_screen_background() {
       sort_out_walk_behinds(actsps[useindx],atxp+offsetx,atyp+offsety,objs[aa].y);
       add_to_sprite_list(actsps[useindx],atxp,atyp,(thisroom.objbaseline[aa]<1)?objs[aa].y:thisroom.objbaseline[aa]);
     }
+    our_eip=33;
     // draw characters
     for (aa=0;aa<game.numcharacters;aa++) {
       if (game.chars[aa].on==0) continue;
@@ -1623,10 +1627,12 @@ void draw_screen_background() {
       chin->actx=atxp+offsetx;
       chin->acty=atyp+offsety;
     }
+    our_eip=34;
     if ((debug_flags & DBG_NODRAWSPRITES)==0) {
       draw_sprite_list();
     }
   }
+  our_eip=35;
   // draw interfaces
   mouse_on_iface_button=-1;
   if ((debug_flags & DBG_NOIFACE)==0) {
@@ -2069,21 +2075,34 @@ void DisplayAt(int xxp,int yyp,int widd,char*texx, ...) {
 
 #define CHANIM_SPEED 5
 void DisplaySpeech(char*texx,int askip,int aschar) {
+  if (!is_valid_character(aschar))
+    quit("!DisplaySpeech: invalid character");
+  if ((game.chars[aschar].view<0) | (game.chars[aschar].view>=game.numviews))
+    quit("!DisplaySpeech: character has invalid view");
+  our_eip=150;
   if (askip!=0)
     play.messagetime=(strlen(texx)/play.text_speed+1)*frames_per_second;
   int textcol=(game.chars[aschar].flags & OCHF_SPEECHCOL) >> OCHF_SPEECHCOLSHIFT;
   textcol&=0xff;
   int widd=scrnwid/2+scrnwid/4;
+  our_eip=151;
   int tdxp=-1,tdyp=-1;
   int oldview=-1;
   block closeupface=NULL;
+  our_eip=1500;
   if (game.chars[aschar].room==displayed_room) {
+    our_eip=1501;
     tdxp=game.chars[aschar].x*sxmult-offsetx;
+    our_eip=1502;
     if (tdxp<2) tdxp=2;
+    our_eip=1503;
     int sppic=views[game.chars[aschar].view].frames[game.chars[aschar].loop][game.chars[aschar].frame].pic;
+    our_eip=1504;
     tdyp=game.chars[aschar].y*symult-spriteheight[sppic]-offsety-25;
+    our_eip=1505;
     if (tdyp<5) tdyp=5;
     tdxp=-tdxp;  // tell it to centre it
+    our_eip=152;
     if ((game.chars[aschar].talkview>=0) && (game.options[OPT_SPEECHTYPE]==1)) {
       // Sierra-style close-up portrait
       int bigx=0,bigy=0,kk;
@@ -2094,6 +2113,7 @@ void DisplaySpeech(char*texx,int askip,int aschar) {
         tw=spriteheight[viptr->frames[0][kk].pic];
         if (tw>bigy) bigy=tw;
       }
+      our_eip=153;
       closeupface=create_bitmap(bigx+1,bigy+1);
       clear(closeupface);
       draw_sprite(closeupface,images[viptr->frames[0][0].pic],0,0);
@@ -2107,6 +2127,7 @@ void DisplaySpeech(char*texx,int askip,int aschar) {
     }
     else if (game.chars[aschar].talkview>=0) {
       // Lucasarts-style speech
+      our_eip=154;
       oldview=game.chars[aschar].view;
       game.chars[aschar].animating=(1 | CHANIM_REPEAT | (CHANIM_SPEED << 8));
       game.chars[aschar].view=game.chars[aschar].talkview;
@@ -2114,10 +2135,13 @@ void DisplaySpeech(char*texx,int askip,int aschar) {
       game.chars[aschar].flags|=CHF_FIXVIEW;
     }
   }
+  our_eip=155;
   _display_at(tdxp,tdyp,widd,texx,0,textcol);
+  our_eip=156;
   if (closeupface!=NULL)
     remove_screen_overlay(OVER_PICTURE);
   face_talking=-1;
+  our_eip=157;
   if (oldview>=0) {
     game.chars[aschar].flags&=(~CHF_FIXVIEW);
     game.chars[aschar].view=oldview;
@@ -3928,7 +3952,8 @@ void mainloop() {
   our_eip=7;
   poll_mp3();
   if (play.bg_anim_delay>0) play.bg_anim_delay--;
-  else if (play.bg_frame_locked==0) {
+  else if (play.bg_frame_locked) ;
+  else {
     play.bg_anim_delay=thisroom.bscene_anim_speed;
     play.bg_frame++;
     if (play.bg_frame>=thisroom.num_bscenes)
@@ -4076,6 +4101,8 @@ int main(int argc,char*argv[]) {
     if (errcod==-1) { // file not found
       DisplayAlert("You must create and save a game first in the Room Editor before you\n"
         "can use this engine.\n");
+    } else if (errcod==-4) {
+      DisplayAlert("Too many files in data file.");
     } else {
       DisplayAlert("The file is corrupt. Make sure you have the correct version of the\n"
         "Room Editor.\n");
@@ -4186,6 +4213,7 @@ int main(int argc,char*argv[]) {
   abuf=screen; vesa_xres=320; vesa_yres=200;
   scrnwid=320;
   scrnhit=200;
+  text_scale=usetup.screenres+1;
   if (usetup.screenres==1) {
     scrnwid=640;
     scrnhit=400;

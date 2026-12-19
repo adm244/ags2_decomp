@@ -9,16 +9,16 @@ extern void init_language_text(char*);
 extern char*ac_config_file;
 extern int INIreadint(char*,char*,int=-1);
 
-char border_top_left[]=" \xDA";
-char border_horizontal[]="\xC4";
-char border_top_right[]="\xBF ";
-char border_left[]=" \xB3";
-char space[]=" ";
-char border_right[]="\xB3 ";
-char shadow_vertical[]="\xDB\xDB";
-char border_bottom_left[]=" \xC0";
-char border_bottom_right[]="\xD9 ";
-char shadow_horizontal[]="\xDB";
+#define border_top_left " \xDA"
+#define border_horizontal "\xC4"
+#define border_top_right "\xBF "
+#define border_left " \xB3"
+#define space " "
+#define border_right "\xB3 "
+#define shadow_vertical "\xDB\xDB"
+#define border_bottom_left " \xC0"
+#define border_bottom_right "\xD9 "
+#define shadow_horizontal "\xDB"
 
 char conpos=0;
 
@@ -261,7 +261,7 @@ int digi_drivers[DIGIDRVNO]={
   DIGI_AUDIODRIVE
 };
 
-#define MIDIDRVNO 8
+#define MIDIDRVNO 9
 char*midi_options[MIDIDRVNO]={
   "Autodetect music card",
   "No music",
@@ -270,7 +270,8 @@ char*midi_options[MIDIDRVNO]={
   "Sound Blaster Pro-II/SB16",
   "Sound Blaster AWE32",
   "SB MIDI out",
-  "General MIDI (SB Live!/MPU-401)"
+  "General MIDI (SB Live!/MPU-401)",
+  "Software wavetable synth"
 };
 int midi_drivers[MIDIDRVNO]={
   MIDI_AUTODETECT,
@@ -280,7 +281,8 @@ int midi_drivers[MIDIDRVNO]={
   MIDI_OPL3,
   MIDI_AWE32,
   MIDI_SB_OUT,
-  MIDI_MPU
+  MIDI_MPU,
+  MIDI_DIGMID
 };
 
 #define RESOPTNO 3

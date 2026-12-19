@@ -13,7 +13,8 @@ wfreesprites;7156;7253
 wsavesprites;7272;7773
 wloadfont;7792;8045
 wtextbackground;8048;8060
-printchar;8064;8469
+wtexttransparent;8064;8076
+printchar;8080;8626
 wgettextwidth;8628;8760
 wgettextheight;8764;8912
 wouttextxy;8916;9013
@@ -66,7 +67,8 @@ my_fade_out;30380;30437
 FadeOut;30440;30463
 my_fade_in;30464;30496
 fix_bitmap_size;30500;30749
-load_new_room;30752;35452
+save_room_data_segment;30752;31104
+load_new_room;31168;35859
 new_room;35860;35885
 main_loop_until;35888;35929
 run_animation;37064;37201
@@ -139,7 +141,8 @@ FaceCharacter;80588;80764
 MoveCharacterToObject;80768;80894
 MoveCharacterToHotspot;80936;81106
 StopMoving;81108;81166
-RunDialog;81524;81612
+GetLanguageString;81192;81273
+SetBackgroundFrame;81524;81611
 _sc_strcat;82760;82874
 get_graph_variable;82876;82948
 set_graph_variable;82952;83017
@@ -206,7 +209,6 @@ draw_text_centre;129580;129637
 cgetch;129640;129689
 domessagebox;131372;131602
 setupmain;132460;134186
-GetLanguageString;136248;136328
 cd_installed;139220;139301
 cd_getversion;139304;139373
 cd_getdriveletters;139376;139469

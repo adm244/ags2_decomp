@@ -7,7 +7,7 @@
 char clib32copyright[] = "CLIB32 v1.1 (c) 1995,1996,1998 Chris Jones";
 char lib_file_name[80] = " ";
 char clbuff[20];
-#define MAX_FILES 80
+#define MAX_FILES 200
 
 struct CLIBFile {
   short numfiles;
@@ -60,6 +60,9 @@ extern "C"
     fgetc(fff); // unused byte
     fread(&clib->numfiles, 2, 1, fff);
     fread(clbuff, 13, 1, fff);  // skip password dooberry
+
+    if (clib->numfiles > 200)
+      return -4;
 
     clib->filenamebuf = (char *)malloc(clib->numfiles * 13);
     int aa;
