@@ -1,0 +1,4840 @@
+{
+ "2.00": {
+  "date": "September 1999",
+  "zip": "ags-archives/ags200",
+  "functions_added": [],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Engine and editor completely rewritten - this is the 2.x baseline",
+    "quote": "Complete re-write of both the Room Editor and the engine.",
+    "citation": "ags200/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "change": "Script language described only as much more powerful; no function is named",
+    "quote": "Much more powerful text script: you can do a lot more with it.",
+    "citation": "ags200/DOCS/CHANGES.TXT:15"
+   },
+   {
+    "change": "Max loops per view raised 4 -> 8",
+    "quote": "Increased max loops per view to 8 instead of 4.",
+    "citation": "ags200/DOCS/CHANGES.TXT:16"
+   },
+   {
+    "change": "Single standalone EXE build",
+    "quote": "You can build a single EXE file for your game.",
+    "citation": "ags200/DOCS/CHANGES.TXT:21"
+   },
+   {
+    "change": "Scrolling rooms, character scaling, NPCs, conversations (Dialog Editor)",
+    "quote": "Scrolling rooms.",
+    "citation": "ags200/DOCS/CHANGES.TXT:11"
+   },
+   {
+    "change": "Baselines for objects",
+    "quote": "Baselines for objects, useful for objects lying flat on the ground",
+    "citation": "ags200/DOCS/CHANGES.TXT:18"
+   }
+  ],
+  "notes": "First 2.x release; the changelog is a feature list, not a delta from a 2.x predecessor, and names no script functions. ags2_decomp/ags200/README.md has no 'Changes' section (it is the baseline commit) but records the 1999-09-17 build 2.00.028 and the toolchain: DJGPP 2.0.1, GCC 2.8.1, Allegro 3.1 (19990103), SeeR 0.92a, JGMOD 0.99, libamp 0.2.",
+  "changelog": "ags200/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.00, September 1999",
+  "changelog_entry_line": 3,
+  "decomp_readme": {
+   "path": "ags2_decomp/ags200/README.md",
+   "functions_added": [],
+   "functions_modified": [],
+   "toolchain": [
+    "Build 2.00.028, 17 September 1999 15:38:58",
+    "DJGPP 2.0.1",
+    "GCC 2.8.1",
+    "Allegro 3.1 (19990103)",
+    "SeeR 0.92a",
+    "JGMOD 0.99",
+    "libamp 0.2",
+    "CLIB32 1.1",
+    "Script Editor 1.2",
+    "PathFinder 2.0",
+    "MouseLib32",
+    "ChrisRoom 2.00",
+    "WGT2Allegro"
+   ]
+  }
+ },
+ "2.01": {
+  "date": "September 1999",
+  "zip": "ags-archives/ags201",
+  "functions_added": [],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Room/game data format bump: every game must be re-saved in RoomEdit",
+    "quote": "NOTE: You will need to upgrade your game to use the new engine.",
+    "citation": "ags201/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "change": "Custom fonts added, SCI font format only at this stage",
+    "quote": "Added custom font support; but currently, you can only import SCI fonts.",
+    "citation": "ags201/DOCS/CHANGES.TXT:14"
+   },
+   {
+    "change": "Characters gain a Talking view (animation during dialogs)",
+    "quote": "Characters can now have a Talking view, which allows animation in dialogs",
+    "citation": "ags201/DOCS/CHANGES.TXT:6"
+   },
+   {
+    "change": "Graphical-script command 'If inventory %d was used'",
+    "quote": "If inventory %d was used",
+    "citation": "ags201/DOCS/CHANGES.TXT:15"
+   },
+   {
+    "change": "Dialog options can wrap to more than one line",
+    "quote": "Dialog options can now wrap to more than one line",
+    "citation": "ags201/DOCS/CHANGES.TXT:9"
+   },
+   {
+    "change": "RunDialog only documented (not added) in this release",
+    "quote": "Documented RunDialog text script function",
+    "citation": "ags201/DOCS/CHANGES.TXT:17"
+   }
+  ],
+  "notes": "The changelog names no newly added text-script function; RunDialog is described as documented. ags2_decomp/ags201/README.md records 1 added internal function (restart_game) and 16 modified (post_script_cleanup, check_controls, draw_interface, draw_screen_background, quit, load_game_file, _display_at, DisplaySpeech, check_click_on_object, check_click_on_character, ProcessClick, GetLocationName, run_graph_commandlist, do_conversation, load_game, main).",
+  "changelog": "ags201/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.01, September 1999",
+  "changelog_entry_line": 3,
+  "decomp_readme": {
+   "path": "ags2_decomp/ags201/README.md",
+   "toolchain": [
+    "Build 2.01.031, 24 September 1999 15:53:21",
+    "DJGPP 2.0.1",
+    "GCC 2.8.1",
+    "Allegro 3.1 (19990103)",
+    "SeeR 0.92a",
+    "JGMOD 0.99",
+    "libamp 0.2"
+   ],
+   "functions_added": [
+    "restart_game"
+   ],
+   "functions_modified": [
+    "post_script_cleanup",
+    "check_controls",
+    "draw_interface",
+    "draw_screen_background",
+    "quit",
+    "load_game_file",
+    "_display_at",
+    "DisplaySpeech",
+    "check_click_on_object",
+    "check_click_on_character",
+    "ProcessClick",
+    "GetLocationName",
+    "run_graph_commandlist",
+    "do_conversation",
+    "load_game",
+    "main"
+   ]
+  }
+ },
+ "2.02": {
+  "date": "September 1999",
+  "zip": "ags-archives/ags202",
+  "functions_added": [],
+  "functions_modified": [
+   {
+    "name": "StrCat",
+    "quote": "Added crash protection to the StrCat function",
+    "citation": "ags202/DOCS/CHANGES.TXT:13"
+   }
+  ],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "New MIDI driver: software wavetable synth over the digital sound driver",
+    "quote": "New MIDI driver: Software wavetable synth, uses the digital sound driver",
+    "citation": "ags202/DOCS/CHANGES.TXT:15"
+   },
+   {
+    "change": "Engine debugging options (TECHDBG.TXT)",
+    "quote": "Added engine debugging options.",
+    "citation": "ags202/DOCS/CHANGES.TXT:21"
+   },
+   {
+    "change": "640x400 object sprite import",
+    "quote": "Added sprite import support for 640x400-resolution object graphics.",
+    "citation": "ags202/DOCS/CHANGES.TXT:12"
+   },
+   {
+    "change": "'Player can't skip speech' option",
+    "quote": "Player can't skip speech",
+    "citation": "ags202/DOCS/CHANGES.TXT:6"
+   },
+   {
+    "change": "SCI font auto-recover",
+    "quote": "added an Auto-Recover feature",
+    "citation": "ags202/DOCS/CHANGES.TXT:10"
+   }
+  ],
+  "notes": "Changelog names no newly added script function; StrCat is the only named function (hardening). ags2_decomp/ags202/README.md records 4 added internal functions (offset_over_inv, update_invorder, GetInvName, _sc_strcat) and 26 modified (incl. wloadfont, run_event_block_inv, __actual_invscreen, preparesavegamelist, clibfopen).",
+  "changelog": "ags202/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.02, September 1999",
+  "changelog_entry_line": 3,
+  "decomp_readme": {
+   "path": "ags2_decomp/ags202/README.md",
+   "toolchain": [
+    "Build 2.02.035, 2 October 1999 16:49:08",
+    "DJGPP 2.0.1",
+    "GCC 2.8.1",
+    "Allegro 3.1 (19990103)",
+    "SeeR 0.92a",
+    "JGMOD 0.99",
+    "libamp 0.2"
+   ],
+   "functions_added": [
+    "offset_over_inv",
+    "update_invorder",
+    "GetInvName",
+    "_sc_strcat"
+   ],
+   "functions_modified": [
+    "wloadfont",
+    "enable_cursor_mode",
+    "disable_cursor_mode",
+    "run_event_block_inv",
+    "check_controls",
+    "draw_interface",
+    "draw_screen_background",
+    "atexit_handler",
+    "load_game_file",
+    "play_audio_clip_by_index",
+    "add_inventory",
+    "run_event_block",
+    "ProcessClick",
+    "do_movelist_move",
+    "newmusic",
+    "GetLocationName",
+    "script_debug",
+    "run_graph_commandlist",
+    "save_game",
+    "load_game",
+    "__actual_invscreen",
+    "setup_script_exports",
+    "mainloop",
+    "main",
+    "preparesavegamelist",
+    "clibfopen"
+   ]
+  }
+ },
+ "2.03": {
+  "date": "November 1999",
+  "zip": "ags-archives/ags203",
+  "functions_added": [
+   {
+    "name": "MoveCharacterToHotspot",
+    "quote": "New text script functions MoveCharacterToHotspot, DisplaySpeech, NewRoomEx.",
+    "citation": "ags203/DOCS/CHANGES.TXT:9"
+   },
+   {
+    "name": "DisplaySpeech",
+    "quote": "New text script functions MoveCharacterToHotspot, DisplaySpeech, NewRoomEx.",
+    "citation": "ags203/DOCS/CHANGES.TXT:9"
+   },
+   {
+    "name": "NewRoomEx",
+    "quote": "New text script functions MoveCharacterToHotspot, DisplaySpeech, NewRoomEx.",
+    "citation": "ags203/DOCS/CHANGES.TXT:9"
+   },
+   {
+    "name": "MoveObject",
+    "quote": "a new text script command MoveObject",
+    "citation": "ags203/DOCS/CHANGES.TXT:24"
+   }
+  ],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Game and all room files require a load+save in RoomEdit (format bump)",
+    "quote": "IMPORTANT: Your game, and all your room files, need to be upgraded to use the",
+    "citation": "ags203/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "change": "Reason for the bump: support of the upcoming Windows version",
+    "quote": "to support the upcoming",
+    "citation": "ags203/DOCS/CHANGES.TXT:6"
+   },
+   {
+    "change": "Windows port beta included for the first time",
+    "quote": "Included beta version of Windows port!",
+    "citation": "ags203/DOCS/CHANGES.TXT:40"
+   },
+   {
+    "change": "Limits raised: 100 views, 200 dialog topics, 900 dialog messages",
+    "quote": "now 100 views, 200 dialog topic, 900 dialog messages.",
+    "citation": "ags203/DOCS/CHANGES.TXT:37"
+   },
+   {
+    "change": "Very wide lo-res scrolling rooms",
+    "quote": "Allowed creation of very wide (eg. 700x200) lo-res scrolling rooms.",
+    "citation": "ags203/DOCS/CHANGES.TXT:8"
+   },
+   {
+    "change": "Lucasarts-style inventory window",
+    "quote": "Lucasarts-style inventory window.",
+    "citation": "ags203/DOCS/CHANGES.TXT:10"
+   },
+   {
+    "change": "Graphical script command 'Run dialog'",
+    "quote": "Added graphical script command",
+    "citation": "ags203/DOCS/CHANGES.TXT:25"
+   }
+  ],
+  "notes": "First release shipping a Windows build (ags2_decomp/ags203/README.md: 'This is the first version to include Windows binaries.', SeeR switched to 0.94a, Windows build uses Allegro 3.9.27/VC++ 6.0). ags2_decomp/ags203/README.md records 8 added internal functions (my_readkey, __sc_displayspeech, move_object, NewRoomEx, MoveObject, findfirst, findclose, findnext) and 31 modified.",
+  "changelog": "ags203/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.03, November 1999",
+  "changelog_entry_line": 3,
+  "decomp_readme": {
+   "path": "ags2_decomp/ags203/README.md",
+   "toolchain": [
+    "DOS build 2.03.039, 22 November 1999 11:23:35 - DJGPP 2.0.1, GCC 2.8.1, Allegro 3.1 (19990103), SeeR 0.94a, JGMOD 0.99, libamp 0.2",
+    "Windows build 2.03.039, 24 November 1999 21:56:48 - Visual C++ 6.0 build 8168, Allegro 3.9.27 WIP (MSVC), SeeR 0.94a"
+   ],
+   "functions_added": [
+    "my_readkey",
+    "__sc_displayspeech",
+    "move_object",
+    "NewRoomEx",
+    "MoveObject",
+    "findfirst",
+    "findclose",
+    "findnext"
+   ],
+   "functions_modified": [
+    "allocall",
+    "load_room",
+    "run_setup",
+    "prepare_text_script",
+    "post_script_cleanup",
+    "fix_bitmap_size",
+    "save_room_data_segment",
+    "load_new_room",
+    "run_animation_stage",
+    "update_stuff",
+    "printtext",
+    "draw_interface",
+    "atexit_handler",
+    "quit",
+    "load_game_file",
+    "break_up_text_into_lines",
+    "Display",
+    "play_flc_file",
+    "walk_character",
+    "do_movelist_move",
+    "SetPlayerCharacter",
+    "MoveCharacterToHotspot",
+    "cd_player_control",
+    "run_graph_commandlist",
+    "setup_script_exports",
+    "mainloop",
+    "main_game_loop",
+    "init_cd_player",
+    "main",
+    "preparesavegamelist",
+    "load_graphical_scripts"
+   ]
+  }
+ },
+ "2.04": {
+  "date": "January 2000",
+  "zip": "ags-archives/ags204",
+  "functions_added": [
+   {
+    "name": "SaveScreenShot",
+    "quote": "Added SaveScreenShot text script function.",
+    "citation": "ags204/DOCS/CHANGES.TXT:21"
+   }
+  ],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Text-window background picture slot (COL/PIC)",
+    "quote": "Added support for using a background picture for text windows.",
+    "citation": "ags204/DOCS/CHANGES.TXT:13"
+   },
+   {
+    "change": "Sprite transparency can use the top-left pixel",
+    "quote": "Added option to use top-left pixel of sprite as transparent colour",
+    "citation": "ags204/DOCS/CHANGES.TXT:11"
+   },
+   {
+    "change": "Pixel-perfect click detection option",
+    "quote": "Added pixel-perfect click detection option",
+    "citation": "ags204/DOCS/CHANGES.TXT:9"
+   },
+   {
+    "change": "Characters can be made invisible to hit-testing",
+    "quote": "Added option to make a character invisible to the hit-testing",
+    "citation": "ags204/DOCS/CHANGES.TXT:7"
+   },
+   {
+    "change": "Windows beta improved",
+    "quote": "Made some improvements to the beta of the Windows version.",
+    "citation": "ags204/DOCS/CHANGES.TXT:31"
+   },
+   {
+    "change": "Delete-sprite option added in editor (removed again in 2.06)",
+    "quote": "Added ability to delete sprites in the Sprite Manager.",
+    "citation": "ags204/DOCS/CHANGES.TXT:20"
+   }
+  ],
+  "notes": "ags2_decomp/ags204/README.md records 5 added internal functions (DisplayAlert, remove_screen_overlay, add_screen_overlay, SaveScreenShot, is_pos_in_sprite) and 29 modified; it marks atexit_handler/quit as macro-redefinition-only changes.",
+  "changelog": "ags204/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.04, January 2000",
+  "changelog_entry_line": 3,
+  "decomp_readme": {
+   "path": "ags2_decomp/ags204/README.md",
+   "toolchain": [
+    "DOS build 2.04.042, 8 January 2000 20:35:16 - DJGPP 2.0.1, GCC 2.8.1, Allegro 3.1 (19990103), SeeR 0.94a, JGMOD 0.99, libamp 0.2",
+    "Windows build 2.04.042, 11 January 2000 11:59:36 - Visual C++ 6.0 build 8168, Allegro 3.9.27 WIP, SeeR 0.94a"
+   ],
+   "functions_added": [
+    "DisplayAlert",
+    "remove_screen_overlay",
+    "add_screen_overlay",
+    "SaveScreenShot",
+    "is_pos_in_sprite"
+   ],
+   "functions_modified": [
+    "save_room",
+    "load_room",
+    "run_text_script",
+    "load_new_room",
+    "check_controls",
+    "update_stuff",
+    "draw_screen_background",
+    "draw_topbar",
+    "atexit_handler*",
+    "quit*",
+    "draw_button_background",
+    "_display_at",
+    "DisplaySpeech",
+    "DisplayMessage",
+    "CaptureScreen",
+    "EndCapture",
+    "CapturedPrint",
+    "run_event_block",
+    "check_click_on_object",
+    "is_pos_on_character",
+    "ProcessClick",
+    "GetLocationName",
+    "load_game",
+    "setup_script_exports",
+    "main_game_loop",
+    "main",
+    "mgetgraphpos",
+    "mgraphconfine",
+    "minstalled"
+   ]
+  }
+ },
+ "2.05": {
+  "date": "February 2000 (2.05; SR-1 and SR-2 same month)",
+  "zip": "ags-archives/ags205",
+  "functions_added": [
+   {
+    "name": "SetObjectPosition",
+    "quote": "Added text script functions SetObjectPosition and AreObjectsColliding.",
+    "citation": "ags205/DOCS/CHANGES.TXT:31"
+   },
+   {
+    "name": "AreObjectsColliding",
+    "quote": "Added text script functions SetObjectPosition and AreObjectsColliding.",
+    "citation": "ags205/DOCS/CHANGES.TXT:31"
+   },
+   {
+    "name": "GetPalette",
+    "quote": "Added GetPalette and SetPalette text script functions",
+    "citation": "ags205/DOCS/CHANGES.TXT:32"
+   },
+   {
+    "name": "SetPalette",
+    "quote": "Added GetPalette and SetPalette text script functions",
+    "citation": "ags205/DOCS/CHANGES.TXT:32"
+   }
+  ],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Windows engine NOT updated: acwin.exe is still the 2.04 build",
+    "quote": "NOTE: The Windows version has not been updated to 2.05",
+    "citation": "ags205/DOCS/CHANGES.TXT:38"
+   },
+   {
+    "change": "New 'palette' variable type",
+    "quote": "New variable type",
+    "citation": "ags205/DOCS/CHANGES.TXT:33"
+   },
+   {
+    "change": "Character export/import files (.CHA)",
+    "quote": "Added support for export/import of characters",
+    "citation": "ags205/DOCS/CHANGES.TXT:20"
+   },
+   {
+    "change": "JPG backgrounds accepted",
+    "quote": "Added support for importing JPGs as background scene.",
+    "citation": "ags205/DOCS/CHANGES.TXT:23"
+   },
+   {
+    "change": "Animating backgrounds",
+    "quote": "Added animating background support!",
+    "citation": "ags205/DOCS/CHANGES.TXT:15"
+   },
+   {
+    "change": "BMP/PCX mask import for hotspots/walk-behinds",
+    "quote": "Added support for importing a BMP/PCX file as the mask",
+    "citation": "ags205/DOCS/CHANGES.TXT:18"
+   },
+   {
+    "change": "Max inventory items raised (max 99 now)",
+    "quote": "max 99 now",
+    "citation": "ags205/DOCS/CHANGES.TXT:25"
+   },
+   {
+    "change": "Room password option removed",
+    "quote": "Removed the room password option",
+    "citation": "ags205/DOCS/CHANGES.TXT:36"
+   },
+   {
+    "change": "game.text_speed global variable",
+    "quote": "game.text_speed",
+    "citation": "ags205/DOCS/CHANGES.TXT:26"
+   }
+  ],
+  "notes": "Changelog names 4 added script functions. ags2_decomp/ags205/README.md records 4 added internal functions (AreObjectsColliding, scSetPal, scGetPal, lzwexpand_to_mem) and 15 modified; it notes the archive ships the old 2.04 Windows binary.",
+  "changelog": "ags205/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.05, February 2000",
+  "changelog_entry_line": 14,
+  "sub_releases": {
+   "2.05 SR-1": {
+    "date": "February 2000",
+    "functions_added": [],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "Undo feature in RoomEdit",
+      "quote": "Added Undo feature to roomedit.",
+      "citation": "ags205/DOCS/CHANGES.TXT:10"
+     },
+     {
+      "change": "Dialog import/export in RoomEdit",
+      "quote": "Added option to import/export dialogs to roomedit.",
+      "citation": "ags205/DOCS/CHANGES.TXT:11"
+     }
+    ],
+    "notes": ""
+   },
+   "2.05 SR-2": {
+    "date": "February 2000",
+    "functions_added": [],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "RoomEdit crash with animating backgrounds fixed",
+      "quote": "Fixed bug in roomedit with animating backgrounds",
+      "citation": "ags205/DOCS/CHANGES.TXT:4"
+     },
+     {
+      "change": "RoomEdit recoverable after dialog-script error",
+      "quote": "Allowed to get back into roomedit if error with dialog script",
+      "citation": "ags205/DOCS/CHANGES.TXT:5"
+     }
+    ],
+    "notes": ""
+   }
+  },
+  "decomp_readme": {
+   "path": "ags2_decomp/ags205/README.md",
+   "toolchain": [
+    "DOS build 2.05.046, 17 February 2000 18:30:18 - DJGPP 2.0.1, GCC 2.8.1, Allegro 3.1 (19990103), SeeR 0.94a, JGMOD 0.99, libamp 0.2",
+    "Windows: old binary, see 2.04"
+   ],
+   "functions_added": [
+    "AreObjectsColliding",
+    "scSetPal",
+    "scGetPal",
+    "lzwexpand_to_mem"
+   ],
+   "functions_modified": [
+    "load_lzw",
+    "save_room",
+    "load_main_block",
+    "load_room",
+    "load_new_room",
+    "draw_screen_background",
+    "DisplaySpeech",
+    "move_object",
+    "__actual_invscreen",
+    "setup_script_exports",
+    "mainloop",
+    "main",
+    "roomstruct",
+    "myputc",
+    "lzwexpand"
+   ]
+  }
+ },
+ "2.06": {
+  "date": "March 2000 (2.06; SR-1 same month)",
+  "zip": "ags-archives/ags206",
+  "functions_added": [
+   {
+    "name": "AreCharObjColliding",
+    "quote": "Added text script functions AreCharObjColliding, Wait, DisableInterface,",
+    "citation": "ags206/DOCS/CHANGES.TXT:17"
+   },
+   {
+    "name": "Wait",
+    "quote": "Added text script functions AreCharObjColliding, Wait, DisableInterface,",
+    "citation": "ags206/DOCS/CHANGES.TXT:17"
+   },
+   {
+    "name": "DisableInterface",
+    "quote": "Added text script functions AreCharObjColliding, Wait, DisableInterface,",
+    "citation": "ags206/DOCS/CHANGES.TXT:17"
+   },
+   {
+    "name": "EnableInterface",
+    "quote": "EnableInterface, SetBackgroundFrame, SetGlobalInt, GetGlobalInt.",
+    "citation": "ags206/DOCS/CHANGES.TXT:18"
+   },
+   {
+    "name": "SetBackgroundFrame",
+    "quote": "EnableInterface, SetBackgroundFrame, SetGlobalInt, GetGlobalInt.",
+    "citation": "ags206/DOCS/CHANGES.TXT:18"
+   },
+   {
+    "name": "SetGlobalInt",
+    "quote": "EnableInterface, SetBackgroundFrame, SetGlobalInt, GetGlobalInt.",
+    "citation": "ags206/DOCS/CHANGES.TXT:18"
+   },
+   {
+    "name": "GetGlobalInt",
+    "quote": "EnableInterface, SetBackgroundFrame, SetGlobalInt, GetGlobalInt.",
+    "citation": "ags206/DOCS/CHANGES.TXT:18"
+   }
+  ],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Character numbers exposed to the animation editor: object number = character number + 100",
+    "quote": "Just use the character's number +100 as the object",
+    "citation": "ags206/DOCS/CHANGES.TXT:9"
+   },
+   {
+    "change": "Max characters 15 -> 50 (scroll bar in character editor)",
+    "quote": "so you can now have up to 50 instead",
+    "citation": "ags206/DOCS/CHANGES.TXT:13"
+   },
+   {
+    "change": "New room event 'Enters screen after fade-in'",
+    "quote": "Enters screen after fade-in",
+    "citation": "ags206/DOCS/CHANGES.TXT:15"
+   },
+   {
+    "change": "Option for instant room change instead of fading",
+    "quote": "Added option for instant-change between rooms instead of fading.",
+    "citation": "ags206/DOCS/CHANGES.TXT:19"
+   },
+   {
+    "change": "320x240 and 640x480 letterbox-mode option",
+    "quote": "Added 320x240 and 640x480 letterbox-mode option.",
+    "citation": "ags206/DOCS/CHANGES.TXT:22"
+   },
+   {
+    "change": "WAV background music support",
+    "quote": "Added WAV background music support.",
+    "citation": "ags206/DOCS/CHANGES.TXT:23"
+   },
+   {
+    "change": "Text size fixed in high-resolution modes",
+    "quote": "Finally fixed the text size in high-resolution modes.",
+    "citation": "ags206/DOCS/CHANGES.TXT:12"
+   },
+   {
+    "change": "CDAudio crash fixed",
+    "quote": "Fixed bug with CDAudio that was causing crashes.",
+    "citation": "ags206/DOCS/CHANGES.TXT:24"
+   },
+   {
+    "change": "Editor delete-sprite option removed again (import a 1x1 sprite instead)",
+    "quote": "option because it was causing too many",
+    "citation": "ags206/DOCS/CHANGES.TXT:27"
+   }
+  ],
+  "notes": "Most-detail version for the reconstruction: no ags2_decomp README exists for 2.06 (ags2_decomp/STATUS.md shows 0/0% for 2.06; the decomp leads stop at 2.05 and resume at 2.20 per ags2_decomp/README.md). The archive has DOCS/AGS.TXT, AGSWIN.TXT (still the beta Windows DirectX port, AGSWIN.TXT:1), CHANGES.TXT, FUTURE.TXT, LICENSE.TXT, TECHDBG.TXT - and no techinfo.txt (first shipped in 2.07).",
+  "changelog": "ags206/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.06, March 2000",
+  "changelog_entry_line": 7,
+  "sub_releases": {
+   "2.06 SR-1": {
+    "date": "March 2000",
+    "functions_added": [],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "JASC (Paint Shop Pro) palette file import",
+      "quote": "Added support for importing JASC (Paint Shop Pro) palette files.",
+      "citation": "ags206/DOCS/CHANGES.TXT:4"
+     },
+     {
+      "change": "RoomEdit crash when game had more than 80 files fixed",
+      "quote": "Fixed bug where roomedit crashed if your game contained more than 80 files.",
+      "citation": "ags206/DOCS/CHANGES.TXT:5"
+     }
+    ],
+    "notes": ""
+   }
+  }
+ },
+ "2.07": {
+  "date": "April 2000 (2.07; SR-1..SR-4 May 2000)",
+  "zip": "ags-archives/ags207",
+  "functions_added": [
+   {
+    "name": "GetCurrentMusic",
+    "quote": "Added text script functions GetCurrentMusic, SetMusicRepeat,",
+    "citation": "ags207/DOCS/CHANGES.TXT:39"
+   },
+   {
+    "name": "SetMusicRepeat",
+    "quote": "Added text script functions GetCurrentMusic, SetMusicRepeat,",
+    "citation": "ags207/DOCS/CHANGES.TXT:39"
+   },
+   {
+    "name": "SetMusicVolume",
+    "quote": "SetMusicVolume, MoveCharacterDirect, ChangeCharacterView, PauseGame,",
+    "citation": "ags207/DOCS/CHANGES.TXT:40"
+   },
+   {
+    "name": "MoveCharacterDirect",
+    "quote": "SetMusicVolume, MoveCharacterDirect, ChangeCharacterView, PauseGame,",
+    "citation": "ags207/DOCS/CHANGES.TXT:40"
+   },
+   {
+    "name": "ChangeCharacterView",
+    "quote": "SetMusicVolume, MoveCharacterDirect, ChangeCharacterView, PauseGame,",
+    "citation": "ags207/DOCS/CHANGES.TXT:40"
+   },
+   {
+    "name": "PauseGame",
+    "quote": "SetMusicVolume, MoveCharacterDirect, ChangeCharacterView, PauseGame,",
+    "citation": "ags207/DOCS/CHANGES.TXT:40"
+   },
+   {
+    "name": "UnPauseGame",
+    "quote": "UnPauseGame, LoseInventory, SetLabelText, FileWriteInt and FileReadInt.",
+    "citation": "ags207/DOCS/CHANGES.TXT:41"
+   },
+   {
+    "name": "LoseInventory",
+    "quote": "UnPauseGame, LoseInventory, SetLabelText, FileWriteInt and FileReadInt.",
+    "citation": "ags207/DOCS/CHANGES.TXT:41"
+   },
+   {
+    "name": "SetLabelText",
+    "quote": "UnPauseGame, LoseInventory, SetLabelText, FileWriteInt and FileReadInt.",
+    "citation": "ags207/DOCS/CHANGES.TXT:41"
+   },
+   {
+    "name": "FileWriteInt",
+    "quote": "UnPauseGame, LoseInventory, SetLabelText, FileWriteInt and FileReadInt.",
+    "citation": "ags207/DOCS/CHANGES.TXT:41"
+   },
+   {
+    "name": "FileReadInt",
+    "quote": "UnPauseGame, LoseInventory, SetLabelText, FileWriteInt and FileReadInt.",
+    "citation": "ags207/DOCS/CHANGES.TXT:41"
+   }
+  ],
+  "functions_modified": [
+   {
+    "name": "DisableInterface / EnableInterface",
+    "quote": "Fixed bug where DisableInterface/EnableInterface didn't work.",
+    "citation": "ags207/DOCS/CHANGES.TXT:50"
+   }
+  ],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Interface system completely rewritten and renamed to the GUI system",
+    "quote": "Completely re-written interface system - now called the GUI system instead.",
+    "citation": "ags207/DOCS/CHANGES.TXT:36"
+   },
+   {
+    "change": "S3M music support",
+    "quote": "Added S3M music support.",
+    "citation": "ags207/DOCS/CHANGES.TXT:53"
+   },
+   {
+    "change": "techinfo.txt (TECHINFO.TXT) added to the distribution for the first time",
+    "quote": "Added technical info, for the programmer types out there. (techinfo.txt)",
+    "citation": "ags207/DOCS/CHANGES.TXT:54"
+   },
+   {
+    "change": "Windows engine withdrawn from this release",
+    "quote": "Removed the Windows version until I can sort out the bugs in it.",
+    "citation": "ags207/DOCS/CHANGES.TXT:56"
+   },
+   {
+    "change": "'room data segment size has changed' bug fixed",
+    "quote": "room data segment size has changed",
+    "citation": "ags207/DOCS/CHANGES.TXT:46"
+   },
+   {
+    "change": "Character kept moving while in talking view fixed",
+    "quote": "Fixed bug where character kept on moving while in talking view for speech.",
+    "citation": "ags207/DOCS/CHANGES.TXT:49"
+   }
+  ],
+  "notes": "Major structural release: the GUI system replaces the interface system, and the Windows build is pulled again (2.07 archive carries no Windows engine; the DOS engine is the only one). TECHINFO.TXT appears in DOCS/ alongside ags.txt/agswin.txt for the first time. SR-1..SR-4 are covered under sub_releases.",
+  "changelog": "ags207/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.07, April 2000",
+  "changelog_entry_line": 35,
+  "sub_releases": {
+   "2.07 SR-1": {
+    "date": "May 2000",
+    "functions_added": [
+     {
+      "name": "ShakeScreen",
+      "quote": "Added text script functions ShakeScreen, SetMusicMasterVolume and",
+      "citation": "ags207/DOCS/CHANGES.TXT:22"
+     },
+     {
+      "name": "SetMusicMasterVolume",
+      "quote": "Added text script functions ShakeScreen, SetMusicMasterVolume and",
+      "citation": "ags207/DOCS/CHANGES.TXT:22"
+     },
+     {
+      "name": "SetSoundVolume",
+      "quote": "SetSoundVolume, RemoveWalkableArea, RestoreWalkableArea",
+      "citation": "ags207/DOCS/CHANGES.TXT:23"
+     },
+     {
+      "name": "RemoveWalkableArea",
+      "quote": "SetSoundVolume, RemoveWalkableArea, RestoreWalkableArea",
+      "citation": "ags207/DOCS/CHANGES.TXT:23"
+     },
+     {
+      "name": "RestoreWalkableArea",
+      "quote": "SetSoundVolume, RemoveWalkableArea, RestoreWalkableArea",
+      "citation": "ags207/DOCS/CHANGES.TXT:23"
+     }
+    ],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "Dialog option: character does not say the clicked option",
+      "quote": "Added option to dialogs for the character to not say the option clicked.",
+      "citation": "ags207/DOCS/CHANGES.TXT:24"
+     },
+     {
+      "change": "Dialog option: inventory cursor keeps the item graphic",
+      "quote": "Added option to not change inventory cursor to the item's graphic.",
+      "citation": "ags207/DOCS/CHANGES.TXT:25"
+     }
+    ],
+    "notes": ""
+   },
+   "2.07 SR-2": {
+    "date": "May 2000",
+    "functions_added": [
+     {
+      "name": "unhandled_event (script event)",
+      "quote": "text script event, allows processing of events",
+      "citation": "ags207/DOCS/CHANGES.TXT:13"
+     }
+    ],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "NewRoomEx allows co-ordinates above 320x200 on scrolling rooms",
+      "quote": "to allow co-ordinates above 320x200 on scrolling rooms",
+      "citation": "ags207/DOCS/CHANGES.TXT:17"
+     },
+     {
+      "change": "New Game interface script setup fixed",
+      "quote": "Fixed problem with New Game, where the interface script wasn't set up",
+      "citation": "ags207/DOCS/CHANGES.TXT:15"
+     }
+    ],
+    "notes": ""
+   },
+   "2.07 SR-3": {
+    "date": "May 2000",
+    "functions_added": [],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "Object drawn behind walk-behinds fixed",
+      "quote": "Fixed object drawn behind walk-behinds when it shouldn't be.",
+      "citation": "ags207/DOCS/CHANGES.TXT:10"
+     }
+    ],
+    "notes": ""
+   },
+   "2.07 SR-4": {
+    "date": "May 2000",
+    "functions_added": [],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "NewRoomEx invalid-exit fix (second attempt)",
+      "quote": "Fixed NewRoomEx (actually fixed this time) with invalid exits.",
+      "citation": "ags207/DOCS/CHANGES.TXT:5"
+     },
+     {
+      "change": "Save/load with a different player character fixed",
+      "quote": "Fixed screw up with save/load when using different player character.",
+      "citation": "ags207/DOCS/CHANGES.TXT:7"
+     }
+    ],
+    "notes": ""
+   }
+  }
+ },
+ "2.10": {
+  "date": "July 2000 (header: 'VERSION 2.1, July 2000')",
+  "zip": "ags-archives/ags210",
+  "functions_added": [
+   {
+    "name": "SetCharacterSpeed",
+    "quote": "New text script functions SetCharacterSpeed, SetTalkingColor,",
+    "citation": "ags210/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "name": "SetTalkingColor",
+    "quote": "New text script functions SetCharacterSpeed, SetTalkingColor,",
+    "citation": "ags210/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "name": "AreCharactersColliding",
+    "quote": "AreCharactersColliding, DisableHotspot, EnableHotspot, StrFormat,",
+    "citation": "ags210/DOCS/CHANGES.TXT:5"
+   },
+   {
+    "name": "DisableHotspot",
+    "quote": "AreCharactersColliding, DisableHotspot, EnableHotspot, StrFormat,",
+    "citation": "ags210/DOCS/CHANGES.TXT:5"
+   },
+   {
+    "name": "EnableHotspot",
+    "quote": "AreCharactersColliding, DisableHotspot, EnableHotspot, StrFormat,",
+    "citation": "ags210/DOCS/CHANGES.TXT:5"
+   },
+   {
+    "name": "StrFormat",
+    "quote": "AreCharactersColliding, DisableHotspot, EnableHotspot, StrFormat,",
+    "citation": "ags210/DOCS/CHANGES.TXT:5"
+   },
+   {
+    "name": "FlipScreen",
+    "quote": "FlipScreen, SeekMODPattern, InputBox, GetLocationType, CallGlobalScript",
+    "citation": "ags210/DOCS/CHANGES.TXT:6"
+   },
+   {
+    "name": "SeekMODPattern",
+    "quote": "FlipScreen, SeekMODPattern, InputBox, GetLocationType, CallGlobalScript",
+    "citation": "ags210/DOCS/CHANGES.TXT:6"
+   },
+   {
+    "name": "InputBox",
+    "quote": "FlipScreen, SeekMODPattern, InputBox, GetLocationType, CallGlobalScript",
+    "citation": "ags210/DOCS/CHANGES.TXT:6"
+   },
+   {
+    "name": "GetLocationType",
+    "quote": "FlipScreen, SeekMODPattern, InputBox, GetLocationType, CallGlobalScript",
+    "citation": "ags210/DOCS/CHANGES.TXT:6"
+   },
+   {
+    "name": "CallGlobalScript",
+    "quote": "FlipScreen, SeekMODPattern, InputBox, GetLocationType, CallGlobalScript",
+    "citation": "ags210/DOCS/CHANGES.TXT:6"
+   }
+  ],
+  "functions_modified": [
+   {
+    "name": "Random",
+    "quote": "Random now returns number from 0 to MAX instead of (MAX-1).",
+    "citation": "ags210/DOCS/CHANGES.TXT:31"
+   },
+   {
+    "name": "unhandled_event",
+    "quote": "The unhandled_event function is now called when the player uses an",
+    "citation": "ags210/DOCS/CHANGES.TXT:18"
+   }
+  ],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "16-bit hi-colour support introduced",
+    "quote": "Added hi-color (16-bit colour) support",
+    "citation": "ags210/DOCS/CHANGES.TXT:7"
+   },
+   {
+    "change": "Message token substitution in global and room messages",
+    "quote": "Added special tokens for use in global and room messages",
+    "citation": "ags210/DOCS/CHANGES.TXT:13"
+   },
+   {
+    "change": "Cursor mode 5 ('DENIED') repurposed as 'pick up'",
+    "quote": "Cursor mode 5",
+    "citation": "ags210/DOCS/CHANGES.TXT:11"
+   },
+   {
+    "change": "Tiled sprite import from a source bitmap",
+    "quote": "Added ability to import tiled sprites from a source bitmap file.",
+    "citation": "ags210/DOCS/CHANGES.TXT:21"
+   },
+   {
+    "change": "'don't automatically lose inventory' option",
+    "quote": "don't automatically lose inventory",
+    "citation": "ags210/DOCS/CHANGES.TXT:16"
+   },
+   {
+    "change": "'Any click on object' room event",
+    "quote": "Any click on object",
+    "citation": "ags210/DOCS/CHANGES.TXT:9"
+   },
+   {
+    "change": "LUCASART.GUI Lucasarts-style template shipped",
+    "quote": "A Lucasarts-style GUI is now included in the AGS distribution",
+    "citation": "ags210/DOCS/CHANGES.TXT:25"
+   },
+   {
+    "change": "New games start with 1 dialog topic",
+    "quote": "New game has 1 dialog topic by default",
+    "citation": "ags210/DOCS/CHANGES.TXT:27"
+   },
+   {
+    "change": "hi-colour walk-behinds and hi-colour GUI fixes shipped in final 2.1",
+    "quote": "Fixed walk-behinds in hi-colour rooms.",
+    "citation": "ags210/DOCS/CHANGES.TXT:34"
+   }
+  ],
+  "notes": "Header reads 'VERSION 2.1'; the archive folder is ags210. This is the 16-bit colour release and the release that fixed CallGlobalScript's future removal target (CallGlobalScript added here, removed in 2.30). A 'BUG FIXES SINCE v2.1 PREVIEW RELEASE' section follows the main list (lines 34-39), citing the existence of a 2.1 preview build.",
+  "changelog": "ags210/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.1, July 2000",
+  "changelog_entry_line": 3
+ },
+ "2.11": {
+  "date": "July 2000 (2.11; SR-1 and SR-2 same month)",
+  "zip": "ags-archives/ags211",
+  "functions_added": [],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "RoomEdit runs at the game's colour depth",
+    "quote": "RoomEdit now runs at your game's color depth",
+    "citation": "ags211/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "change": "GUI colours can use any palette index, not just the first 16",
+    "quote": "You can now use any color (not just the first 16) for GUI colours",
+    "citation": "ags211/DOCS/CHANGES.TXT:6"
+   },
+   {
+    "change": "Import GUI/character hi-colour bug fixed",
+    "quote": "Fixed import GUI and character bug with hi-colour graphics.",
+    "citation": "ags211/DOCS/CHANGES.TXT:9"
+   },
+   {
+    "change": "Translations added (Bulgarian, Slovenian)",
+    "quote": "Added Bulgarian translation",
+    "citation": "ags211/DOCS/CHANGES.TXT:11"
+   }
+  ],
+  "notes": "Patch release after 2.1/2.10: no script function added or named as modified.",
+  "changelog": "ags211/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.11, July 2000",
+  "changelog_entry_line": 3,
+  "sub_releases": {
+   "2.11 SR-1": {
+    "date": "July 2000",
+    "functions_added": [],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "Digits allowed in game name",
+      "quote": "Allowed numerical digits in game name as well as letters.",
+      "citation": "ags212/DOCS/CHANGES.TXT:28"
+     }
+    ],
+    "notes": ""
+   },
+   "2.11 SR-2": {
+    "date": "July 2000",
+    "functions_added": [],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "Hi-colour character frame transparency fixed",
+      "quote": "Fixed non-transparency when using hi-colour frames for character.",
+      "citation": "ags212/DOCS/CHANGES.TXT:25"
+     }
+    ],
+    "notes": ""
+   }
+  }
+ },
+ "2.12": {
+  "date": "August 2000",
+  "zip": "ags-archives/ags212",
+  "functions_added": [
+   {
+    "name": "GetTime",
+    "quote": "Added text script functions GetTime, SetButtonPic, StringToInt,",
+    "citation": "ags212/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "name": "SetButtonPic",
+    "quote": "Added text script functions GetTime, SetButtonPic, StringToInt,",
+    "citation": "ags212/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "name": "StringToInt",
+    "quote": "Added text script functions GetTime, SetButtonPic, StringToInt,",
+    "citation": "ags212/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "name": "CreateTextOverlay",
+    "quote": "CreateTextOverlay, MoveOverlay, RemoveOverlay.",
+    "citation": "ags212/DOCS/CHANGES.TXT:5"
+   },
+   {
+    "name": "MoveOverlay",
+    "quote": "CreateTextOverlay, MoveOverlay, RemoveOverlay.",
+    "citation": "ags212/DOCS/CHANGES.TXT:5"
+   },
+   {
+    "name": "RemoveOverlay",
+    "quote": "CreateTextOverlay, MoveOverlay, RemoveOverlay.",
+    "citation": "ags212/DOCS/CHANGES.TXT:5"
+   }
+  ],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "'narrator' character name in dialog script",
+    "quote": "as a character name to dialog script",
+    "citation": "ags212/DOCS/CHANGES.TXT:6"
+   },
+   {
+    "change": "Currently playing music saved in save games",
+    "quote": "The currently playing music is now saved in the save games.",
+    "citation": "ags212/DOCS/CHANGES.TXT:12"
+   },
+   {
+    "change": "Fade Out works in hi-colour; Fade In still does not",
+    "quote": "Fade Out now works in hi-colour (fade in doesn't yet though).",
+    "citation": "ags212/DOCS/CHANGES.TXT:13"
+   },
+   {
+    "change": "Sprite set backup before saving",
+    "quote": "Roomedit now makes a backup of your sprite set before saving",
+    "citation": "ags212/DOCS/CHANGES.TXT:8"
+   },
+   {
+    "change": "More screen resolutions attempted",
+    "quote": "Roomedit now tries more screen resolutions",
+    "citation": "ags212/DOCS/CHANGES.TXT:10"
+   }
+  ],
+  "notes": "Changelog names 6 added script functions. Bug fixes include muted hi-colour text windows and the 640x400-in-320x200 scrolling-room case.",
+  "changelog": "ags212/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.12, August 2000",
+  "changelog_entry_line": 3
+ },
+ "2.13": {
+  "date": "November 2000 (documented inside ags214/DOCS/CHANGES.TXT; no ags213 archive exists)",
+  "zip": "ags-archives/ags214",
+  "functions_added": [
+   {
+    "name": "CreateGraphicOverlay",
+    "quote": "Added text script functions CreateGraphicOverlay, GetBackgroundFrame,",
+    "citation": "ags214/DOCS/CHANGES.TXT:100"
+   },
+   {
+    "name": "GetBackgroundFrame",
+    "quote": "Added text script functions CreateGraphicOverlay, GetBackgroundFrame,",
+    "citation": "ags214/DOCS/CHANGES.TXT:100"
+   },
+   {
+    "name": "MoveObjectDirect",
+    "quote": "MoveObjectDirect, SetTextOverlay, FileReadRawChar, FileReadRawInt,",
+    "citation": "ags214/DOCS/CHANGES.TXT:101"
+   },
+   {
+    "name": "SetTextOverlay",
+    "quote": "MoveObjectDirect, SetTextOverlay, FileReadRawChar, FileReadRawInt,",
+    "citation": "ags214/DOCS/CHANGES.TXT:101"
+   },
+   {
+    "name": "FileReadRawChar",
+    "quote": "MoveObjectDirect, SetTextOverlay, FileReadRawChar, FileReadRawInt,",
+    "citation": "ags214/DOCS/CHANGES.TXT:101"
+   },
+   {
+    "name": "FileReadRawInt",
+    "quote": "MoveObjectDirect, SetTextOverlay, FileReadRawChar, FileReadRawInt,",
+    "citation": "ags214/DOCS/CHANGES.TXT:101"
+   },
+   {
+    "name": "SetGUIPosition",
+    "quote": "SetGUIPosition.",
+    "citation": "ags214/DOCS/CHANGES.TXT:102"
+   }
+  ],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Windows engine declared complete",
+    "quote": "Windows engine is finally complete!",
+    "citation": "ags214/DOCS/CHANGES.TXT:97"
+   },
+   {
+    "change": "Local message limit raised to 100 per room",
+    "quote": "Increased local message limit to 100 per room.",
+    "citation": "ags214/DOCS/CHANGES.TXT:98"
+   },
+   {
+    "change": "Inventory item 0 removed from the data model",
+    "quote": "Removed inventory item 0 since it didn't work.",
+    "citation": "ags214/DOCS/CHANGES.TXT:99"
+   },
+   {
+    "change": "Diagonal walking animation loops added",
+    "quote": "Added diagonal walking animation support for characters.",
+    "citation": "ags214/DOCS/CHANGES.TXT:106"
+   },
+   {
+    "change": "Game data file selectable on the command line",
+    "quote": "Added ability to specify game data file on command line.",
+    "citation": "ags214/DOCS/CHANGES.TXT:108"
+   },
+   {
+    "change": "Current MOD track position saved in save games",
+    "quote": "The current MOD track is now saved in the save games.",
+    "citation": "ags214/DOCS/CHANGES.TXT:111"
+   },
+   {
+    "change": "RoomEdit converts imported sprites to the game colour depth",
+    "quote": "Roomedit now converts all imported sprites to the game's color depth",
+    "citation": "ags214/DOCS/CHANGES.TXT:103"
+   },
+   {
+    "change": "Displays current inventory item on a GUI button",
+    "quote": "Added ability to display current inventory item on GUI button.",
+    "citation": "ags214/DOCS/CHANGES.TXT:109"
+   },
+   {
+    "change": "Option not to scale up fonts in high resolutions",
+    "quote": "Added option to not scale up fonts in high resolutions.",
+    "citation": "ags214/DOCS/CHANGES.TXT:110"
+   }
+  ],
+  "notes": "No ags213 archive is present; the 2.13 entry is preserved in ags214/DOCS/CHANGES.TXT. This is the version that finally completed the Windows engine. SR-1..SR-3 documented below.",
+  "changelog": "ags214/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.13, November 2000",
+  "changelog_entry_line": 96,
+  "sub_releases": {
+   "2.13 SR-1": {
+    "date": "November 2000",
+    "functions_added": [],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "Windows engine title bar uses the game's name",
+      "quote": "uses your game's name instead of",
+      "citation": "ags214/DOCS/CHANGES.TXT:89"
+     },
+     {
+      "change": "Windows engine sound-effect playback fixed",
+      "quote": "Fixed problem with Windows engine not playing sound effects.",
+      "citation": "ags214/DOCS/CHANGES.TXT:92"
+     }
+    ],
+    "notes": ""
+   },
+   "2.13 SR-2": {
+    "date": "December 2000",
+    "functions_added": [],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "Option to disable diagonal character frames",
+      "quote": "Added option not to use diagonal frames for characters.",
+      "citation": "ags214/DOCS/CHANGES.TXT:82"
+     },
+     {
+      "change": "Local messages no longer usable in global interactions",
+      "quote": "Removed ability to use local messages in global interactions",
+      "citation": "ags214/DOCS/CHANGES.TXT:85"
+     }
+    ],
+    "notes": ""
+   },
+   "2.13 SR-3": {
+    "date": "December 2000",
+    "functions_added": [],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "MoveObjectDirect fixed",
+      "quote": "Fixed MoveObjectDirect not working.",
+      "citation": "ags214/DOCS/CHANGES.TXT:72"
+     },
+     {
+      "change": "Windows engine arrow keys and F11/F12 fixed",
+      "quote": "Fixed arrow keys and F11/F12 in Windows engine.",
+      "citation": "ags214/DOCS/CHANGES.TXT:78"
+     }
+    ],
+    "notes": ""
+   }
+  }
+ },
+ "2.14": {
+  "date": "January 2001 (2.14; SR-1 .. SR-5 January-February 2001)",
+  "zip": "ags-archives/ags214",
+  "functions_added": [
+   {
+    "name": "GetSaveSlotDescription",
+    "quote": "Added text script functions GetSaveSlotDescription, GetSliderValue,",
+    "citation": "ags214/DOCS/CHANGES.TXT:52"
+   },
+   {
+    "name": "GetSliderValue",
+    "quote": "Added text script functions GetSaveSlotDescription, GetSliderValue,",
+    "citation": "ags214/DOCS/CHANGES.TXT:52"
+   },
+   {
+    "name": "MoveCharacterStraight",
+    "quote": "MoveCharacterStraight, ReleaseViewport, ResetRoom, RestoreGameSlot,",
+    "citation": "ags214/DOCS/CHANGES.TXT:53"
+   },
+   {
+    "name": "ReleaseViewport",
+    "quote": "MoveCharacterStraight, ReleaseViewport, ResetRoom, RestoreGameSlot,",
+    "citation": "ags214/DOCS/CHANGES.TXT:53"
+   },
+   {
+    "name": "ResetRoom",
+    "quote": "MoveCharacterStraight, ReleaseViewport, ResetRoom, RestoreGameSlot,",
+    "citation": "ags214/DOCS/CHANGES.TXT:53"
+   },
+   {
+    "name": "RestoreGameSlot",
+    "quote": "MoveCharacterStraight, ReleaseViewport, ResetRoom, RestoreGameSlot,",
+    "citation": "ags214/DOCS/CHANGES.TXT:53"
+   },
+   {
+    "name": "SaveGameSlot",
+    "quote": "SaveGameSlot, SetSliderValue and SetViewport.",
+    "citation": "ags214/DOCS/CHANGES.TXT:54"
+   },
+   {
+    "name": "SetSliderValue",
+    "quote": "SaveGameSlot, SetSliderValue and SetViewport.",
+    "citation": "ags214/DOCS/CHANGES.TXT:54"
+   },
+   {
+    "name": "SetViewport",
+    "quote": "SaveGameSlot, SetSliderValue and SetViewport.",
+    "citation": "ags214/DOCS/CHANGES.TXT:54"
+   }
+  ],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Slider GUI control type",
+    "quote": "Added slider control type to GUIs",
+    "citation": "ags214/DOCS/CHANGES.TXT:51"
+   },
+   {
+    "change": "Walkable area light levels",
+    "quote": "Added ability to set light levels for walkable areas",
+    "citation": "ags214/DOCS/CHANGES.TXT:55"
+   },
+   {
+    "change": "Max overlays raised 3 -> 8",
+    "quote": "Increased max overlays to 8 at a time instead of 3.",
+    "citation": "ags214/DOCS/CHANGES.TXT:57"
+   },
+   {
+    "change": "Outline fonts now work on GUIs",
+    "quote": "Outline fonts on GUIs now work.",
+    "citation": "ags214/DOCS/CHANGES.TXT:58"
+   }
+  ],
+  "notes": "Nine script functions added in 2.14 base; SLIDER GUI control is a new control type (data-format-visible). SR-1..SR-5 covered below; SR-3 raises max views 100 -> 200 and SR-2 raises max dialog messages 900 -> 2000.",
+  "changelog": "ags214/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.14, January 2001",
+  "changelog_entry_line": 50,
+  "sub_releases": {
+   "2.14 SR-1": {
+    "date": "January 2001",
+    "functions_added": [
+     {
+      "name": "IsSoundPlaying",
+      "quote": "Added text script function IsSoundPlaying.",
+      "citation": "ags214/DOCS/CHANGES.TXT:39"
+     }
+    ],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "MP3 now takes priority over MIDI",
+      "quote": "MP3 music now takes priority over MIDI music",
+      "citation": "ags214/DOCS/CHANGES.TXT:44"
+     },
+     {
+      "change": "'GUI unchanged when disabled' option",
+      "quote": "Added \"GUI unchanged when disabled\" option",
+      "citation": "ags214/DOCS/CHANGES.TXT:40"
+     },
+     {
+      "change": "ROOMEDIT generates SETUP.BAT",
+      "quote": "RoomEdit now generates a custom SETUP.BAT, replacing the old",
+      "citation": "ags214/DOCS/CHANGES.TXT:42"
+     },
+     {
+      "change": "MoveCharacterDirect off-screen co-ordinates fixed",
+      "quote": "Fixed problem with MoveCharacterDirect and off-screen co-ordinates.",
+      "citation": "ags214/DOCS/CHANGES.TXT:48"
+     }
+    ],
+    "notes": ""
+   },
+   "2.14 SR-2": {
+    "date": "January 2001",
+    "functions_added": [
+     {
+      "name": "SetActiveInventory",
+      "quote": "Added SetActiveInventory text script function.",
+      "citation": "ags214/DOCS/CHANGES.TXT:30"
+     }
+    ],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "New room event 'Player leaves screen'",
+      "quote": "Player leaves screen",
+      "citation": "ags214/DOCS/CHANGES.TXT:28"
+     },
+     {
+      "change": "New inventory item event 'Other click on inventory'",
+      "quote": "Other click on inventory",
+      "citation": "ags214/DOCS/CHANGES.TXT:29"
+     },
+     {
+      "change": "Max dialog messages 900 -> 2000",
+      "quote": "Increased max dialog messages from 900 to 2000.",
+      "citation": "ags214/DOCS/CHANGES.TXT:33"
+     },
+     {
+      "change": "Sprite file backup in RoomEdit",
+      "quote": "Roomedit creates a backup of your sprite file",
+      "citation": "ags214/DOCS/CHANGES.TXT:34"
+     }
+    ],
+    "notes": ""
+   },
+   "2.14 SR-3": {
+    "date": "February 2001",
+    "functions_added": [
+     {
+      "name": "FollowCharacter",
+      "quote": "Added FollowCharacter and SetCharacterIdle text script commands.",
+      "citation": "ags214/DOCS/CHANGES.TXT:21"
+     },
+     {
+      "name": "SetCharacterIdle",
+      "quote": "Added FollowCharacter and SetCharacterIdle text script commands.",
+      "citation": "ags214/DOCS/CHANGES.TXT:21"
+     }
+    ],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "Idle animation support",
+      "quote": "Added idle animation support.",
+      "citation": "ags214/DOCS/CHANGES.TXT:22"
+     },
+     {
+      "change": "Max views 100 -> 200",
+      "quote": "Increased max views from 100 to 200.",
+      "citation": "ags214/DOCS/CHANGES.TXT:23"
+     }
+    ],
+    "notes": ""
+   },
+   "2.14 SR-4": {
+    "date": "February 2001",
+    "functions_added": [
+     {
+      "name": "GetObjectX",
+      "quote": "Added text script functions GetObjectX/Y, GetViewportX/Y.",
+      "citation": "ags214/DOCS/CHANGES.TXT:15"
+     },
+     {
+      "name": "GetObjectY",
+      "quote": "Added text script functions GetObjectX/Y, GetViewportX/Y.",
+      "citation": "ags214/DOCS/CHANGES.TXT:15"
+     },
+     {
+      "name": "GetViewportX",
+      "quote": "Added text script functions GetObjectX/Y, GetViewportX/Y.",
+      "citation": "ags214/DOCS/CHANGES.TXT:15"
+     },
+     {
+      "name": "GetViewportY",
+      "quote": "Added text script functions GetObjectX/Y, GetViewportX/Y.",
+      "citation": "ags214/DOCS/CHANGES.TXT:15"
+     }
+    ],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "Cursor animates only when over a hotspot",
+      "quote": "Added option for mouse cursor to animate only when over a hotspot.",
+      "citation": "ags214/DOCS/CHANGES.TXT:14"
+     }
+    ],
+    "notes": ""
+   },
+   "2.14 SR-5": {
+    "date": "February 2001",
+    "functions_added": [],
+    "functions_modified": [
+     {
+      "name": "SetCharacterView",
+      "quote": "Stopped SetCharacterView/SetObjectView changing the loop number to 0.",
+      "citation": "ags214/DOCS/CHANGES.TXT:4"
+     },
+     {
+      "name": "SetObjectView",
+      "quote": "Stopped SetCharacterView/SetObjectView changing the loop number to 0.",
+      "citation": "ags214/DOCS/CHANGES.TXT:4"
+     },
+     {
+      "name": "ReleaseCharacterView",
+      "quote": "Made ReleaseCharacterView fix the loop number if it would turn into a cup.",
+      "citation": "ags214/DOCS/CHANGES.TXT:5"
+     }
+    ],
+    "format_changes": [
+     {
+      "change": "Exact palette slot import for scenes, no remapping",
+      "quote": "Added option to import exact palette slots for scenes (no remapping).",
+      "citation": "ags214/DOCS/CHANGES.TXT:6"
+     },
+     {
+      "change": "Pixel-perfect click detection in hi-colour fixed",
+      "quote": "Fixed pixel-perfect click detection in hi-color.",
+      "citation": "ags214/DOCS/CHANGES.TXT:11"
+     },
+     {
+      "change": "'First time enters screen' ordering fixed",
+      "quote": "Fixed \"First time enters screen\" happening before the fade-in.",
+      "citation": "ags214/DOCS/CHANGES.TXT:10"
+     }
+    ],
+    "notes": ""
+   }
+  }
+ },
+ "2.15": {
+  "date": "February 2001 (2.15; SR-1..SR-3 February-March 2001)",
+  "zip": "ags-archives/ags215",
+  "functions_added": [
+   {
+    "name": "FollowCharacterEx",
+    "quote": "Added FollowCharacterEx, SetObjectTransparency, SetSkipSpeech and",
+    "citation": "ags215/DOCS/CHANGES.TXT:48"
+   },
+   {
+    "name": "SetObjectTransparency",
+    "quote": "Added FollowCharacterEx, SetObjectTransparency, SetSkipSpeech and",
+    "citation": "ags215/DOCS/CHANGES.TXT:48"
+   },
+   {
+    "name": "SetSkipSpeech",
+    "quote": "Added FollowCharacterEx, SetObjectTransparency, SetSkipSpeech and",
+    "citation": "ags215/DOCS/CHANGES.TXT:48"
+   },
+   {
+    "name": "SetVoiceMode",
+    "quote": "SetVoiceMode text script commands.",
+    "citation": "ags215/DOCS/CHANGES.TXT:49"
+   }
+  ],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Auto-speech support",
+    "quote": "Added auto-speech support",
+    "citation": "ags215/DOCS/CHANGES.TXT:46"
+   },
+   {
+    "change": "Transparent objects (hi-colour only at first)",
+    "quote": "Added support for transparent objects (hi-color only at present).",
+    "citation": "ags215/DOCS/CHANGES.TXT:47"
+   },
+   {
+    "change": "MOD/XM support in the Windows engine",
+    "quote": "Added MOD/XM support to Windows engine.",
+    "citation": "ags215/DOCS/CHANGES.TXT:50"
+   },
+   {
+    "change": "Loop linking to create longer animations",
+    "quote": "Added a way to link loops together to create animations with more",
+    "citation": "ags215/DOCS/CHANGES.TXT:52"
+   },
+   {
+    "change": "Letterbox mode: 640x480 scenes full-screen",
+    "quote": "Added feature so that in letter-box mode, 640x480 scenes are full-screen.",
+    "citation": "ags215/DOCS/CHANGES.TXT:51"
+   },
+   {
+    "change": "Dithering removed from RoomEdit graphic import",
+    "quote": "Removed dithering feature from RoomEdit graphic importing.",
+    "citation": "ags215/DOCS/CHANGES.TXT:54"
+   },
+   {
+    "change": "Speech text positioned above the character",
+    "quote": "Changed positioning of speech text so it's always above the character.",
+    "citation": "ags215/DOCS/CHANGES.TXT:53"
+   }
+  ],
+  "notes": "See sub_releases for SR-1 (MP3 in Windows engine, GetHotspotAt/GetObjectAt), SR-2 (SetCharacterClickable/StopDialog) and SR-3 (GetGameSpeed/MoveCharacterBlocking/SetWalkBehindBase, Display() auto-speech).",
+  "changelog": "ags215/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.15, February 2001",
+  "changelog_entry_line": 45,
+  "sub_releases": {
+   "2.15 SR-1": {
+    "date": "February 2001",
+    "functions_added": [
+     {
+      "name": "GetHotspotAt",
+      "quote": "Added text script functions GetHotspotAt and GetObjectAt.",
+      "citation": "ags215/DOCS/CHANGES.TXT:37"
+     },
+     {
+      "name": "GetObjectAt",
+      "quote": "Added text script functions GetHotspotAt and GetObjectAt.",
+      "citation": "ags215/DOCS/CHANGES.TXT:37"
+     }
+    ],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "MP3 support in the Windows engine",
+      "quote": "Added MP3 support to Windows engine, thanks to Javier Gonzalez.",
+      "citation": "ags215/DOCS/CHANGES.TXT:35"
+     },
+     {
+      "change": "PlaySound(-1) stops the current sound effect",
+      "quote": "Added option to stop current sound effect: call PlaySound(-1);",
+      "citation": "ags215/DOCS/CHANGES.TXT:36"
+     }
+    ],
+    "notes": ""
+   },
+   "2.15 SR-2": {
+    "date": "March 2001",
+    "functions_added": [
+     {
+      "name": "SetCharacterClickable",
+      "quote": "Added SetCharacterClickable, StopDialog text script functions.",
+      "citation": "ags215/DOCS/CHANGES.TXT:16"
+     },
+     {
+      "name": "StopDialog",
+      "quote": "Added SetCharacterClickable, StopDialog text script functions.",
+      "citation": "ags215/DOCS/CHANGES.TXT:16"
+     }
+    ],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "game.sierra_inv_color script variable",
+      "quote": "Added game.sierra_inv_color text script variable.",
+      "citation": "ags215/DOCS/CHANGES.TXT:17"
+     },
+     {
+      "change": "Any room >= 640x480 full-screened in letterbox mode",
+      "quote": "Now any room >= 640x480 will be full-screened in letter-box mode",
+      "citation": "ags215/DOCS/CHANGES.TXT:18"
+     },
+     {
+      "change": "NewRoom called from dialog_request no longer crashes",
+      "quote": "Made NewRoom give an error message instead of crashing if called from",
+      "citation": "ags215/DOCS/CHANGES.TXT:22"
+     }
+    ],
+    "notes": ""
+   },
+   "2.15 SR-3": {
+    "date": "March 2001",
+    "functions_added": [
+     {
+      "name": "GetGameSpeed",
+      "quote": "Added GetGameSpeed, MoveCharacterBlocking, SetWalkBehindBase text script",
+      "citation": "ags215/DOCS/CHANGES.TXT:4"
+     },
+     {
+      "name": "MoveCharacterBlocking",
+      "quote": "Added GetGameSpeed, MoveCharacterBlocking, SetWalkBehindBase text script",
+      "citation": "ags215/DOCS/CHANGES.TXT:4"
+     },
+     {
+      "name": "SetWalkBehindBase",
+      "quote": "Added GetGameSpeed, MoveCharacterBlocking, SetWalkBehindBase text script",
+      "citation": "ags215/DOCS/CHANGES.TXT:4"
+     }
+    ],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "Bullet-point graphic for dialog options",
+      "quote": "Added option to have bullet-point graphic for dialog options.",
+      "citation": "ags215/DOCS/CHANGES.TXT:6"
+     },
+     {
+      "change": "Auto-speech also works with standard Display()",
+      "quote": "Auto-speech now works with standard Display() command",
+      "citation": "ags215/DOCS/CHANGES.TXT:7"
+     },
+     {
+      "change": "Windows engine page fault on startup fixed",
+      "quote": "Fixed Windows engine page fault on startup",
+      "citation": "ags215/DOCS/CHANGES.TXT:9"
+     }
+    ],
+    "notes": ""
+   }
+  }
+ },
+ "2.20": {
+  "date": "April 2001 (header: 'VERSION 2.2, April 2001')",
+  "zip": "ags-archives/ags220",
+  "functions_added": [
+   {
+    "name": "DisplaySpeechBackground",
+    "quote": "Added DisplaySpeechBackground, IsMusicPlaying, IsObjectAnimating,",
+    "citation": "ags220/DOCS/CHANGES.TXT:10"
+   },
+   {
+    "name": "IsMusicPlaying",
+    "quote": "Added DisplaySpeechBackground, IsMusicPlaying, IsObjectAnimating,",
+    "citation": "ags220/DOCS/CHANGES.TXT:10"
+   },
+   {
+    "name": "IsObjectAnimating",
+    "quote": "Added DisplaySpeechBackground, IsMusicPlaying, IsObjectAnimating,",
+    "citation": "ags220/DOCS/CHANGES.TXT:10"
+   },
+   {
+    "name": "MergeObject",
+    "quote": "MergeObject, SetCharacterTransparency, SetInvItemPic, SetScreenTransition",
+    "citation": "ags220/DOCS/CHANGES.TXT:11"
+   },
+   {
+    "name": "SetCharacterTransparency",
+    "quote": "MergeObject, SetCharacterTransparency, SetInvItemPic, SetScreenTransition",
+    "citation": "ags220/DOCS/CHANGES.TXT:11"
+   },
+   {
+    "name": "SetInvItemPic",
+    "quote": "MergeObject, SetCharacterTransparency, SetInvItemPic, SetScreenTransition",
+    "citation": "ags220/DOCS/CHANGES.TXT:11"
+   },
+   {
+    "name": "SetScreenTransition",
+    "quote": "MergeObject, SetCharacterTransparency, SetInvItemPic, SetScreenTransition",
+    "citation": "ags220/DOCS/CHANGES.TXT:11"
+   },
+   {
+    "name": "UpdatePalette",
+    "quote": "and UpdatePalette text script functions; removed SetPalette and GetPalette.",
+    "citation": "ags220/DOCS/CHANGES.TXT:12"
+   }
+  ],
+  "functions_modified": [
+   {
+    "name": "GetObjectAt",
+    "quote": "Corrected GetObjectAt (and consequently the built-in hit-testing) behaviour",
+    "citation": "ags220/DOCS/CHANGES.TXT:13"
+   }
+  ],
+  "functions_removed": [
+   {
+    "name": "SetPalette",
+    "quote": "removed SetPalette and GetPalette.",
+    "citation": "ags220/DOCS/CHANGES.TXT:12"
+   },
+   {
+    "name": "GetPalette",
+    "quote": "removed SetPalette and GetPalette.",
+    "citation": "ags220/DOCS/CHANGES.TXT:12"
+   }
+  ],
+  "format_changes": [
+   {
+    "change": "Game and room format bump: all room files must be re-saved in RoomEdit",
+    "quote": "There have been major under-the-hood changes to AGS this version",
+    "citation": "ags220/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "change": "Text script compiler and interpreter completely rewritten (SeeR replaced; named AGSScript/SCOM3 in the decomp notes, not in the changelog)",
+    "quote": "Completely re-written text script compiler and interpreter.",
+    "citation": "ags220/DOCS/CHANGES.TXT:7"
+   },
+   {
+    "change": "Option to split resource files",
+    "quote": "Added option to split up resource files.",
+    "citation": "ags220/DOCS/CHANGES.TXT:9"
+   },
+   {
+    "change": "'Dissolve' screen transition",
+    "quote": "Added \"Dissolve\" screen transition.",
+    "citation": "ags220/DOCS/CHANGES.TXT:16"
+   },
+   {
+    "change": "Sprite limit 1900 -> 5000",
+    "quote": "Increased sprite limit from 1900 to 5000.",
+    "citation": "ags220/DOCS/CHANGES.TXT:17"
+   },
+   {
+    "change": "Unhandled_event type code 4 (clicked on nothing)",
+    "quote": "Added unhandled_event type code 4",
+    "citation": "ags220/DOCS/CHANGES.TXT:20"
+   },
+   {
+    "change": "SCI palette importing",
+    "quote": "Added SCI palette importing.",
+    "citation": "ags220/DOCS/CHANGES.TXT:25"
+   },
+   {
+    "change": "GUI button limit raised to 80",
+    "quote": "Fixed crash when adding 50 buttons to the GUI, and upped limit to 80.",
+    "citation": "ags220/DOCS/CHANGES.TXT:27"
+   },
+   {
+    "change": "Overlays restored from save games",
+    "quote": "Overlays are now correctly restored when loading a save game position.",
+    "citation": "ags220/DOCS/CHANGES.TXT:18"
+   },
+   {
+    "change": "Windows engine improvements / temp-file cleanup",
+    "quote": "Improvements to Windows engine, including it now cleans up its temp files.",
+    "citation": "ags220/DOCS/CHANGES.TXT:34"
+   }
+  ],
+  "notes": "The changelog says only that the text script compiler and interpreter were 'Completely re-written' and that room files need upgrading; it does not name SeeR, AGSScript or SCOM3. The SeeR -> AGSScript (SCOM3, custom implementation) identification comes from ags2_decomp/README.md:12 ('Next milestone would be 2.20 since it's the version that switched from SeeR to AGSScript (SCOM3, custom implementation).' SetPalette/GetPalette (added in 2.05) were removed here.",
+  "changelog": "ags220/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.2, April 2001",
+  "changelog_entry_line": 3
+ },
+ "2.21": {
+  "date": "August 2001",
+  "zip": "ags-archives/ags221",
+  "functions_added": [
+   {
+    "name": "GetObjectGraphic",
+    "quote": "Added GetObjectGraphic, IsTimerExpired, IsVoxAvailable, SetAreaLightLevel,",
+    "citation": "ags221/DOCS/CHANGES.TXT:6"
+   },
+   {
+    "name": "IsTimerExpired",
+    "quote": "Added GetObjectGraphic, IsTimerExpired, IsVoxAvailable, SetAreaLightLevel,",
+    "citation": "ags221/DOCS/CHANGES.TXT:6"
+   },
+   {
+    "name": "IsVoxAvailable",
+    "quote": "Added GetObjectGraphic, IsTimerExpired, IsVoxAvailable, SetAreaLightLevel,",
+    "citation": "ags221/DOCS/CHANGES.TXT:6"
+   },
+   {
+    "name": "SetAreaLightLevel",
+    "quote": "Added GetObjectGraphic, IsTimerExpired, IsVoxAvailable, SetAreaLightLevel,",
+    "citation": "ags221/DOCS/CHANGES.TXT:6"
+   },
+   {
+    "name": "SetInvDimensions",
+    "quote": "SetInvDimensions, SetRestartPoint, SetTimer and WaitKey text script",
+    "citation": "ags221/DOCS/CHANGES.TXT:7"
+   },
+   {
+    "name": "SetRestartPoint",
+    "quote": "SetInvDimensions, SetRestartPoint, SetTimer and WaitKey text script",
+    "citation": "ags221/DOCS/CHANGES.TXT:7"
+   },
+   {
+    "name": "SetTimer",
+    "quote": "SetInvDimensions, SetRestartPoint, SetTimer and WaitKey text script",
+    "citation": "ags221/DOCS/CHANGES.TXT:7"
+   },
+   {
+    "name": "WaitKey",
+    "quote": "SetInvDimensions, SetRestartPoint, SetTimer and WaitKey text script",
+    "citation": "ags221/DOCS/CHANGES.TXT:7"
+   }
+  ],
+  "functions_modified": [
+   {
+    "name": "SetSoundVolume",
+    "quote": "Changed SetSoundVolume to not affect MP3/XM files.",
+    "citation": "ags221/DOCS/CHANGES.TXT:22"
+   },
+   {
+    "name": "SetPlayerCharacter",
+    "quote": "Made SetPlayerCharacter not change room if the new character is in the",
+    "citation": "ags221/DOCS/CHANGES.TXT:15"
+   },
+   {
+    "name": "SetSkipSpeech",
+    "quote": "Added \"no timeout; only on mouse-click\" option to SetSkipSpeech.",
+    "citation": "ags221/DOCS/CHANGES.TXT:17"
+   },
+   {
+    "name": "NewRoom",
+    "quote": "Re-instated NewRoom in dialog_request.",
+    "citation": "ags221/DOCS/CHANGES.TXT:19"
+   }
+  ],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Windowed option for the Windows engine",
+    "quote": "Added windowed option for Windows engine",
+    "citation": "ags221/DOCS/CHANGES.TXT:5"
+   },
+   {
+    "change": "WARNINGS.LOG replaces fatal exits for non-fatal errors",
+    "quote": "Less severe errors",
+    "citation": "ags221/DOCS/CHANGES.TXT:12"
+   },
+   {
+    "change": "15-bit colour code rewritten to avoid slowdowns",
+    "quote": "Rewrote a lot of code to avoid slowdowns in 15-bit colour mode.",
+    "citation": "ags221/DOCS/CHANGES.TXT:14"
+   },
+   {
+    "change": "Save slots >=100 hidden from the save list",
+    "quote": "Made save game slots >=100 not appear in save list.",
+    "citation": "ags221/DOCS/CHANGES.TXT:23"
+   },
+   {
+    "change": "Music volume ducked during speech",
+    "quote": "The music volume is now decreased while speech is played.",
+    "citation": "ags221/DOCS/CHANGES.TXT:20"
+   },
+   {
+    "change": "FLIC player: press any key or click to skip",
+    "quote": "Added \"press any key or click mouse to skip\" option to FLIC player.",
+    "citation": "ags221/DOCS/CHANGES.TXT:18"
+   }
+  ],
+  "notes": "IsVoxAvailable is added here and later renamed IsSpeechVoxAvailable in 2.50. The changelog also lists many bug fixes; only function-behaviour changes named explicitly are recorded above.",
+  "changelog": "ags221/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.21, August 2001",
+  "changelog_entry_line": 3
+ },
+ "2.22": {
+  "date": "December 2001",
+  "zip": "ags-archives/ags222",
+  "functions_added": [
+   {
+    "name": "GetMIDIPosition",
+    "quote": "Added GetMIDIPosition, IsButtonDown, SeekMIDIPosition, SetObjectBaseline,",
+    "citation": "ags222/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "name": "IsButtonDown",
+    "quote": "Added GetMIDIPosition, IsButtonDown, SeekMIDIPosition, SetObjectBaseline,",
+    "citation": "ags222/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "name": "SeekMIDIPosition",
+    "quote": "Added GetMIDIPosition, IsButtonDown, SeekMIDIPosition, SetObjectBaseline,",
+    "citation": "ags222/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "name": "SetObjectBaseline",
+    "quote": "Added GetMIDIPosition, IsButtonDown, SeekMIDIPosition, SetObjectBaseline,",
+    "citation": "ags222/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "name": "SetNormalFont",
+    "quote": "SetNormalFont, SetSpeechVolume, SetSpeechFont and SetSpeechStyle text",
+    "citation": "ags222/DOCS/CHANGES.TXT:5"
+   },
+   {
+    "name": "SetSpeechVolume",
+    "quote": "SetNormalFont, SetSpeechVolume, SetSpeechFont and SetSpeechStyle text",
+    "citation": "ags222/DOCS/CHANGES.TXT:5"
+   },
+   {
+    "name": "SetSpeechFont",
+    "quote": "SetNormalFont, SetSpeechVolume, SetSpeechFont and SetSpeechStyle text",
+    "citation": "ags222/DOCS/CHANGES.TXT:5"
+   },
+   {
+    "name": "SetSpeechStyle",
+    "quote": "SetNormalFont, SetSpeechVolume, SetSpeechFont and SetSpeechStyle text",
+    "citation": "ags222/DOCS/CHANGES.TXT:5"
+   }
+  ],
+  "functions_modified": [
+   {
+    "name": "SetAreaLightLevel",
+    "quote": "Fixed SetAreaLightLevel adjustments not being saved in save games.",
+    "citation": "ags222/DOCS/CHANGES.TXT:43"
+   },
+   {
+    "name": "SetScreenTransition",
+    "quote": "Fixed SetScreenTransition's effect only lasting for one transition.",
+    "citation": "ags222/DOCS/CHANGES.TXT:39"
+   }
+  ],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Text Box GUI control",
+    "quote": "Added Text Box GUI control.",
+    "citation": "ags222/DOCS/CHANGES.TXT:8"
+   },
+   {
+    "change": "Dialog-script functions add-inv and set-speech-view",
+    "quote": "Added add-inv, set-speech-view dialog script functions.",
+    "citation": "ags222/DOCS/CHANGES.TXT:7"
+   },
+   {
+    "change": "Text dumper for translation",
+    "quote": "Added text dumper to roomedit, to allow easy game translation",
+    "citation": "ags222/DOCS/CHANGES.TXT:9"
+   },
+   {
+    "change": "datadir section in acsetup.cfg",
+    "quote": "Added datadir section to acsetup.cfg",
+    "citation": "ags222/DOCS/CHANGES.TXT:23"
+   },
+   {
+    "change": "GlobalInts raised to 300",
+    "quote": "Upped GlobalInts to 300.",
+    "citation": "ags222/DOCS/CHANGES.TXT:25"
+   },
+   {
+    "change": "VOX file limit raised to 2000",
+    "quote": "Upped vox file limit to 2000 files.",
+    "citation": "ags222/DOCS/CHANGES.TXT:26"
+   },
+   {
+    "change": "20 SetTimers available to scripts",
+    "quote": "Upped to 20 SetTimers for the script.",
+    "citation": "ags222/DOCS/CHANGES.TXT:27"
+   },
+   {
+    "change": "Music search order MP3, WAV, MID, MOD, XM",
+    "quote": "Changed music search order to MP3, WAV, MID, MOD, XM.",
+    "citation": "ags222/DOCS/CHANGES.TXT:31"
+   },
+   {
+    "change": "Split resource files (.001 ...) placed in parent folder",
+    "quote": "Split resource files (.001, .002, etc) are placed in parent folder.",
+    "citation": "ags222/DOCS/CHANGES.TXT:32"
+   },
+   {
+    "change": "Script variables: system.windowed, game.following_room_timer, game.speech_text_gui, game.swap_portrait, game.text_shadow_color",
+    "quote": "Added game.following_room_timer, game.speech_text_gui, game.swap_portrait",
+    "citation": "ags222/DOCS/CHANGES.TXT:18"
+   },
+   {
+    "change": "QFG4-style dialog options display",
+    "quote": "Added option for QFG4-like dialog options display",
+    "citation": "ags222/DOCS/CHANGES.TXT:11"
+   },
+   {
+    "change": "'table overflow' with >200 global script functions fixed",
+    "quote": "Fixed \"table overflow\" when having over 200 functions in global script.",
+    "citation": "ags222/DOCS/CHANGES.TXT:52"
+   }
+  ],
+  "notes": "Header 'VERSION 2.22, December 2001'. Adds the Text Box GUI control and the text dumper; script-level limit changes (GlobalInts 300, 20 timers, vox 2000).",
+  "changelog": "ags222/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.22, December 2001",
+  "changelog_entry_line": 3
+ },
+ "2.30": {
+  "date": "January 2002 (header: 'VERSION 2.3, January 2002')",
+  "zip": "ags-archives/ags230",
+  "functions_added": [
+   {
+    "name": "ChangeCursorGraphic",
+    "quote": "Added ChangeCursorGraphic, GetCharacterAt, GetGUIAt, GetGUIObjectAt,",
+    "citation": "ags230/DOCS/CHANGES.TXT:13"
+   },
+   {
+    "name": "GetCharacterAt",
+    "quote": "Added ChangeCursorGraphic, GetCharacterAt, GetGUIAt, GetGUIObjectAt,",
+    "citation": "ags230/DOCS/CHANGES.TXT:13"
+   },
+   {
+    "name": "GetGUIAt",
+    "quote": "Added ChangeCursorGraphic, GetCharacterAt, GetGUIAt, GetGUIObjectAt,",
+    "citation": "ags230/DOCS/CHANGES.TXT:13"
+   },
+   {
+    "name": "GetGUIObjectAt",
+    "quote": "Added ChangeCursorGraphic, GetCharacterAt, GetGUIAt, GetGUIObjectAt,",
+    "citation": "ags230/DOCS/CHANGES.TXT:13"
+   },
+   {
+    "name": "IsGUIOn",
+    "quote": "IsGUIOn, IsKeyPressed, ListBoxAdd, ListBoxClear, ListBoxDirList,",
+    "citation": "ags230/DOCS/CHANGES.TXT:14"
+   },
+   {
+    "name": "IsKeyPressed",
+    "quote": "IsGUIOn, IsKeyPressed, ListBoxAdd, ListBoxClear, ListBoxDirList,",
+    "citation": "ags230/DOCS/CHANGES.TXT:14"
+   },
+   {
+    "name": "ListBoxAdd",
+    "quote": "IsGUIOn, IsKeyPressed, ListBoxAdd, ListBoxClear, ListBoxDirList,",
+    "citation": "ags230/DOCS/CHANGES.TXT:14"
+   },
+   {
+    "name": "ListBoxClear",
+    "quote": "IsGUIOn, IsKeyPressed, ListBoxAdd, ListBoxClear, ListBoxDirList,",
+    "citation": "ags230/DOCS/CHANGES.TXT:14"
+   },
+   {
+    "name": "ListBoxDirList",
+    "quote": "IsGUIOn, IsKeyPressed, ListBoxAdd, ListBoxClear, ListBoxDirList,",
+    "citation": "ags230/DOCS/CHANGES.TXT:14"
+   },
+   {
+    "name": "ListBoxGetItemText",
+    "quote": "ListBoxGetItemText, ListBoxGetNumItems, ListBoxGetSelected,",
+    "citation": "ags230/DOCS/CHANGES.TXT:15"
+   },
+   {
+    "name": "ListBoxGetNumItems",
+    "quote": "ListBoxGetItemText, ListBoxGetNumItems, ListBoxGetSelected,",
+    "citation": "ags230/DOCS/CHANGES.TXT:15"
+   },
+   {
+    "name": "ListBoxGetSelected",
+    "quote": "ListBoxGetItemText, ListBoxGetNumItems, ListBoxGetSelected,",
+    "citation": "ags230/DOCS/CHANGES.TXT:15"
+   },
+   {
+    "name": "ListBoxSaveGameList",
+    "quote": "ListBoxSaveGameList, ListBoxSetSelected, MoveToWalkableArea, ParseText,",
+    "citation": "ags230/DOCS/CHANGES.TXT:16"
+   },
+   {
+    "name": "ListBoxSetSelected",
+    "quote": "ListBoxSaveGameList, ListBoxSetSelected, MoveToWalkableArea, ParseText,",
+    "citation": "ags230/DOCS/CHANGES.TXT:16"
+   },
+   {
+    "name": "MoveToWalkableArea",
+    "quote": "ListBoxSaveGameList, ListBoxSetSelected, MoveToWalkableArea, ParseText,",
+    "citation": "ags230/DOCS/CHANGES.TXT:16"
+   },
+   {
+    "name": "ParseText",
+    "quote": "ListBoxSaveGameList, ListBoxSetSelected, MoveToWalkableArea, ParseText,",
+    "citation": "ags230/DOCS/CHANGES.TXT:16"
+   },
+   {
+    "name": "RawClearScreen",
+    "quote": "RawClearScreen, RawDrawImage, RawDrawLine, RawDrawTriangle, RawPrint,",
+    "citation": "ags230/DOCS/CHANGES.TXT:17"
+   },
+   {
+    "name": "RawDrawImage",
+    "quote": "RawClearScreen, RawDrawImage, RawDrawLine, RawDrawTriangle, RawPrint,",
+    "citation": "ags230/DOCS/CHANGES.TXT:17"
+   },
+   {
+    "name": "RawDrawLine",
+    "quote": "RawClearScreen, RawDrawImage, RawDrawLine, RawDrawTriangle, RawPrint,",
+    "citation": "ags230/DOCS/CHANGES.TXT:17"
+   },
+   {
+    "name": "RawDrawTriangle",
+    "quote": "RawClearScreen, RawDrawImage, RawDrawLine, RawDrawTriangle, RawPrint,",
+    "citation": "ags230/DOCS/CHANGES.TXT:17"
+   },
+   {
+    "name": "RawPrint",
+    "quote": "RawClearScreen, RawDrawImage, RawDrawLine, RawDrawTriangle, RawPrint,",
+    "citation": "ags230/DOCS/CHANGES.TXT:17"
+   },
+   {
+    "name": "RawRestoreScreen",
+    "quote": "RawRestoreScreen, RawSaveScreen, RawSetColor, RunCharacterInteraction,",
+    "citation": "ags230/DOCS/CHANGES.TXT:18"
+   },
+   {
+    "name": "RawSaveScreen",
+    "quote": "RawRestoreScreen, RawSaveScreen, RawSetColor, RunCharacterInteraction,",
+    "citation": "ags230/DOCS/CHANGES.TXT:18"
+   },
+   {
+    "name": "RawSetColor",
+    "quote": "RawRestoreScreen, RawSaveScreen, RawSetColor, RunCharacterInteraction,",
+    "citation": "ags230/DOCS/CHANGES.TXT:18"
+   },
+   {
+    "name": "RunCharacterInteraction",
+    "quote": "RawRestoreScreen, RawSaveScreen, RawSetColor, RunCharacterInteraction,",
+    "citation": "ags230/DOCS/CHANGES.TXT:18"
+   },
+   {
+    "name": "RunHotspotInteraction",
+    "quote": "RunHotspotInteraction, RunObjectInteraction, Said, SaidUnknownWord,",
+    "citation": "ags230/DOCS/CHANGES.TXT:19"
+   },
+   {
+    "name": "RunObjectInteraction",
+    "quote": "RunHotspotInteraction, RunObjectInteraction, Said, SaidUnknownWord,",
+    "citation": "ags230/DOCS/CHANGES.TXT:19"
+   },
+   {
+    "name": "Said",
+    "quote": "RunHotspotInteraction, RunObjectInteraction, Said, SaidUnknownWord,",
+    "citation": "ags230/DOCS/CHANGES.TXT:19"
+   },
+   {
+    "name": "SaidUnknownWord",
+    "quote": "RunHotspotInteraction, RunObjectInteraction, Said, SaidUnknownWord,",
+    "citation": "ags230/DOCS/CHANGES.TXT:19"
+   },
+   {
+    "name": "SetCharacterBaseline",
+    "quote": "SetCharacterBaseline, SetCharacterIgnoreLight,",
+    "citation": "ags230/DOCS/CHANGES.TXT:20"
+   },
+   {
+    "name": "SetCharacterIgnoreLight",
+    "quote": "SetCharacterBaseline, SetCharacterIgnoreLight,",
+    "citation": "ags230/DOCS/CHANGES.TXT:20"
+   },
+   {
+    "name": "SetCharacterIgnoreWalkbehinds",
+    "quote": "SetCharacterIgnoreWalkbehinds, SetObjectClickable,",
+    "citation": "ags230/DOCS/CHANGES.TXT:21"
+   },
+   {
+    "name": "SetObjectClickable",
+    "quote": "SetCharacterIgnoreWalkbehinds, SetObjectClickable,",
+    "citation": "ags230/DOCS/CHANGES.TXT:21"
+   },
+   {
+    "name": "SetObjectIgnoreWalkbehinds",
+    "quote": "SetObjectIgnoreWalkbehinds, StopMusic and TintScreen text script",
+    "citation": "ags230/DOCS/CHANGES.TXT:22"
+   },
+   {
+    "name": "StopMusic",
+    "quote": "SetObjectIgnoreWalkbehinds, StopMusic and TintScreen text script",
+    "citation": "ags230/DOCS/CHANGES.TXT:22"
+   },
+   {
+    "name": "TintScreen",
+    "quote": "SetObjectIgnoreWalkbehinds, StopMusic and TintScreen text script",
+    "citation": "ags230/DOCS/CHANGES.TXT:22"
+   },
+   {
+    "name": "on_event (script event)",
+    "quote": "Added on_event text script event function",
+    "citation": "ags230/DOCS/CHANGES.TXT:27"
+   }
+  ],
+  "functions_modified": [
+   {
+    "name": "FaceLocation / FaceCharacter",
+    "quote": "FaceLocation/FaceCharacter now use diagonal loops where available.",
+    "citation": "ags230/DOCS/CHANGES.TXT:38"
+   }
+  ],
+  "functions_removed": [
+   {
+    "name": "CallGlobalScript",
+    "quote": "Removed CallGlobalScript, CaptureScreen, CapturedPrint and EndCapture as",
+    "citation": "ags230/DOCS/CHANGES.TXT:24"
+   },
+   {
+    "name": "CaptureScreen",
+    "quote": "Removed CallGlobalScript, CaptureScreen, CapturedPrint and EndCapture as",
+    "citation": "ags230/DOCS/CHANGES.TXT:24"
+   },
+   {
+    "name": "CapturedPrint",
+    "quote": "Removed CallGlobalScript, CaptureScreen, CapturedPrint and EndCapture as",
+    "citation": "ags230/DOCS/CHANGES.TXT:24"
+   },
+   {
+    "name": "EndCapture",
+    "quote": "Removed CallGlobalScript, CaptureScreen, CapturedPrint and EndCapture as",
+    "citation": "ags230/DOCS/CHANGES.TXT:24"
+   }
+  ],
+  "format_changes": [
+   {
+    "change": "Game and room format bump: engine can no longer run old games; re-save in RoomEdit",
+    "quote": "This version of AGS has undergone major changes, and so the engine can",
+    "citation": "ags230/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "change": "New pathfinder",
+    "quote": "New pathfinder, which should generate better routes.",
+    "citation": "ags230/DOCS/CHANGES.TXT:7"
+   },
+   {
+    "change": "Global script functions callable directly from local scripts and script header",
+    "quote": "Added ability to call global script functions directly from local scripts,",
+    "citation": "ags230/DOCS/CHANGES.TXT:8"
+   },
+   {
+    "change": "AGI-style basic text parser added",
+    "quote": "Added basic text parser, works similarly to the AGI one.",
+    "citation": "ags230/DOCS/CHANGES.TXT:10"
+   },
+   {
+    "change": "List Box GUI control",
+    "quote": "Added List Box GUI control.",
+    "citation": "ags230/DOCS/CHANGES.TXT:12"
+   },
+   {
+    "change": "Script header file included into all scripts",
+    "quote": "Added script header file, which is included into all scripts",
+    "citation": "ags230/DOCS/CHANGES.TXT:56"
+   },
+   {
+    "change": "Hotspot limit raised to 19",
+    "quote": "Upped limit to 19 hotspots",
+    "citation": "ags230/DOCS/CHANGES.TXT:51"
+   },
+   {
+    "change": "MUSIC.VOX for background music",
+    "quote": "All background music MP3 files can now be put into a special MUSIC.VOX file,",
+    "citation": "ags230/DOCS/CHANGES.TXT:31"
+   },
+   {
+    "change": "Game data file renamed AC2GAME.DAT -> <NAME>.AGS",
+    "quote": "you can rename AC2GAME.DAT to YOURNAME.AGS",
+    "citation": "ags230/DOCS/CHANGES.TXT:40"
+   },
+   {
+    "change": "Allegro upgraded to 4.0 in both engines (from 3.1 DOS and 3.9.37 Win); MP3 player switched to ALMP3 v1.5",
+    "quote": "upgraded both engines to Allegro 4.0 (from 3.1 DOS & 3.9.37",
+    "citation": "ags230/DOCS/CHANGES.TXT:80"
+   },
+   {
+    "change": "QFG4-style speech (black screen with talking view)",
+    "quote": "Added QFG4-style speech (black screen with talking view on left hand side).",
+    "citation": "ags230/DOCS/CHANGES.TXT:36"
+   },
+   {
+    "change": "(INVNS) and (INVSHR) text tokens",
+    "quote": "(INVNS)",
+    "citation": "ags230/DOCS/CHANGES.TXT:42"
+   },
+   {
+    "change": "New-room dialog-script command",
+    "quote": "Added new-room dialog script command.",
+    "citation": "ags230/DOCS/CHANGES.TXT:58"
+   },
+   {
+    "change": "Idle loops no longer chosen at random",
+    "quote": "Idle loops are no longer chosen at random",
+    "citation": "ags230/DOCS/CHANGES.TXT:54"
+   },
+   {
+    "change": "game.total_score script variable",
+    "quote": "Added game.total_score text script variable.",
+    "citation": "ags230/DOCS/CHANGES.TXT:45"
+   }
+  ],
+  "notes": "Header 'VERSION 2.3, January 2002'. Largest single-release delta so far: new pathfinder, text parser, list boxes, script header, on_event, ~40 new Raw*/ListBox*/Run*Interaction/Said functions, 4 removals (CallGlobalScript/CaptureScreen/CapturedPrint/EndCapture), and the toolchain note 'Internal info: upgraded both engines to Allegro 4.0 ... ALMP3 v1.5' (ags230/DOCS/CHANGES.TXT:81).",
+  "changelog": "ags230/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.3, January 2002",
+  "changelog_entry_line": 3
+ },
+ "2.31": {
+  "date": "March 2002",
+  "zip": "ags-archives/ags231",
+  "functions_added": [
+   {
+    "name": "ChangeCursorHotspot",
+    "quote": "Added ChangeCursorHotspot, DisplayAtY, FileWriteRawLine,",
+    "citation": "ags231/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "name": "DisplayAtY",
+    "quote": "Added ChangeCursorHotspot, DisplayAtY, FileWriteRawLine,",
+    "citation": "ags231/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "name": "FileWriteRawLine",
+    "quote": "Added ChangeCursorHotspot, DisplayAtY, FileWriteRawLine,",
+    "citation": "ags231/DOCS/CHANGES.TXT:4"
+   },
+   {
+    "name": "IsInterfaceEnabled",
+    "quote": "IsInterfaceEnabled, IsObjectMoving and UpdateInventory text script",
+    "citation": "ags231/DOCS/CHANGES.TXT:5"
+   },
+   {
+    "name": "IsObjectMoving",
+    "quote": "IsInterfaceEnabled, IsObjectMoving and UpdateInventory text script",
+    "citation": "ags231/DOCS/CHANGES.TXT:5"
+   },
+   {
+    "name": "UpdateInventory",
+    "quote": "IsInterfaceEnabled, IsObjectMoving and UpdateInventory text script",
+    "citation": "ags231/DOCS/CHANGES.TXT:5"
+   }
+  ],
+  "functions_modified": [
+   {
+    "name": "character[].animating",
+    "quote": "character[].animating is no longer 1 while idle animation is playing.",
+    "citation": "ags231/DOCS/CHANGES.TXT:13"
+   },
+   {
+    "name": "FileOpen",
+    "quote": "Restricted FileOpen to only allow access to files in game directory.",
+    "citation": "ags231/DOCS/CHANGES.TXT:44"
+   },
+   {
+    "name": "StopDialog",
+    "quote": "Fixed StopDialog not working at all.",
+    "citation": "ags231/DOCS/CHANGES.TXT:16"
+   }
+  ],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "'[' is a line-break character in GUI labels",
+    "quote": "as line break character to GUI labels.",
+    "citation": "ags231/DOCS/CHANGES.TXT:7"
+   },
+   {
+    "change": "game.skip_display script variable",
+    "quote": "Added game.skip_display script variable.",
+    "citation": "ags231/DOCS/CHANGES.TXT:8"
+   },
+   {
+    "change": "GUI drawn above all screen overlays",
+    "quote": "GUIs are now drawn on top of all screen overlays.",
+    "citation": "ags231/DOCS/CHANGES.TXT:12"
+   },
+   {
+    "change": "Engine detects int used as a buffer by accident",
+    "quote": "The engine now attempts to spot you using an int as a buffer by accident.",
+    "citation": "ags231/DOCS/CHANGES.TXT:11"
+   },
+   {
+    "change": "Dialog options window moves right for full-screen pictures",
+    "quote": "Moved dialog options window across to right when using full-screen pics.",
+    "citation": "ags231/DOCS/CHANGES.TXT:43"
+   },
+   {
+    "change": "Dialog options GUI no longer too wide for short options",
+    "quote": "Fixed dialog options GUI being too wide when short options.",
+    "citation": "ags231/DOCS/CHANGES.TXT:19"
+   }
+  ],
+  "notes": "Small release: 6 new functions, a few behaviour changes (FileOpen restricted to the game directory, GUIs above overlays, animating flag semantics).",
+  "changelog": "ags231/DOCS/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.31, March 2002",
+  "changelog_entry_line": 3
+ },
+ "2.40": {
+  "date": "July 2002 (2.4; 2.4a and 2.4b July 2002)",
+  "zip": "ags-archives/ags240",
+  "functions_added": [
+   {
+    "name": "CallRoomScript",
+    "quote": "Added CallRoomScript, EndCutscene, GetMP3PosMillis, GetTranslation,",
+    "citation": "ags240/docs/CHANGES.TXT:39"
+   },
+   {
+    "name": "EndCutscene",
+    "quote": "Added CallRoomScript, EndCutscene, GetMP3PosMillis, GetTranslation,",
+    "citation": "ags240/docs/CHANGES.TXT:39"
+   },
+   {
+    "name": "GetMP3PosMillis",
+    "quote": "Added CallRoomScript, EndCutscene, GetMP3PosMillis, GetTranslation,",
+    "citation": "ags240/docs/CHANGES.TXT:39"
+   },
+   {
+    "name": "GetTranslation",
+    "quote": "Added CallRoomScript, EndCutscene, GetMP3PosMillis, GetTranslation,",
+    "citation": "ags240/docs/CHANGES.TXT:39"
+   },
+   {
+    "name": "IsTranslationAvailable",
+    "quote": "IsTranslationAvailable, MoveCharacterPath, PlayAmbientSound,",
+    "citation": "ags240/docs/CHANGES.TXT:40"
+   },
+   {
+    "name": "MoveCharacterPath",
+    "quote": "IsTranslationAvailable, MoveCharacterPath, PlayAmbientSound,",
+    "citation": "ags240/docs/CHANGES.TXT:40"
+   },
+   {
+    "name": "PlayAmbientSound",
+    "quote": "IsTranslationAvailable, MoveCharacterPath, PlayAmbientSound,",
+    "citation": "ags240/docs/CHANGES.TXT:40"
+   },
+   {
+    "name": "PlayVideo",
+    "quote": "PlayVideo, SeekMP3PosMillis, SetCharacterProperty, SetLabelFont,",
+    "citation": "ags240/docs/CHANGES.TXT:41"
+   },
+   {
+    "name": "SeekMP3PosMillis",
+    "quote": "PlayVideo, SeekMP3PosMillis, SetCharacterProperty, SetLabelFont,",
+    "citation": "ags240/docs/CHANGES.TXT:41"
+   },
+   {
+    "name": "SetCharacterProperty",
+    "quote": "PlayVideo, SeekMP3PosMillis, SetCharacterProperty, SetLabelFont,",
+    "citation": "ags240/docs/CHANGES.TXT:41"
+   },
+   {
+    "name": "SetLabelFont",
+    "quote": "PlayVideo, SeekMP3PosMillis, SetCharacterProperty, SetLabelFont,",
+    "citation": "ags240/docs/CHANGES.TXT:41"
+   },
+   {
+    "name": "SetMouseBounds",
+    "quote": "SetMouseBounds, SetNextCursorMode, StartCutscene, StopAmbientSound,",
+    "citation": "ags240/docs/CHANGES.TXT:42"
+   },
+   {
+    "name": "SetNextCursorMode",
+    "quote": "SetMouseBounds, SetNextCursorMode, StartCutscene, StopAmbientSound,",
+    "citation": "ags240/docs/CHANGES.TXT:42"
+   },
+   {
+    "name": "StartCutscene",
+    "quote": "SetMouseBounds, SetNextCursorMode, StartCutscene, StopAmbientSound,",
+    "citation": "ags240/docs/CHANGES.TXT:42"
+   },
+   {
+    "name": "StopAmbientSound",
+    "quote": "SetMouseBounds, SetNextCursorMode, StartCutscene, StopAmbientSound,",
+    "citation": "ags240/docs/CHANGES.TXT:42"
+   },
+   {
+    "name": "StrGetCharAt",
+    "quote": "StrGetCharAt, StrToLowerCase, StrToUpperCase, and WaitMouseKey text",
+    "citation": "ags240/docs/CHANGES.TXT:43"
+   },
+   {
+    "name": "StrToLowerCase",
+    "quote": "StrGetCharAt, StrToLowerCase, StrToUpperCase, and WaitMouseKey text",
+    "citation": "ags240/docs/CHANGES.TXT:43"
+   },
+   {
+    "name": "StrToUpperCase",
+    "quote": "StrGetCharAt, StrToLowerCase, StrToUpperCase, and WaitMouseKey text",
+    "citation": "ags240/docs/CHANGES.TXT:43"
+   },
+   {
+    "name": "WaitMouseKey",
+    "quote": "StrGetCharAt, StrToLowerCase, StrToUpperCase, and WaitMouseKey text",
+    "citation": "ags240/docs/CHANGES.TXT:43"
+   }
+  ],
+  "functions_modified": [
+   {
+    "name": "InterfaceOff / InterfaceOn renamed to GUIOff / GUIOn (old names kept working for now)",
+    "quote": "Changed names of functions InterfaceOff and InterfaceOn to GUIOff and",
+    "citation": "ags240/docs/CHANGES.TXT:46"
+   },
+   {
+    "name": "DisplaySpeech",
+    "quote": "Added %d/%s support to DisplaySpeech.",
+    "citation": "ags240/docs/CHANGES.TXT:59"
+   },
+   {
+    "name": "AnimateObject",
+    "quote": "Fixed AnimateObject flashing up frame 0 of loop 0.",
+    "citation": "ags240/docs/CHANGES.TXT:66"
+   },
+   {
+    "name": "AreCharObjColliding",
+    "quote": "Fixed AreCharObjColliding returning 1 when object was off.",
+    "citation": "ags240/docs/CHANGES.TXT:89"
+   },
+   {
+    "name": "SetObjectIgnoreWalkbehinds",
+    "quote": "Fixed SetObjectIgnoreWalkbehinds going behind all objects.",
+    "citation": "ags240/docs/CHANGES.TXT:88"
+   },
+   {
+    "name": "GetSaveSlotDescription / ListBoxSaveGameList",
+    "quote": "Fixed GetSaveSlotDescription and ListBoxSaveGameList returning",
+    "citation": "ags240/docs/CHANGES.TXT:90"
+   }
+  ],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Graphical scripts removed; rooms using them keep working until re-edited",
+    "quote": "Graphical scripts have been removed from this version.",
+    "citation": "ags240/docs/CHANGES.TXT:26"
+   },
+   {
+    "change": "Windows-based IDE (editor rewrite)",
+    "quote": "NEW! Windows-based IDE.",
+    "citation": "ags240/docs/CHANGES.TXT:30"
+   },
+   {
+    "change": "TTF font support",
+    "quote": "Added TTF font support.",
+    "citation": "ags240/docs/CHANGES.TXT:31"
+   },
+   {
+    "change": "Game translation support",
+    "quote": "Added support for game translations.",
+    "citation": "ags240/docs/CHANGES.TXT:32"
+   },
+   {
+    "change": "MP3 speech files and sound effects",
+    "quote": "Added support for MP3 speech files and sound effects.",
+    "citation": "ags240/docs/CHANGES.TXT:33"
+   },
+   {
+    "change": "AVI and MPG video playback (Windows engine only)",
+    "quote": "Added support for AVI and MPG video (Windows engine only).",
+    "citation": "ags240/docs/CHANGES.TXT:34"
+   },
+   {
+    "change": "Sprite caching system",
+    "quote": "Added sprite caching system to decrease engine memory use.",
+    "citation": "ags240/docs/CHANGES.TXT:35"
+   },
+   {
+    "change": "Sprite slots 6000 and 300 views",
+    "quote": "Increase limit to 6000 sprite slots, 300 views.",
+    "citation": "ags240/docs/CHANGES.TXT:45"
+   },
+   {
+    "change": "Old-style translations removed; built-in messages moved to global slots 984-995",
+    "quote": "Removed old-style translations, and moved remaining built-in messages",
+    "citation": "ags240/docs/CHANGES.TXT:37"
+   },
+   {
+    "change": "Game data file renamed AC2GAME.DAT -> AC2GAME.AGS",
+    "quote": "Changed name of AC2GAME.DAT to AC2GAME.AGS to work with explorer better.",
+    "citation": "ags240/docs/CHANGES.TXT:61"
+   },
+   {
+    "change": "(INVSHR) token; pick-up-character event; User Mode 8 & 9 events",
+    "quote": "(INVSHR)",
+    "citation": "ags240/docs/CHANGES.TXT:54"
+   },
+   {
+    "change": "Alt+X replaces Ctrl+Alt+End as engine break key",
+    "quote": "Added Alt+X as the new engine break key",
+    "citation": "ags240/docs/CHANGES.TXT:58"
+   },
+   {
+    "change": "Said parser optional words",
+    "quote": "Added [optional] words to Said parser.",
+    "citation": "ags240/docs/CHANGES.TXT:53"
+   },
+   {
+    "change": "Walkable area 15 crash/zoom/light fixes",
+    "quote": "Fixed walkable area 15's zoom and light levels not working.",
+    "citation": "ags240/docs/CHANGES.TXT:73"
+   }
+  ],
+  "notes": "Header 'VERSION 2.4, July 2002'. 19 script functions added; InterfaceOff/InterfaceOn renamed to GUIOff/GUIOn (old names kept). Graphical scripts removed; new Windows IDE and TTF/translation/MP3 speech/AVI-MPG support. 2.4a and 2.4b are documented under sub_releases.",
+  "changelog": "ags240/docs/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.4, July 2002",
+  "changelog_entry_line": 25,
+  "sub_releases": {
+   "2.4a": {
+    "date": "July 2002",
+    "functions_added": [],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "Fade-in implemented for hi-colour games",
+      "quote": "Implemented fade in with hi-color games.",
+      "citation": "ags240/docs/CHANGES.TXT:16"
+     },
+     {
+      "change": "Screen edges ignored during Player Enters Screen",
+      "quote": "Screen edges are now ignored during Player Enters Screen",
+      "citation": "ags240/docs/CHANGES.TXT:17"
+     },
+     {
+      "change": "Fonts drawn smaller in editor when Don't Scale Up is selected",
+      "quote": "Fonts now drawn smaller in editor if Don't Scale Up is selected.",
+      "citation": "ags240/docs/CHANGES.TXT:21"
+     }
+    ],
+    "notes": ""
+   },
+   "2.4b": {
+    "date": "July 2002",
+    "functions_added": [
+     {
+      "name": "IsMusicVoxAvailable",
+      "quote": "Added IsMusicVoxAvailable text script function.",
+      "citation": "ags240/docs/CHANGES.TXT:4"
+     }
+    ],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "Editor backs up old game and sprite files before saving",
+      "quote": "Editor makes backup copy of old game file and sprite file before saving",
+      "citation": "ags240/docs/CHANGES.TXT:7"
+     },
+     {
+      "change": "Crash with messages longer than 350 characters fixed",
+      "quote": "Fixed crash with messages longer than 350 characters.",
+      "citation": "ags240/docs/CHANGES.TXT:9"
+     }
+    ],
+    "notes": ""
+   }
+  }
+ },
+ "2.50": {
+  "date": "September 2002 (2.5; 2.5a, 2.5b same month)",
+  "zip": "ags-archives/ags250",
+  "functions_added": [
+   {
+    "name": "DisplayMessageAtY",
+    "quote": "Added DisplayMessageAtY, FileIsEOF, GetMessageText, GetTranslationName,",
+    "citation": "ags250/docs/CHANGES.TXT:16"
+   },
+   {
+    "name": "FileIsEOF",
+    "quote": "Added DisplayMessageAtY, FileIsEOF, GetMessageText, GetTranslationName,",
+    "citation": "ags250/docs/CHANGES.TXT:16"
+   },
+   {
+    "name": "GetMessageText",
+    "quote": "Added DisplayMessageAtY, FileIsEOF, GetMessageText, GetTranslationName,",
+    "citation": "ags250/docs/CHANGES.TXT:16"
+   },
+   {
+    "name": "GetTranslationName",
+    "quote": "Added DisplayMessageAtY, FileIsEOF, GetMessageText, GetTranslationName,",
+    "citation": "ags250/docs/CHANGES.TXT:16"
+   },
+   {
+    "name": "GetWalkableAreaAt",
+    "quote": "GetWalkableAreaAt, ListBoxSetTopItem, PlayMP3File,",
+    "citation": "ags250/docs/CHANGES.TXT:17"
+   },
+   {
+    "name": "ListBoxSetTopItem",
+    "quote": "GetWalkableAreaAt, ListBoxSetTopItem, PlayMP3File,",
+    "citation": "ags250/docs/CHANGES.TXT:17"
+   },
+   {
+    "name": "PlayMP3File",
+    "quote": "GetWalkableAreaAt, ListBoxSetTopItem, PlayMP3File,",
+    "citation": "ags250/docs/CHANGES.TXT:17"
+   },
+   {
+    "name": "RawPrintMessageWrapped",
+    "quote": "RawPrintMessageWrapped, RunInventoryInteraction and SetFrameSound text",
+    "citation": "ags250/docs/CHANGES.TXT:18"
+   },
+   {
+    "name": "RunInventoryInteraction",
+    "quote": "RawPrintMessageWrapped, RunInventoryInteraction and SetFrameSound text",
+    "citation": "ags250/docs/CHANGES.TXT:18"
+   },
+   {
+    "name": "SetFrameSound",
+    "quote": "RawPrintMessageWrapped, RunInventoryInteraction and SetFrameSound text",
+    "citation": "ags250/docs/CHANGES.TXT:18"
+   }
+  ],
+  "functions_modified": [
+   {
+    "name": "IsVoxAvailable (renamed to IsSpeechVoxAvailable)",
+    "quote": "Renamed IsVoxAvailable to IsSpeechVoxAvailable to avoid confusion.",
+    "citation": "ags250/docs/CHANGES.TXT:45"
+   },
+   {
+    "name": "SetNormalFont",
+    "quote": "SetNormalFont now affects built-in dialogs",
+    "citation": "ags250/docs/CHANGES.TXT:49"
+   }
+  ],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Graphical scripts and Animations completely removed: engine cannot run old rooms",
+    "quote": "Graphical scripts and Animations have been removed completely from",
+    "citation": "ags250/docs/CHANGES.TXT:4"
+   },
+   {
+    "change": "Game decompilation declared impossible",
+    "quote": "It is now IMPOSSIBLE for your game to be de-compiled",
+    "citation": "ags250/docs/CHANGES.TXT:6"
+   },
+   {
+    "change": "Interaction editor rewritten (absorbs graphical scripts)",
+    "quote": "Totally re-written interaction editor",
+    "citation": "ags250/docs/CHANGES.TXT:10"
+   },
+   {
+    "change": "New built-in script editor (syntax highlighting, auto-complete)",
+    "quote": "New built-in script editor, with syntax highlighting, auto-complete",
+    "citation": "ags250/docs/CHANGES.TXT:13"
+   },
+   {
+    "change": "OGG Vorbis support for music, speech and sound effects",
+    "quote": "Added OGG Vorbis support for music, speech and sound effects.",
+    "citation": "ags250/docs/CHANGES.TXT:15"
+   },
+   {
+    "change": "Max characters 50 -> 150",
+    "quote": "Increased maximum characters in a game from 50 to 150.",
+    "citation": "ags250/docs/CHANGES.TXT:27"
+   },
+   {
+    "change": "Max frames per loop 20, loops per view 16",
+    "quote": "Increased maximum frames per loop to 20 and loops per view to 16.",
+    "citation": "ags250/docs/CHANGES.TXT:28"
+   },
+   {
+    "change": "Max options per dialog topic 15 -> 30",
+    "quote": "Increased maximum options per dialog topic from 15 to 30.",
+    "citation": "ags250/docs/CHANGES.TXT:29"
+   },
+   {
+    "change": "Max inventory items 99 -> 300",
+    "quote": "Increased maximum inventory items from 99 to 300.",
+    "citation": "ags250/docs/CHANGES.TXT:30"
+   },
+   {
+    "change": "GUI button/label limit 80 -> 150",
+    "quote": "Increased GUI button/label limit from 80 to 150.",
+    "citation": "ags250/docs/CHANGES.TXT:31"
+   },
+   {
+    "change": "Walk-behinds for 640x400 rooms are 640x400 res",
+    "quote": "Walk-behinds for 640x400 rooms are now 640x400 res",
+    "citation": "ags250/docs/CHANGES.TXT:20"
+   },
+   {
+    "change": "Animating backgrounds each get their own palette (256-colour)",
+    "quote": "In 256-color games, animating backgrounds now each get a different",
+    "citation": "ags250/docs/CHANGES.TXT:34"
+   },
+   {
+    "change": "MP3 decoder changed from Xing to mpg123 for licensing reasons",
+    "quote": "Changed MP3 decoder from Xing to mpg123 for licensing reasons.",
+    "citation": "ags250/docs/CHANGES.TXT:81"
+   },
+   {
+    "change": "Mouse wheel and middle button support",
+    "quote": "Added mouse wheel and middle button support.",
+    "citation": "ags250/docs/CHANGES.TXT:36"
+   },
+   {
+    "change": "set-globalint dialog script command",
+    "quote": "set-globalint",
+    "citation": "ags250/docs/CHANGES.TXT:40"
+   },
+   {
+    "change": "'player' alias in dialog script",
+    "quote": "alias to dialog script",
+    "citation": "ags250/docs/CHANGES.TXT:26"
+   },
+   {
+    "change": "Raw function changes are saved in save games",
+    "quote": "Save games now save the changes made by Raw functions.",
+    "citation": "ags250/docs/CHANGES.TXT:43"
+   },
+   {
+    "change": "'Handle inventory clicks in script' option",
+    "quote": "Handle inventory clicks in script",
+    "citation": "ags250/docs/CHANGES.TXT:38"
+   },
+   {
+    "change": "View-frame sound effect option",
+    "quote": "Added option to set a sound effect for a view frame",
+    "citation": "ags250/docs/CHANGES.TXT:24"
+   },
+   {
+    "change": "85 Hz no longer forced in Setup",
+    "quote": "Made running at 85 Hz an option in Setup rather than forcing it",
+    "citation": "ags250/docs/CHANGES.TXT:41"
+   }
+  ],
+  "notes": "Header 'VERSION 2.5, September 2002'. Two breaking notes at the top of the entry: graphical scripts/Animations removed, and decompilation declared impossible. IsVoxAvailable (added 2.21) is renamed IsSpeechVoxAvailable. Limits raised across the board; OGG added; MP3 decoder switched Xing -> mpg123. 2.5a and 2.5b are documented in ags251/docs/CHANGES.TXT (lines 65-80) and are listed under sub_releases.",
+  "changelog": "ags250/docs/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.5, September 2002",
+  "changelog_entry_line": 3,
+  "sub_releases": {
+   "2.5a": {
+    "date": "September 2002",
+    "functions_added": [],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "Hi-res walk-behind bug in newly created rooms fixed",
+      "quote": "Fixed problem with hi-res walkbehinds in newly created rooms.",
+      "citation": "ags251/docs/CHANGES.TXT:77"
+     },
+     {
+      "change": "Character import/export crash fixed",
+      "quote": "Fixed crash bug when importing characters.",
+      "citation": "ags251/docs/CHANGES.TXT:78"
+     }
+    ],
+    "notes": ""
+   },
+   "2.5b": {
+    "date": "September 2002",
+    "functions_added": [
+     {
+      "name": "StrSetCharAt",
+      "quote": "Added StrSetCharAt text script function.",
+      "citation": "ags251/docs/CHANGES.TXT:66"
+     }
+    ],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "Number keys 1-9 select dialog options",
+      "quote": "Added ability to use number keys 1-9 as shortcut to select dialog options.",
+      "citation": "ags251/docs/CHANGES.TXT:67"
+     },
+     {
+      "change": "Text and image on GUI buttons",
+      "quote": "Added ability to have text and image on GUI buttons.",
+      "citation": "ags251/docs/CHANGES.TXT:68"
+     },
+     {
+      "change": "Large global scripts no longer hit symbol table overflow",
+      "quote": "Fixed \"symbol table overflow\" with very large global scripts.",
+      "citation": "ags251/docs/CHANGES.TXT:74"
+     }
+    ],
+    "notes": ""
+   }
+  }
+ },
+ "2.51": {
+  "date": "October 2002 (2.51; 2.51a same month)",
+  "zip": "ags-archives/ags251",
+  "functions_added": [
+   {
+    "name": "DisplaySpeechAt",
+    "quote": "Added DisplaySpeechAt, IsInteractionAvailable, SetLabelColor and",
+    "citation": "ags251/docs/CHANGES.TXT:12"
+   },
+   {
+    "name": "IsInteractionAvailable",
+    "quote": "Added DisplaySpeechAt, IsInteractionAvailable, SetLabelColor and",
+    "citation": "ags251/docs/CHANGES.TXT:12"
+   },
+   {
+    "name": "SetLabelColor",
+    "quote": "Added DisplaySpeechAt, IsInteractionAvailable, SetLabelColor and",
+    "citation": "ags251/docs/CHANGES.TXT:12"
+   },
+   {
+    "name": "SetTextWindowGUI",
+    "quote": "SetTextWindowGUI text script functions; game.room_width and",
+    "citation": "ags251/docs/CHANGES.TXT:13"
+   }
+  ],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Plugin support (IAGSEngine)",
+    "quote": "Added support for plugins to allow people to extend AGS.",
+    "citation": "ags251/docs/CHANGES.TXT:9"
+   },
+   {
+    "change": "Sprite mirroring in views",
+    "quote": "Added sprite mirroring support to views.",
+    "citation": "ags251/docs/CHANGES.TXT:10"
+   },
+   {
+    "change": "Smooth scaling for walkable areas",
+    "quote": "Added smooth scaling for walkable areas.",
+    "citation": "ags251/docs/CHANGES.TXT:11"
+   },
+   {
+    "change": "game.room_width and game.room_height variables",
+    "quote": "game.room_width and",
+    "citation": "ags251/docs/CHANGES.TXT:13"
+   },
+   {
+    "change": "give-score dialog script command",
+    "quote": "Added give-score dialog script command.",
+    "citation": "ags251/docs/CHANGES.TXT:15"
+   },
+   {
+    "change": "Replay recording and playback (unsupported)",
+    "quote": "Added replay recording and playback (currently unsupported).",
+    "citation": "ags251/docs/CHANGES.TXT:16"
+   },
+   {
+    "change": "'Number dialog options' and 'Dialog options go upwards' settings",
+    "quote": "Added 'Number dialog options' and 'Dialog options go upwards on GUI' game",
+    "citation": "ags251/docs/CHANGES.TXT:17"
+   },
+   {
+    "change": "Max sprite folders 60 -> 80",
+    "quote": "Increased max sprite folders from 60 to 80.",
+    "citation": "ags251/docs/CHANGES.TXT:27"
+   },
+   {
+    "change": "Allegro version upgraded",
+    "quote": "Upgraded allegro version, to hopefully fix black screen issues.",
+    "citation": "ags251/docs/CHANGES.TXT:63"
+   },
+   {
+    "change": "PlayVideo skip type 3 (key or mouse)",
+    "quote": "Added skip type 3 (key or mouse) to PlayVideo.",
+    "citation": "ags251/docs/CHANGES.TXT:20"
+   },
+   {
+    "change": "Setup option to force letterbox mode",
+    "quote": "Added option to Setup to force letterbox mode",
+    "citation": "ags251/docs/CHANGES.TXT:24"
+   },
+   {
+    "change": "Negative coordinates allowed in SetGUIPosition",
+    "quote": "Allow negative co-ordinates in SetGUIPosition",
+    "citation": "ags251/docs/CHANGES.TXT:30"
+   },
+   {
+    "change": "'Hide Border' option for text and list boxes",
+    "quote": "Hide Border",
+    "citation": "ags251/docs/CHANGES.TXT:21"
+   }
+  ],
+  "notes": "Header 'VERSION 2.51, October 2002'. Plugin support debuts here. ListBoxSetSelected now scrolls to the selection. 2.51a is a 3-line fix release listed under sub_releases.",
+  "changelog": "ags251/docs/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.51, October 2002",
+  "changelog_entry_line": 8,
+  "sub_releases": {
+   "2.51a": {
+    "date": "October 2002",
+    "functions_added": [],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "Error loading wave files fixed",
+      "quote": "Fixed error loading wave files.",
+      "citation": "ags251/docs/CHANGES.TXT:4"
+     },
+     {
+      "change": "Walk-behind area 15 baseline fixed",
+      "quote": "Fixed walk-behind area 15 not being able to set a baseline.",
+      "citation": "ags251/docs/CHANGES.TXT:5"
+     }
+    ],
+    "notes": ""
+   }
+  }
+ },
+ "2.52": {
+  "date": "November 2002",
+  "zip": "ags-archives/ags252",
+  "functions_added": [
+   {
+    "name": "AnimateCharacterEx",
+    "quote": "Added AnimateCharacterEx, AnimateObjectEx, DeleteSaveSlot, GetInvAt,",
+    "citation": "ags252/docs/CHANGES.TXT:4"
+   },
+   {
+    "name": "AnimateObjectEx",
+    "quote": "Added AnimateCharacterEx, AnimateObjectEx, DeleteSaveSlot, GetInvAt,",
+    "citation": "ags252/docs/CHANGES.TXT:4"
+   },
+   {
+    "name": "DeleteSaveSlot",
+    "quote": "Added AnimateCharacterEx, AnimateObjectEx, DeleteSaveSlot, GetInvAt,",
+    "citation": "ags252/docs/CHANGES.TXT:4"
+   },
+   {
+    "name": "GetInvAt",
+    "quote": "Added AnimateCharacterEx, AnimateObjectEx, DeleteSaveSlot, GetInvAt,",
+    "citation": "ags252/docs/CHANGES.TXT:4"
+   },
+   {
+    "name": "GetRawTime",
+    "quote": "GetRawTime, IsObjectOn, RawDrawCircle text script functions.",
+    "citation": "ags252/docs/CHANGES.TXT:5"
+   },
+   {
+    "name": "IsObjectOn",
+    "quote": "GetRawTime, IsObjectOn, RawDrawCircle text script functions.",
+    "citation": "ags252/docs/CHANGES.TXT:5"
+   },
+   {
+    "name": "RawDrawCircle",
+    "quote": "GetRawTime, IsObjectOn, RawDrawCircle text script functions.",
+    "citation": "ags252/docs/CHANGES.TXT:5"
+   }
+  ],
+  "functions_modified": [
+   {
+    "name": "MoveCharacter functions",
+    "quote": "Fixed MoveCharacter functions resetting character frame to 0 if they were",
+    "citation": "ags252/docs/CHANGES.TXT:27"
+   },
+   {
+    "name": "SetObjectIgnoreWalkbehinds / SetCharacterIgnoreWalkbehinds / GetLocationName / ProcessClick",
+    "quote": "Fixed GetLocationName/ProcessClick not obeying the SetObjectIgnoreWalkbehinds",
+    "citation": "ags252/docs/CHANGES.TXT:31"
+   }
+  ],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "RESTORE_GAME event added to on_event",
+    "quote": "Added RESTORE_GAME event to on_event",
+    "citation": "ags252/docs/CHANGES.TXT:6"
+   },
+   {
+    "change": "game.score_sound variable",
+    "quote": "Added game.score_sound to allow dynamic changing of the score sound.",
+    "citation": "ags252/docs/CHANGES.TXT:8"
+   },
+   {
+    "change": "Walk-behind speed optimisation",
+    "quote": "Implemented speed optimisation which should boost performance in all rooms that",
+    "citation": "ags252/docs/CHANGES.TXT:9"
+   },
+   {
+    "change": "Animations can run backwards",
+    "quote": "Added ability to run animations backwards",
+    "citation": "ags252/docs/CHANGES.TXT:11"
+   },
+   {
+    "change": "'datafile' config option; PlayVideo uses the data directory",
+    "quote": "Added 'datafile' option to config file to allow playing game off CD",
+    "citation": "ags252/docs/CHANGES.TXT:13"
+   },
+   {
+    "change": "IAGSEngine::GetRoomMask plugin API function",
+    "quote": "Added IAGSEngine::GetRoomMask plugin API function.",
+    "citation": "ags252/docs/CHANGES.TXT:19"
+   },
+   {
+    "change": "Max GUIs 20 -> 30",
+    "quote": "Increased max GUIs from 20 to 30.",
+    "citation": "ags252/docs/CHANGES.TXT:20"
+   },
+   {
+    "change": "VOX files deleted on rebuild when sources are removed",
+    "quote": "VOX files are now removed on the rebuild",
+    "citation": "ags252/docs/CHANGES.TXT:23"
+   },
+   {
+    "change": "'Not enough memory to load masks' startup crash fixed",
+    "quote": "Fixed the infamous",
+    "citation": "ags252/docs/CHANGES.TXT:17"
+   }
+  ],
+  "notes": "Header 'VERSION 2.52, November 2002'. 7 script functions added, RESTORE_GAME on_event code added, max GUIs 20 -> 30.",
+  "changelog": "ags252/docs/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.52, November 2002",
+  "changelog_entry_line": 3
+ },
+ "2.53": {
+  "date": "January 2003 (documented inside ags254/docs/CHANGES.TXT; no ags253 archive exists)",
+  "zip": "ags-archives/ags254",
+  "functions_added": [
+   {
+    "name": "GetDialogOption",
+    "quote": "Added GetDialogOption, GetGraphicalVariable, IsChannelPlaying,",
+    "citation": "ags254/docs/CHANGES.TXT:62"
+   },
+   {
+    "name": "GetGraphicalVariable",
+    "quote": "Added GetDialogOption, GetGraphicalVariable, IsChannelPlaying,",
+    "citation": "ags254/docs/CHANGES.TXT:62"
+   },
+   {
+    "name": "IsChannelPlaying",
+    "quote": "Added GetDialogOption, GetGraphicalVariable, IsChannelPlaying,",
+    "citation": "ags254/docs/CHANGES.TXT:62"
+   },
+   {
+    "name": "IsOverlayValid",
+    "quote": "IsOverlayValid, PlaySoundEx, RunAGSGame, SetChannelVolume,",
+    "citation": "ags254/docs/CHANGES.TXT:63"
+   },
+   {
+    "name": "PlaySoundEx",
+    "quote": "IsOverlayValid, PlaySoundEx, RunAGSGame, SetChannelVolume,",
+    "citation": "ags254/docs/CHANGES.TXT:63"
+   },
+   {
+    "name": "RunAGSGame",
+    "quote": "IsOverlayValid, PlaySoundEx, RunAGSGame, SetChannelVolume,",
+    "citation": "ags254/docs/CHANGES.TXT:63"
+   },
+   {
+    "name": "SetChannelVolume",
+    "quote": "IsOverlayValid, PlaySoundEx, RunAGSGame, SetChannelVolume,",
+    "citation": "ags254/docs/CHANGES.TXT:63"
+   },
+   {
+    "name": "SetCharacterSpeechView",
+    "quote": "SetCharacterSpeechView, SetDigitalMasterVolume, SetGameOption,",
+    "citation": "ags254/docs/CHANGES.TXT:64"
+   },
+   {
+    "name": "SetDigitalMasterVolume",
+    "quote": "SetCharacterSpeechView, SetDigitalMasterVolume, SetGameOption,",
+    "citation": "ags254/docs/CHANGES.TXT:64"
+   },
+   {
+    "name": "SetGameOption",
+    "quote": "SetCharacterSpeechView, SetDigitalMasterVolume, SetGameOption,",
+    "citation": "ags254/docs/CHANGES.TXT:64"
+   },
+   {
+    "name": "SetMultitaskingMode",
+    "quote": "SetMultitaskingMode and StopChannel text script functions.",
+    "citation": "ags254/docs/CHANGES.TXT:65"
+   },
+   {
+    "name": "StopChannel",
+    "quote": "SetMultitaskingMode and StopChannel text script functions.",
+    "citation": "ags254/docs/CHANGES.TXT:65"
+   }
+  ],
+  "functions_modified": [
+   {
+    "name": "DisplaySpeechBackground",
+    "quote": "DisplaySpeechBackground now returns the overlay number it uses.",
+    "citation": "ags254/docs/CHANGES.TXT:86"
+   }
+  ],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "800x600 resolution support",
+    "quote": "Added 800x600 resolution support.",
+    "citation": "ags254/docs/CHANGES.TXT:68"
+   },
+   {
+    "change": "Multiple sound channels; crossfading for music",
+    "quote": "Added multiple sound channel support.",
+    "citation": "ags254/docs/CHANGES.TXT:78"
+   },
+   {
+    "change": "IAGSEngine plugin API additions (GetViewFrame, GetWalkbehindBaseline, GetAreaScaling, GetScriptFunctionAddress, GetTransparentColor, GetRawPixelColor, IsGamePaused)",
+    "quote": "Added IAGSEngine::GetViewFrame, GetWalkbehindBaseline, GetAreaScaling,",
+    "citation": "ags254/docs/CHANGES.TXT:69"
+   },
+   {
+    "change": "Script compiler type mismatch detection",
+    "quote": "Script compiler now detects mismatch of string/int in function calls,",
+    "citation": "ags254/docs/CHANGES.TXT:83"
+   },
+   {
+    "change": "Compiled game file format changed slightly",
+    "quote": "Changed internal compiled game file format slightly.",
+    "citation": "ags254/docs/CHANGES.TXT:122"
+   },
+   {
+    "change": "Save game size decreased",
+    "quote": "Decreased save game size.",
+    "citation": "ags254/docs/CHANGES.TXT:88"
+   },
+   {
+    "change": "TTF font renderer upgraded",
+    "quote": "Upgraded TTF font renderer, leading to much faster TTF rendering.",
+    "citation": "ags254/docs/CHANGES.TXT:87"
+   },
+   {
+    "change": "Max script function parameters 10 -> 15",
+    "quote": "Increased max parameters for script functions from 10 to 15.",
+    "citation": "ags254/docs/CHANGES.TXT:97"
+   },
+   {
+    "change": "Max GlobalInts 300 -> 500",
+    "quote": "Increased max GlobalInts from 300 to 500.",
+    "citation": "ags254/docs/CHANGES.TXT:98"
+   },
+   {
+    "change": "Max frame rate raised 100 -> 1000 FPS",
+    "quote": "Changed maximum frame rate from 100 to 1000 FPS to help speed tests.",
+    "citation": "ags254/docs/CHANGES.TXT:90"
+   },
+   {
+    "change": "Game folder name length 8 -> 15 characters",
+    "quote": "Allow 15 characters in game folder name instead of 8.",
+    "citation": "ags254/docs/CHANGES.TXT:102"
+   },
+   {
+    "change": "Editor upgraded to a newer wxWindows",
+    "quote": "Upgraded editor wxWindows version",
+    "citation": "ags254/docs/CHANGES.TXT:123"
+   },
+   {
+    "change": "Repeatedly_execute no longer runs before Player Enters Screen",
+    "quote": "Repeatedly_execute is now not called before Player Enters Screen in a room.",
+    "citation": "ags254/docs/CHANGES.TXT:95"
+   },
+   {
+    "change": "Exact palette import option for 256-colour sprites",
+    "quote": "Added exact palette import option for sprites in 256-colour games.",
+    "citation": "ags254/docs/CHANGES.TXT:80"
+   },
+   {
+    "change": "Interaction commands: Stop running more commands, Face Location, Pause command processor",
+    "quote": "Added \"Stop running more commands\", \"Character - Face Location\" and",
+    "citation": "ags254/docs/CHANGES.TXT:75"
+   }
+  ],
+  "notes": "No ags253 archive exists; the 2.53 entry survives in ags254/docs/CHANGES.TXT. Notable: 'Changed internal compiled game file format slightly' (ags254/docs/CHANGES.TXT:119), multiple sound channels, 800x600, and the RunAGSGame/PlaySoundEx/StopChannel family.",
+  "changelog": "ags254/docs/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.53, January 2003",
+  "changelog_entry_line": 61
+ },
+ "2.54": {
+  "date": "March 2003",
+  "zip": "ags-archives/ags254",
+  "functions_added": [
+   {
+    "name": "CentreGUI",
+    "quote": "Added CentreGUI, GetGlobalString, GetHotspotPointX, GetHotspotPointY,",
+    "citation": "ags254/docs/CHANGES.TXT:8"
+   },
+   {
+    "name": "GetGlobalString",
+    "quote": "Added CentreGUI, GetGlobalString, GetHotspotPointX, GetHotspotPointY,",
+    "citation": "ags254/docs/CHANGES.TXT:8"
+   },
+   {
+    "name": "GetHotspotPointX",
+    "quote": "Added CentreGUI, GetGlobalString, GetHotspotPointX, GetHotspotPointY,",
+    "citation": "ags254/docs/CHANGES.TXT:8"
+   },
+   {
+    "name": "GetHotspotPointY",
+    "quote": "Added CentreGUI, GetGlobalString, GetHotspotPointX, GetHotspotPointY,",
+    "citation": "ags254/docs/CHANGES.TXT:8"
+   },
+   {
+    "name": "HideMouseCursor",
+    "quote": "HideMouseCursor, SetButtonText, SetGlobalString, SetGUITransparency,",
+    "citation": "ags254/docs/CHANGES.TXT:9"
+   },
+   {
+    "name": "SetButtonText",
+    "quote": "HideMouseCursor, SetButtonText, SetGlobalString, SetGUITransparency,",
+    "citation": "ags254/docs/CHANGES.TXT:9"
+   },
+   {
+    "name": "SetGlobalString",
+    "quote": "HideMouseCursor, SetButtonText, SetGlobalString, SetGUITransparency,",
+    "citation": "ags254/docs/CHANGES.TXT:9"
+   },
+   {
+    "name": "SetGUITransparency",
+    "quote": "HideMouseCursor, SetButtonText, SetGlobalString, SetGUITransparency,",
+    "citation": "ags254/docs/CHANGES.TXT:9"
+   },
+   {
+    "name": "SetMousePosition",
+    "quote": "SetMousePosition and ShowMouseCursor text script functions.",
+    "citation": "ags254/docs/CHANGES.TXT:10"
+   },
+   {
+    "name": "ShowMouseCursor",
+    "quote": "SetMousePosition and ShowMouseCursor text script functions.",
+    "citation": "ags254/docs/CHANGES.TXT:10"
+   }
+  ],
+  "functions_modified": [
+   {
+    "name": "Unhandled_event",
+    "quote": "Unhandled_event is now run if you use an inventory item on an",
+    "citation": "ags254/docs/CHANGES.TXT:29"
+   },
+   {
+    "name": "SetFrameSound",
+    "quote": "Fixed SetFrameSound changes not being saved in save games.",
+    "citation": "ags254/docs/CHANGES.TXT:39"
+   }
+  ],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Lip-sync text reading for speech lines",
+    "quote": "Added lip-sync text reading for speech lines.",
+    "citation": "ags254/docs/CHANGES.TXT:4"
+   },
+   {
+    "change": "Anti-aliased TTF fonts option",
+    "quote": "Added option to anti-alias TTF fonts.",
+    "citation": "ags254/docs/CHANGES.TXT:5"
+   },
+   {
+    "change": "New Linux version of the AGS Engine (separate download, by Shawn Walker)",
+    "quote": "New Linux version of the AGS Engine, thanks to Shawn Walker.",
+    "citation": "ags254/docs/CHANGES.TXT:6"
+   },
+   {
+    "change": "Characters stop walking through each other; 'Can be walked through' option",
+    "quote": "Added checks to stop characters walking through each other",
+    "citation": "ags254/docs/CHANGES.TXT:13"
+   },
+   {
+    "change": "game.dialog_options_x / game.dialog_options_y",
+    "quote": "Added game.dialog_options_x and game.dialog_options_y",
+    "citation": "ags254/docs/CHANGES.TXT:18"
+   },
+   {
+    "change": "game.narrator_speech",
+    "quote": "Added game.narrator_speech",
+    "citation": "ags254/docs/CHANGES.TXT:20"
+   },
+   {
+    "change": "game.ambient_sounds_persist",
+    "quote": "Added game.ambient_sounds_persist",
+    "citation": "ags254/docs/CHANGES.TXT:22"
+   },
+   {
+    "change": "Unofficial debug console (backtick key)",
+    "quote": "Added unofficial debug display console",
+    "citation": "ags254/docs/CHANGES.TXT:24"
+   },
+   {
+    "change": "Max sprite folders 100",
+    "quote": "Increased max sprite folders to 100.",
+    "citation": "ags254/docs/CHANGES.TXT:28"
+   },
+   {
+    "change": "240-height GUIs in 320x240 and 640x480 mode",
+    "quote": "Allow 240-height GUIs in 320x240 and 640x480 mode.",
+    "citation": "ags254/docs/CHANGES.TXT:31"
+   },
+   {
+    "change": "Hi-colour fade in/out speed improved (by Matthew Leverton)",
+    "quote": "Improved hi-colour fade out/in speed, thanks to Matthew Leverton.",
+    "citation": "ags254/docs/CHANGES.TXT:27"
+   },
+   {
+    "change": "StopMusic fades out old track when crossfading",
+    "quote": "StopMusic now fades out the old track if crossfading is enabled.",
+    "citation": "ags254/docs/CHANGES.TXT:32"
+   },
+   {
+    "change": "'GUIs turn off' option for disabled interface",
+    "quote": "option for when the player interface is disabled.",
+    "citation": "ags254/docs/CHANGES.TXT:17"
+   },
+   {
+    "change": "Character anti-alias option (by Michael Bukin)",
+    "quote": "Added option to Setup to anti-alias scaled characters, thanks to",
+    "citation": "ags254/docs/CHANGES.TXT:15"
+   }
+  ],
+  "notes": "Header 'VERSION 2.54, March 2003'. 10 script functions added. The first Linux engine is announced in this entry as a separate download. Also adds the unofficial debug console and the 'Can be walked through' character option.",
+  "changelog": "ags254/docs/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.54, March 2003",
+  "changelog_entry_line": 3
+ },
+ "2.55": {
+  "date": "May 2003",
+  "zip": "ags-archives/ags255",
+  "functions_added": [
+   {
+    "name": "DisableRegion",
+    "quote": "Added DisableRegion, DisplayThought, EnableRegion, GetGameOption,",
+    "citation": "ags255/docs/CHANGES.TXT:17"
+   },
+   {
+    "name": "DisplayThought",
+    "quote": "Added DisableRegion, DisplayThought, EnableRegion, GetGameOption,",
+    "citation": "ags255/docs/CHANGES.TXT:17"
+   },
+   {
+    "name": "EnableRegion",
+    "quote": "Added DisableRegion, DisplayThought, EnableRegion, GetGameOption,",
+    "citation": "ags255/docs/CHANGES.TXT:17"
+   },
+   {
+    "name": "GetGameOption",
+    "quote": "Added DisableRegion, DisplayThought, EnableRegion, GetGameOption,",
+    "citation": "ags255/docs/CHANGES.TXT:17"
+   },
+   {
+    "name": "GetGameParameter",
+    "quote": "GetGameParameter, GetRegionAt, IsInventoryInteractionAvailable,",
+    "citation": "ags255/docs/CHANGES.TXT:18"
+   },
+   {
+    "name": "GetRegionAt",
+    "quote": "GetGameParameter, GetRegionAt, IsInventoryInteractionAvailable,",
+    "citation": "ags255/docs/CHANGES.TXT:18"
+   },
+   {
+    "name": "IsInventoryInteractionAvailable",
+    "quote": "GetGameParameter, GetRegionAt, IsInventoryInteractionAvailable,",
+    "citation": "ags255/docs/CHANGES.TXT:18"
+   },
+   {
+    "name": "RunRegionInteraction",
+    "quote": "RunRegionInteraction, SetCharacterViewEx and ShakeScreenBackground",
+    "citation": "ags255/docs/CHANGES.TXT:19"
+   },
+   {
+    "name": "SetCharacterViewEx",
+    "quote": "RunRegionInteraction, SetCharacterViewEx and ShakeScreenBackground",
+    "citation": "ags255/docs/CHANGES.TXT:19"
+   },
+   {
+    "name": "ShakeScreenBackground",
+    "quote": "RunRegionInteraction, SetCharacterViewEx and ShakeScreenBackground",
+    "citation": "ags255/docs/CHANGES.TXT:19"
+   }
+  ],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Regions: new room area mask type taking light levels from walkable areas, with walk-on/walk-off interactions",
+    "quote": "as a new room area mask type",
+    "citation": "ags255/docs/CHANGES.TXT:10"
+   },
+   {
+    "change": "GUIs can be named and referenced by name in scripts",
+    "quote": "GUIs can now be named, and those names used in the text script",
+    "citation": "ags255/docs/CHANGES.TXT:4"
+   },
+   {
+    "change": "Plugin API additions (GetSpriteWidth, GetSpriteHeight, GetTextExtent, PrintDebugConsole, PlaySoundChannel, IsChannelPlaying)",
+    "quote": "Added plugin API functions GetSpriteWidth, GetSpriteHeight,",
+    "citation": "ags255/docs/CHANGES.TXT:21"
+   },
+   {
+    "change": "Max objects per room 10 -> 15",
+    "quote": "Increased max objects per room from 10 to 15.",
+    "citation": "ags255/docs/CHANGES.TXT:23"
+   },
+   {
+    "change": "game.text_align variable",
+    "quote": "Added game.text_align variable",
+    "citation": "ags255/docs/CHANGES.TXT:28"
+   },
+   {
+    "change": "CallTips in the script editor",
+    "quote": "Added basic CallTips to script editor.",
+    "citation": "ags255/docs/CHANGES.TXT:34"
+   },
+   {
+    "change": "New Game Templates",
+    "quote": "Added support for New Game Templates",
+    "citation": "ags255/docs/CHANGES.TXT:13"
+   },
+   {
+    "change": "No MOD/XM music => no MOD player loaded, all 6 sound channels free",
+    "quote": "If you have no mod/xm music, the player is now not loaded",
+    "citation": "ags255/docs/CHANGES.TXT:40"
+   },
+   {
+    "change": "FileOpen may open files in sub-directories when FILE_READ",
+    "quote": "Allow FileOpen to open files in sub-directories if FILE_READ.",
+    "citation": "ags255/docs/CHANGES.TXT:48"
+   },
+   {
+    "change": "Tiled sprite import order changes to left-to-right in rows",
+    "quote": "Tiled sprite import now goes from left to right in rows",
+    "citation": "ags255/docs/CHANGES.TXT:46"
+   },
+   {
+    "change": "Drag-and-drop sprite reordering in the sprite manager",
+    "quote": "Added drag and drop support to sprite manager for moving sprites.",
+    "citation": "ags255/docs/CHANGES.TXT:27"
+   }
+  ],
+  "notes": "Header 'VERSION 2.55, May 2003'. Adds the region mask type (a room-area format addition), GUI script names, DisplayThought, and the GetGameParameter family (later obsoleted in 2.72).",
+  "changelog": "ags255/docs/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.55, May 2003",
+  "changelog_entry_line": 3
+ },
+ "2.56": {
+  "date": "August 2003 (2.56; 2.56a and 2.56b same month)",
+  "zip": "ags-archives/ags256",
+  "functions_added": [
+   {
+    "name": "GetCharacterProperty",
+    "quote": "Added GetCharacterProperty, GetCharacterPropertyText,",
+    "citation": "ags256/docs/CHANGES.TXT:25"
+   },
+   {
+    "name": "GetCharacterPropertyText",
+    "quote": "Added GetCharacterProperty, GetCharacterPropertyText,",
+    "citation": "ags256/docs/CHANGES.TXT:25"
+   },
+   {
+    "name": "GetHotspotProperty",
+    "quote": "GetHotspotProperty, GetHotspotPropertyText, GetInvProperty,",
+    "citation": "ags256/docs/CHANGES.TXT:26"
+   },
+   {
+    "name": "GetHotspotPropertyText",
+    "quote": "GetHotspotProperty, GetHotspotPropertyText, GetInvProperty,",
+    "citation": "ags256/docs/CHANGES.TXT:26"
+   },
+   {
+    "name": "GetInvProperty",
+    "quote": "GetHotspotProperty, GetHotspotPropertyText, GetInvProperty,",
+    "citation": "ags256/docs/CHANGES.TXT:26"
+   },
+   {
+    "name": "GetInvPropertyText",
+    "quote": "GetInvPropertyText, GetObjectProperty, GetObjectPropertyText,",
+    "citation": "ags256/docs/CHANGES.TXT:27"
+   },
+   {
+    "name": "GetObjectProperty",
+    "quote": "GetInvPropertyText, GetObjectProperty, GetObjectPropertyText,",
+    "citation": "ags256/docs/CHANGES.TXT:27"
+   },
+   {
+    "name": "GetObjectPropertyText",
+    "quote": "GetInvPropertyText, GetObjectProperty, GetObjectPropertyText,",
+    "citation": "ags256/docs/CHANGES.TXT:27"
+   },
+   {
+    "name": "GetRoomProperty",
+    "quote": "GetRoomProperty, GetRoomPropertyText, ListBoxRemove,",
+    "citation": "ags256/docs/CHANGES.TXT:28"
+   },
+   {
+    "name": "GetRoomPropertyText",
+    "quote": "GetRoomProperty, GetRoomPropertyText, ListBoxRemove,",
+    "citation": "ags256/docs/CHANGES.TXT:28"
+   },
+   {
+    "name": "ListBoxRemove",
+    "quote": "GetRoomProperty, GetRoomPropertyText, ListBoxRemove,",
+    "citation": "ags256/docs/CHANGES.TXT:28"
+   },
+   {
+    "name": "SetCharacterBlinkView",
+    "quote": "SetCharacterBlinkView, SetGUIObjectPosition, SetGUISize,",
+    "citation": "ags256/docs/CHANGES.TXT:29"
+   },
+   {
+    "name": "SetGUIObjectPosition",
+    "quote": "SetCharacterBlinkView, SetGUIObjectPosition, SetGUISize,",
+    "citation": "ags256/docs/CHANGES.TXT:29"
+   },
+   {
+    "name": "SetGUISize",
+    "quote": "SetCharacterBlinkView, SetGUIObjectPosition, SetGUISize,",
+    "citation": "ags256/docs/CHANGES.TXT:29"
+   },
+   {
+    "name": "SetRegionTint",
+    "quote": "SetRegionTint and StrContains script functions.",
+    "citation": "ags256/docs/CHANGES.TXT:30"
+   },
+   {
+    "name": "StrContains",
+    "quote": "SetRegionTint and StrContains script functions.",
+    "citation": "ags256/docs/CHANGES.TXT:30"
+   }
+  ],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Custom Properties for hotspots, characters, rooms, objects and inventory",
+    "quote": "Added Custom Properties to allow you to easily specify options",
+    "citation": "ags256/docs/CHANGES.TXT:31"
+   },
+   {
+    "change": "Multiple inventory items may be displayed multiple times",
+    "quote": "Added option to display multiple inventory items multiple times.",
+    "citation": "ags256/docs/CHANGES.TXT:35"
+   },
+   {
+    "change": "Text parser can be combined with dialog options",
+    "quote": "Added option to have the text parser with dialog options",
+    "citation": "ags256/docs/CHANGES.TXT:36"
+   },
+   {
+    "change": "RGB tint option for regions (alternative to light level)",
+    "quote": "Added RGB tint option for regions as an alternative to light level.",
+    "citation": "ags256/docs/CHANGES.TXT:38"
+   },
+   {
+    "change": "Max sprite folders 500",
+    "quote": "Increased max sprite folders to 500.",
+    "citation": "ags256/docs/CHANGES.TXT:74"
+   },
+   {
+    "change": "Max sprites 15000",
+    "quote": "Increased max sprites to 15000.",
+    "citation": "ags256/docs/CHANGES.TXT:75"
+   },
+   {
+    "change": "Max dialog topics 500",
+    "quote": "Increased max dialog topics to 500.",
+    "citation": "ags256/docs/CHANGES.TXT:76"
+   },
+   {
+    "change": "Max cursors 20",
+    "quote": "Increased max cursors to 20",
+    "citation": "ags256/docs/CHANGES.TXT:77"
+   },
+   {
+    "change": "goto-previous and lose-inv dialog commands",
+    "quote": "Added 'goto-previous' dialog script command",
+    "citation": "ags256/docs/CHANGES.TXT:55"
+   },
+   {
+    "change": "'Box out' and 'Crossfade' screen transitions",
+    "quote": "screen transitions.",
+    "citation": "ags256/docs/CHANGES.TXT:57"
+   },
+   {
+    "change": "Hung-script detection and abort",
+    "quote": "Added feature to detect hung scripts and abort the game",
+    "citation": "ags256/docs/CHANGES.TXT:64"
+   },
+   {
+    "change": "MIDI controller event support",
+    "quote": "Added MIDI controller event support",
+    "citation": "ags256/docs/CHANGES.TXT:67"
+   },
+   {
+    "change": "Preliminary right-to-left text support",
+    "quote": "Added preliminary support for right-to-left text writing.",
+    "citation": "ags256/docs/CHANGES.TXT:48"
+   },
+   {
+    "change": "Per-translation font and text direction options",
+    "quote": "Added options to translation files, to allow changing font and",
+    "citation": "ags256/docs/CHANGES.TXT:46"
+   },
+   {
+    "change": "Script editor no longer modal",
+    "quote": "Script editor is no longer a modal window",
+    "citation": "ags256/docs/CHANGES.TXT:79"
+   },
+   {
+    "change": "'Persistent' GUI option",
+    "quote": "Persistent",
+    "citation": "ags256/docs/CHANGES.TXT:60"
+   },
+   {
+    "change": "Blinking view for speech animation",
+    "quote": "Blinking",
+    "citation": "ags256/docs/CHANGES.TXT:52"
+   }
+  ],
+  "notes": "Header 'VERSION 2.56, August 2003'. 16 script functions added, dominated by the Custom Properties accessors. Limits: sprites 15000, dialog topics 500, cursors 20. 2.56a and 2.56b are separate entries at the top of the same file (lines 10-23 and 3-9).",
+  "changelog": "ags256/docs/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.56, August 2003",
+  "changelog_entry_line": 24,
+  "sub_releases": {
+   "2.56a": {
+    "date": "August 2003",
+    "functions_added": [
+     {
+      "name": "RawDrawRectangle",
+      "quote": "Added RawDrawRectangle text script function.",
+      "citation": "ags256/docs/CHANGES.TXT:12"
+     }
+    ],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "game.anim_background_speed",
+      "quote": "Added game.anim_background_speed",
+      "citation": "ags256/docs/CHANGES.TXT:13"
+     },
+     {
+      "change": "Max fonts raised to 15",
+      "quote": "Increased max fonts to 15.",
+      "citation": "ags256/docs/CHANGES.TXT:17"
+     },
+     {
+      "change": "Region tints reworked",
+      "quote": "Changed the way region tints work",
+      "citation": "ags256/docs/CHANGES.TXT:11"
+     },
+     {
+      "change": "Custom properties documented",
+      "quote": "Documented custom properties.",
+      "citation": "ags256/docs/CHANGES.TXT:22"
+     }
+    ],
+    "notes": ""
+   },
+   "2.56b": {
+    "date": "August 2003",
+    "functions_added": [
+     {
+      "name": "GetScalingAt",
+      "quote": "Added GetScalingAt text script function.",
+      "citation": "ags256/docs/CHANGES.TXT:4"
+     }
+    ],
+    "functions_modified": [],
+    "format_changes": [],
+    "notes": ""
+   }
+  }
+ },
+ "2.60": {
+  "date": "December 2003 (header: 'VERSION 2.6, December 2003:')",
+  "zip": "ags-archives/ags261",
+  "functions_added": [
+   {
+    "name": "AnimateButton",
+    "quote": "Added AnimateButton, ClaimEvent, DeleteSprite, DisplayTopBar,",
+    "citation": "ags261/docs/CHANGES.TXT:195"
+   },
+   {
+    "name": "ClaimEvent",
+    "quote": "Added AnimateButton, ClaimEvent, DeleteSprite, DisplayTopBar,",
+    "citation": "ags261/docs/CHANGES.TXT:195"
+   },
+   {
+    "name": "DeleteSprite",
+    "quote": "Added AnimateButton, ClaimEvent, DeleteSprite, DisplayTopBar,",
+    "citation": "ags261/docs/CHANGES.TXT:195"
+   },
+   {
+    "name": "DisplayTopBar",
+    "quote": "Added AnimateButton, ClaimEvent, DeleteSprite, DisplayTopBar,",
+    "citation": "ags261/docs/CHANGES.TXT:195"
+   },
+   {
+    "name": "GetInvGraphic",
+    "quote": "GetInvGraphic, GetTextHeight, GetTextWidth, LoadImageFile,",
+    "citation": "ags261/docs/CHANGES.TXT:196"
+   },
+   {
+    "name": "GetTextHeight",
+    "quote": "GetInvGraphic, GetTextHeight, GetTextWidth, LoadImageFile,",
+    "citation": "ags261/docs/CHANGES.TXT:196"
+   },
+   {
+    "name": "GetTextWidth",
+    "quote": "GetInvGraphic, GetTextHeight, GetTextWidth, LoadImageFile,",
+    "citation": "ags261/docs/CHANGES.TXT:196"
+   },
+   {
+    "name": "LoadImageFile",
+    "quote": "GetInvGraphic, GetTextHeight, GetTextWidth, LoadImageFile,",
+    "citation": "ags261/docs/CHANGES.TXT:196"
+   },
+   {
+    "name": "LoadSaveSlotScreenshot",
+    "quote": "LoadSaveSlotScreenshot, PlayMusicQueued, RawDrawFrameTransparent,",
+    "citation": "ags261/docs/CHANGES.TXT:197"
+   },
+   {
+    "name": "PlayMusicQueued",
+    "quote": "LoadSaveSlotScreenshot, PlayMusicQueued, RawDrawFrameTransparent,",
+    "citation": "ags261/docs/CHANGES.TXT:197"
+   },
+   {
+    "name": "RawDrawFrameTransparent",
+    "quote": "LoadSaveSlotScreenshot, PlayMusicQueued, RawDrawFrameTransparent,",
+    "citation": "ags261/docs/CHANGES.TXT:197"
+   },
+   {
+    "name": "RawSetColorRGB",
+    "quote": "RawSetColorRGB, SetAmbientTint, SetAreaScaling,",
+    "citation": "ags261/docs/CHANGES.TXT:198"
+   },
+   {
+    "name": "SetAmbientTint",
+    "quote": "RawSetColorRGB, SetAmbientTint, SetAreaScaling,",
+    "citation": "ags261/docs/CHANGES.TXT:198"
+   },
+   {
+    "name": "SetAreaScaling",
+    "quote": "RawSetColorRGB, SetAmbientTint, SetAreaScaling,",
+    "citation": "ags261/docs/CHANGES.TXT:198"
+   },
+   {
+    "name": "SetCharacterSpeedEx",
+    "quote": "SetCharacterSpeedEx, SetCharacterViewOffset, SetGUIClickable,",
+    "citation": "ags261/docs/CHANGES.TXT:199"
+   },
+   {
+    "name": "SetCharacterViewOffset",
+    "quote": "SetCharacterSpeedEx, SetCharacterViewOffset, SetGUIClickable,",
+    "citation": "ags261/docs/CHANGES.TXT:199"
+   },
+   {
+    "name": "SetGUIClickable",
+    "quote": "SetCharacterSpeedEx, SetCharacterViewOffset, SetGUIClickable,",
+    "citation": "ags261/docs/CHANGES.TXT:199"
+   },
+   {
+    "name": "SetGUIObjectSize",
+    "quote": "SetGUIObjectSize, SetGUIZOrder, SetTextBoxFont, StopObjectMoving",
+    "citation": "ags261/docs/CHANGES.TXT:200"
+   },
+   {
+    "name": "SetGUIZOrder",
+    "quote": "SetGUIObjectSize, SetGUIZOrder, SetTextBoxFont, StopObjectMoving",
+    "citation": "ags261/docs/CHANGES.TXT:200"
+   },
+   {
+    "name": "SetTextBoxFont",
+    "quote": "SetGUIObjectSize, SetGUIZOrder, SetTextBoxFont, StopObjectMoving",
+    "citation": "ags261/docs/CHANGES.TXT:200"
+   },
+   {
+    "name": "StopObjectMoving",
+    "quote": "SetGUIObjectSize, SetGUIZOrder, SetTextBoxFont, StopObjectMoving",
+    "citation": "ags261/docs/CHANGES.TXT:200"
+   }
+  ],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "24/32-bit colour support",
+    "quote": "Added 24/32-bit colour support.",
+    "citation": "ags261/docs/CHANGES.TXT:206"
+   },
+   {
+    "change": "Alpha channel support for 32-bit sprites",
+    "quote": "Added alpha channel support for 32-bit sprites.",
+    "citation": "ags261/docs/CHANGES.TXT:207"
+   },
+   {
+    "change": "Room scripts can handle on_key_press and on_mouse_click",
+    "quote": "Added room script support for on_key_press and on_mouse_click",
+    "citation": "ags261/docs/CHANGES.TXT:208"
+   },
+   {
+    "change": "PNG and TGA import in the Sprite Manager",
+    "quote": "Added ability to import PNG and TGA files in the Sprite Manager.",
+    "citation": "ags261/docs/CHANGES.TXT:212"
+   },
+   {
+    "change": "GUI Z-order support",
+    "quote": "Added GUI Z-order support",
+    "citation": "ags261/docs/CHANGES.TXT:215"
+   },
+   {
+    "change": "Script names for views",
+    "quote": "Added script names for views",
+    "citation": "ags261/docs/CHANGES.TXT:228"
+   },
+   {
+    "change": "Plugin API additions (MarkRegionDirty, GetMouseCursor, GetRawColorComponents, MakeRawColorPixel, GetFontType, CreateDynamicSprite, DeleteDynamicSprite; hooks AGSE_FINALSCREENDRAW, AGSE_TRANSLATETEXT)",
+    "quote": "Added plugin API functions MarkRegionDirty, GetMouseCursor,",
+    "citation": "ags261/docs/CHANGES.TXT:202"
+   },
+   {
+    "change": "Max GUIs 40, max GUI buttons 200",
+    "quote": "Increased max GUIs to 40, max GUI buttons to 200.",
+    "citation": "ags261/docs/CHANGES.TXT:238"
+   },
+   {
+    "change": "Max views 400",
+    "quote": "Increased max views to 400.",
+    "citation": "ags261/docs/CHANGES.TXT:239"
+   },
+   {
+    "change": "Max objects per room 20",
+    "quote": "Increases max objects to 20 per room.",
+    "citation": "ags261/docs/CHANGES.TXT:240"
+   },
+   {
+    "change": "system.vsync option",
+    "quote": "Added system.vsync script option",
+    "citation": "ags261/docs/CHANGES.TXT:251"
+   },
+   {
+    "change": "Text script stack size raised to 4 KB",
+    "quote": "Increased text script stack size to 4 KB.",
+    "citation": "ags261/docs/CHANGES.TXT:268"
+   },
+   {
+    "change": "Screenshots saved into save games",
+    "quote": "Added support for saving screenshots into save games.",
+    "citation": "ags261/docs/CHANGES.TXT:214"
+   },
+   {
+    "change": "FOLLOW_EXACTLY in FollowCharacterEx",
+    "quote": "Added FOLLOW_EXACTLY feature to FollowCharacterEx",
+    "citation": "ags261/docs/CHANGES.TXT:232"
+   },
+   {
+    "change": "Separate X and Y character walking speeds",
+    "quote": "Added ability to specify character X and Y walking speeds",
+    "citation": "ags261/docs/CHANGES.TXT:220"
+   },
+   {
+    "change": "Automatic font outlining option",
+    "quote": "Added option to automatically outline fonts.",
+    "citation": "ags261/docs/CHANGES.TXT:213"
+   },
+   {
+    "change": "IsSpeechVoxAvailable / IsMusicVoxAvailable return 0 without a sound card",
+    "quote": "IsSpeechVoxAvailable and IsMusicVoxAvailable now return 0",
+    "citation": "ags261/docs/CHANGES.TXT:259"
+   }
+  ],
+  "notes": "No ags260 archive; the 'VERSION 2.6, December 2003:' entry is in ags261/docs/CHANGES.TXT. 21 script functions added; 24/32-bit colour and alpha-channel sprites are the headline engine changes. 'VERSION 2.6 Service Pack 1, January 2004:' sits immediately above it in the same file.",
+  "changelog": "ags261/docs/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.6, December 2003:",
+  "changelog_entry_line": 194,
+  "sub_releases": {
+   "2.6 SP1": {
+    "date": "January 2004",
+    "functions_added": [],
+    "functions_modified": [],
+    "format_changes": [
+     {
+      "change": "16/32-bit BMP import fixed in editor",
+      "quote": "Fixed editor importing of some 16 and 32-bit BMP files",
+      "citation": "ags261/docs/CHANGES.TXT:171"
+     },
+     {
+      "change": "800x600 crash with smaller background fixed",
+      "quote": "Fixed crash in 800x600 games if a background smaller than",
+      "citation": "ags261/docs/CHANGES.TXT:179"
+     },
+     {
+      "change": "New-room dialog script inside a room-interaction dialog crash fixed",
+      "quote": "Fixed crash if you used new-room dialog script command inside",
+      "citation": "ags261/docs/CHANGES.TXT:181"
+     },
+     {
+      "change": "Test Game behaviour changed",
+      "quote": "Changed editor's Test Game code to try and fix problems some",
+      "citation": "ags261/docs/CHANGES.TXT:191"
+     }
+    ],
+    "notes": ""
+   }
+  }
+ },
+ "2.61": {
+  "date": "May 2004",
+  "zip": "ags-archives/ags261",
+  "functions_added": [
+   {
+    "name": "AreThingsOverlapping",
+    "quote": "Added AreThingsOverlapping, DisableGroundLevelAreas,",
+    "citation": "ags261/docs/CHANGES.TXT:4"
+   },
+   {
+    "name": "DisableGroundLevelAreas",
+    "quote": "Added AreThingsOverlapping, DisableGroundLevelAreas,",
+    "citation": "ags261/docs/CHANGES.TXT:4"
+   },
+   {
+    "name": "EnableGroundLevelAreas",
+    "quote": "EnableGroundLevelAreas, FileIsError, HasPlayerBeenInRoom,",
+    "citation": "ags261/docs/CHANGES.TXT:5"
+   },
+   {
+    "name": "FileIsError",
+    "quote": "EnableGroundLevelAreas, FileIsError, HasPlayerBeenInRoom,",
+    "citation": "ags261/docs/CHANGES.TXT:5"
+   },
+   {
+    "name": "HasPlayerBeenInRoom",
+    "quote": "EnableGroundLevelAreas, FileIsError, HasPlayerBeenInRoom,",
+    "citation": "ags261/docs/CHANGES.TXT:5"
+   },
+   {
+    "name": "RawDrawImageResized",
+    "quote": "RawDrawImageResized, RawDrawImageTransparent,",
+    "citation": "ags261/docs/CHANGES.TXT:6"
+   },
+   {
+    "name": "RawDrawImageTransparent",
+    "quote": "RawDrawImageResized, RawDrawImageTransparent,",
+    "citation": "ags261/docs/CHANGES.TXT:6"
+   },
+   {
+    "name": "SaveCursorForLocationChange",
+    "quote": "SaveCursorForLocationChange, SetCharacterFrame, SetGraphicalVariable,",
+    "citation": "ags261/docs/CHANGES.TXT:7"
+   },
+   {
+    "name": "SetCharacterFrame",
+    "quote": "SaveCursorForLocationChange, SetCharacterFrame, SetGraphicalVariable,",
+    "citation": "ags261/docs/CHANGES.TXT:7"
+   },
+   {
+    "name": "SetGraphicalVariable",
+    "quote": "SaveCursorForLocationChange, SetCharacterFrame, SetGraphicalVariable,",
+    "citation": "ags261/docs/CHANGES.TXT:7"
+   },
+   {
+    "name": "SetGUIObjectEnabled",
+    "quote": "SetGUIObjectEnabled, SetInvItemName, SkipUntilCharacterStops script",
+    "citation": "ags261/docs/CHANGES.TXT:8"
+   },
+   {
+    "name": "SetInvItemName",
+    "quote": "SetGUIObjectEnabled, SetInvItemName, SkipUntilCharacterStops script",
+    "citation": "ags261/docs/CHANGES.TXT:8"
+   },
+   {
+    "name": "SkipUntilCharacterStops",
+    "quote": "SetGUIObjectEnabled, SetInvItemName, SkipUntilCharacterStops script",
+    "citation": "ags261/docs/CHANGES.TXT:8"
+   }
+  ],
+  "functions_modified": [
+   {
+    "name": "PlayAmbientSound",
+    "quote": "PlayAmbientSound now does not reset the sound if you play an ambient",
+    "citation": "ags261/docs/CHANGES.TXT:95"
+   },
+   {
+    "name": "FaceCharacter",
+    "quote": "FaceCharacter(EGO,EGO) now does nothing rather than facing left.",
+    "citation": "ags261/docs/CHANGES.TXT:98"
+   },
+   {
+    "name": "SetGlobalString",
+    "quote": "Fixed crash in SetGlobalString if you passed a very long string",
+    "citation": "ags261/docs/CHANGES.TXT:129"
+   }
+  ],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Script operators % ! ^ << >> added",
+    "quote": "Added operators % ! ^ << >> to scripting engine",
+    "citation": "ags261/docs/CHANGES.TXT:10"
+   },
+   {
+    "change": "repeatedly_execute_always script event",
+    "quote": "Added repeatedly_execute_always script event function",
+    "citation": "ags261/docs/CHANGES.TXT:12"
+   },
+   {
+    "change": "character[].z variable (levitation while keeping Y baseline)",
+    "quote": "Added character[].z variable",
+    "citation": "ags261/docs/CHANGES.TXT:15"
+   },
+   {
+    "change": "OLE Automation support in the editor for editor-only plugins",
+    "quote": "Added OLE Automation support to editor",
+    "citation": "ags261/docs/CHANGES.TXT:18"
+   },
+   {
+    "change": "Plugin API engine functions BlitSpriteRotated, BlitSpriteTranslucent, CanRunScriptFunctionNow, CallGameScriptFunction, DisableSound, GetDirectSound, UnrequestEventHook; events AGSE_SCRIPTDEBUG, AGSE_AUDIODECODE; entry point AGS_EngineShutdown",
+    "quote": "Added plugin API engine functions BlitSpriteRotated,",
+    "citation": "ags261/docs/CHANGES.TXT:22"
+   },
+   {
+    "change": "game.speech_text_align",
+    "quote": "Added game.speech_text_align variable",
+    "citation": "ags261/docs/CHANGES.TXT:30"
+   },
+   {
+    "change": "game.auto_use_walkto_points",
+    "quote": "Added game.auto_use_walkto_points variable",
+    "citation": "ags261/docs/CHANGES.TXT:32"
+   },
+   {
+    "change": "game.inventory_greys_out",
+    "quote": "Added game.inventory_greys_out variable",
+    "citation": "ags261/docs/CHANGES.TXT:34"
+   },
+   {
+    "change": "game.skip_speech_specific_key",
+    "quote": "Added game.skip_speech_specific_key variable",
+    "citation": "ags261/docs/CHANGES.TXT:36"
+   },
+   {
+    "change": "system.viewport_width, system.viewport_height, system.version",
+    "quote": "Added system.viewport_width, system.viewport_height, system.version",
+    "citation": "ags261/docs/CHANGES.TXT:39"
+   },
+   {
+    "change": "Max dialog messages 3000",
+    "quote": "Increased max dialog messages to 3000.",
+    "citation": "ags261/docs/CHANGES.TXT:60"
+   },
+   {
+    "change": "Max speech files 2000 -> 3000",
+    "quote": "Increased max speech files from 2000 to 3000.",
+    "citation": "ags261/docs/CHANGES.TXT:61"
+   },
+   {
+    "change": "Strings encrypted in compiled files",
+    "quote": "Encrypted strings in compiled files",
+    "citation": "ags261/docs/CHANGES.TXT:77"
+   },
+   {
+    "change": "Save-game restore blocked if views were added since the save",
+    "quote": "Prevent the user restoring a save game if views have been added",
+    "citation": "ags261/docs/CHANGES.TXT:87"
+   },
+   {
+    "change": "'Mouse click only' skip speech style",
+    "quote": "skip speech style, which only allows",
+    "citation": "ags261/docs/CHANGES.TXT:41"
+   },
+   {
+    "change": "CyclePalette rotates in both directions",
+    "quote": "CyclePalette now supports rotating the colours in both directions.",
+    "citation": "ags261/docs/CHANGES.TXT:97"
+   },
+   {
+    "change": "goto-previous keeps a nested topic history",
+    "quote": "Changed goto-previous to save a nested history of previous topics",
+    "citation": "ags261/docs/CHANGES.TXT:69"
+   },
+   {
+    "change": "Cancel button in InputBox and debug Ctrl+X box",
+    "quote": "Added Cancel button to the InputBox",
+    "citation": "ags261/docs/CHANGES.TXT:55"
+   },
+   {
+    "change": "'Don't automatically lose inventory' option removed (always on)",
+    "quote": "Don't automatically lose inventory",
+    "citation": "ags261/docs/CHANGES.TXT:93"
+   }
+  ],
+  "notes": "Header 'VERSION 2.61, May 2004'. 13 script functions added; scripting-engine changes (% ! ^ << >>, repeatedly_execute_always, character[].z), editor OLE Automation/plugins, and strings encrypted in compiled files.",
+  "changelog": "ags261/docs/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.61, May 2004",
+  "changelog_entry_line": 3
+ },
+ "2.62": {
+  "date": "November 2004",
+  "zip": "ags-archives/ags262",
+  "functions_added": [
+   {
+    "name": "AddInventoryToCharacter",
+    "quote": "Added AddInventoryToCharacter, FileWriteRawChar, GetButtonPic,",
+    "citation": "ags262/docs/CHANGES.TXT:4"
+   },
+   {
+    "name": "FileWriteRawChar",
+    "quote": "Added AddInventoryToCharacter, FileWriteRawChar, GetButtonPic,",
+    "citation": "ags262/docs/CHANGES.TXT:4"
+   },
+   {
+    "name": "GetButtonPic",
+    "quote": "Added AddInventoryToCharacter, FileWriteRawChar, GetButtonPic,",
+    "citation": "ags262/docs/CHANGES.TXT:4"
+   },
+   {
+    "name": "GetHotspotName",
+    "quote": "GetHotspotName, GetObjectName, LoseInventoryFromCharacter,",
+    "citation": "ags262/docs/CHANGES.TXT:5"
+   },
+   {
+    "name": "GetObjectName",
+    "quote": "GetHotspotName, GetObjectName, LoseInventoryFromCharacter,",
+    "citation": "ags262/docs/CHANGES.TXT:5"
+   },
+   {
+    "name": "LoseInventoryFromCharacter",
+    "quote": "GetHotspotName, GetObjectName, LoseInventoryFromCharacter,",
+    "citation": "ags262/docs/CHANGES.TXT:5"
+   },
+   {
+    "name": "NewRoomNPC",
+    "quote": "NewRoomNPC, RemoveObjectTint, SetFadeColor, SetNextScreenTransition,",
+    "citation": "ags262/docs/CHANGES.TXT:6"
+   },
+   {
+    "name": "RemoveObjectTint",
+    "quote": "NewRoomNPC, RemoveObjectTint, SetFadeColor, SetNextScreenTransition,",
+    "citation": "ags262/docs/CHANGES.TXT:6"
+   },
+   {
+    "name": "SetFadeColor",
+    "quote": "NewRoomNPC, RemoveObjectTint, SetFadeColor, SetNextScreenTransition,",
+    "citation": "ags262/docs/CHANGES.TXT:6"
+   },
+   {
+    "name": "SetNextScreenTransition",
+    "quote": "NewRoomNPC, RemoveObjectTint, SetFadeColor, SetNextScreenTransition,",
+    "citation": "ags262/docs/CHANGES.TXT:6"
+   },
+   {
+    "name": "SetObjectTint",
+    "quote": "SetObjectTint text script functions.",
+    "citation": "ags262/docs/CHANGES.TXT:7"
+   }
+  ],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "COM Plugin API access to Characters, GlobalMessages, Script #defines, GameDirectory, SaveGame and QuitGame",
+    "quote": "Added COM Plugin API access to Characters, GlobalMessages,",
+    "citation": "ags262/docs/CHANGES.TXT:8"
+   },
+   {
+    "change": "GIF import and Quick Import GIF Frames",
+    "quote": "Added GIF image import",
+    "citation": "ags262/docs/CHANGES.TXT:10"
+   },
+   {
+    "change": "Max sprites displayed at once 39 -> 50",
+    "quote": "Increased max sprites displayed at once from 39 to 50",
+    "citation": "ags262/docs/CHANGES.TXT:14"
+   },
+   {
+    "change": "Max hotspots 30",
+    "quote": "Increased max hotspots to 30.",
+    "citation": "ags262/docs/CHANGES.TXT:17"
+   },
+   {
+    "change": "Max characters 300",
+    "quote": "Increased max characters to 300.",
+    "citation": "ags262/docs/CHANGES.TXT:18"
+   },
+   {
+    "change": "Max views 600",
+    "quote": "Increased max views to 600.",
+    "citation": "ags262/docs/CHANGES.TXT:19"
+   },
+   {
+    "change": "Max GUIs 50 and GUI buttons 250",
+    "quote": "Increased max GUIs to 50 and max GUI Buttons to 250.",
+    "citation": "ags262/docs/CHANGES.TXT:20"
+   },
+   {
+    "change": "characters[].idleview read variable",
+    "quote": "Added characters[].idleview variable",
+    "citation": "ags262/docs/CHANGES.TXT:12"
+   },
+   {
+    "change": "Pixel-perfect click detection for scaled sprites",
+    "quote": "Pixel-perfect click detection now works with scaled sprites.",
+    "citation": "ags262/docs/CHANGES.TXT:16"
+   },
+   {
+    "change": "Objects can use region tint/light levels and walkable-area scaling",
+    "quote": "Added option for objects to use region tint and light levels",
+    "citation": "ags262/docs/CHANGES.TXT:21"
+   },
+   {
+    "change": "game.skipping_cutscene",
+    "quote": "Added game.skipping_cutscene variable",
+    "citation": "ags262/docs/CHANGES.TXT:39"
+   },
+   {
+    "change": "game.abort_key",
+    "quote": "Added game.abort_key",
+    "citation": "ags262/docs/CHANGES.TXT:41"
+   },
+   {
+    "change": "Sierra Portrait Position option supersedes game.swap_portrait",
+    "quote": "Added Sierra Portrait Position game option",
+    "citation": "ags262/docs/CHANGES.TXT:36"
+   },
+   {
+    "change": "GetTime returns the current year",
+    "quote": "Added ability to get current year to GetTime.",
+    "citation": "ags262/docs/CHANGES.TXT:11"
+   },
+   {
+    "change": "Display() no longer pauses the game",
+    "quote": "rather than pausing the game.",
+    "citation": "ags262/docs/CHANGES.TXT:44"
+   },
+   {
+    "change": "2.61 regression: speeds reset when upgrading a pre-2.55 game",
+    "quote": "Fixed bug in 2.61 which was resetting all character movement",
+    "citation": "ags262/docs/CHANGES.TXT:48"
+   },
+   {
+    "change": "Read-only variables such as mouse.x enforced as read-only",
+    "quote": "Read-only variables such as mouse.x are now enforced as such.",
+    "citation": "ags262/docs/CHANGES.TXT:43"
+   }
+  ],
+  "notes": "Header 'VERSION 2.62, November 2004'. 11 script functions added; COM plugin API extended; a batch of limit increases (hotspots 30, characters 300, views 600, GUIs 50, buttons 250, sprites 50 on screen).",
+  "changelog": "ags262/docs/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.62, November 2004",
+  "changelog_entry_line": 3
+ },
+ "2.70": {
+  "date": "May 2005 (header: 'VERSION 2.7, May 2005')",
+  "zip": "ags-archives/ags270",
+  "functions_added": [],
+  "functions_modified": [
+   {
+    "name": "StrCopy",
+    "quote": "StrCopy now works with copying into char buffers less than 200 bytes",
+    "citation": "ags270/docs/CHANGES.TXT:122"
+   },
+   {
+    "name": "PlaySound",
+    "quote": "PlaySound now returns the channel number that the sound is playing on.",
+    "citation": "ags270/docs/CHANGES.TXT:127"
+   },
+   {
+    "name": "player",
+    "quote": "is now kept updated to reflect the current",
+    "citation": "ags270/docs/CHANGES.TXT:53"
+   },
+   {
+    "name": "SaveGameSlot / SaveGameDialog",
+    "quote": "SaveGameSlot/SaveGameDialog are now delayed-response functions",
+    "citation": "ags270/docs/CHANGES.TXT:94"
+   }
+  ],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Object-based scripting for Characters, Objects, Hotspots, Regions, Inventory Items, GUIs, Overlays, Files and the mouse",
+    "quote": "Added object-based functions for Characters, Objects, Hotspots,",
+    "citation": "ags270/docs/CHANGES.TXT:4"
+   },
+   {
+    "change": "Named character pointers (cEgo, cBman, ...)",
+    "quote": "Added named pointers to each character",
+    "citation": "ags270/docs/CHANGES.TXT:8"
+   },
+   {
+    "change": "Struct member functions, including static members",
+    "quote": "Added struct member function support, including static member",
+    "citation": "ags270/docs/CHANGES.TXT:10"
+   },
+   {
+    "change": "Script array bounds checking",
+    "quote": "Added script array bounds checking.",
+    "citation": "ags270/docs/CHANGES.TXT:12"
+   },
+   {
+    "change": "Script modules (export/import of code)",
+    "quote": "Added script module support",
+    "citation": "ags270/docs/CHANGES.TXT:13"
+   },
+   {
+    "change": "Optional parameters in text scripts",
+    "quote": "Added support for optional parameters to text script.",
+    "citation": "ags270/docs/CHANGES.TXT:19"
+   },
+   {
+    "change": "Enums in script",
+    "quote": "Added support for enums to script",
+    "citation": "ags270/docs/CHANGES.TXT:20"
+   },
+   {
+    "change": "Simple struct inheritance; protected/read-only members",
+    "quote": "Added simple inheritance support to structs",
+    "citation": "ags270/docs/CHANGES.TXT:26"
+   },
+   {
+    "change": "float data type and trigonometry functions",
+    "quote": "Added float data type",
+    "citation": "ags270/docs/CHANGES.TXT:31"
+   },
+   {
+    "change": "Left-to-right operator precedence option",
+    "quote": "Added left-to-right operator precedence option.",
+    "citation": "ags270/docs/CHANGES.TXT:30"
+   },
+   {
+    "change": "'Enforce object-based scripting' option disables old-style commands",
+    "quote": "Enforce object-based scripting",
+    "citation": "ags270/docs/CHANGES.TXT:33"
+   },
+   {
+    "change": "sprite file indexing to speed up load",
+    "quote": "Added sprite file indexing to speed up load time",
+    "citation": "ags270/docs/CHANGES.TXT:35"
+   },
+   {
+    "change": "#ifdef / #ifndef / #endif / #undef / #error preprocessor directives",
+    "quote": "Added #ifdef, #ifndef, #endif, #undef and #error preprocessor",
+    "citation": "ags270/docs/CHANGES.TXT:43"
+   },
+   {
+    "change": "DEBUG and STRICT predefined macros",
+    "quote": "Added DEBUG and STRICT pre-defined macros",
+    "citation": "ags270/docs/CHANGES.TXT:45"
+   },
+   {
+    "change": "MOD music player switched from JGMOD to DUMB; IT format supported",
+    "quote": "Changed MOD music player from JGMOD to DUMB",
+    "citation": "ags270/docs/CHANGES.TXT:83"
+   },
+   {
+    "change": "Max sprites 30000; overlays 20; custom properties 30",
+    "quote": "Increased max sprites to 30000.",
+    "citation": "ags270/docs/CHANGES.TXT:80"
+   },
+   {
+    "change": "Unlimited GUI controls",
+    "quote": "Removed limits on the total number of GUI controls",
+    "citation": "ags270/docs/CHANGES.TXT:86"
+   },
+   {
+    "change": "intro.crm renamed room0.crm",
+    "quote": "Renamed intro.crm to room0.crm",
+    "citation": "ags270/docs/CHANGES.TXT:128"
+   },
+   {
+    "change": "Split resources put sprites into the .001 file",
+    "quote": "If Split Resources Files is checked, the sprites are now put into the",
+    "citation": "ags270/docs/CHANGES.TXT:107"
+   },
+   {
+    "change": "Dynamic sprites persisted in save games",
+    "quote": "Dynamic sprites are now persisted in save games.",
+    "citation": "ags270/docs/CHANGES.TXT:92"
+   },
+   {
+    "change": "Script call stack on error",
+    "quote": "Added script call stack when an error occurs",
+    "citation": "ags270/docs/CHANGES.TXT:47"
+   },
+   {
+    "change": "Local variables initialized to 0",
+    "quote": "Local variables are now automatically initialized to 0.",
+    "citation": "ags270/docs/CHANGES.TXT:69"
+   },
+   {
+    "change": "Improved script type checking",
+    "quote": "Improved script type checking",
+    "citation": "ags270/docs/CHANGES.TXT:66"
+   },
+   {
+    "change": "Two room-changing calls in one script now error",
+    "quote": "If two room-changing functions are called in one script, an error",
+    "citation": "ags270/docs/CHANGES.TXT:87"
+   },
+   {
+    "change": "Script compile speed significantly improved",
+    "quote": "Significantly improved script compile speed.",
+    "citation": "ags270/docs/CHANGES.TXT:104"
+   },
+   {
+    "change": "Multi-word words in the text parser",
+    "quote": "Added support for multi-word words in text parser.",
+    "citation": "ags270/docs/CHANGES.TXT:72"
+   }
+  ],
+  "notes": "Header 'VERSION 2.7, May 2005'. The object-based scripting release: query-style properties for Characters/Objects/Hotspots/Regions/Inventory/GUIs/Overlays/Files/mouse, named pointers, structs with inheritance, enums, float, script modules, macros, and a new compiler. JGMOD -> DUMB for MOD music.",
+  "changelog": "ags270/docs/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.7, May 2005",
+  "changelog_entry_line": 3
+ },
+ "2.71": {
+  "date": "December 2005",
+  "zip": "ags-archives/ags271",
+  "functions_added": [
+   {
+    "name": "Game.GetMODPattern",
+    "quote": "Added Game.GetMODPattern, ListBox.InsertItemAt and Maths.ArcTan2",
+    "citation": "ags271/docs/CHANGES.TXT:17"
+   },
+   {
+    "name": "ListBox.InsertItemAt",
+    "quote": "Added Game.GetMODPattern, ListBox.InsertItemAt and Maths.ArcTan2",
+    "citation": "ags271/docs/CHANGES.TXT:17"
+   },
+   {
+    "name": "Maths.ArcTan2",
+    "quote": "Added Game.GetMODPattern, ListBox.InsertItemAt and Maths.ArcTan2",
+    "citation": "ags271/docs/CHANGES.TXT:17"
+   }
+  ],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Friendly string support (built-ins return String)",
+    "quote": "Added friendly string support",
+    "citation": "ags271/docs/CHANGES.TXT:4"
+   },
+   {
+    "change": "== and != operators for strings",
+    "quote": "Added == and != operator support for strings.",
+    "citation": "ags271/docs/CHANGES.TXT:10"
+   },
+   {
+    "change": "Sprite file compression option",
+    "quote": "Added option to compress the sprite file to reduce disk usage.",
+    "citation": "ags271/docs/CHANGES.TXT:6"
+   },
+   {
+    "change": "Max speech files per game 10000",
+    "quote": "Increased max speech files per game to 10000.",
+    "citation": "ags271/docs/CHANGES.TXT:9"
+   },
+   {
+    "change": "Pointer variables in structs",
+    "quote": "Added support for having pointer variables in structs.",
+    "citation": "ags271/docs/CHANGES.TXT:11"
+   },
+   {
+    "change": "Dynamic sprite CreateFromExistingSprite / CreateFromBackground / Crop / Resize / Rotate / Flip / SaveToFile, plus ColorDepth/Width/Height",
+    "quote": "Added new Dynamic Sprite features: CreateFromExistingSprite,",
+    "citation": "ags271/docs/CHANGES.TXT:14"
+   },
+   {
+    "change": "Game.GetMODPattern, ListBox.InsertItemAt, Maths.ArcTan2",
+    "quote": "Added Game.GetMODPattern, ListBox.InsertItemAt and Maths.ArcTan2",
+    "citation": "ags271/docs/CHANGES.TXT:17"
+   },
+   {
+    "change": "Object.IgnoreScaling and Character.Scaling; Character.IgnoreScaling renamed ManualScaling",
+    "quote": "Added Object.IgnoreScaling and Character.Scaling properties",
+    "citation": "ags271/docs/CHANGES.TXT:21"
+   },
+   {
+    "change": "const string support",
+    "quote": "Added const string support",
+    "citation": "ags271/docs/CHANGES.TXT:23"
+   },
+   {
+    "change": "'noloopcheck' keyword",
+    "quote": "noloopcheck",
+    "citation": "ags271/docs/CHANGES.TXT:34"
+   },
+   {
+    "change": "GP_ISFRAMEFLIPPED for GetGameParameter",
+    "quote": "Added GP_ISFRAMEFLIPPED option to GetGameParameter.",
+    "citation": "ags271/docs/CHANGES.TXT:36"
+   },
+   {
+    "change": "Speech/ and Music/ sub-folders in the editor",
+    "quote": "sub-folders to store speech",
+    "citation": "ags271/docs/CHANGES.TXT:29"
+   },
+   {
+    "change": "Editor sprite caching",
+    "quote": "Added editor sprite caching",
+    "citation": "ags271/docs/CHANGES.TXT:7"
+   },
+   {
+    "change": "Lazy evaluation for && and ||",
+    "quote": "Implemented lazy evaluation for && and || operators.",
+    "citation": "ags271/docs/CHANGES.TXT:40"
+   },
+   {
+    "change": "Arrays and structs officially supported and documented",
+    "quote": "Arrays and structs are now officially supported",
+    "citation": "ags271/docs/CHANGES.TXT:42"
+   },
+   {
+    "change": "DOS engine discontinued; 'Target DOS' option removed",
+    "quote": "Removed \"Target DOS\" option from the menu, since the DOS engine is",
+    "citation": "ags271/docs/CHANGES.TXT:73"
+   },
+   {
+    "change": "Insert and Delete keys get keycodes",
+    "quote": "Insert and Delete keys now have allocated keycodes",
+    "citation": "ags271/docs/CHANGES.TXT:50"
+   },
+   {
+    "change": "setup.exe renamed setup.dat",
+    "quote": "Renamed the setup.exe in the AGS distribution to setup.dat",
+    "citation": "ags271/docs/CHANGES.TXT:65"
+   },
+   {
+    "change": "'Player Enters Screen' events renamed 'Player Enters Room'",
+    "quote": "Renamed \"Player Enters Screen\" events to \"Player Enters Room\"",
+    "citation": "ags271/docs/CHANGES.TXT:67"
+   },
+   {
+    "change": "Underscores allowed in GUI and view names",
+    "quote": "Underscores can now be used in GUI and view names",
+    "citation": "ags271/docs/CHANGES.TXT:60"
+   },
+   {
+    "change": "Operator precedence fix: + no longer binds tighter than -",
+    "quote": "Fixed + having a higher precedence than - and thus 5 - 3 + 2 giving",
+    "citation": "ags271/docs/CHANGES.TXT:100"
+   }
+  ],
+  "notes": "Header 'VERSION 2.71, December 2005'. Friendly strings; dynamic sprite methods; pointer members; lazy &&/||; and the removal of the DOS engine ('Removed \"Target DOS\" option from the menu, since the DOS engine is no longer available.', ags271/docs/CHANGES.TXT:71).",
+  "changelog": "ags271/docs/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.71, December 2005",
+  "changelog_entry_line": 3
+ },
+ "2.72": {
+  "date": "July 2006",
+  "zip": "ags-archives/ags272",
+  "functions_added": [],
+  "functions_modified": [],
+  "functions_removed": [],
+  "format_changes": [
+   {
+    "change": "Graphic filters: 2x/3x scalers, Hq2x/Hq3x",
+    "quote": "Added support for graphic filters, and added a standard 2x and 3x",
+    "citation": "ags272/docs/CHANGES.TXT:6"
+   },
+   {
+    "change": "Plugin API AGSE_ONSPRITELOAD plus managed-object/mouse/movement-path functions",
+    "quote": "Added plugin API AGSE_ONSPRITELOAD function",
+    "citation": "ags272/docs/CHANGES.TXT:8"
+   },
+   {
+    "change": "ListBox.ScrollDown/ScrollUp/RowCount/HideBorder/HideScrollArrows",
+    "quote": "Added ListBox.ScrollDown, ScrollUp, RowCount, HideBorder and",
+    "citation": "ags272/docs/CHANGES.TXT:14"
+   },
+   {
+    "change": "System.Gamma / SupportsGammaControl replace old system.* variables",
+    "quote": "Added System.Gamma and SupportsGammaControl",
+    "citation": "ags272/docs/CHANGES.TXT:17"
+   },
+   {
+    "change": "Room.Width/Height/ColorDepth/LeftEdge/RightEdge/BottomEdge/TopEdge/MusicOnLoad",
+    "quote": "Added Room.Width, Height, ColorDepth, LeftEdge, RightEdge, BottomEdge,",
+    "citation": "ags272/docs/CHANGES.TXT:19"
+   },
+   {
+    "change": "Movement speeds slower than 1 (-2 = 1/2, -3 = 1/3, ...)",
+    "quote": "Added ability to use movement speeds slower than 1",
+    "citation": "ags272/docs/CHANGES.TXT:21"
+   },
+   {
+    "change": "Dialog topics can be named; RunDialog et al. ported to OO functions",
+    "quote": "Added ability to name dialog topics",
+    "citation": "ags272/docs/CHANGES.TXT:23"
+   },
+   {
+    "change": "GUI control z-order (BringToFront/SendToBack)",
+    "quote": "Added GUI Control z-order support",
+    "citation": "ags272/docs/CHANGES.TXT:26"
+   },
+   {
+    "change": "Game.SetSaveGameDirectory (incl. My Documents)",
+    "quote": "Added Game.SetSaveGameDirectory command",
+    "citation": "ags272/docs/CHANGES.TXT:29"
+   },
+   {
+    "change": "Game.SpeechFont / Game.NormalFont replace SetSpeechFont / SetNormalFont",
+    "quote": "Added Game.SpeechFont and Game.NormalFont properties",
+    "citation": "ags272/docs/CHANGES.TXT:33"
+   },
+   {
+    "change": "Game.Name, Game.FileName, Object.Loop, Object.Frame",
+    "quote": "Added Game.Name, Game.FileName, Object.Loop and Object.Frame properties.",
+    "citation": "ags272/docs/CHANGES.TXT:36"
+   },
+   {
+    "change": "String.AsFloat; Game.StopSound; writable ViewFrame.Graphic; Region tint getters",
+    "quote": "Added String.AsFloat property",
+    "citation": "ags272/docs/CHANGES.TXT:41"
+   },
+   {
+    "change": "game.read_dialog_option_color",
+    "quote": "Added game.read_dialog_option_color",
+    "citation": "ags272/docs/CHANGES.TXT:48"
+   },
+   {
+    "change": "Sound channels 6 -> 8; more than one ambient sound",
+    "quote": "Increased sound channels from 6 to 8",
+    "citation": "ags272/docs/CHANGES.TXT:51"
+   },
+   {
+    "change": "GetGameParameter obsoleted",
+    "quote": "Obsoleted GetGameParameter",
+    "citation": "ags272/docs/CHANGES.TXT:56"
+   },
+   {
+    "change": "SetFrameSound obsoleted; ViewFrame.Sound writable",
+    "quote": "Obsoleted SetFrameSound",
+    "citation": "ags272/docs/CHANGES.TXT:59"
+   },
+   {
+    "change": "savegameindex[] obsoleted; ListBox.SaveGameSlots[]; max save games 20 -> 50",
+    "quote": "Obsoleted savegameindex[] array",
+    "citation": "ags272/docs/CHANGES.TXT:61"
+   },
+   {
+    "change": "DirectSound Hardware Mixer option in Setup",
+    "quote": "Added DirectSound Hardware Mixer option to Setup.",
+    "citation": "ags272/docs/CHANGES.TXT:67"
+   },
+   {
+    "change": "PlayVideo pauses on alt-tab",
+    "quote": "PlayVideo now pauses the video if the player alt+tabs",
+    "citation": "ags272/docs/CHANGES.TXT:95"
+   },
+   {
+    "change": "player.ChangeRoom allowed in game_start",
+    "quote": "player.ChangeRoom in game_start is now allowed",
+    "citation": "ags272/docs/CHANGES.TXT:97"
+   },
+   {
+    "change": "'Enforce new-style strings' disables old-style string functions",
+    "quote": "Enforce new-style strings",
+    "citation": "ags272/docs/CHANGES.TXT:92"
+   },
+   {
+    "change": "Max GUI label text 2048 characters",
+    "quote": "Increased permitted length of GUI label text from 200 to 2048",
+    "citation": "ags272/docs/CHANGES.TXT:63"
+   },
+   {
+    "change": "Script editor line length 300 -> 500 characters",
+    "quote": "Increased script editor line length limit from 300 to 500 characters.",
+    "citation": "ags272/docs/CHANGES.TXT:68"
+   }
+  ],
+  "notes": "Header 'VERSION 2.72, July 2006'. Final 2.x release: graphic filters (Hq2x/Hq3x), OO-ification of the remaining system variables (System.*, Room.*), GetGameParameter/SetFrameSound/savegameindex[] obsoleted, sound channels 6 -> 8, max save games 20 -> 50.",
+  "changelog": "ags272/docs/CHANGES.TXT",
+  "changelog_entry": "VERSION 2.72, July 2006",
+  "changelog_entry_line": 3
+ }
+}
