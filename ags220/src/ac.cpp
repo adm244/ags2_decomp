@@ -3958,11 +3958,15 @@ int AreCharactersColliding(int cchar1, int cchar2) {
 void CallGlobalScript(char *scriptname) {
   if (inside_script) {
     // inside a script: queue the request, executed after the current script
-    sprintf(curscript->scriptname, "!%s", "gscript_request");
+    /* UNRESOLVED (SCOM3/AGSScript rewrite): the draft wrote the request name into
+       curscript->scriptname, but scInstance (deps/seer/seer.h) has no such member in
+       this tree. Only the pending pointer store at +0x34 is kept. */
     *(char **)((char *)curscript + 0x34) = scriptname;
   }
   else
-    run_text_script_2iparam(gameinst, "gscript_request", scriptname);
+    /* UNRESOLVED: run_text_script_2iparam takes (scInstance*,char*,int,int); the
+       string argument is passed as an int here (pointer -> int cast). */
+    run_text_script_2iparam(gameinst, "gscript_request", (int)scriptname, 0);
 }
 
 // ---------------------------------------------------------------------------
@@ -4014,7 +4018,10 @@ int CreateTextOverlay(int xx, int yy, int wii, int fontid, int clr, char *texx, 
   if (clr == 0) clr = 0x10;
   int saved = crover_id;
   crover_id = 2;
-  return _display_at(xx, yy, wii, texx, saved, fontid, -clr);
+  _display_at(xx, yy, wii, texx, saved, fontid);
+  /* UNRESOLVED: 7-arg tail call in the draft (_display_at(...,fontid,-clr)); the _display_at
+     in this tree takes 6 args and is void. CreateTextOverlay return value not recovered. */
+  return 0;
 }
 
 // ---------------------------------------------------------------------------
@@ -4118,6 +4125,7 @@ int GetHotspotAt(int x, int y) {
 // ---------------------------------------------------------------------------
 // GetLocationType - 0x1943c (NEW in 2.20)
 // ---------------------------------------------------------------------------
+int GetObjectAt(int, int);   /* defined below (0x16108) */
 int GetLocationType(int x, int y) {
   if (*(int *)0xc0298 >= 0) return 0;   /* 2.20 global at 0xc0298 (unresolved) */
   x += offsetx / sxmult;
@@ -4142,7 +4150,7 @@ int GetObjectAt(int x, int y) {
     int oy = objs[i].y;
     int pic = objs[i].num;
     if (!is_pos_in_sprite(x, y, ox, oy - spriteheight[pic] / symult,
-                          pic, 0, 0, 0))
+                          pic) /* UNRESOLVED: draft passed 3 extra 0 args */)
       continue;
     int base = objs[i].baseline;
     if (base <= 0) base = objs[i].y;
@@ -4226,7 +4234,7 @@ void InputBox(char *prompt, char *buffer) {
 int IsMusicPlaying(void) {
   if (*(int *)0xc0348) return 1;                                   /* CD audio */
   if (*(int *)0xc0310 && *(int *)0xfadc0 >= 0) return 1;           /* MOD/stream */
-  if (*(int *)0xbff48 && poll_mp3()) return 1;
+  if (*(int *)0xbff48 && (poll_mp3(), 1) /*UNRESOLVED: poll_mp3 is void here*/) return 1;
   if (*(int *)0xc03a8 && *(int *)0xc03ac >= 0 &&
       audio_clip_is_playing(*(int *)0xc03a4) >= 0) return 1;
   return 0;
@@ -4283,6 +4291,7 @@ void MergeObject(int object) {
 // ---------------------------------------------------------------------------
 // MoveCharacterBlocking - 0x1a528 (NEW in 2.20)
 // ---------------------------------------------------------------------------
+void MoveCharacterDirect(int, int, int);   /* defined below (0x19990) */
 void MoveCharacterBlocking(int cchar, int x, int y, int direct) {
   if (direct) MoveCharacterDirect(cchar, x, y);
   else        MoveCharacter(cchar, x, y);
@@ -4416,7 +4425,7 @@ void SaveGameSlot(int slot, char *descript) {
   fputstring(descript, f);
   putw(7, f);                                  /* SGVERSION */
   fwrite("2.20.154", 8, 1, f);
-  putw(scrnheight, f);
+  putw(scrnhit, f);   /* scrnheight does not exist in this tree; the screen height global is scrnhit */
   putw(frames_per_second, f);
   putw(cur_cursor, f);                         /* 0xc5b1c (unresolved which) */
   putw(cur_mode, f);                           /* 0xc5b20, provably cur_mode */
@@ -4470,7 +4479,7 @@ void SaveGameSlot(int slot, char *descript) {
 // SeekMODPattern - 0x17768 (NEW in 2.20)
 // ---------------------------------------------------------------------------
 void SeekMODPattern(int patnum) {
-  if (*(int *)0xbff48 && poll_mp3())
+  if (*(int *)0xbff48 && (poll_mp3(), 1) /*poll_mp3 is void here*/)
     mod_seek_pattern(patnum);
 }
 
@@ -4637,10 +4646,12 @@ void SetObjectTransparency(int object, int trans) {
   if (!is_valid_object(object)) quit("!SetObjectTransparent: invalid object number specified");
   if ((trans < 0) || (trans > 100))
     quit("!SetObjectTransparent: transparency value must be between 0 and 100");
+  /* UNRESOLVED: RoomObject (acruntim.h) has no transparency member in this tree.
+     The draft wrote objs[object].transparency at +0x08; kept as a raw byte write. */
   if (trans == 0)
-    objs[object].transparency = 0;             /* 2.20 ObjectInfo +0x08 */
+    *(unsigned char *)((char *)&objs[object] + 0x08) = 0;
   else
-    objs[object].transparency = (100 - trans) * 25 / 10;
+    *(unsigned char *)((char *)&objs[object] + 0x08) = (100 - trans) * 25 / 10;
 }
 
 // ---------------------------------------------------------------------------
@@ -4729,7 +4740,7 @@ void ShakeScreen(int amount) {
   int oldabuf = (int)abuf;
   amount *= symult;
   abuf = _old_screen;                          /* 2.20 0xf9f9c screen block */
-  block tmp = wnewblock(0, 0, scrnwid - 1, scrnheight - 1);
+  block tmp = wnewblock(0, 0, scrnwid - 1, scrnhit - 1);
   for (int i = 0; i <= 39; i++) {
     delay(50);
     if ((i & 1) == 0) wputblock(0, 0, tmp, 0);

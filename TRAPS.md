@@ -101,3 +101,29 @@ evidence; never delete one.
 35. The artefact of the GitHub API is a REDIRECT: curl needs -L (urllib
     follows it by itself) and the read-only token of this session answers 401
     to 'Authorization: Bearer' - use the curl config (tools/harvest_ci.py).
+36. GCC 2.8.1 has no __builtin_offsetof: the layout assert in ags250/src/acroom.h
+    (typedef char ...[__builtin_offsetof(GameStruct,options)==0x034 && ...]) is
+    parsed as an implicit call and errors 'parse error before ,' at the first
+    ','. Guarded with '#if defined(AGS250_LAYOUT_ASSERT) && __GNUC__ >= 3';
+    the 2.8.1 build has NO compile-time offset assert, an offset must be
+    verified by hand or at runtime ((char*)&((T*)0)->f).
+37. Draft comments misnamed three libc/allegro wrappers in 2.50 ShakeScreen:
+    the anchored symtab (ags250/orig/ac_symbols.txt, decimal) has 0x180c =
+    wnewblock (NOT create_bitmap), 0x1ef0 = wputblock (NOT blit: blit takes
+    8 args, wputblock(xx,yy,block,xray) takes 4) and 0x129610 = delay (NOT
+    platform_delay, which does not exist anywhere in the tree).
+38. There is no scrnheight in ags220 or ags250: the screen-height global is
+    scrnhit (ac.cpp: int scrnwid,scrnhit). Drafts using scrnheight do not
+    compile in either tree.
+39. scInstance (deps/seer/seer.h) has NO scriptname member: the CallGlobalScript
+    draft's 'sprintf(curscript->scriptname, ...)' cannot compile; the struct
+    is {scScript code; char *data_stack; scFlags flags; forks/next_fork/forked/next}.
+40. RoomObject (ags220/src/acruntim.h) has NO transparency member; the draft
+    SetObjectTransparency wrote objs[i].transparency. Kept as a raw byte write
+    at +0x08 and marked UNRESOLVED.
+41. 2.20 and 2.50 now COMPILE all engine objects (DJGPP 2.8.1 via gj: build.mk
+    'make -C d:/agsNNN/src -f d:/agsNNN/build.mk'). They do NOT link yet: 111
+    undefined references in 2.50 and 23 in 2.20 (ac.cpp declares externs like
+    delay(int), crover_id, update_inv_cursor, scAdd_External_Symbol that have no
+    body anywhere, and the deps archives are not built in doswork/agsNNN).
+    Gate-wise that is fine: judge/sweep read objects, not the exe.
