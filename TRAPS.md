@@ -127,3 +127,19 @@ evidence; never delete one.
     delay(int), crover_id, update_inv_cursor, scAdd_External_Symbol that have no
     body anywhere, and the deps archives are not built in doswork/agsNNN).
     Gate-wise that is fine: judge/sweep read objects, not the exe.
+
+42. MEASURED 2026-12-19 (make -k partial sweeps, objects only, no link):
+    - 2.20: 660 anchored symbols, objects built by make -k give 334 in-objects
+      (198 match, 136 mismatch, 17,148 insns total, 6,842 matched) and 326
+      not_in_objects (UNMEASURED, kept in research/targets_220.json with note
+      'unmeasured: the object is missing'; 462 targets = 136 + 326).
+    - 2.50: 694 anchored symbols, 374 in-objects (160 match, 214 mismatch,
+      19,370 insns total, 4,707 matched) and 320 not_in_objects; 534 targets.
+    - the build took 90 s for the 10 objects and logged errors=0 once ac.cpp
+      compiled; judge.py calls 'make -k -f ..\build.mk', so a failing first
+      object no longer zeroes the whole version. A not_in_objects function is
+      NOT a match and must stay in the target list.
+    - delivery trap: the release API rejects a bogus target_commitish with
+      'tag_name is not a valid tag' (use the real HEAD sha), and the toolchain
+      tarball (49 MB unpacked / 14,585,475 bytes gz) must go to the release
+      asset 'djgpp281-toolchain.tar.gz' (sha256 3f4e3fca...9edf5), never git.
