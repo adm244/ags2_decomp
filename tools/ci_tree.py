@@ -138,8 +138,13 @@ def main():
         shutil.copy(run2, os.path.join(a.doswork, 'run2.c'))
         try:
             out = dos_compile(a.doswork, a.toolchain, a.dosbox)
+            # the console of DOSBox opens with a banner: the interesting part
+            # is at the END (the output of the batch)
+            tail = out.strip()[-1200:]
+            open(os.path.join(a.doswork, 'run2_console.txt'), 'w',
+                 errors='replace').write(out)
             print('[tree] the console of the compile of run2.exe said: ' +
-                  (out.strip().replace(chr(10), ' | ')[:400] or '(nothing)'))
+                  (tail.replace(chr(10), ' | ') or '(nothing)'))
         except Exception as exc:
             print('[tree] NOTE: run2.exe was not compiled (%r): the build will use'
                   ' the DOS redirect and the diagnostics of gcc will be lost' % (exc,))
