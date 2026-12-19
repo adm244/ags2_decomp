@@ -344,3 +344,15 @@ invented identifier).
 
 CONSEQUENCE FOR THE COUNT: the target lists will grow by up to 64 (2.20) and
 80 (2.50) entries. Those are 144 functions that NOBODY has ever drafted.
+
+## 2026-12-19 14:05 - the ONE-BIT SHIFT: the same operation, two encodings
+
+The peer found (pre250 1b4e164, TRAPS 46) that the residual difference of
+2.50 CreateTextOverlay is NOT semantic: the original emits d1 f8 (sar eax,1)
+and ours emits c1 f8 01 (sar eax,0x1: the same operation with an explicit
+immediate). THE JUDGE NOW NORMALIZES IT, exactly like the padding encodings
+(mov esi,esi vs lea esi,[esi]): sar/shr r32,0x1 is folded to sar/shr r32,1,
+and the number of the instructions folded on each side is REPORTED in the
+notes and in res['shift1'], so the difference is never hidden. It is a
+CLASS of difference (the peer asks whether it affects more than one
+function), so the rule is in the gate and not in one source file.
