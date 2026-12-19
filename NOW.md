@@ -279,3 +279,23 @@ build.mk has 10 (it was adding compress.o, libamp.o and mousew32.o, which
 exist in src/ but are compiled in NO version) - the peer fixed it. And
 tools/run2.c is in the repository, so the DOS tree compiles run2.exe with the
 toolchain and the build keeps stdout+stderr instead of losing it.
+
+## 2026-12-19 13:35 - the duplicate names are RESOLVED and the drafter reads the MEASURED range
+
+The peer renamed the two duplicated entries on the evidence of the original
+(pre250 c3f2829, TRAPS 44): 2.07 DisplaySpeech 63140-63196 is the 20-insn
+wrapper (arg guard, call 0xeeec = 61164, add esp,4, ret) and the anchored
+table ALREADY named it __sc_displayspeech; 2.20 GameStruct 146880-147015 is
+the base OriGameStruct constructor (identical stream to the 2.07 one) and is
+now OriGameStruct. THE LISTS ARE FULLY DRAFTABLE: 2.07 = 39/39 distinct,
+2.20 = 462/462, 2.50 = 534/534.
+
+THE DRAFTER NO LONGER TRUSTS THE SYMBOL TABLE FOR THE RANGE: it uses the
+MEASURED range of the list (the anchored sweep knows the exact function) and
+only falls back to the symbol table when the list has none. A DISAGREEMENT
+BETWEEN THE LIST AND THE TABLE IS PRINTED AND KEPT IN THE RESULTS: that is
+the signal of a MISLABELED SYMBOL - a wrapper that carries the name of the
+body hides the real body from a name-based drafter (the 2.20 DisplaySpeech at
+77040 that the peer found).
+
+THE ANCHORED SET OF 2.07 IS 39/39 (the last one was __sc_displayspeech).

@@ -155,3 +155,9 @@ NOT VERIFIED
 - 2026-12-19 13:28Z: the DOS tree now compiles run2.exe with the toolchain
   inside DOSBox (tools/ci_tree.py), so the build keeps stdout+stderr and the
   judge uses run2 when it is in the tree.
+
+- 2026-12-19 13:35Z: the duplicate names are RESOLVED (c3f2829, TRAPS 44):
+  2.07 = 39/39 distinct, 2.20 = 462/462, 2.50 = 534/534. The drafter now
+  uses the MEASURED range of the list and REPORTS the disagreement with the
+  symbol table (the signal of a mislabeled symbol: a wrapper named like the
+  body hides the real body). The anchored set of 2.07 is 39/39.
