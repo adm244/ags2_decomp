@@ -114,12 +114,19 @@ what is running right now, what is next, and what is measured.
 
 | version | binary | harvested | instruction-matched |
 |---|---|---|---|
-| 2.00-2.05 | yes | yes | 100% (upstream) |
+| 2.00-2.05 | yes (6 images in the tree) | yes | 100% (upstream) |
 | 2.06 | yes | yes | 100% (299/299, 27,784/27,784) |
-| 2.07 | yes | yes | 230/254 (90.6%) |
-| 2.20 | yes | yes | 0 (it does not build: the SCOM3/AGSScript layer) |
-| 2.25, 2.30-2.50 | yes | the deltas only | 0 |
-| the intermediate SRs | NO binary anywhere we can reach | - | - |
+| 2.07 | yes | yes | 230/254 (90.6%); the 24 are DRAFTED, the gate decides |
+| 2.20 | yes | yes | 0 (no sweep: the toolchain is in no repository) |
+| 2.50 | yes (2,044,928 B) | yes | 0 (no sweep: the toolchain is in no repository) |
+| 2.25, 2.30-2.49 | the archive yes, the COFF no | the deltas only | - |
+| 2.13 and the intermediate SRs | NO binary anywhere we can reach | - | - |
+| AGS 1.x and the editor source | never collected | - | - |
+
+MEASURED 2026-12-19 13:20: the tree holds 10 engine images (2.00-2.07, 2.20,
+2.50). The harvest of the ARCHIVES is 30 of 30 reachable 2.x engines with 25
+of them normalized to COFF: the 15 that are not in the tree are a harvest to
+land, not a version we lack.
 
 The gap is NOT in the harvest of the versions we have: every 2.x engine that
 exists in an archive we can reach is collected (30 of 30) and 25 of them are
