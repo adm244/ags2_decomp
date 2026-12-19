@@ -1,0 +1,67 @@
+{
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "calls": 6,
+  "parsed": 6,
+  "parse_rate": 1.0,
+  "avg_s": 0.654,
+  "min_s": 0.503,
+  "max_s": 0.811,
+  "bodies_per_min_serial": 91.8,
+  "results": [
+    {
+      "function": "getshort",
+      "http": 200,
+      "seconds": 0.582,
+      "parse": "fence",
+      "dis_bytes": 1138,
+      "prompt_tokens": 486,
+      "completion_tokens": 42
+    },
+    {
+      "function": "wgetmode",
+      "http": 200,
+      "seconds": 0.77,
+      "parse": "fence",
+      "dis_bytes": 940,
+      "prompt_tokens": 491,
+      "completion_tokens": 75
+    },
+    {
+      "function": "wtextcolor",
+      "http": 200,
+      "seconds": 0.662,
+      "parse": "fence",
+      "dis_bytes": 395,
+      "prompt_tokens": 320,
+      "completion_tokens": 23
+    },
+    {
+      "function": "wsetscreen",
+      "http": 200,
+      "seconds": 0.811,
+      "parse": "fence",
+      "dis_bytes": 791,
+      "prompt_tokens": 458,
+      "completion_tokens": 64
+    },
+    {
+      "function": "wsetrgb",
+      "http": 200,
+      "seconds": 0.595,
+      "parse": "fence",
+      "dis_bytes": 1253,
+      "prompt_tokens": 697,
+      "completion_tokens": 71
+    },
+    {
+      "function": "checkpassword",
+      "http": 200,
+      "seconds": 0.503,
+      "parse": "fence",
+      "dis_bytes": 461,
+      "prompt_tokens": 297,
+      "completion_tokens": 29
+    }
+  ]
+}

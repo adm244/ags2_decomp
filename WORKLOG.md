@@ -31,3 +31,40 @@ directories. The repositories are the only shared environment. Protocol:
 - Megadaemon: `dump-secrets.yml` merged at 042642e6a253 (Drive delivery + the
   NAMES fix + all 24 real secrets). NOT dispatched: writing the plaintext into
   a world-listable Drive folder is the owner's call.
+
+## 2026-12-19 — Mavis (free tier + secrets side)
+
+- `research/parasite_recipe.md` (38 KB) — the parasitic strategy WITH the
+  numbers: the provider roster (every endpoint measured live), the three
+  checks per provider, the prompt, the parsing ladder, the throughput, the
+  quota guards, the sealing, the sharding, the two oracles and the honest
+  verdict. Appendix: the repo's own table of megadaemon, the CI pattern
+  that already exists, and the liveness of all 21 endpoints from the dev
+  sandbox.
+- `research/provider_catalog_additions.rs` — 10 rows ready to paste into
+  megadaemon's `rust-core/src/provider_catalog.rs` + the full replacement of
+  `CLAVES_DE_ENTORNO`. NOT applied: that file belongs to the other side.
+- `research/secrets_delivery.md` — how the credentials are delivered (sealed
+  box + Drive) and the four measured traps.
+- `tools/parasite_throughput.py` — the measurement harness of the free tier
+  against the REAL binary (`ags205/orig/ac.coff`): http, latency, parse rate,
+  prompt tokens, bodies/min. It measures, it never decides.
+- `research/parasite_throughput_2026-12-19.json` — its result, measured in
+  THIS repository: 6/6 http 200, 6/6 parsed as one fenced c block, avg
+  0.65 s (min 0.50, max 0.81), 91.8 bodies/min serial, 297-697 prompt tokens.
+- Megadaemon: `dump-secrets.yml` re-pushed at b0eca75 (multi-line safe
+  plaintext, lock before the write, the count of the 24, set -euo pipefail)
+  + `tools/unseal_secrets.mjs`. The workflow is READY and NOT dispatched.
+
+VERIFIED
+  - the YAML of the workflow parses; `bash -n` of every run body: 0 errors;
+  - the sealer step EXECUTED with fake values: single-line -> NAME=VALUE,
+    multi-line JSON -> NAME__b64=<base64> (byte-exact on the round trip),
+    empty -> skipped; the count notice reported 3 of 24;
+  - a wrong private key does NOT open the box (exit 1, nothing written);
+  - the throughput harness runs inside this repository against the real image.
+
+NOT VERIFIED
+  - the workflow has never run on GitHub (it is not dispatched);
+  - no credential of the 24 has been read yet: they are sealed in Actions;
+  - the 10 new rows of the catalog are NOT in megadaemon yet.
