@@ -1,0 +1,3156 @@
+{
+ "version": "2.06",
+ "source": "ags206/orig/ac_symbols_resolved.txt",
+ "total_functions": 614,
+ "shard_size": 50,
+ "shards": [
+  {
+   "id": "s00",
+   "count": 50,
+   "functions": [
+    {
+     "name": "vga256",
+     "start": 5576,
+     "end": 5648
+    },
+    {
+     "name": "wsetmode",
+     "start": 5652,
+     "end": 5684
+    },
+    {
+     "name": "wgetmode",
+     "start": 5688,
+     "end": 5733
+    },
+    {
+     "name": "wtextcolor",
+     "start": 5736,
+     "end": 5749
+    },
+    {
+     "name": "wsetscreen",
+     "start": 5752,
+     "end": 5785
+    },
+    {
+     "name": "wsetrgb",
+     "start": 5788,
+     "end": 5851
+    },
+    {
+     "name": "wcolrotate",
+     "start": 5980,
+     "end": 6108
+    },
+    {
+     "name": "wnewblock",
+     "start": 6112,
+     "end": 6269
+    },
+    {
+     "name": "getshort",
+     "start": 6272,
+     "end": 6309
+    },
+    {
+     "name": "wloadblock",
+     "start": 6312,
+     "end": 6509
+    },
+    {
+     "name": "wloadsprites",
+     "start": 6512,
+     "end": 7153
+    },
+    {
+     "name": "wfreesprites",
+     "start": 7156,
+     "end": 7253
+    },
+    {
+     "name": "wsavesprites",
+     "start": 7272,
+     "end": 7773
+    },
+    {
+     "name": "wloadfont",
+     "start": 7792,
+     "end": 8045
+    },
+    {
+     "name": "wtextbackground",
+     "start": 8048,
+     "end": 8060
+    },
+    {
+     "name": "printchar",
+     "start": 8064,
+     "end": 8469
+    },
+    {
+     "name": "wgettextwidth",
+     "start": 8628,
+     "end": 8760
+    },
+    {
+     "name": "wgettextheight",
+     "start": 8764,
+     "end": 8912
+    },
+    {
+     "name": "wouttextxy",
+     "start": 8916,
+     "end": 9013
+    },
+    {
+     "name": "wgtprintf",
+     "start": 9016,
+     "end": 9088
+    },
+    {
+     "name": "wputblock",
+     "start": 9092,
+     "end": 9176
+    },
+    {
+     "name": "wremap",
+     "start": 9180,
+     "end": 9731
+    },
+    {
+     "name": "wremapall",
+     "start": 9732,
+     "end": 9768
+    },
+    {
+     "name": "readheader",
+     "start": 9772,
+     "end": 9776
+    },
+    {
+     "name": "checkpassword",
+     "start": 9788,
+     "end": 9797
+    },
+    {
+     "name": "wtimer",
+     "start": 9800,
+     "end": 10038
+    },
+    {
+     "name": "wcopyscreen",
+     "start": 10040,
+     "end": 10128
+    },
+    {
+     "name": "wbutt",
+     "start": 10132,
+     "end": 10353
+    },
+    {
+     "name": "cpackbitl",
+     "start": 10356,
+     "end": 10748
+    },
+    {
+     "name": "csavecompressed",
+     "start": 10756,
+     "end": 11231
+    },
+    {
+     "name": "cunpackbitl",
+     "start": 11232,
+     "end": 11510
+    },
+    {
+     "name": "fputstring",
+     "start": 11628,
+     "end": 11703
+    },
+    {
+     "name": "fgetstring",
+     "start": 11704,
+     "end": 11785
+    },
+    {
+     "name": "allocall",
+     "start": 11876,
+     "end": 12020
+    },
+    {
+     "name": "freemessage",
+     "start": 12024,
+     "end": 12116
+    },
+    {
+     "name": "freeall",
+     "start": 12120,
+     "end": 12205
+    },
+    {
+     "name": "save_lzw",
+     "start": 12224,
+     "end": 12641
+    },
+    {
+     "name": "load_lzw",
+     "start": 12644,
+     "end": 12981
+    },
+    {
+     "name": "savecompressed_allegro",
+     "start": 12984,
+     "end": 13137
+    },
+    {
+     "name": "loadcompressed_allegro",
+     "start": 13140,
+     "end": 13365
+    },
+    {
+     "name": "save_room",
+     "start": 13428,
+     "end": 17467
+    },
+    {
+     "name": "encrypt_text",
+     "start": 17468,
+     "end": 17572
+    },
+    {
+     "name": "decrypt_text",
+     "start": 17576,
+     "end": 17668
+    },
+    {
+     "name": "freadmissout",
+     "start": 17672,
+     "end": 17741
+    },
+    {
+     "name": "add_to_eventblock",
+     "start": 17744,
+     "end": 17911
+    },
+    {
+     "name": "load_main_block",
+     "start": 17936,
+     "end": 24046
+    },
+    {
+     "name": "load_room",
+     "start": 24328,
+     "end": 26235
+    },
+    {
+     "name": "INIerror",
+     "start": 26456,
+     "end": 26538
+    },
+    {
+     "name": "INIeof",
+     "start": 26540,
+     "end": 26569
+    },
+    {
+     "name": "INIreadchar",
+     "start": 26572,
+     "end": 26601
+    }
+   ]
+  },
+  {
+   "id": "s01",
+   "count": 50,
+   "functions": [
+    {
+     "name": "INIreaditem",
+     "start": 26604,
+     "end": 27744
+    },
+    {
+     "name": "INIreadint",
+     "start": 27748,
+     "end": 27833
+    },
+    {
+     "name": "INIgetdirec",
+     "start": 27836,
+     "end": 27973
+    },
+    {
+     "name": "setpal",
+     "start": 28100,
+     "end": 28126
+    },
+    {
+     "name": "pack_fopen",
+     "start": 28128,
+     "end": 28265
+    },
+    {
+     "name": "dj_timer_handler",
+     "start": 28268,
+     "end": 28286
+    },
+    {
+     "name": "set_game_speed",
+     "start": 28296,
+     "end": 28366
+    },
+    {
+     "name": "write_screen",
+     "start": 28368,
+     "end": 28402
+    },
+    {
+     "name": "cremovemenu",
+     "start": 28404,
+     "end": 28442
+    },
+    {
+     "name": "setup_for_dialog",
+     "start": 28444,
+     "end": 28483
+    },
+    {
+     "name": "restore_after_dialog",
+     "start": 28484,
+     "end": 28517
+    },
+    {
+     "name": "restore_game_dialog",
+     "start": 28556,
+     "end": 28647
+    },
+    {
+     "name": "save_game_dialog",
+     "start": 28648,
+     "end": 28698
+    },
+    {
+     "name": "prepare_text_script",
+     "start": 28700,
+     "end": 28897
+    },
+    {
+     "name": "post_script_cleanup",
+     "start": 28900,
+     "end": 29085
+    },
+    {
+     "name": "run_text_script",
+     "start": 29128,
+     "end": 29285
+    },
+    {
+     "name": "run_text_script_iparam",
+     "start": 29288,
+     "end": 29369
+    },
+    {
+     "name": "run_text_script_2iparam",
+     "start": 29372,
+     "end": 29457
+    },
+    {
+     "name": "remove_screen_overlay",
+     "start": 29460,
+     "end": 29827
+    },
+    {
+     "name": "add_screen_overlay",
+     "start": 29864,
+     "end": 30093
+    },
+    {
+     "name": "my_fade_from_range",
+     "start": 30096,
+     "end": 30377
+    },
+    {
+     "name": "my_fade_out",
+     "start": 30380,
+     "end": 30437
+    },
+    {
+     "name": "FadeOut",
+     "start": 30440,
+     "end": 30463
+    },
+    {
+     "name": "my_fade_in",
+     "start": 30464,
+     "end": 30496
+    },
+    {
+     "name": "fix_bitmap_size",
+     "start": 30500,
+     "end": 30749
+    },
+    {
+     "name": "load_new_room",
+     "start": 30752,
+     "end": 35452
+    },
+    {
+     "name": "new_room",
+     "start": 35860,
+     "end": 35885
+    },
+    {
+     "name": "main_loop_until",
+     "start": 35888,
+     "end": 35929
+    },
+    {
+     "name": "run_animation",
+     "start": 37064,
+     "end": 37201
+    },
+    {
+     "name": "setevent",
+     "start": 37228,
+     "end": 37422
+    },
+    {
+     "name": "process_event",
+     "start": 37524,
+     "end": 37935
+    },
+    {
+     "name": "processallevents",
+     "start": 37980,
+     "end": 38083
+    },
+    {
+     "name": "set_mouse_cursor",
+     "start": 38084,
+     "end": 38235
+    },
+    {
+     "name": "set_default_cursor",
+     "start": 38236,
+     "end": 38254
+    },
+    {
+     "name": "find_next_enabled_cursor",
+     "start": 38256,
+     "end": 38401
+    },
+    {
+     "name": "set_cursor_mode",
+     "start": 38404,
+     "end": 38470
+    },
+    {
+     "name": "enable_cursor_mode",
+     "start": 38472,
+     "end": 38895
+    },
+    {
+     "name": "disable_cursor_mode",
+     "start": 38896,
+     "end": 39341
+    },
+    {
+     "name": "remove_popup_interface",
+     "start": 39344,
+     "end": 39521
+    },
+    {
+     "name": "process_interface_click",
+     "start": 39540,
+     "end": 39702
+    },
+    {
+     "name": "offset_over_inv",
+     "start": 39704,
+     "end": 39914
+    },
+    {
+     "name": "run_event_block_inv",
+     "start": 39928,
+     "end": 40034
+    },
+    {
+     "name": "check_controls",
+     "start": 40084,
+     "end": 41598
+    },
+    {
+     "name": "fix_player_sprite",
+     "start": 41804,
+     "end": 42152
+    },
+    {
+     "name": "update_stuff",
+     "start": 42156,
+     "end": 44860
+    },
+    {
+     "name": "printtext",
+     "start": 44916,
+     "end": 45750
+    },
+    {
+     "name": "update_invorder",
+     "start": 45752,
+     "end": 45861
+    },
+    {
+     "name": "draw_interface",
+     "start": 45932,
+     "end": 47956
+    },
+    {
+     "name": "sort_out_walk_behinds",
+     "start": 47960,
+     "end": 48169
+    },
+    {
+     "name": "clear_sprite_list",
+     "start": 48172,
+     "end": 48186
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "count": 50,
+   "functions": [
+    {
+     "name": "add_to_sprite_list",
+     "start": 48228,
+     "end": 48355
+    },
+    {
+     "name": "draw_sprite_list",
+     "start": 48356,
+     "end": 48905
+    },
+    {
+     "name": "draw_screen_background",
+     "start": 48908,
+     "end": 52666
+    },
+    {
+     "name": "draw_topbar",
+     "start": 52676,
+     "end": 52986
+    },
+    {
+     "name": "update_screen",
+     "start": 52988,
+     "end": 53761
+    },
+    {
+     "name": "atexit_handler",
+     "start": 54028,
+     "end": 54078
+    },
+    {
+     "name": "quit",
+     "start": 54444,
+     "end": 54633
+    },
+    {
+     "name": "FileClose",
+     "start": 54648,
+     "end": 54664
+    },
+    {
+     "name": "setup_sierra_interface",
+     "start": 54692,
+     "end": 55141
+    },
+    {
+     "name": "poll_mp3",
+     "start": 56936,
+     "end": 56975
+    },
+    {
+     "name": "do_corner",
+     "start": 56976,
+     "end": 57094
+    },
+    {
+     "name": "draw_button_background",
+     "start": 57096,
+     "end": 57638
+    },
+    {
+     "name": "break_up_text_into_lines",
+     "start": 57728,
+     "end": 58496
+    },
+    {
+     "name": "ensure_text_valid",
+     "start": 58560,
+     "end": 58605
+    },
+    {
+     "name": "_display_at",
+     "start": 58608,
+     "end": 60312
+    },
+    {
+     "name": "DisplayAt",
+     "start": 60316,
+     "end": 60530
+    },
+    {
+     "name": "DisplaySpeech",
+     "start": 60608,
+     "end": 62163
+    },
+    {
+     "name": "Display",
+     "start": 62316,
+     "end": 62464
+    },
+    {
+     "name": "__sc_displayspeech",
+     "start": 62512,
+     "end": 62568
+    },
+    {
+     "name": "DisplayMessage",
+     "start": 62664,
+     "end": 63025
+    },
+    {
+     "name": "CaptureScreen",
+     "start": 63028,
+     "end": 63117
+    },
+    {
+     "name": "SaveScreenShot",
+     "start": 63532,
+     "end": 63577
+    },
+    {
+     "name": "SetObjectView",
+     "start": 63668,
+     "end": 63952
+    },
+    {
+     "name": "AnimateCharacter",
+     "start": 64524,
+     "end": 64775
+    },
+    {
+     "name": "AnimateObject",
+     "start": 64876,
+     "end": 65333
+    },
+    {
+     "name": "ObjectOff",
+     "start": 65372,
+     "end": 65439
+    },
+    {
+     "name": "ObjectOn",
+     "start": 65476,
+     "end": 65543
+    },
+    {
+     "name": "make_ts_func_name",
+     "start": 67792,
+     "end": 67857
+    },
+    {
+     "name": "fli_callback",
+     "start": 67860,
+     "end": 67965
+    },
+    {
+     "name": "play_flc_file",
+     "start": 68080,
+     "end": 68484
+    },
+    {
+     "name": "play_sound",
+     "start": 68520,
+     "end": 68642
+    },
+    {
+     "name": "play_audio_clip_by_index",
+     "start": 68668,
+     "end": 68847
+    },
+    {
+     "name": "add_inventory",
+     "start": 68888,
+     "end": 68954
+    },
+    {
+     "name": "RunDialog",
+     "start": 69000,
+     "end": 69077
+    },
+    {
+     "name": "run_event_block",
+     "start": 69340,
+     "end": 71142
+    },
+    {
+     "name": "isposinbox",
+     "start": 71144,
+     "end": 71221
+    },
+    {
+     "name": "is_pos_in_sprite",
+     "start": 71224,
+     "end": 71532
+    },
+    {
+     "name": "check_click_on_object",
+     "start": 71544,
+     "end": 72005
+    },
+    {
+     "name": "is_pos_on_character",
+     "start": 72008,
+     "end": 72771
+    },
+    {
+     "name": "check_click_on_character",
+     "start": 72784,
+     "end": 73045
+    },
+    {
+     "name": "move_object",
+     "start": 73128,
+     "end": 73415
+    },
+    {
+     "name": "walk_character",
+     "start": 73484,
+     "end": 73693
+    },
+    {
+     "name": "ProcessClick",
+     "start": 73696,
+     "end": 74307
+    },
+    {
+     "name": "do_movelist_move",
+     "start": 74368,
+     "end": 75516
+    },
+    {
+     "name": "stopmusic",
+     "start": 75520,
+     "end": 75647
+    },
+    {
+     "name": "update_music_volume",
+     "start": 75680,
+     "end": 75805
+    },
+    {
+     "name": "FileOpen",
+     "start": 76768,
+     "end": 76797
+    },
+    {
+     "name": "FileWrite",
+     "start": 76820,
+     "end": 76890
+    },
+    {
+     "name": "IsGamePaused",
+     "start": 77360,
+     "end": 77385
+    },
+    {
+     "name": "NewRoom",
+     "start": 77500,
+     "end": 77587
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "count": 50,
+   "functions": [
+    {
+     "name": "SetGameSpeed",
+     "start": 77744,
+     "end": 77786
+    },
+    {
+     "name": "CyclePalette",
+     "start": 78440,
+     "end": 78492
+    },
+    {
+     "name": "SetPalRGB",
+     "start": 78496,
+     "end": 78552
+    },
+    {
+     "name": "scSetPal",
+     "start": 78556,
+     "end": 78581
+    },
+    {
+     "name": "FadeIn",
+     "start": 78604,
+     "end": 78625
+    },
+    {
+     "name": "__Rand",
+     "start": 78628,
+     "end": 78657
+    },
+    {
+     "name": "RefreshMouse",
+     "start": 78660,
+     "end": 78709
+    },
+    {
+     "name": "GetCursorMode",
+     "start": 78712,
+     "end": 78729
+    },
+    {
+     "name": "GiveScore",
+     "start": 78732,
+     "end": 78776
+    },
+    {
+     "name": "GetLocationName",
+     "start": 78788,
+     "end": 79630
+    },
+    {
+     "name": "GetInvName",
+     "start": 79680,
+     "end": 79765
+    },
+    {
+     "name": "MoveCharacter",
+     "start": 79768,
+     "end": 79796
+    },
+    {
+     "name": "MoveObject",
+     "start": 79800,
+     "end": 79830
+    },
+    {
+     "name": "SetCharacterView",
+     "start": 79900,
+     "end": 80037
+    },
+    {
+     "name": "FaceCharacter",
+     "start": 80588,
+     "end": 80764
+    },
+    {
+     "name": "MoveCharacterToObject",
+     "start": 80768,
+     "end": 80894
+    },
+    {
+     "name": "MoveCharacterToHotspot",
+     "start": 80936,
+     "end": 81106
+    },
+    {
+     "name": "StopMoving",
+     "start": 81108,
+     "end": 81166
+    },
+    {
+     "name": "RunDialog",
+     "start": 81524,
+     "end": 81612
+    },
+    {
+     "name": "_sc_strcat",
+     "start": 82760,
+     "end": 82874
+    },
+    {
+     "name": "get_graph_variable",
+     "start": 82876,
+     "end": 82948
+    },
+    {
+     "name": "set_graph_variable",
+     "start": 82952,
+     "end": 83017
+    },
+    {
+     "name": "fget_long",
+     "start": 85888,
+     "end": 85925
+    },
+    {
+     "name": "run_graph_script",
+     "start": 86048,
+     "end": 86374
+    },
+    {
+     "name": "do_conversation",
+     "start": 87044,
+     "end": 88428
+    },
+    {
+     "name": "find_highest_room_entered",
+     "start": 88512,
+     "end": 88629
+    },
+    {
+     "name": "__actual_invscreen",
+     "start": 92296,
+     "end": 97545
+    },
+    {
+     "name": "invscreen",
+     "start": 97548,
+     "end": 97609
+    },
+    {
+     "name": "sc_invscreen",
+     "start": 97612,
+     "end": 97626
+    },
+    {
+     "name": "mainloop",
+     "start": 100208,
+     "end": 100802
+    },
+    {
+     "name": "check_write_access",
+     "start": 100888,
+     "end": 101057
+    },
+    {
+     "name": "do_main_cycle",
+     "start": 101500,
+     "end": 101549
+    },
+    {
+     "name": "init_cd_player",
+     "start": 101552,
+     "end": 101661
+    },
+    {
+     "name": "main",
+     "start": 103676,
+     "end": 112684
+    },
+    {
+     "name": "GameStruct",
+     "start": 113220,
+     "end": 113355
+    },
+    {
+     "name": "GameStruct",
+     "start": 113356,
+     "end": 113380
+    },
+    {
+     "name": "is_valid_object",
+     "start": 113444,
+     "end": 113496
+    },
+    {
+     "name": "is_valid_character",
+     "start": 113500,
+     "end": 113548
+    },
+    {
+     "name": "GameSetup",
+     "start": 113552,
+     "end": 113597
+    },
+    {
+     "name": "RoomStatus",
+     "start": 113600,
+     "end": 113645
+    },
+    {
+     "name": "MouseCursor",
+     "start": 113648,
+     "end": 113693
+    },
+    {
+     "name": "roomstruct",
+     "start": 113696,
+     "end": 114159
+    },
+    {
+     "name": "InterfaceElement",
+     "start": 114160,
+     "end": 114252
+    },
+    {
+     "name": "set",
+     "start": 114256,
+     "end": 114326
+    },
+    {
+     "name": "PolyPoints",
+     "start": 114328,
+     "end": 114349
+    },
+    {
+     "name": "FullAnimation",
+     "start": 114352,
+     "end": 114431
+    },
+    {
+     "name": "AnimationStruct",
+     "start": 114432,
+     "end": 114465
+    },
+    {
+     "name": "sprstruc",
+     "start": 114468,
+     "end": 114485
+    },
+    {
+     "name": "fixtof",
+     "start": 114496,
+     "end": 114529
+    },
+    {
+     "name": "fixtoi",
+     "start": 114532,
+     "end": 114568
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "count": 50,
+   "functions": [
+    {
+     "name": "_getpixel",
+     "start": 114572,
+     "end": 114631
+    },
+    {
+     "name": "_putpixel",
+     "start": 114632,
+     "end": 114686
+    },
+    {
+     "name": "bmp_read_line",
+     "start": 114688,
+     "end": 114726
+    },
+    {
+     "name": "bmp_write_line",
+     "start": 114728,
+     "end": 114766
+    },
+    {
+     "name": "clear_to_color",
+     "start": 114768,
+     "end": 114800
+    },
+    {
+     "name": "draw_sprite",
+     "start": 114804,
+     "end": 114893
+    },
+    {
+     "name": "rectfill",
+     "start": 114896,
+     "end": 114953
+    },
+    {
+     "name": "line",
+     "start": 114956,
+     "end": 115013
+    },
+    {
+     "name": "hline",
+     "start": 115016,
+     "end": 115070
+    },
+    {
+     "name": "putpixel",
+     "start": 115072,
+     "end": 115123
+    },
+    {
+     "name": "getpixel",
+     "start": 115124,
+     "end": 115175
+    },
+    {
+     "name": "__my_wbutt",
+     "start": 115200,
+     "end": 115294
+    },
+    {
+     "name": "multiply_up",
+     "start": 115360,
+     "end": 115432
+    },
+    {
+     "name": "CSCIEraseWindow",
+     "start": 115808,
+     "end": 115980
+    },
+    {
+     "name": "checkcontrols",
+     "start": 115984,
+     "end": 116179
+    },
+    {
+     "name": "finddefaultcontrol",
+     "start": 116180,
+     "end": 116325
+    },
+    {
+     "name": "CSCIWaitMessage",
+     "start": 116328,
+     "end": 116983
+    },
+    {
+     "name": "CSCIDeleteControl",
+     "start": 117920,
+     "end": 117977
+    },
+    {
+     "name": "CSCISendControlMessage",
+     "start": 117980,
+     "end": 118103
+    },
+    {
+     "name": "loadgamedialog",
+     "start": 119064,
+     "end": 119666
+    },
+    {
+     "name": "savegamedialog",
+     "start": 120004,
+     "end": 121799
+    },
+    {
+     "name": "myscimessagebox",
+     "start": 121800,
+     "end": 122077
+    },
+    {
+     "name": "introdialog",
+     "start": 122080,
+     "end": 122429
+    },
+    {
+     "name": "quitdialog",
+     "start": 122432,
+     "end": 122525
+    },
+    {
+     "name": "MyTextBox",
+     "start": 122528,
+     "end": 122643
+    },
+    {
+     "name": "MyLabel",
+     "start": 122644,
+     "end": 122739
+    },
+    {
+     "name": "MyListBox",
+     "start": 122740,
+     "end": 122903
+    },
+    {
+     "name": "PushButton",
+     "start": 122904,
+     "end": 123007
+    },
+    {
+     "name": "drawifneeded",
+     "start": 123008,
+     "end": 123070
+    },
+    {
+     "name": "mouseisinarea",
+     "start": 123072,
+     "end": 123188
+    },
+    {
+     "name": "NewControl",
+     "start": 123192,
+     "end": 123221
+    },
+    {
+     "name": "rectfill",
+     "start": 123224,
+     "end": 123281
+    },
+    {
+     "name": "pressedon",
+     "start": 123764,
+     "end": 123777
+    },
+    {
+     "name": "draw",
+     "start": 123780,
+     "end": 124005
+    },
+    {
+     "name": "processmessage",
+     "start": 124076,
+     "end": 124106
+    },
+    {
+     "name": "draw",
+     "start": 124124,
+     "end": 124439
+    },
+    {
+     "name": "processmessage",
+     "start": 124508,
+     "end": 125103
+    },
+    {
+     "name": "additem",
+     "start": 125104,
+     "end": 125214
+    },
+    {
+     "name": "pressedon",
+     "start": 125216,
+     "end": 125499
+    },
+    {
+     "name": "draw",
+     "start": 125500,
+     "end": 126393
+    },
+    {
+     "name": "clearlist",
+     "start": 126396,
+     "end": 126467
+    },
+    {
+     "name": "pressedon",
+     "start": 126568,
+     "end": 126763
+    },
+    {
+     "name": "draw",
+     "start": 126764,
+     "end": 127220
+    },
+    {
+     "name": "drawandmouse",
+     "start": 127292,
+     "end": 127349
+    },
+    {
+     "name": "line",
+     "start": 127408,
+     "end": 127465
+    },
+    {
+     "name": "init_language_text",
+     "start": 128360,
+     "end": 128589
+    },
+    {
+     "name": "draw_box",
+     "start": 128620,
+     "end": 129353
+    },
+    {
+     "name": "restore_backup_line",
+     "start": 129356,
+     "end": 129529
+    },
+    {
+     "name": "set_text_color",
+     "start": 129532,
+     "end": 129578
+    },
+    {
+     "name": "draw_text_centre",
+     "start": 129580,
+     "end": 129637
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "count": 50,
+   "functions": [
+    {
+     "name": "cgetch",
+     "start": 129640,
+     "end": 129689
+    },
+    {
+     "name": "domessagebox",
+     "start": 131372,
+     "end": 131602
+    },
+    {
+     "name": "setupmain",
+     "start": 132460,
+     "end": 134186
+    },
+    {
+     "name": "GetLanguageString",
+     "start": 136248,
+     "end": 136328
+    },
+    {
+     "name": "cd_installed",
+     "start": 139220,
+     "end": 139301
+    },
+    {
+     "name": "cd_getversion",
+     "start": 139304,
+     "end": 139373
+    },
+    {
+     "name": "cd_getdriveletters",
+     "start": 139376,
+     "end": 139469
+    },
+    {
+     "name": "cd_sendrequest",
+     "start": 139472,
+     "end": 139606
+    },
+    {
+     "name": "cd_ioctl",
+     "start": 139608,
+     "end": 139758
+    },
+    {
+     "name": "cd_ioctloutput",
+     "start": 139760,
+     "end": 139782
+    },
+    {
+     "name": "cd_ioctlinput",
+     "start": 139784,
+     "end": 139806
+    },
+    {
+     "name": "cd_driverinit",
+     "start": 139808,
+     "end": 139836
+    },
+    {
+     "name": "cd_driverclose",
+     "start": 139840,
+     "end": 139868
+    },
+    {
+     "name": "cd_getstatus",
+     "start": 139872,
+     "end": 139936
+    },
+    {
+     "name": "cd_stopmusic",
+     "start": 139940,
+     "end": 139968
+    },
+    {
+     "name": "cd_resumemusic",
+     "start": 139972,
+     "end": 140000
+    },
+    {
+     "name": "cd_eject",
+     "start": 140004,
+     "end": 140042
+    },
+    {
+     "name": "cd_uneject",
+     "start": 140044,
+     "end": 140089
+    },
+    {
+     "name": "cd_getlastsector",
+     "start": 140092,
+     "end": 140157
+    },
+    {
+     "name": "cd_getlasttrack",
+     "start": 140160,
+     "end": 140189
+    },
+    {
+     "name": "cd_gettrackaddr",
+     "start": 140192,
+     "end": 140265
+    },
+    {
+     "name": "cd_isplayingaudio",
+     "start": 140268,
+     "end": 140309
+    },
+    {
+     "name": "cd_playtrack",
+     "start": 140312,
+     "end": 140433
+    },
+    {
+     "name": "CD_IOCTL",
+     "start": 140468,
+     "end": 140501
+    },
+    {
+     "name": "CD_DEVINFO",
+     "start": 140504,
+     "end": 140525
+    },
+    {
+     "name": "clibfilesize",
+     "start": 141336,
+     "end": 141485
+    },
+    {
+     "name": "cliboffset",
+     "start": 141488,
+     "end": 141657
+    },
+    {
+     "name": "clibfopen",
+     "start": 141660,
+     "end": 142061
+    },
+    {
+     "name": "insert",
+     "start": 173748,
+     "end": 174472
+    },
+    {
+     "name": "_delete",
+     "start": 174476,
+     "end": 175299
+    },
+    {
+     "name": "myputc",
+     "start": 176056,
+     "end": 176145
+    },
+    {
+     "name": "lzwexpand_to_mem",
+     "start": 176572,
+     "end": 176641
+    },
+    {
+     "name": "intr",
+     "start": 199560,
+     "end": 199696
+    },
+    {
+     "name": "mgetgraphpos",
+     "start": 199736,
+     "end": 200093
+    },
+    {
+     "name": "domouse",
+     "start": 200096,
+     "end": 200788
+    },
+    {
+     "name": "ismouseinbox",
+     "start": 200792,
+     "end": 200881
+    },
+    {
+     "name": "mfreemem",
+     "start": 200884,
+     "end": 200973
+    },
+    {
+     "name": "mnewcursor",
+     "start": 200976,
+     "end": 201018
+    },
+    {
+     "name": "mgetbutton",
+     "start": 201140,
+     "end": 201333
+    },
+    {
+     "name": "mbutrelease",
+     "start": 201336,
+     "end": 201425
+    },
+    {
+     "name": "misbuttondown",
+     "start": 201428,
+     "end": 201509
+    },
+    {
+     "name": "mgetbuttonmask",
+     "start": 201512,
+     "end": 201553
+    },
+    {
+     "name": "mconfine",
+     "start": 201556,
+     "end": 201680
+    },
+    {
+     "name": "mgraphconfine",
+     "start": 201684,
+     "end": 201790
+    },
+    {
+     "name": "mgetpos",
+     "start": 201792,
+     "end": 201870
+    },
+    {
+     "name": "msetpos",
+     "start": 201872,
+     "end": 201936
+    },
+    {
+     "name": "msetgraphpos",
+     "start": 201940,
+     "end": 202318
+    },
+    {
+     "name": "mchangestyle",
+     "start": 202320,
+     "end": 202375
+    },
+    {
+     "name": "mshow",
+     "start": 202376,
+     "end": 202404
+    },
+    {
+     "name": "mhide",
+     "start": 202408,
+     "end": 202436
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "count": 50,
+   "functions": [
+    {
+     "name": "msethotspot",
+     "start": 202440,
+     "end": 202460
+    },
+    {
+     "name": "minstalled",
+     "start": 202464,
+     "end": 202521
+    },
+    {
+     "name": "can_see_from",
+     "start": 203836,
+     "end": 203929
+    },
+    {
+     "name": "try_this_square",
+     "start": 204592,
+     "end": 205566
+    },
+    {
+     "name": "__find_route",
+     "start": 205568,
+     "end": 205881
+    },
+    {
+     "name": "fixtoi",
+     "start": 208444,
+     "end": 208480
+    },
+    {
+     "name": "_getpixel",
+     "start": 208504,
+     "end": 208563
+    },
+    {
+     "name": "_putpixel",
+     "start": 208564,
+     "end": 208618
+    },
+    {
+     "name": "bmp_read_line",
+     "start": 208620,
+     "end": 208658
+    },
+    {
+     "name": "bmp_write_line",
+     "start": 208660,
+     "end": 208698
+    },
+    {
+     "name": "getpixel",
+     "start": 208700,
+     "end": 208751
+    },
+    {
+     "name": "fget_long",
+     "start": 208888,
+     "end": 208925
+    },
+    {
+     "name": "load_script_configuration",
+     "start": 209024,
+     "end": 209137
+    },
+    {
+     "name": "save_script_configuration",
+     "start": 209140,
+     "end": 209157
+    },
+    {
+     "name": "xfree",
+     "start": 643664,
+     "end": 643681
+    },
+    {
+     "name": "_npxsetup",
+     "start": 653592,
+     "end": 653933
+    },
+    {
+     "name": "setup_core_selector",
+     "start": 653988,
+     "end": 654040
+    },
+    {
+     "name": "setup_screens",
+     "start": 654044,
+     "end": 654157
+    },
+    {
+     "name": "setup_go32_info_block",
+     "start": 654160,
+     "end": 654298
+    },
+    {
+     "name": "setup_environment",
+     "start": 654300,
+     "end": 654638
+    },
+    {
+     "name": "__crt1_startup",
+     "start": 654640,
+     "end": 654779
+    },
+    {
+     "name": "__djgpp_hw_exception",
+     "start": 655624,
+     "end": 655683
+    },
+    {
+     "name": "fread",
+     "start": 656620,
+     "end": 656917
+    },
+    {
+     "name": "fclose",
+     "start": 656920,
+     "end": 657091
+    },
+    {
+     "name": "feof",
+     "start": 657092,
+     "end": 657105
+    },
+    {
+     "name": "fseek",
+     "start": 657108,
+     "end": 657347
+    },
+    {
+     "name": "fwrite",
+     "start": 657348,
+     "end": 657877
+    },
+    {
+     "name": "strcmp",
+     "start": 657880,
+     "end": 657919
+    },
+    {
+     "name": "fileno",
+     "start": 657920,
+     "end": 657939
+    },
+    {
+     "name": "malloc",
+     "start": 657948,
+     "end": 658164
+    },
+    {
+     "name": "morecore",
+     "start": 658168,
+     "end": 658269
+    },
+    {
+     "name": "free",
+     "start": 658272,
+     "end": 658317
+    },
+    {
+     "name": "realloc",
+     "start": 658320,
+     "end": 658510
+    },
+    {
+     "name": "strlen",
+     "start": 658512,
+     "end": 658545
+    },
+    {
+     "name": "vsprintf",
+     "start": 658548,
+     "end": 658602
+    },
+    {
+     "name": "fopen",
+     "start": 658732,
+     "end": 659042
+    },
+    {
+     "name": "ftell",
+     "start": 659044,
+     "end": 659138
+    },
+    {
+     "name": "ferror",
+     "start": 659260,
+     "end": 659275
+    },
+    {
+     "name": "putw",
+     "start": 659276,
+     "end": 659329
+    },
+    {
+     "name": "memcpy",
+     "start": 659340,
+     "end": 659365
+    },
+    {
+     "name": "memset",
+     "start": 659368,
+     "end": 659428
+    },
+    {
+     "name": "sprintf",
+     "start": 659432,
+     "end": 659485
+    },
+    {
+     "name": "strcpy",
+     "start": 659488,
+     "end": 659524
+    },
+    {
+     "name": "printf",
+     "start": 659528,
+     "end": 659567
+    },
+    {
+     "name": "exit",
+     "start": 659568,
+     "end": 659666
+    },
+    {
+     "name": "puttext",
+     "start": 659740,
+     "end": 659854
+    },
+    {
+     "name": "gettext",
+     "start": 659856,
+     "end": 659970
+    },
+    {
+     "name": "gotoxy",
+     "start": 659972,
+     "end": 660032
+    },
+    {
+     "name": "wherex",
+     "start": 660036,
+     "end": 660073
+    },
+    {
+     "name": "textcolor",
+     "start": 660300,
+     "end": 660332
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "count": 50,
+   "functions": [
+    {
+     "name": "textbackground",
+     "start": 660336,
+     "end": 660371
+    },
+    {
+     "name": "_setcursortype",
+     "start": 660452,
+     "end": 660500
+    },
+    {
+     "name": "setcursor",
+     "start": 660504,
+     "end": 660533
+    },
+    {
+     "name": "fillrow",
+     "start": 660680,
+     "end": 660781
+    },
+    {
+     "name": "clrscr",
+     "start": 660784,
+     "end": 660968
+    },
+    {
+     "name": "putch",
+     "start": 660972,
+     "end": 661247
+    },
+    {
+     "name": "getche",
+     "start": 661248,
+     "end": 661282
+    },
+    {
+     "name": "getch",
+     "start": 661284,
+     "end": 661338
+    },
+    {
+     "name": "ungetch",
+     "start": 661340,
+     "end": 661378
+    },
+    {
+     "name": "_conio_kbhit",
+     "start": 661380,
+     "end": 661406
+    },
+    {
+     "name": "run_setup",
+     "start": 661408,
+     "end": 661417
+    },
+    {
+     "name": "delline",
+     "start": 661608,
+     "end": 661795
+    },
+    {
+     "name": "cputs",
+     "start": 661892,
+     "end": 662349
+    },
+    {
+     "name": "cprintf",
+     "start": 662352,
+     "end": 662401
+    },
+    {
+     "name": "_gettextinfo",
+     "start": 662680,
+     "end": 662782
+    },
+    {
+     "name": "gettextinfo",
+     "start": 662784,
+     "end": 662825
+    },
+    {
+     "name": "getvideomode",
+     "start": 662828,
+     "end": 662865
+    },
+    {
+     "name": "bell",
+     "start": 662868,
+     "end": 662894
+    },
+    {
+     "name": "get_screenattrib",
+     "start": 662896,
+     "end": 662928
+    },
+    {
+     "name": "set_scan_lines_and_font",
+     "start": 663120,
+     "end": 663212
+    },
+    {
+     "name": "maybe_create_8x10_font",
+     "start": 663216,
+     "end": 663425
+    },
+    {
+     "name": "load_8x10_font",
+     "start": 663428,
+     "end": 663497
+    },
+    {
+     "name": "set_scan_lines_and_8x10_font",
+     "start": 663500,
+     "end": 663575
+    },
+    {
+     "name": "gppconio_init",
+     "start": 664000,
+     "end": 664131
+    },
+    {
+     "name": "strcat",
+     "start": 664148,
+     "end": 664192
+    },
+    {
+     "name": "_shell_command",
+     "start": 664284,
+     "end": 664964
+    },
+    {
+     "name": "plainsystem",
+     "start": 664996,
+     "end": 665655
+    },
+    {
+     "name": "check_for",
+     "start": 665656,
+     "end": 665720
+    },
+    {
+     "name": "system1",
+     "start": 665828,
+     "end": 666260
+    },
+    {
+     "name": "__unquote",
+     "start": 666264,
+     "end": 666384
+    },
+    {
+     "name": "get_sym",
+     "start": 666392,
+     "end": 666735
+    },
+    {
+     "name": "getw",
+     "start": 668936,
+     "end": 668996
+    },
+    {
+     "name": "calloc",
+     "start": 669000,
+     "end": 669044
+    },
+    {
+     "name": "strstr",
+     "start": 669048,
+     "end": 669139
+    },
+    {
+     "name": "rand",
+     "start": 669140,
+     "end": 669255
+    },
+    {
+     "name": "srand",
+     "start": 669256,
+     "end": 669277
+    },
+    {
+     "name": "strncpy",
+     "start": 669280,
+     "end": 669339
+    },
+    {
+     "name": "gettime",
+     "start": 669340,
+     "end": 669392
+    },
+    {
+     "name": "_dos_getdiskfree",
+     "start": 669396,
+     "end": 669510
+    },
+    {
+     "name": "atexit",
+     "start": 669512,
+     "end": 669565
+    },
+    {
+     "name": "time",
+     "start": 669568,
+     "end": 669616
+    },
+    {
+     "name": "_go32_dpmi_lock_data",
+     "start": 669620,
+     "end": 669707
+    },
+    {
+     "name": "_go32_dpmi_lock_code",
+     "start": 669708,
+     "end": 669795
+    },
+    {
+     "name": "_go32_dpmi_chain_protected_mode_interrupt_vector_with_stack",
+     "start": 669796,
+     "end": 670292
+    },
+    {
+     "name": "_go32_dpmi_allocate_iret_wrapper_with_stack",
+     "start": 670316,
+     "end": 670736
+    },
+    {
+     "name": "fgets",
+     "start": 670820,
+     "end": 671036
+    },
+    {
+     "name": "strnicmp",
+     "start": 671040,
+     "end": 671126
+    },
+    {
+     "name": "sscanf",
+     "start": 671128,
+     "end": 671194
+    },
+    {
+     "name": "getenv",
+     "start": 671196,
+     "end": 671286
+    },
+    {
+     "name": "fprintf",
+     "start": 671288,
+     "end": 671417
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "count": 50,
+   "functions": [
+    {
+     "name": "__dpmi_int",
+     "start": 671420,
+     "end": 671546
+    },
+    {
+     "name": "strncmp",
+     "start": 671564,
+     "end": 671623
+    },
+    {
+     "name": "_get_volume_info",
+     "start": 671624,
+     "end": 672051
+    },
+    {
+     "name": "_use_lfn",
+     "start": 672056,
+     "end": 672330
+    },
+    {
+     "name": "strncat",
+     "start": 672332,
+     "end": 672392
+    },
+    {
+     "name": "__get_current_directory",
+     "start": 672396,
+     "end": 672585
+    },
+    {
+     "name": "_fixpath",
+     "start": 672588,
+     "end": 673307
+    },
+    {
+     "name": "memmove",
+     "start": 673308,
+     "end": 673345
+    },
+    {
+     "name": "strchr",
+     "start": 673348,
+     "end": 673389
+    },
+    {
+     "name": "try",
+     "start": 673416,
+     "end": 673548
+    },
+    {
+     "name": "tmpnam",
+     "start": 673568,
+     "end": 673801
+    },
+    {
+     "name": "pow",
+     "start": 674022,
+     "end": 674121
+    },
+    {
+     "name": "sin",
+     "start": 674132,
+     "end": 674151
+    },
+    {
+     "name": "_get_dos_version",
+     "start": 674332,
+     "end": 674596
+    },
+    {
+     "name": "itox",
+     "start": 674600,
+     "end": 674674
+    },
+    {
+     "name": "show_call_frame",
+     "start": 674884,
+     "end": 675034
+    },
+    {
+     "name": "dump_selector",
+     "start": 675320,
+     "end": 675486
+    },
+    {
+     "name": "do_faulting_finish_message",
+     "start": 675660,
+     "end": 676450
+    },
+    {
+     "name": "signal",
+     "start": 676456,
+     "end": 676515
+    },
+    {
+     "name": "raise",
+     "start": 676652,
+     "end": 676863
+    },
+    {
+     "name": "__djgpp_exception_toggle",
+     "start": 677020,
+     "end": 677285
+    },
+    {
+     "name": "__djgpp_exception_setup",
+     "start": 677288,
+     "end": 677585
+    },
+    {
+     "name": "__djgpp_set_ctrl_c",
+     "start": 677588,
+     "end": 677635
+    },
+    {
+     "name": "_exit",
+     "start": 677636,
+     "end": 677675
+    },
+    {
+     "name": "_write",
+     "start": 677680,
+     "end": 677913
+    },
+    {
+     "name": "fmod",
+     "start": 677916,
+     "end": 677946
+    },
+    {
+     "name": "delay",
+     "start": 677948,
+     "end": 678034
+    },
+    {
+     "name": "strtol",
+     "start": 678036,
+     "end": 678417
+    },
+    {
+     "name": "strpbrk",
+     "start": 678420,
+     "end": 678485
+    },
+    {
+     "name": "_go32_dpmi_allocate_real_mode_callback_retf_with_stack",
+     "start": 678504,
+     "end": 678831
+    },
+    {
+     "name": "_go32_dpmi_allocate_real_mode_callback_iret_with_stack",
+     "start": 678852,
+     "end": 679183
+    },
+    {
+     "name": "_go32_dpmi_free_real_mode_callback",
+     "start": 679204,
+     "end": 679254
+    },
+    {
+     "name": "__dpmi_get_protected_mode_interrupt_vector",
+     "start": 679256,
+     "end": 679299
+    },
+    {
+     "name": "__dpmi_set_protected_mode_interrupt_vector",
+     "start": 679300,
+     "end": 679343
+    },
+    {
+     "name": "__dpmi_allocate_dos_memory",
+     "start": 679344,
+     "end": 679400
+    },
+    {
+     "name": "__dpmi_physical_address_mapping",
+     "start": 679404,
+     "end": 679469
+    },
+    {
+     "name": "__dpmi_lock_linear_region",
+     "start": 679472,
+     "end": 679526
+    },
+    {
+     "name": "__dpmi_free_physical_address_mapping",
+     "start": 679528,
+     "end": 679570
+    },
+    {
+     "name": "__dpmi_allocate_ldt_descriptors",
+     "start": 679572,
+     "end": 679605
+    },
+    {
+     "name": "__dpmi_set_segment_base_address",
+     "start": 679608,
+     "end": 679650
+    },
+    {
+     "name": "__dpmi_set_segment_limit",
+     "start": 679652,
+     "end": 679694
+    },
+    {
+     "name": "__dpmi_free_ldt_descriptor",
+     "start": 679696,
+     "end": 679730
+    },
+    {
+     "name": "__dpmi_get_segment_base_address",
+     "start": 679732,
+     "end": 679775
+    },
+    {
+     "name": "__dpmi_unlock_linear_region",
+     "start": 679776,
+     "end": 679830
+    },
+    {
+     "name": "__djgpp_nearptr_enable",
+     "start": 679832,
+     "end": 679926
+    },
+    {
+     "name": "__djgpp_nearptr_disable",
+     "start": 679928,
+     "end": 680008
+    },
+    {
+     "name": "strtok",
+     "start": 680012,
+     "end": 680143
+    },
+    {
+     "name": "__dpmi_free_dos_memory",
+     "start": 680144,
+     "end": 680176
+    },
+    {
+     "name": "abort",
+     "start": 680180,
+     "end": 680199
+    },
+    {
+     "name": "remove",
+     "start": 680228,
+     "end": 680412
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "count": 50,
+   "functions": [
+    {
+     "name": "init_stack",
+     "start": 680416,
+     "end": 680575
+    },
+    {
+     "name": "push_dir",
+     "start": 680576,
+     "end": 680816
+    },
+    {
+     "name": "pop_dir",
+     "start": 680820,
+     "end": 680861
+    },
+    {
+     "name": "is_parent",
+     "start": 680864,
+     "end": 680952
+    },
+    {
+     "name": "_dos_setfileattr",
+     "start": 682168,
+     "end": 682266
+    },
+    {
+     "name": "__dpmi_simulate_real_mode_procedure_retf",
+     "start": 682268,
+     "end": 682325
+    },
+    {
+     "name": "__dpmi_simulate_real_mode_interrupt",
+     "start": 682328,
+     "end": 682383
+    },
+    {
+     "name": "__dpmi_get_free_memory_information",
+     "start": 682384,
+     "end": 682418
+    },
+    {
+     "name": "fflush",
+     "start": 682424,
+     "end": 682551
+    },
+    {
+     "name": "gethostname",
+     "start": 682572,
+     "end": 682741
+    },
+    {
+     "name": "log10",
+     "start": 682744,
+     "end": 682752
+    },
+    {
+     "name": "init_dirent_table",
+     "start": 682756,
+     "end": 683199
+    },
+    {
+     "name": "get_inode_from_sda",
+     "start": 683200,
+     "end": 683549
+    },
+    {
+     "name": "stat_assist",
+     "start": 683580,
+     "end": 685416
+    },
+    {
+     "name": "stat",
+     "start": 685420,
+     "end": 685615
+    },
+    {
+     "name": "longjmp",
+     "start": 685616,
+     "end": 685728
+    },
+    {
+     "name": "strdup",
+     "start": 685732,
+     "end": 685805
+    },
+    {
+     "name": "strtoul",
+     "start": 685808,
+     "end": 686149
+    },
+    {
+     "name": "itoa",
+     "start": 686152,
+     "end": 686326
+    },
+    {
+     "name": "strtod",
+     "start": 686356,
+     "end": 686743
+    },
+    {
+     "name": "setjmp",
+     "start": 686744,
+     "end": 686831
+    },
+    {
+     "name": "random",
+     "start": 687640,
+     "end": 687776
+    },
+    {
+     "name": "__dpmi_set_coprocessor_emulation",
+     "start": 687780,
+     "end": 687818
+    },
+    {
+     "name": "_detect_80387",
+     "start": 687820,
+     "end": 687894
+    },
+    {
+     "name": "_control87",
+     "start": 687896,
+     "end": 687933
+    },
+    {
+     "name": "_dxe_load",
+     "start": 687936,
+     "end": 688128
+    },
+    {
+     "name": "__dpmi_get_version",
+     "start": 688132,
+     "end": 688186
+    },
+    {
+     "name": "__movedata",
+     "start": 688188,
+     "end": 688228
+    },
+    {
+     "name": "__putenv",
+     "start": 688232,
+     "end": 688843
+    },
+    {
+     "name": "c1xmalloc",
+     "start": 688876,
+     "end": 688917
+    },
+    {
+     "name": "far_strlen",
+     "start": 688920,
+     "end": 688949
+    },
+    {
+     "name": "atohex",
+     "start": 688952,
+     "end": 689000
+    },
+    {
+     "name": "new_arg",
+     "start": 689004,
+     "end": 689033
+    },
+    {
+     "name": "delete_arg",
+     "start": 689036,
+     "end": 689136
+    },
+    {
+     "name": "new_arglist",
+     "start": 689140,
+     "end": 689192
+    },
+    {
+     "name": "delete_arglist",
+     "start": 689196,
+     "end": 689251
+    },
+    {
+     "name": "parse_arg",
+     "start": 689264,
+     "end": 689470
+    },
+    {
+     "name": "parse_bytes",
+     "start": 689472,
+     "end": 689660
+    },
+    {
+     "name": "count_args",
+     "start": 689664,
+     "end": 689751
+    },
+    {
+     "name": "fill_args",
+     "start": 689752,
+     "end": 689915
+    },
+    {
+     "name": "expand_response_files",
+     "start": 689916,
+     "end": 690098
+    },
+    {
+     "name": "expand_wildcards",
+     "start": 690100,
+     "end": 690178
+    },
+    {
+     "name": "__crt0_setup_arguments",
+     "start": 690180,
+     "end": 691412
+    },
+    {
+     "name": "__main",
+     "start": 692828,
+     "end": 692892
+    },
+    {
+     "name": "__file_handle_set",
+     "start": 693152,
+     "end": 693336
+    },
+    {
+     "name": "_filbuf",
+     "start": 693344,
+     "end": 693720
+    },
+    {
+     "name": "__lseek",
+     "start": 693740,
+     "end": 693837
+    },
+    {
+     "name": "_flsbuf",
+     "start": 693840,
+     "end": 694142
+    },
+    {
+     "name": "roundl",
+     "start": 699612,
+     "end": 699921
+    },
+    {
+     "name": "exponentl",
+     "start": 699924,
+     "end": 700128
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "count": 50,
+   "functions": [
+    {
+     "name": "isspeciall",
+     "start": 700140,
+     "end": 700225
+    },
+    {
+     "name": "__alloc_file",
+     "start": 700232,
+     "end": 700392
+    },
+    {
+     "name": "__open",
+     "start": 700396,
+     "end": 700609
+    },
+    {
+     "name": "__dj_movedata",
+     "start": 700740,
+     "end": 700779
+    },
+    {
+     "name": "__setmode",
+     "start": 700832,
+     "end": 701059
+    },
+    {
+     "name": "__stricmp",
+     "start": 701060,
+     "end": 701138
+    },
+    {
+     "name": "ScreenSetCursor",
+     "start": 701140,
+     "end": 701178
+    },
+    {
+     "name": "ScreenGetCursor",
+     "start": 701180,
+     "end": 701231
+    },
+    {
+     "name": "ScreenPutChar",
+     "start": 701232,
+     "end": 701333
+    },
+    {
+     "name": "kbhit",
+     "start": 701336,
+     "end": 701415
+    },
+    {
+     "name": "_doscan",
+     "start": 701416,
+     "end": 701444
+    },
+    {
+     "name": "_instr",
+     "start": 703264,
+     "end": 703525
+    },
+    {
+     "name": "_getccl",
+     "start": 703528,
+     "end": 703732
+    },
+    {
+     "name": "ScreenCols",
+     "start": 703736,
+     "end": 703763
+    },
+    {
+     "name": "ScreenRows",
+     "start": 703764,
+     "end": 703791
+    },
+    {
+     "name": "ScreenMode",
+     "start": 703792,
+     "end": 703818
+    },
+    {
+     "name": "talloc",
+     "start": 703820,
+     "end": 703840
+    },
+    {
+     "name": "check_talloc",
+     "start": 703844,
+     "end": 703883
+    },
+    {
+     "name": "direct_exec_tail",
+     "start": 703884,
+     "end": 705454
+    },
+    {
+     "name": "_dos_exec",
+     "start": 705456,
+     "end": 705514
+    },
+    {
+     "name": "list_member",
+     "start": 705588,
+     "end": 705680
+    },
+    {
+     "name": "direct_exec",
+     "start": 705728,
+     "end": 706167
+    },
+    {
+     "name": "go32_exec",
+     "start": 706224,
+     "end": 707973
+    },
+    {
+     "name": "__dosexec_command_exec",
+     "start": 708016,
+     "end": 708749
+    },
+    {
+     "name": "script_exec",
+     "start": 708768,
+     "end": 709464
+    },
+    {
+     "name": "__dosexec_find_on_path",
+     "start": 709512,
+     "end": 710120
+    },
+    {
+     "name": "__spawnve",
+     "start": 710124,
+     "end": 710576
+    },
+    {
+     "name": "__write",
+     "start": 710580,
+     "end": 710912
+    },
+    {
+     "name": "fputs",
+     "start": 710916,
+     "end": 711195
+    },
+    {
+     "name": "strerror",
+     "start": 711212,
+     "end": 711402
+    },
+    {
+     "name": "__fsync",
+     "start": 711404,
+     "end": 711500
+    },
+    {
+     "name": "__chdir",
+     "start": 711504,
+     "end": 711712
+    },
+    {
+     "name": "__getcwd",
+     "start": 711716,
+     "end": 712242
+    },
+    {
+     "name": "__dup",
+     "start": 712244,
+     "end": 712332
+    },
+    {
+     "name": "__dup2",
+     "start": 712336,
+     "end": 712458
+    },
+    {
+     "name": "__gettimeofday",
+     "start": 712460,
+     "end": 712675
+    },
+    {
+     "name": "__findfirst",
+     "start": 712684,
+     "end": 713185
+    },
+    {
+     "name": "__findnext",
+     "start": 713188,
+     "end": 713625
+    },
+    {
+     "name": "__dpmi_get_real_mode_interrupt_vector",
+     "start": 713628,
+     "end": 713672
+    },
+    {
+     "name": "__dpmi_set_real_mode_interrupt_vector",
+     "start": 713676,
+     "end": 713720
+    },
+    {
+     "name": "__dpmi_get_processor_exception_handler_vector",
+     "start": 713724,
+     "end": 713767
+    },
+    {
+     "name": "__dpmi_set_processor_exception_handler_vector",
+     "start": 713768,
+     "end": 713811
+    },
+    {
+     "name": "__dpmi_allocate_real_mode_callback",
+     "start": 713812,
+     "end": 713876
+    },
+    {
+     "name": "__dpmi_free_real_mode_callback",
+     "start": 713880,
+     "end": 713919
+    },
+    {
+     "name": "__dpmi_get_segment_limit",
+     "start": 713920,
+     "end": 713937
+    },
+    {
+     "name": "_dos_getdrive",
+     "start": 713940,
+     "end": 713976
+    },
+    {
+     "name": "_preserve_fncase",
+     "start": 713988,
+     "end": 714040
+    },
+    {
+     "name": "msdos_toupper_fname",
+     "start": 714044,
+     "end": 714075
+    },
+    {
+     "name": "_lfn_gen_short_fname",
+     "start": 714076,
+     "end": 714379
+    },
+    {
+     "name": "__access",
+     "start": 714380,
+     "end": 714587
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "count": 50,
+   "functions": [
+    {
+     "name": "__read",
+     "start": 714588,
+     "end": 714753
+    },
+    {
+     "name": "__FSEXT_set_function",
+     "start": 714904,
+     "end": 715053
+    },
+    {
+     "name": "__FSEXT_get_function",
+     "start": 715056,
+     "end": 715125
+    },
+    {
+     "name": "__doserr_to_errno",
+     "start": 715128,
+     "end": 715158
+    },
+    {
+     "name": "__isatty",
+     "start": 715160,
+     "end": 715214
+    },
+    {
+     "name": "_chmod",
+     "start": 715216,
+     "end": 715353
+    },
+    {
+     "name": "__mkdir",
+     "start": 715356,
+     "end": 715504
+    },
+    {
+     "name": "_rename",
+     "start": 715528,
+     "end": 716220
+    },
+    {
+     "name": "__getdisk",
+     "start": 716224,
+     "end": 716250
+    },
+    {
+     "name": "_truename",
+     "start": 716252,
+     "end": 716756
+    },
+    {
+     "name": "strrchr",
+     "start": 716760,
+     "end": 716797
+    },
+    {
+     "name": "__file_tree_walk",
+     "start": 716808,
+     "end": 717245
+    },
+    {
+     "name": "_put_path2",
+     "start": 717292,
+     "end": 717486
+    },
+    {
+     "name": "_file_time_stamp",
+     "start": 717488,
+     "end": 717595
+    },
+    {
+     "name": "_invent_inode",
+     "start": 717688,
+     "end": 718076
+    },
+    {
+     "name": "_is_remote_drive",
+     "start": 718104,
+     "end": 718253
+    },
+    {
+     "name": "_get_magic",
+     "start": 718256,
+     "end": 718712
+    },
+    {
+     "name": "_is_executable",
+     "start": 718716,
+     "end": 719025
+    },
+    {
+     "name": "memchr",
+     "start": 719028,
+     "end": 719073
+    },
+    {
+     "name": "_open",
+     "start": 719076,
+     "end": 719292
+    },
+    {
+     "name": "_read",
+     "start": 719296,
+     "end": 719517
+    },
+    {
+     "name": "_close",
+     "start": 719520,
+     "end": 719616
+    },
+    {
+     "name": "__crt0_glob_function",
+     "start": 719620,
+     "end": 719655
+    },
+    {
+     "name": "__modfl",
+     "start": 719672,
+     "end": 719715
+    },
+    {
+     "name": "__file_exists",
+     "start": 719716,
+     "end": 719762
+    },
+    {
+     "name": "_creat",
+     "start": 719764,
+     "end": 719978
+    },
+    {
+     "name": "_fwalk",
+     "start": 719980,
+     "end": 720043
+    },
+    {
+     "name": "__sync",
+     "start": 720160,
+     "end": 720192
+    },
+    {
+     "name": "detzcode",
+     "start": 720280,
+     "end": 720313
+    },
+    {
+     "name": "settzname",
+     "start": 720316,
+     "end": 720457
+    },
+    {
+     "name": "tzdir",
+     "start": 720484,
+     "end": 720614
+    },
+    {
+     "name": "tzload",
+     "start": 720644,
+     "end": 721615
+    },
+    {
+     "name": "getzname",
+     "start": 721720,
+     "end": 721764
+    },
+    {
+     "name": "getnum",
+     "start": 721768,
+     "end": 721869
+    },
+    {
+     "name": "getsecs",
+     "start": 721872,
+     "end": 722010
+    },
+    {
+     "name": "getoffset",
+     "start": 722012,
+     "end": 722094
+    },
+    {
+     "name": "getrule",
+     "start": 722096,
+     "end": 722289
+    },
+    {
+     "name": "transtime",
+     "start": 722292,
+     "end": 722807
+    },
+    {
+     "name": "tzparse",
+     "start": 722808,
+     "end": 723957
+    },
+    {
+     "name": "gmtload",
+     "start": 723960,
+     "end": 724002
+    },
+    {
+     "name": "__tzset",
+     "start": 724008,
+     "end": 724185
+    },
+    {
+     "name": "tzsetwall",
+     "start": 724188,
+     "end": 724239
+    },
+    {
+     "name": "localsub",
+     "start": 724240,
+     "end": 724443
+    },
+    {
+     "name": "gmtsub",
+     "start": 724472,
+     "end": 724557
+    },
+    {
+     "name": "timesub",
+     "start": 724588,
+     "end": 725084
+    },
+    {
+     "name": "asctime",
+     "start": 725176,
+     "end": 725245
+    },
+    {
+     "name": "normalize",
+     "start": 725268,
+     "end": 725364
+    },
+    {
+     "name": "tmcomp",
+     "start": 725368,
+     "end": 725422
+    },
+    {
+     "name": "time2",
+     "start": 725424,
+     "end": 726135
+    },
+    {
+     "name": "time1",
+     "start": 726136,
+     "end": 726434
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "count": 14,
+   "functions": [
+    {
+     "name": "mktime",
+     "start": 726436,
+     "end": 726455
+    },
+    {
+     "name": "__crlf2nl",
+     "start": 726456,
+     "end": 726502
+    },
+    {
+     "name": "__FSEXT_call_open_handlers",
+     "start": 726556,
+     "end": 726619
+    },
+    {
+     "name": "msdos_tolower_fname",
+     "start": 726620,
+     "end": 726640
+    },
+    {
+     "name": "add",
+     "start": 726644,
+     "end": 726782
+    },
+    {
+     "name": "glob_dirs",
+     "start": 726788,
+     "end": 727293
+    },
+    {
+     "name": "glob2",
+     "start": 727300,
+     "end": 728795
+    },
+    {
+     "name": "__glob",
+     "start": 728816,
+     "end": 729263
+    },
+    {
+     "name": "_strtold",
+     "start": 729296,
+     "end": 729703
+    },
+    {
+     "name": "find_slash",
+     "start": 729704,
+     "end": 729741
+    },
+    {
+     "name": "rangematch",
+     "start": 729744,
+     "end": 729956
+    },
+    {
+     "name": "__fnmatch",
+     "start": 729964,
+     "end": 730453
+    },
+    {
+     "name": "qst",
+     "start": 730456,
+     "end": 730890
+    },
+    {
+     "name": "qsort",
+     "start": 730892,
+     "end": 731183
+    }
+   ]
+  }
+ ]
+}

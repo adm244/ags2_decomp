@@ -1,0 +1,47 @@
+{
+ "measured": "2026-12-19 with the real keys",
+ "usable": [
+  {
+   "id": "groq",
+   "model": "openai/gpt-oss-120b",
+   "latency_s": 0.17,
+   "key_env": "MEGADAEMON_LLM_GROQ"
+  },
+  {
+   "id": "nvidia",
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "latency_s": 0.22,
+   "key_env": "MEGADAEMON_LLM_NVIDIA"
+  },
+  {
+   "id": "cohere",
+   "model": "command-a-03-2025",
+   "latency_s": 0.26,
+   "key_env": "MEGADAEMON_LLM_COHERE",
+   "note": "endpoint is /v2/chat, not /v2/chat/completions"
+  },
+  {
+   "id": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "latency_s": 0.38,
+   "key_env": "MEGADAEMON_LLM_GEMINI"
+  },
+  {
+   "id": "minimax",
+   "model": "MiniMax-M3.1-Flash",
+   "latency_s": 0.48,
+   "key_env": "MEGADAEMON_LLM_MINIMAX",
+   "note": "PAID tier"
+  }
+ ],
+ "do_not_use": {
+  "openrouter": "429 free-models-per-day, needs 10 credits",
+  "chutes/deepinfra/deepseek/huggingface/mistral/sambanova/novita": "402/403 balance",
+  "cerebras": "model id changed",
+  "perplexity": "id dead (Sonar is now the Agent API)",
+  "hyperbolic": "Cloudflare 1010",
+  "zai": "429 transient",
+  "modelscope/qwencloud/siliconflow/stepfun": "401 key rejected"
+ },
+ "load": "source /workspace/tools/pool_env.sh   # never prints a value"
+}
