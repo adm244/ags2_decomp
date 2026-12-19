@@ -6,9 +6,16 @@ what is running right now, what is next, and what is measured.
 
 ## WHAT IS RUNNING RIGHT NOW
 - CI sweep run 50487323170 (boolforge/megadaemon @ fbd37bf5): the matrix of
-  2.07 / 2.20 / 2.50 drafts the bodies with the four usable lanes and uploads
-  the drafts as the artefacts ags-sweep-2.07 / -2.20 / -2.50. The drafting
-  harness is work/parasite/draft_shard.py (version-aware).
+  2.07 / 2.20 / 2.50 drafts the bodies with the four usable lanes. The 2.07
+  and 2.50 jobs are DONE (success); the 2.20 job was still running at 12:45Z
+  (the workflow kills it at 45 min). The artefacts ags-sweep-2.07 / -2.20 /
+  -2.50 appear when the RUN completes:
+  curl -s -H "Authorization: token $GITHUB_TOKEN" \
+    https://api.github.com/repos/boolforge/megadaemon/actions/runs/50487323170/artifacts
+  IMPORTANT: the 2.07 job was dispatched BEFORE research/targets_207.json
+  existed, so it drafted with --all: when its artefact is merged, keep ONLY
+  the functions of research/targets_207.json (policy 2). The 2.20 and 2.50
+  drafts are all candidates (those versions have 0 matches).
 - The resolver of 2.07 (background, this session): the externals report of the
   2.07 image, so the prompts of 2.07 carry the resolved callee names.
 
