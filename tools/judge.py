@@ -47,23 +47,109 @@ import subprocess
 import sys
 import time
 
-REPO = '/workspace/ags2_decomp'
-VER = 'ags206'
-SRC_REPO = REPO + '/' + VER + '/src'
-ORIG = REPO + '/' + VER + '/orig/ac.coff'
-SYMBOLS = REPO + '/' + VER + '/orig/ac_symbols.txt'
-EXPORT_CHAIN = REPO + '/research/export_chain.json'
-EXTRA_SYMBOLS = '/workspace/tools/judge_symbols_206.json'
+# --------------------------------------------------------------------------
+# paths: defaults are today's local paths.  Every one can be overridden by
+# an environment variable or by a CLI flag (--repo-root, --version,
+# --doswork, --toolchain, --objects, --dosbox, --dos-conf).
+#
+#   flag            env var            default
+#   --repo-root     AGS_REPO_ROOT      /workspace/ags2_decomp
+#   --version       AGS_VERSION        ags206        ('2.06' / '206' accepted)
+#   --doswork       AGS_DOSWORK        /workspace/doswork
+#   --toolchain     AGS_TOOLCHAIN      /workspace/toolchain/djgpp
+#   --objects       AGS_OBJECTS        <doswork>/<version>/src
+#   --dosbox        AGS_DOSBOX         (local dosbox-staging binary)
+#   --dos-conf      AGS_DOS_CONF       /workspace/dosroot/dosbox.conf
+# --------------------------------------------------------------------------
+DEFAULT_REPO = '/workspace/ags2_decomp'
+DEFAULT_VER = 'ags206'
+DEFAULT_DOSWORK = '/workspace/doswork'
+DEFAULT_TOOLCHAIN = '/workspace/toolchain/djgpp'
+DEFAULT_DOSBOX = '/workspace/toolchain/dosbox/dosbox-staging-linux-x86_64-0.83.1-8888e/dosbox'
+DEFAULT_DOS_CONF = '/workspace/dosroot/dosbox.conf'
 
-DOSWORK = '/workspace/doswork'
-BUILD_TREE = DOSWORK + '/ags206'
-BUILD_SRC = BUILD_TREE + '/src'
-DOSBOX = '/workspace/toolchain/dosbox/dosbox-staging-linux-x86_64-0.83.1-8888e/dosbox'
-DOS_CONF = '/workspace/dosroot/dosbox.conf'
+
+def norm_version(v):
+    """'2.06' / '206' / 'ags206' -> 'ags206' (the repo tree name)."""
+    v = (v or '').strip()
+    if not v:
+        return ''
+    s = v.lower()
+    if s.startswith('ags') and s[3:].isdigit():
+        return s
+    digits = ''.join(ch for ch in v if ch.isdigit())
+    return 'ags' + digits if digits else s
+
+
+# live configuration (rewritten by configure(); imported as J.<NAME> by sweeps)
+REPO = os.path.abspath(os.environ.get('AGS_REPO_ROOT', DEFAULT_REPO))
+VER = norm_version(os.environ.get('AGS_VERSION', DEFAULT_VER))
+DOSWORK = os.path.abspath(os.environ.get('AGS_DOSWORK', DEFAULT_DOSWORK))
+TOOLCHAIN = os.path.abspath(os.environ.get('AGS_TOOLCHAIN', DEFAULT_TOOLCHAIN))
+OBJECTS = os.environ.get('AGS_OBJECTS') or None
+DOSBOX = os.environ.get('AGS_DOSBOX', DEFAULT_DOSBOX)
+DOS_CONF = os.environ.get('AGS_DOS_CONF', DEFAULT_DOS_CONF)
+
+SRC_REPO = None
+ORIG = None
+SYMBOLS = None
+EXPORT_CHAIN = None
+EXTRA_SYMBOLS = None
+BUILD_TREE = None
+BUILD_SRC = None
+ARCHIVE_CACHE = None
 
 # Engine object order of build.mk, used to map source -> object name.
 OBJ_FOR_SRC = {'.cpp': '.O'}
 
+
+def clear_caches():
+    """Drop every cached disassembly/symbol table (call after a rebuild)."""
+    global _sections, _obj_sym_cache, _archives, _archive_syms
+    _sections = None
+    _obj_sym_cache = {}
+    _archives = None
+    _archive_syms = None
+
+
+def configure(repo_root=None, version=None, doswork=None, toolchain=None,
+              objects=None, dosbox=None, dos_conf=None, extra_symbols=None):
+    """Repoint the module at another checkout / version / build tree."""
+    global REPO, VER, DOSWORK, TOOLCHAIN, OBJECTS, DOSBOX, DOS_CONF
+    global SRC_REPO, ORIG, SYMBOLS, EXPORT_CHAIN, EXTRA_SYMBOLS
+    global BUILD_TREE, BUILD_SRC, ARCHIVE_CACHE
+    if repo_root:
+        REPO = os.path.abspath(repo_root)
+    if version:
+        VER = norm_version(version)
+    if doswork:
+        DOSWORK = os.path.abspath(doswork)
+    if toolchain:
+        TOOLCHAIN = os.path.abspath(toolchain)
+    if objects:
+        OBJECTS = os.path.abspath(objects)
+    if dosbox:
+        DOSBOX = dosbox
+    if dos_conf:
+        DOS_CONF = dos_conf
+    SRC_REPO = os.path.join(REPO, VER, 'src')
+    ORIG = os.path.join(REPO, VER, 'orig', 'ac.coff')
+    SYMBOLS = os.path.join(REPO, VER, 'orig', 'ac_symbols.txt')
+    EXPORT_CHAIN = os.path.join(REPO, 'research', 'export_chain.json')
+    if extra_symbols:
+        EXTRA_SYMBOLS = extra_symbols
+    elif os.environ.get('AGS_EXTRA_SYMBOLS'):
+        EXTRA_SYMBOLS = os.environ['AGS_EXTRA_SYMBOLS']
+    elif VER == 'ags206' and os.path.exists(os.path.join(REPO, 'tools', 'judge_symbols_206.json')):
+        EXTRA_SYMBOLS = os.path.join(REPO, 'tools', 'judge_symbols_206.json')
+    elif VER == 'ags206':
+        EXTRA_SYMBOLS = '/workspace/tools/judge_symbols_206.json'
+    else:
+        EXTRA_SYMBOLS = os.path.join(REPO, 'tools', 'does_not_exist_%s.json' % VER[3:])
+    BUILD_TREE = os.path.join(DOSWORK, VER)
+    BUILD_SRC = OBJECTS if OBJECTS else os.path.join(BUILD_TREE, 'src')
+    ARCHIVE_CACHE = os.path.join(DOSWORK, 'judge_archive_syms.json')
+    clear_caches()
 
 # --------------------------------------------------------------------------
 # small shell helper
@@ -142,16 +228,28 @@ def _build_state():
     return stale, missing
 
 
+def _dos_drives():
+    """(c_root, e_root): c:\djgpp must resolve to TOOLCHAIN; e: to the repo parent."""
+    tc = TOOLCHAIN.rstrip('/')
+    c_root = os.path.dirname(tc) if os.path.basename(tc) == 'djgpp' else tc
+    e_root = os.path.dirname(REPO.rstrip('/')) or '/'
+    return c_root, e_root
+
+
 def _run_dosbox(lines, log_name='judge_build.log', timeout=600.0):
     crlf = '\r\n'
+    os.makedirs(DOSWORK, exist_ok=True)
+    os.makedirs(os.path.join(DOSWORK, 'tmp'), exist_ok=True)
     bat = crlf.join(['@echo off',
                      'set PATH=d:\\;c:\\djgpp\\bin;%PATH%',
                      'set DJGPP=c:\\djgpp\\djgpp.env',
                      'set TMPDIR=d:\\tmp',
                      'd:'] + lines + ['echo done > d:\\jdone.txt', 'exit', ''])
     open(DOSWORK + '/judge.bat', 'w', newline='').write(bat)
-    conf = open(DOS_CONF).read() + crlf.join(['', '[autoexec]',
-        'mount c /workspace/toolchain', 'mount d ' + DOSWORK, 'mount e /workspace',
+    c_root, e_root = _dos_drives()
+    base = open(DOS_CONF).read() if os.path.exists(DOS_CONF) else ''
+    conf = base + crlf.join(['', '[autoexec]',
+        'mount c ' + c_root, 'mount d ' + DOSWORK, 'mount e ' + e_root,
         'd:', 'judge.bat', ''])
     open(DOSWORK + '/judge.conf', 'w', newline='').write(conf)
     done = DOSWORK + '/jdone.txt'
@@ -201,7 +299,7 @@ def build_engine(force=False, verbose=False):
     logp = os.path.join(DOSWORK, 'JBUILD.LOG')
     if os.path.exists(logp):
         os.remove(logp)
-    t = _run_dosbox(['cd d:\\ags206\\src', 'run2 d:\\jbuild.log make -f ..\\build.mk'],
+    t = _run_dosbox(['cd d:\\%s\\src' % VER, 'run2 d:\\jbuild.log make -f ..\\build.mk'],
                     timeout=900.0)
     log = ''
     for cand in ('JBUILD.LOG', 'jbuild.log'):
@@ -209,6 +307,8 @@ def build_engine(force=False, verbose=False):
         if os.path.exists(p):
             log = open(p, errors='replace').read()
             break
+    # object symbol tables are cached per path: a rebuilt .O must be re-read
+    clear_caches()
     if verbose:
         sys.stderr.write('[build %.1fs, log %d bytes]\n' % (t, len(log)))
     return True, log
@@ -422,7 +522,8 @@ def archive_paths():
                     if f.lower().endswith('.a'):
                         cands.append(os.path.join(p, f))
     for f in ('libc.a', 'libm.a', 'libgcc.a', 'libstdcxx.a', 'libgpp.a', 'libdbg.a'):
-        for base in ('/workspace/toolchain/djgpp/lib', '/workspace/toolchain/djgpp/lib/gcc-lib/djgpp/2.81'):
+        for base in (os.path.join(TOOLCHAIN, 'lib'),
+                     os.path.join(TOOLCHAIN, 'lib', 'gcc-lib', 'djgpp', '2.81')):
             p = os.path.join(base, f)
             if os.path.exists(p):
                 cands.append(p)
@@ -430,7 +531,7 @@ def archive_paths():
     return cands
 
 
-ARCHIVE_CACHE = '/workspace/doswork/judge_archive_syms.json'
+# ARCHIVE_CACHE is set by configure() (default <doswork>/judge_archive_syms.json)
 
 
 def _archive_cache_key():
@@ -786,7 +887,23 @@ def main():
     ap.add_argument('--json', action='store_true', help='emit a JSON result')
     ap.add_argument('--context', type=int, default=2, help='context instructions around a mismatch')
     ap.add_argument('--quiet', action='store_true', help='only print the verdict line')
+    ap.add_argument('--repo-root', default=None,
+                    help='ags2_decomp checkout (env AGS_REPO_ROOT; default %s)' % DEFAULT_REPO)
+    ap.add_argument('--version', default=None,
+                    help="engine tree, e.g. ags206 or 2.06 (env AGS_VERSION; default %s)" % DEFAULT_VER)
+    ap.add_argument('--doswork', default=None,
+                    help='DOSBox work dir (env AGS_DOSWORK; default %s)' % DEFAULT_DOSWORK)
+    ap.add_argument('--toolchain', default=None,
+                    help='DJGPP 2.8.1 tree, e.g. /workspace/toolchain/djgpp (env AGS_TOOLCHAIN; default %s)'
+                    % DEFAULT_TOOLCHAIN)
+    ap.add_argument('--objects', default=None,
+                    help='directory of built objects (env AGS_OBJECTS; default <doswork>/<version>/src)')
+    ap.add_argument('--dosbox', default=None, help='DOSBox executable (env AGS_DOSBOX)')
+    ap.add_argument('--dos-conf', default=None, help='base dosbox.conf (env AGS_DOS_CONF)')
     args = ap.parse_args()
+    configure(repo_root=args.repo_root, version=args.version, doswork=args.doswork,
+              toolchain=args.toolchain, objects=args.objects,
+              dosbox=args.dosbox, dos_conf=args.dos_conf)
     res = {'function': args.function, 'verdict': 'error', 'notes': []}
     out_json = lambda: print(json.dumps(res, indent=2)) if args.json else None
 
@@ -1116,6 +1233,10 @@ def _print_padding(pad):
             for d in pad.get('gap_diffs', [])[:8]:
                 print('           after insn %d: target %d pad bytes, object %d pad bytes'
                       % (d['after_insn'], d['target_pad_bytes'], d['object_pad_bytes']))
+
+
+# derive the default paths now (env vars honoured) so importers see them
+configure()
 
 
 if __name__ == '__main__':

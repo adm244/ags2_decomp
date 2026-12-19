@@ -1,0 +1,3315 @@
+{
+ "version": "2.20",
+ "generated_from": "work/sweep_220.json",
+ "engine_functions": 0,
+ "matched": 0,
+ "mismatched": 0,
+ "insn_total": 0,
+ "insn_matched": 0,
+ "counts": {
+  "not_in_objects": 660
+ },
+ "note": "NO OBJECTS: 2.20 does not build (SCOM3/AGSScript rewrite not reconstructed; ac.cpp fails, see work/build_220.log). The sweep is UNMEASURED: matched/mismatched/insn numbers are 0 and every symbol of the anchored table ags220/orig/ac_symbols.txt (660 entries) is listed as a target.",
+ "targets": [
+  {
+   "name": "vga256",
+   "start": "5576",
+   "end": "5648"
+  },
+  {
+   "name": "wsetmode",
+   "start": "5652",
+   "end": "5684"
+  },
+  {
+   "name": "wgetmode",
+   "start": "5688",
+   "end": "5733"
+  },
+  {
+   "name": "wsetscreen",
+   "start": "5736",
+   "end": "5769"
+  },
+  {
+   "name": "wsetrgb",
+   "start": "5772",
+   "end": "5835"
+  },
+  {
+   "name": "wcolrotate",
+   "start": "5964",
+   "end": "6092"
+  },
+  {
+   "name": "wnewblock",
+   "start": "6096",
+   "end": "6253"
+  },
+  {
+   "name": "getshort",
+   "start": "6256",
+   "end": "6293"
+  },
+  {
+   "name": "wloadblock",
+   "start": "6296",
+   "end": "6493"
+  },
+  {
+   "name": "wloadsprites",
+   "start": "6496",
+   "end": "7165"
+  },
+  {
+   "name": "wfreesprites",
+   "start": "7168",
+   "end": "7265"
+  },
+  {
+   "name": "wsavesprites",
+   "start": "7284",
+   "end": "7825"
+  },
+  {
+   "name": "wloadfont",
+   "start": "7880",
+   "end": "8133"
+  },
+  {
+   "name": "wtextbackground",
+   "start": "8136",
+   "end": "8148"
+  },
+  {
+   "name": "printchar",
+   "start": "8152",
+   "end": "8694"
+  },
+  {
+   "name": "wgettextwidth",
+   "start": "8696",
+   "end": "8829"
+  },
+  {
+   "name": "wgettextheight",
+   "start": "8832",
+   "end": "8981"
+  },
+  {
+   "name": "wouttextxy",
+   "start": "8984",
+   "end": "9081"
+  },
+  {
+   "name": "wgtprintf",
+   "start": "9084",
+   "end": "9156"
+  },
+  {
+   "name": "wputblock",
+   "start": "9160",
+   "end": "9244"
+  },
+  {
+   "name": "wremap",
+   "start": "9528",
+   "end": "10079"
+  },
+  {
+   "name": "wremapall",
+   "start": "10080",
+   "end": "10116"
+  },
+  {
+   "name": "readheader",
+   "start": "10120",
+   "end": "10124"
+  },
+  {
+   "name": "checkpassword",
+   "start": "10136",
+   "end": "10145"
+  },
+  {
+   "name": "wtimer",
+   "start": "10148",
+   "end": "10386"
+  },
+  {
+   "name": "wcopyscreen",
+   "start": "10388",
+   "end": "10476"
+  },
+  {
+   "name": "cpackbitl",
+   "start": "10996",
+   "end": "11388"
+  },
+  {
+   "name": "csavecompressed",
+   "start": "11396",
+   "end": "11871"
+  },
+  {
+   "name": "cunpackbitl",
+   "start": "11872",
+   "end": "12150"
+  },
+  {
+   "name": "fputstring",
+   "start": "12268",
+   "end": "12343"
+  },
+  {
+   "name": "fgetstring",
+   "start": "12344",
+   "end": "12425"
+  },
+  {
+   "name": "allocall",
+   "start": "12516",
+   "end": "12660"
+  },
+  {
+   "name": "freemessage",
+   "start": "12664",
+   "end": "12756"
+  },
+  {
+   "name": "freeall",
+   "start": "12760",
+   "end": "12845"
+  },
+  {
+   "name": "savecompressed_allegro",
+   "start": "13716",
+   "end": "13869"
+  },
+  {
+   "name": "loadcompressed_allegro",
+   "start": "13872",
+   "end": "14081"
+  },
+  {
+   "name": "decrypt_text",
+   "start": "14096",
+   "end": "14188"
+  },
+  {
+   "name": "freadmissout",
+   "start": "14264",
+   "end": "14333"
+  },
+  {
+   "name": "add_to_eventblock",
+   "start": "14336",
+   "end": "14503"
+  },
+  {
+   "name": "INIerror",
+   "start": "24252",
+   "end": "24334"
+  },
+  {
+   "name": "INIeof",
+   "start": "24336",
+   "end": "24365"
+  },
+  {
+   "name": "INIreadchar",
+   "start": "24368",
+   "end": "24397"
+  },
+  {
+   "name": "INIreaditem",
+   "start": "24400",
+   "end": "25556"
+  },
+  {
+   "name": "INIreadint",
+   "start": "25560",
+   "end": "25645"
+  },
+  {
+   "name": "INIgetdirec",
+   "start": "25648",
+   "end": "25785"
+  },
+  {
+   "name": "RestartGame",
+   "start": "27488",
+   "end": "27594"
+  },
+  {
+   "name": "UpdatePalette",
+   "start": "27596",
+   "end": "27622"
+  },
+  {
+   "name": "setpal",
+   "start": "27596",
+   "end": "27622"
+  },
+  {
+   "name": "dj_timer_handler",
+   "start": "28032",
+   "end": "28050"
+  },
+  {
+   "name": "set_game_speed",
+   "start": "28060",
+   "end": "28130"
+  },
+  {
+   "name": "write_screen",
+   "start": "28132",
+   "end": "28166"
+  },
+  {
+   "name": "cremovemenu",
+   "start": "28168",
+   "end": "28206"
+  },
+  {
+   "name": "setup_for_dialog",
+   "start": "28208",
+   "end": "28247"
+  },
+  {
+   "name": "restore_after_dialog",
+   "start": "28248",
+   "end": "28281"
+  },
+  {
+   "name": "RestoreGameSlot",
+   "start": "28284",
+   "end": "28327"
+  },
+  {
+   "name": "GetSaveSlotDescription",
+   "start": "28344",
+   "end": "28401"
+  },
+  {
+   "name": "RestoreGameDialog",
+   "start": "28436",
+   "end": "28554"
+  },
+  {
+   "name": "restore_game_dialog",
+   "start": "28436",
+   "end": "28554"
+  },
+  {
+   "name": "SaveGameDialog",
+   "start": "28556",
+   "end": "28606"
+  },
+  {
+   "name": "save_game_dialog",
+   "start": "28556",
+   "end": "28606"
+  },
+  {
+   "name": "remove_screen_overlay",
+   "start": "30392",
+   "end": "30759"
+  },
+  {
+   "name": "my_fade_from_range",
+   "start": "31176",
+   "end": "31457"
+  },
+  {
+   "name": "my_fade_out",
+   "start": "31460",
+   "end": "31517"
+  },
+  {
+   "name": "FadeOut",
+   "start": "31520",
+   "end": "32067"
+  },
+  {
+   "name": "fix_bitmap_size",
+   "start": "32128",
+   "end": "32353"
+  },
+  {
+   "name": "new_room",
+   "start": "38940",
+   "end": "38975"
+  },
+  {
+   "name": "main_loop_until",
+   "start": "38976",
+   "end": "39017"
+  },
+  {
+   "name": "run_animation",
+   "start": "40124",
+   "end": "40261"
+  },
+  {
+   "name": "setevent",
+   "start": "40288",
+   "end": "40482"
+  },
+  {
+   "name": "processallevents",
+   "start": "41944",
+   "end": "42047"
+  },
+  {
+   "name": "SetMouseCursor",
+   "start": "42292",
+   "end": "42443"
+  },
+  {
+   "name": "set_mouse_cursor",
+   "start": "42292",
+   "end": "42443"
+  },
+  {
+   "name": "SetDefaultCursor",
+   "start": "42444",
+   "end": "42462"
+  },
+  {
+   "name": "set_default_cursor",
+   "start": "42444",
+   "end": "42462"
+  },
+  {
+   "name": "find_next_enabled_cursor",
+   "start": "42464",
+   "end": "42609"
+  },
+  {
+   "name": "SetCursorMode",
+   "start": "42612",
+   "end": "42727"
+  },
+  {
+   "name": "set_cursor_mode",
+   "start": "42612",
+   "end": "42727"
+  },
+  {
+   "name": "SetInvItemPic",
+   "start": "42780",
+   "end": "42900"
+  },
+  {
+   "name": "EnableCursorMode",
+   "start": "42904",
+   "end": "43246"
+  },
+  {
+   "name": "enable_cursor_mode",
+   "start": "42904",
+   "end": "43246"
+  },
+  {
+   "name": "DisableCursorMode",
+   "start": "43248",
+   "end": "43612"
+  },
+  {
+   "name": "disable_cursor_mode",
+   "start": "43248",
+   "end": "43612"
+  },
+  {
+   "name": "offset_over_inv",
+   "start": "44152",
+   "end": "44362"
+  },
+  {
+   "name": "run_event_block_inv",
+   "start": "44376",
+   "end": "44482"
+  },
+  {
+   "name": "SetActiveInventory",
+   "start": "44592",
+   "end": "44751"
+  },
+  {
+   "name": "update_invorder",
+   "start": "54376",
+   "end": "54485"
+  },
+  {
+   "name": "clear_sprite_list",
+   "start": "55348",
+   "end": "55362"
+  },
+  {
+   "name": "atexit_handler",
+   "start": "63844",
+   "end": "63894"
+  },
+  {
+   "name": "FileClose",
+   "start": "64932",
+   "end": "64948"
+  },
+  {
+   "name": "poll_mp3",
+   "start": "67092",
+   "end": "67131"
+  },
+  {
+   "name": "do_corner",
+   "start": "67132",
+   "end": "67250"
+  },
+  {
+   "name": "ensure_text_valid",
+   "start": "68960",
+   "end": "69005"
+  },
+  {
+   "name": "RemoveOverlay",
+   "start": "71216",
+   "end": "71263"
+  },
+  {
+   "name": "CreateGraphicOverlay",
+   "start": "71264",
+   "end": "71473"
+  },
+  {
+   "name": "CreateTextOverlay",
+   "start": "71476",
+   "end": "71749"
+  },
+  {
+   "name": "SetTextOverlay",
+   "start": "71804",
+   "end": "71924"
+  },
+  {
+   "name": "MoveOverlay",
+   "start": "71968",
+   "end": "72095"
+  },
+  {
+   "name": "DisplaySpeechBackground",
+   "start": "72096",
+   "end": "72284"
+  },
+  {
+   "name": "DisplayAt",
+   "start": "72288",
+   "end": "72502"
+  },
+  {
+   "name": "SetVoiceMode",
+   "start": "72952",
+   "end": "73013"
+  },
+  {
+   "name": "SetGlobalInt",
+   "start": "76492",
+   "end": "76558"
+  },
+  {
+   "name": "GetGlobalInt",
+   "start": "76588",
+   "end": "76657"
+  },
+  {
+   "name": "SetScreenTransition",
+   "start": "76704",
+   "end": "76746"
+  },
+  {
+   "name": "SetSkipSpeech",
+   "start": "76800",
+   "end": "76842"
+  },
+  {
+   "name": "Display",
+   "start": "76844",
+   "end": "76992"
+  },
+  {
+   "name": "DisplaySpeech",
+   "start": "77040",
+   "end": "77096"
+  },
+  {
+   "name": "__sc_displayspeech",
+   "start": "77040",
+   "end": "77096"
+  },
+  {
+   "name": "DisplayMessage",
+   "start": "77956",
+   "end": "78449"
+  },
+  {
+   "name": "CaptureScreen",
+   "start": "78452",
+   "end": "78541"
+  },
+  {
+   "name": "EndCapture",
+   "start": "78596",
+   "end": "78632"
+  },
+  {
+   "name": "CapturedPrint",
+   "start": "78688",
+   "end": "78952"
+  },
+  {
+   "name": "SaveScreenShot",
+   "start": "78956",
+   "end": "79001"
+  },
+  {
+   "name": "SetObjectView",
+   "start": "79092",
+   "end": "79391"
+  },
+  {
+   "name": "SetObjectFrame",
+   "start": "79528",
+   "end": "79908"
+  },
+  {
+   "name": "SetObjectTransparency",
+   "start": "80032",
+   "end": "80280"
+  },
+  {
+   "name": "SetCharacterTransparency",
+   "start": "80400",
+   "end": "80668"
+  },
+  {
+   "name": "AnimateObject",
+   "start": "81368",
+   "end": "81746"
+  },
+  {
+   "name": "MergeObject",
+   "start": "81856",
+   "end": "82167"
+  },
+  {
+   "name": "ObjectOff",
+   "start": "82208",
+   "end": "82287"
+  },
+  {
+   "name": "ObjectOn",
+   "start": "82324",
+   "end": "82403"
+  },
+  {
+   "name": "SetObjectGraphic",
+   "start": "82448",
+   "end": "82528"
+  },
+  {
+   "name": "AreObjectsColliding",
+   "start": "82576",
+   "end": "83343"
+  },
+  {
+   "name": "AreCharObjColliding",
+   "start": "83428",
+   "end": "84383"
+  },
+  {
+   "name": "AreCharactersColliding",
+   "start": "84464",
+   "end": "85207"
+  },
+  {
+   "name": "Wait",
+   "start": "85208",
+   "end": "85235"
+  },
+  {
+   "name": "StringToInt",
+   "start": "85236",
+   "end": "85261"
+  },
+  {
+   "name": "GetTime",
+   "start": "85300",
+   "end": "85429"
+  },
+  {
+   "name": "make_ts_func_name",
+   "start": "85436",
+   "end": "85501"
+  },
+  {
+   "name": "PlayFlic",
+   "start": "85868",
+   "end": "86410"
+  },
+  {
+   "name": "play_flc_file",
+   "start": "85868",
+   "end": "86410"
+  },
+  {
+   "name": "play_sound",
+   "start": "86444",
+   "end": "86573"
+  },
+  {
+   "name": "IsSoundPlaying",
+   "start": "86576",
+   "end": "86625"
+  },
+  {
+   "name": "PlaySound",
+   "start": "86652",
+   "end": "86879"
+  },
+  {
+   "name": "play_audio_clip_by_index",
+   "start": "86652",
+   "end": "86879"
+  },
+  {
+   "name": "AddInventory",
+   "start": "86920",
+   "end": "86986"
+  },
+  {
+   "name": "add_inventory",
+   "start": "86920",
+   "end": "86986"
+  },
+  {
+   "name": "LoseInventory",
+   "start": "87028",
+   "end": "87210"
+  },
+  {
+   "name": "RunDialog",
+   "start": "87256",
+   "end": "87337"
+  },
+  {
+   "name": "run_event_block",
+   "start": "87632",
+   "end": "90001"
+  },
+  {
+   "name": "isposinbox",
+   "start": "90004",
+   "end": "90081"
+  },
+  {
+   "name": "GetObjectAt",
+   "start": "90376",
+   "end": "90733"
+  },
+  {
+   "name": "check_click_on_character",
+   "start": "92092",
+   "end": "92353"
+  },
+  {
+   "name": "GetObjectX",
+   "start": "92392",
+   "end": "92453"
+  },
+  {
+   "name": "GetObjectY",
+   "start": "92492",
+   "end": "92553"
+  },
+  {
+   "name": "IsObjectAnimating",
+   "start": "92596",
+   "end": "92665"
+  },
+  {
+   "name": "ProcessClick",
+   "start": "93436",
+   "end": "94055"
+  },
+  {
+   "name": "RemoveWalkableArea",
+   "start": "95176",
+   "end": "95240"
+  },
+  {
+   "name": "RestoreWalkableArea",
+   "start": "95304",
+   "end": "95368"
+  },
+  {
+   "name": "DisableHotspot",
+   "start": "95412",
+   "end": "95471"
+  },
+  {
+   "name": "EnableHotspot",
+   "start": "95516",
+   "end": "95575"
+  },
+  {
+   "name": "SetWalkBehindBase",
+   "start": "95632",
+   "end": "95703"
+  },
+  {
+   "name": "FlipScreen",
+   "start": "95740",
+   "end": "95788"
+  },
+  {
+   "name": "stopmusic",
+   "start": "95792",
+   "end": "95969"
+  },
+  {
+   "name": "IsMusicPlaying",
+   "start": "95972",
+   "end": "96101"
+  },
+  {
+   "name": "SeekMODPattern",
+   "start": "96104",
+   "end": "96140"
+  },
+  {
+   "name": "SetMusicVolume",
+   "start": "96400",
+   "end": "96448"
+  },
+  {
+   "name": "SetMusicMasterVolume",
+   "start": "96504",
+   "end": "96564"
+  },
+  {
+   "name": "SetSoundVolume",
+   "start": "96620",
+   "end": "96676"
+  },
+  {
+   "name": "GetCurrentMusic",
+   "start": "96680",
+   "end": "96697"
+  },
+  {
+   "name": "SetMusicRepeat",
+   "start": "96700",
+   "end": "96712"
+  },
+  {
+   "name": "PlayMusic",
+   "start": "96812",
+   "end": "97527"
+  },
+  {
+   "name": "SetPlayerCharacter",
+   "start": "97580",
+   "end": "97674"
+  },
+  {
+   "name": "FollowCharacterEx",
+   "start": "97724",
+   "end": "97869"
+  },
+  {
+   "name": "FollowCharacter",
+   "start": "97872",
+   "end": "97896"
+  },
+  {
+   "name": "SetCharacterIdle",
+   "start": "97944",
+   "end": "98067"
+  },
+  {
+   "name": "QuitGame",
+   "start": "98088",
+   "end": "98142"
+  },
+  {
+   "name": "InputBox",
+   "start": "98144",
+   "end": "98174"
+  },
+  {
+   "name": "FileOpen",
+   "start": "98176",
+   "end": "98205"
+  },
+  {
+   "name": "FileClose",
+   "start": "98208",
+   "end": "98224"
+  },
+  {
+   "name": "FileWrite",
+   "start": "98228",
+   "end": "98298"
+  },
+  {
+   "name": "FileRead",
+   "start": "98344",
+   "end": "98432"
+  },
+  {
+   "name": "FileWriteInt",
+   "start": "98436",
+   "end": "98470"
+  },
+  {
+   "name": "FileReadInt",
+   "start": "98516",
+   "end": "98573"
+  },
+  {
+   "name": "FileReadRawChar",
+   "start": "98576",
+   "end": "98601"
+  },
+  {
+   "name": "FileReadRawInt",
+   "start": "98604",
+   "end": "98629"
+  },
+  {
+   "name": "InterfaceOn",
+   "start": "98668",
+   "end": "98917"
+  },
+  {
+   "name": "InterfaceOff",
+   "start": "98956",
+   "end": "99241"
+  },
+  {
+   "name": "SetGUIPosition",
+   "start": "99344",
+   "end": "99535"
+  },
+  {
+   "name": "IsGamePaused",
+   "start": "99536",
+   "end": "99561"
+  },
+  {
+   "name": "PauseGame",
+   "start": "99564",
+   "end": "99574"
+  },
+  {
+   "name": "UnPauseGame",
+   "start": "99576",
+   "end": "99586"
+  },
+  {
+   "name": "SetLabelText",
+   "start": "99736",
+   "end": "100024"
+  },
+  {
+   "name": "SetSliderValue",
+   "start": "100112",
+   "end": "100329"
+  },
+  {
+   "name": "GetSliderValue",
+   "start": "100420",
+   "end": "100600"
+  },
+  {
+   "name": "SetButtonPic",
+   "start": "100756",
+   "end": "101147"
+  },
+  {
+   "name": "DisableInterface",
+   "start": "101148",
+   "end": "101168"
+  },
+  {
+   "name": "EnableInterface",
+   "start": "101172",
+   "end": "101206"
+  },
+  {
+   "name": "NewRoom",
+   "start": "101332",
+   "end": "101510"
+  },
+  {
+   "name": "NewRoomEx",
+   "start": "101512",
+   "end": "101560"
+  },
+  {
+   "name": "ResetRoom",
+   "start": "101632",
+   "end": "101973"
+  },
+  {
+   "name": "CallGlobalScript",
+   "start": "101996",
+   "end": "102072"
+  },
+  {
+   "name": "SetGameSpeed",
+   "start": "102076",
+   "end": "102118"
+  },
+  {
+   "name": "GetGameSpeed",
+   "start": "102120",
+   "end": "102137"
+  },
+  {
+   "name": "StopDialog",
+   "start": "102176",
+   "end": "102209"
+  },
+  {
+   "name": "SetDialogOption",
+   "start": "102312",
+   "end": "102862"
+  },
+  {
+   "name": "ShakeScreen",
+   "start": "102864",
+   "end": "103059"
+  },
+  {
+   "name": "CyclePalette",
+   "start": "103060",
+   "end": "103112"
+  },
+  {
+   "name": "SetPalRGB",
+   "start": "103116",
+   "end": "103172"
+  },
+  {
+   "name": "FadeIn",
+   "start": "103176",
+   "end": "103197"
+  },
+  {
+   "name": "Random",
+   "start": "103200",
+   "end": "103233"
+  },
+  {
+   "name": "__Rand",
+   "start": "103200",
+   "end": "103233"
+  },
+  {
+   "name": "RefreshMouse",
+   "start": "103236",
+   "end": "103285"
+  },
+  {
+   "name": "GetCursorMode",
+   "start": "103288",
+   "end": "103305"
+  },
+  {
+   "name": "GiveScore",
+   "start": "103308",
+   "end": "103352"
+  },
+  {
+   "name": "GetHotspotAt",
+   "start": "103356",
+   "end": "103481"
+  },
+  {
+   "name": "GetLocationType",
+   "start": "103484",
+   "end": "103737"
+  },
+  {
+   "name": "GetLocationName",
+   "start": "103740",
+   "end": "104681"
+  },
+  {
+   "name": "GetInvName",
+   "start": "104728",
+   "end": "104813"
+  },
+  {
+   "name": "MoveCharacter",
+   "start": "104816",
+   "end": "104844"
+  },
+  {
+   "name": "MoveCharacterDirect",
+   "start": "104848",
+   "end": "104876"
+  },
+  {
+   "name": "MoveCharacterStraight",
+   "start": "104996",
+   "end": "105213"
+  },
+  {
+   "name": "MoveObject",
+   "start": "105216",
+   "end": "105246"
+  },
+  {
+   "name": "MoveObjectDirect",
+   "start": "105248",
+   "end": "105278"
+  },
+  {
+   "name": "GetPlayerCharacter",
+   "start": "105280",
+   "end": "105297"
+  },
+  {
+   "name": "SetCharacterSpeed",
+   "start": "105432",
+   "end": "105575"
+  },
+  {
+   "name": "SetTalkingColor",
+   "start": "105656",
+   "end": "105867"
+  },
+  {
+   "name": "SetCharacterView",
+   "start": "105916",
+   "end": "106116"
+  },
+  {
+   "name": "ReleaseCharacterView",
+   "start": "106168",
+   "end": "106465"
+  },
+  {
+   "name": "ChangeCharacterView",
+   "start": "106516",
+   "end": "106700"
+  },
+  {
+   "name": "SetCharacterClickable",
+   "start": "106756",
+   "end": "106910"
+  },
+  {
+   "name": "FaceLocation",
+   "start": "106956",
+   "end": "107218"
+  },
+  {
+   "name": "FaceCharacter",
+   "start": "107316",
+   "end": "107492"
+  },
+  {
+   "name": "MoveCharacterToObject",
+   "start": "107496",
+   "end": "107600"
+  },
+  {
+   "name": "MoveCharacterToHotspot",
+   "start": "107644",
+   "end": "107814"
+  },
+  {
+   "name": "MoveCharacterBlocking",
+   "start": "107816",
+   "end": "107906"
+  },
+  {
+   "name": "StopMoving",
+   "start": "107908",
+   "end": "107966"
+  },
+  {
+   "name": "GetLanguageString",
+   "start": "107992",
+   "end": "108073"
+  },
+  {
+   "name": "SetViewport",
+   "start": "108076",
+   "end": "108119"
+  },
+  {
+   "name": "ReleaseViewport",
+   "start": "108120",
+   "end": "108133"
+  },
+  {
+   "name": "GetViewportX",
+   "start": "108136",
+   "end": "108169"
+  },
+  {
+   "name": "GetViewportY",
+   "start": "108172",
+   "end": "108205"
+  },
+  {
+   "name": "SetBackgroundFrame",
+   "start": "108260",
+   "end": "108347"
+  },
+  {
+   "name": "GetBackgroundFrame",
+   "start": "108348",
+   "end": "108365"
+  },
+  {
+   "name": "Debug",
+   "start": "108520",
+   "end": "109074"
+  },
+  {
+   "name": "CDAudio",
+   "start": "109108",
+   "end": "109529"
+  },
+  {
+   "name": "StrCat",
+   "start": "109532",
+   "end": "109612"
+  },
+  {
+   "name": "_sc_strcat",
+   "start": "109532",
+   "end": "109612"
+  },
+  {
+   "name": "StrCopy",
+   "start": "109616",
+   "end": "109652"
+  },
+  {
+   "name": "strcpy",
+   "start": "109616",
+   "end": "109652"
+  },
+  {
+   "name": "StrFormat",
+   "start": "109656",
+   "end": "109736"
+  },
+  {
+   "name": "get_graph_variable",
+   "start": "109740",
+   "end": "109812"
+  },
+  {
+   "name": "set_graph_variable",
+   "start": "109816",
+   "end": "109881"
+  },
+  {
+   "name": "fget_long",
+   "start": "112588",
+   "end": "112625"
+  },
+  {
+   "name": "run_graph_script",
+   "start": "112752",
+   "end": "113102"
+  },
+  {
+   "name": "SaveGameSlot",
+   "start": "115796",
+   "end": "117272"
+  },
+  {
+   "name": "invscreen",
+   "start": "125504",
+   "end": "125565"
+  },
+  {
+   "name": "InventoryScreen",
+   "start": "125568",
+   "end": "125584"
+  },
+  {
+   "name": "sc_invscreen",
+   "start": "125568",
+   "end": "125584"
+  },
+  {
+   "name": "check_write_access",
+   "start": "131604",
+   "end": "131773"
+  },
+  {
+   "name": "do_main_cycle",
+   "start": "132224",
+   "end": "132273"
+  },
+  {
+   "name": "init_cd_player",
+   "start": "132276",
+   "end": "132385"
+  },
+  {
+   "name": "GameStruct",
+   "start": "146880",
+   "end": "147015"
+  },
+  {
+   "name": "GameStruct",
+   "start": "147016",
+   "end": "147040"
+  },
+  {
+   "name": "is_valid_object",
+   "start": "147460",
+   "end": "147512"
+  },
+  {
+   "name": "is_valid_character",
+   "start": "147516",
+   "end": "147564"
+  },
+  {
+   "name": "GameSetup",
+   "start": "147668",
+   "end": "147721"
+  },
+  {
+   "name": "RoomStatus",
+   "start": "147724",
+   "end": "147769"
+  },
+  {
+   "name": "MouseCursor",
+   "start": "150728",
+   "end": "150773"
+  },
+  {
+   "name": "roomstruct",
+   "start": "150776",
+   "end": "151267"
+  },
+  {
+   "name": "InterfaceElement",
+   "start": "151268",
+   "end": "151360"
+  },
+  {
+   "name": "PolyPoints",
+   "start": "151364",
+   "end": "151385"
+  },
+  {
+   "name": "FullAnimation",
+   "start": "151388",
+   "end": "151467"
+  },
+  {
+   "name": "AnimationStruct",
+   "start": "151468",
+   "end": "151501"
+  },
+  {
+   "name": "sprstruc",
+   "start": "151504",
+   "end": "151521"
+  },
+  {
+   "name": "fixtof",
+   "start": "151532",
+   "end": "151565"
+  },
+  {
+   "name": "fixtoi",
+   "start": "151568",
+   "end": "151604"
+  },
+  {
+   "name": "_getpixel",
+   "start": "151608",
+   "end": "151667"
+  },
+  {
+   "name": "_putpixel",
+   "start": "151668",
+   "end": "151722"
+  },
+  {
+   "name": "bmp_read_line",
+   "start": "151724",
+   "end": "151762"
+  },
+  {
+   "name": "bmp_write_line",
+   "start": "151764",
+   "end": "151802"
+  },
+  {
+   "name": "clear_to_color",
+   "start": "151804",
+   "end": "151836"
+  },
+  {
+   "name": "draw_sprite",
+   "start": "152104",
+   "end": "152193"
+  },
+  {
+   "name": "rectfill",
+   "start": "152196",
+   "end": "152253"
+  },
+  {
+   "name": "line",
+   "start": "152256",
+   "end": "152313"
+  },
+  {
+   "name": "hline",
+   "start": "152316",
+   "end": "152370"
+  },
+  {
+   "name": "putpixel",
+   "start": "152372",
+   "end": "152423"
+  },
+  {
+   "name": "getpixel",
+   "start": "152424",
+   "end": "152475"
+  },
+  {
+   "name": "__my_wbutt",
+   "start": "157536",
+   "end": "157632"
+  },
+  {
+   "name": "multiply_up",
+   "start": "157696",
+   "end": "157768"
+  },
+  {
+   "name": "CSCIEraseWindow",
+   "start": "158144",
+   "end": "158316"
+  },
+  {
+   "name": "checkcontrols",
+   "start": "158320",
+   "end": "158515"
+  },
+  {
+   "name": "finddefaultcontrol",
+   "start": "158516",
+   "end": "158661"
+  },
+  {
+   "name": "CSCIWaitMessage",
+   "start": "158664",
+   "end": "159319"
+  },
+  {
+   "name": "CSCIDeleteControl",
+   "start": "160256",
+   "end": "160313"
+  },
+  {
+   "name": "CSCISendControlMessage",
+   "start": "160316",
+   "end": "160439"
+  },
+  {
+   "name": "loadgamedialog",
+   "start": "161400",
+   "end": "162004"
+  },
+  {
+   "name": "savegamedialog",
+   "start": "162392",
+   "end": "164207"
+  },
+  {
+   "name": "myscimessagebox",
+   "start": "164208",
+   "end": "164485"
+  },
+  {
+   "name": "introdialog",
+   "start": "164488",
+   "end": "164837"
+  },
+  {
+   "name": "quitdialog",
+   "start": "164840",
+   "end": "164933"
+  },
+  {
+   "name": "MyTextBox",
+   "start": "164936",
+   "end": "165051"
+  },
+  {
+   "name": "MyLabel",
+   "start": "165052",
+   "end": "165147"
+  },
+  {
+   "name": "MyListBox",
+   "start": "165148",
+   "end": "165311"
+  },
+  {
+   "name": "PushButton",
+   "start": "165312",
+   "end": "165415"
+  },
+  {
+   "name": "drawifneeded",
+   "start": "165416",
+   "end": "165478"
+  },
+  {
+   "name": "mouseisinarea",
+   "start": "165480",
+   "end": "165596"
+  },
+  {
+   "name": "NewControl",
+   "start": "165600",
+   "end": "165629"
+  },
+  {
+   "name": "rectfill",
+   "start": "165632",
+   "end": "165689"
+  },
+  {
+   "name": "pressedon",
+   "start": "166172",
+   "end": "166185"
+  },
+  {
+   "name": "processmessage",
+   "start": "166484",
+   "end": "166514"
+  },
+  {
+   "name": "draw",
+   "start": "166532",
+   "end": "166847"
+  },
+  {
+   "name": "processmessage",
+   "start": "166916",
+   "end": "167511"
+  },
+  {
+   "name": "additem",
+   "start": "167512",
+   "end": "167622"
+  },
+  {
+   "name": "pressedon",
+   "start": "167624",
+   "end": "167907"
+  },
+  {
+   "name": "clearlist",
+   "start": "168808",
+   "end": "168879"
+  },
+  {
+   "name": "pressedon",
+   "start": "168980",
+   "end": "169175"
+  },
+  {
+   "name": "drawandmouse",
+   "start": "169712",
+   "end": "169769"
+  },
+  {
+   "name": "line",
+   "start": "169828",
+   "end": "169885"
+  },
+  {
+   "name": "init_language_text",
+   "start": "170780",
+   "end": "171009"
+  },
+  {
+   "name": "draw_box",
+   "start": "171040",
+   "end": "171773"
+  },
+  {
+   "name": "restore_backup_line",
+   "start": "171776",
+   "end": "171949"
+  },
+  {
+   "name": "set_text_color",
+   "start": "171952",
+   "end": "171998"
+  },
+  {
+   "name": "draw_text_centre",
+   "start": "172000",
+   "end": "172057"
+  },
+  {
+   "name": "cgetch",
+   "start": "172060",
+   "end": "172109"
+  },
+  {
+   "name": "domessagebox",
+   "start": "173792",
+   "end": "174022"
+  },
+  {
+   "name": "setupmain",
+   "start": "174880",
+   "end": "176606"
+  },
+  {
+   "name": "GetLanguageString",
+   "start": "178668",
+   "end": "178749"
+  },
+  {
+   "name": "cd_installed",
+   "start": "181640",
+   "end": "181721"
+  },
+  {
+   "name": "cd_getversion",
+   "start": "181724",
+   "end": "181793"
+  },
+  {
+   "name": "cd_getdriveletters",
+   "start": "181796",
+   "end": "181889"
+  },
+  {
+   "name": "cd_sendrequest",
+   "start": "181892",
+   "end": "182026"
+  },
+  {
+   "name": "cd_ioctl",
+   "start": "182028",
+   "end": "182178"
+  },
+  {
+   "name": "cd_ioctloutput",
+   "start": "182180",
+   "end": "182202"
+  },
+  {
+   "name": "cd_ioctlinput",
+   "start": "182204",
+   "end": "182226"
+  },
+  {
+   "name": "cd_driverinit",
+   "start": "182228",
+   "end": "182256"
+  },
+  {
+   "name": "cd_driverclose",
+   "start": "182260",
+   "end": "182288"
+  },
+  {
+   "name": "cd_getstatus",
+   "start": "182292",
+   "end": "182356"
+  },
+  {
+   "name": "cd_stopmusic",
+   "start": "182360",
+   "end": "182388"
+  },
+  {
+   "name": "cd_resumemusic",
+   "start": "182392",
+   "end": "182420"
+  },
+  {
+   "name": "cd_eject",
+   "start": "182424",
+   "end": "182462"
+  },
+  {
+   "name": "cd_uneject",
+   "start": "182464",
+   "end": "182509"
+  },
+  {
+   "name": "cd_getlastsector",
+   "start": "182512",
+   "end": "182577"
+  },
+  {
+   "name": "cd_getlasttrack",
+   "start": "182580",
+   "end": "182609"
+  },
+  {
+   "name": "cd_gettrackaddr",
+   "start": "182612",
+   "end": "182685"
+  },
+  {
+   "name": "cd_isplayingaudio",
+   "start": "182688",
+   "end": "182729"
+  },
+  {
+   "name": "cd_playtrack",
+   "start": "182732",
+   "end": "182853"
+  },
+  {
+   "name": "CD_IOCTL",
+   "start": "182888",
+   "end": "182921"
+  },
+  {
+   "name": "CD_DEVINFO",
+   "start": "182924",
+   "end": "182945"
+  },
+  {
+   "name": "insert",
+   "start": "229132",
+   "end": "229856"
+  },
+  {
+   "name": "_delete",
+   "start": "229860",
+   "end": "230683"
+  },
+  {
+   "name": "myputc",
+   "start": "231440",
+   "end": "231529"
+  },
+  {
+   "name": "lzwexpand_to_mem",
+   "start": "231956",
+   "end": "232025"
+  },
+  {
+   "name": "intr",
+   "start": "254944",
+   "end": "255080"
+  },
+  {
+   "name": "mgetgraphpos",
+   "start": "255120",
+   "end": "255549"
+  },
+  {
+   "name": "domouse",
+   "start": "255552",
+   "end": "256244"
+  },
+  {
+   "name": "ismouseinbox",
+   "start": "256248",
+   "end": "256337"
+  },
+  {
+   "name": "mfreemem",
+   "start": "256340",
+   "end": "256429"
+  },
+  {
+   "name": "mnewcursor",
+   "start": "256432",
+   "end": "256474"
+  },
+  {
+   "name": "mgetbutton",
+   "start": "256596",
+   "end": "256789"
+  },
+  {
+   "name": "mbutrelease",
+   "start": "256792",
+   "end": "256881"
+  },
+  {
+   "name": "misbuttondown",
+   "start": "256884",
+   "end": "256965"
+  },
+  {
+   "name": "mgetbuttonmask",
+   "start": "256968",
+   "end": "257009"
+  },
+  {
+   "name": "mconfine",
+   "start": "257012",
+   "end": "257136"
+  },
+  {
+   "name": "mgraphconfine",
+   "start": "257140",
+   "end": "257246"
+  },
+  {
+   "name": "mgetpos",
+   "start": "257248",
+   "end": "257326"
+  },
+  {
+   "name": "msetpos",
+   "start": "257328",
+   "end": "257392"
+  },
+  {
+   "name": "msetgraphpos",
+   "start": "257396",
+   "end": "257848"
+  },
+  {
+   "name": "mchangestyle",
+   "start": "257852",
+   "end": "257907"
+  },
+  {
+   "name": "mshow",
+   "start": "257908",
+   "end": "257936"
+  },
+  {
+   "name": "mhide",
+   "start": "257940",
+   "end": "257968"
+  },
+  {
+   "name": "msethotspot",
+   "start": "257972",
+   "end": "257992"
+  },
+  {
+   "name": "minstalled",
+   "start": "257996",
+   "end": "258053"
+  },
+  {
+   "name": "can_see_from",
+   "start": "260180",
+   "end": "260273"
+  },
+  {
+   "name": "try_this_square",
+   "start": "260936",
+   "end": "261910"
+  },
+  {
+   "name": "__find_route",
+   "start": "261932",
+   "end": "262297"
+  },
+  {
+   "name": "fixtoi",
+   "start": "264712",
+   "end": "264748"
+  },
+  {
+   "name": "getpixel",
+   "start": "264824",
+   "end": "264875"
+  },
+  {
+   "name": "fget_long",
+   "start": "265296",
+   "end": "265333"
+  },
+  {
+   "name": "load_script_configuration",
+   "start": "265432",
+   "end": "265545"
+  },
+  {
+   "name": "save_script_configuration",
+   "start": "265548",
+   "end": "265565"
+  },
+  {
+   "name": "xfree",
+   "start": "595504",
+   "end": "595521"
+  },
+  {
+   "name": "_npxsetup",
+   "start": "604328",
+   "end": "604669"
+  },
+  {
+   "name": "setup_core_selector",
+   "start": "604724",
+   "end": "604776"
+  },
+  {
+   "name": "setup_screens",
+   "start": "604780",
+   "end": "604893"
+  },
+  {
+   "name": "setup_go32_info_block",
+   "start": "604896",
+   "end": "605034"
+  },
+  {
+   "name": "setup_environment",
+   "start": "605036",
+   "end": "605374"
+  },
+  {
+   "name": "__djgpp_hw_exception",
+   "start": "606360",
+   "end": "606419"
+  },
+  {
+   "name": "fread",
+   "start": "607356",
+   "end": "607653"
+  },
+  {
+   "name": "fclose",
+   "start": "607656",
+   "end": "607827"
+  },
+  {
+   "name": "feof",
+   "start": "607828",
+   "end": "607841"
+  },
+  {
+   "name": "fseek",
+   "start": "607844",
+   "end": "608083"
+  },
+  {
+   "name": "fwrite",
+   "start": "608084",
+   "end": "608613"
+  },
+  {
+   "name": "StrComp",
+   "start": "608616",
+   "end": "608655"
+  },
+  {
+   "name": "strcmp",
+   "start": "608616",
+   "end": "608655"
+  },
+  {
+   "name": "fileno",
+   "start": "608656",
+   "end": "608675"
+  },
+  {
+   "name": "malloc",
+   "start": "608684",
+   "end": "608900"
+  },
+  {
+   "name": "morecore",
+   "start": "608904",
+   "end": "609005"
+  },
+  {
+   "name": "free",
+   "start": "609008",
+   "end": "609053"
+  },
+  {
+   "name": "realloc",
+   "start": "609056",
+   "end": "609246"
+  },
+  {
+   "name": "StrLen",
+   "start": "609248",
+   "end": "609281"
+  },
+  {
+   "name": "strlen",
+   "start": "609248",
+   "end": "609281"
+  },
+  {
+   "name": "vsprintf",
+   "start": "609284",
+   "end": "609338"
+  },
+  {
+   "name": "fopen",
+   "start": "609468",
+   "end": "609778"
+  },
+  {
+   "name": "ftell",
+   "start": "609780",
+   "end": "609874"
+  },
+  {
+   "name": "ferror",
+   "start": "609996",
+   "end": "610011"
+  },
+  {
+   "name": "putw",
+   "start": "610012",
+   "end": "610065"
+  },
+  {
+   "name": "memcpy",
+   "start": "610076",
+   "end": "610101"
+  },
+  {
+   "name": "getw",
+   "start": "610104",
+   "end": "610164"
+  },
+  {
+   "name": "memset",
+   "start": "610168",
+   "end": "610228"
+  },
+  {
+   "name": "sprintf",
+   "start": "610232",
+   "end": "610285"
+  },
+  {
+   "name": "printf",
+   "start": "610328",
+   "end": "610367"
+  },
+  {
+   "name": "exit",
+   "start": "610368",
+   "end": "610466"
+  },
+  {
+   "name": "fprintf",
+   "start": "610540",
+   "end": "610669"
+  },
+  {
+   "name": "puttext",
+   "start": "610672",
+   "end": "610786"
+  },
+  {
+   "name": "gettext",
+   "start": "610788",
+   "end": "610902"
+  },
+  {
+   "name": "gotoxy",
+   "start": "610904",
+   "end": "610964"
+  },
+  {
+   "name": "wherex",
+   "start": "610968",
+   "end": "611005"
+  },
+  {
+   "name": "textcolor",
+   "start": "611232",
+   "end": "611264"
+  },
+  {
+   "name": "textbackground",
+   "start": "611268",
+   "end": "611303"
+  },
+  {
+   "name": "_setcursortype",
+   "start": "611384",
+   "end": "611432"
+  },
+  {
+   "name": "setcursor",
+   "start": "611436",
+   "end": "611465"
+  },
+  {
+   "name": "fillrow",
+   "start": "611612",
+   "end": "611713"
+  },
+  {
+   "name": "clrscr",
+   "start": "611716",
+   "end": "611900"
+  },
+  {
+   "name": "putch",
+   "start": "611904",
+   "end": "612179"
+  },
+  {
+   "name": "getche",
+   "start": "612180",
+   "end": "612214"
+  },
+  {
+   "name": "getch",
+   "start": "612216",
+   "end": "612270"
+  },
+  {
+   "name": "ungetch",
+   "start": "612272",
+   "end": "612310"
+  },
+  {
+   "name": "_conio_kbhit",
+   "start": "612312",
+   "end": "612338"
+  },
+  {
+   "name": "run_setup",
+   "start": "612340",
+   "end": "612349"
+  },
+  {
+   "name": "delline",
+   "start": "612540",
+   "end": "612727"
+  },
+  {
+   "name": "cputs",
+   "start": "612824",
+   "end": "613281"
+  },
+  {
+   "name": "cprintf",
+   "start": "613284",
+   "end": "613333"
+  },
+  {
+   "name": "_gettextinfo",
+   "start": "613612",
+   "end": "613714"
+  },
+  {
+   "name": "gettextinfo",
+   "start": "613716",
+   "end": "613757"
+  },
+  {
+   "name": "getvideomode",
+   "start": "613760",
+   "end": "613797"
+  },
+  {
+   "name": "bell",
+   "start": "613800",
+   "end": "613826"
+  },
+  {
+   "name": "get_screenattrib",
+   "start": "613828",
+   "end": "613860"
+  },
+  {
+   "name": "set_scan_lines_and_font",
+   "start": "614052",
+   "end": "614144"
+  },
+  {
+   "name": "maybe_create_8x10_font",
+   "start": "614148",
+   "end": "614357"
+  },
+  {
+   "name": "load_8x10_font",
+   "start": "614360",
+   "end": "614429"
+  },
+  {
+   "name": "set_scan_lines_and_8x10_font",
+   "start": "614432",
+   "end": "614507"
+  },
+  {
+   "name": "gppconio_init",
+   "start": "614932",
+   "end": "615063"
+  },
+  {
+   "name": "rand",
+   "start": "615080",
+   "end": "615195"
+  },
+  {
+   "name": "srand",
+   "start": "615196",
+   "end": "615217"
+  },
+  {
+   "name": "strcat",
+   "start": "615220",
+   "end": "615264"
+  },
+  {
+   "name": "calloc",
+   "start": "615284",
+   "end": "615328"
+  },
+  {
+   "name": "strncpy",
+   "start": "615332",
+   "end": "615391"
+  },
+  {
+   "name": "strncmp",
+   "start": "615392",
+   "end": "615451"
+  },
+  {
+   "name": "gettime",
+   "start": "615452",
+   "end": "615504"
+  },
+  {
+   "name": "strstr",
+   "start": "615560",
+   "end": "615651"
+  },
+  {
+   "name": "strnicmp",
+   "start": "615652",
+   "end": "615738"
+  },
+  {
+   "name": "delay",
+   "start": "615740",
+   "end": "615826"
+  },
+  {
+   "name": "_dos_getdiskfree",
+   "start": "615828",
+   "end": "615942"
+  },
+  {
+   "name": "atexit",
+   "start": "615944",
+   "end": "615997"
+  },
+  {
+   "name": "time",
+   "start": "616000",
+   "end": "616048"
+  },
+  {
+   "name": "_go32_dpmi_lock_data",
+   "start": "616052",
+   "end": "616139"
+  },
+  {
+   "name": "_go32_dpmi_lock_code",
+   "start": "616140",
+   "end": "616227"
+  },
+  {
+   "name": "_go32_dpmi_chain_protected_mode_interrupt_vector_with_stack",
+   "start": "616228",
+   "end": "616724"
+  },
+  {
+   "name": "_go32_dpmi_allocate_iret_wrapper_with_stack",
+   "start": "616748",
+   "end": "617168"
+  },
+  {
+   "name": "fgets",
+   "start": "617236",
+   "end": "617452"
+  },
+  {
+   "name": "sscanf",
+   "start": "617456",
+   "end": "617522"
+  },
+  {
+   "name": "getenv",
+   "start": "617524",
+   "end": "617614"
+  },
+  {
+   "name": "__dpmi_int",
+   "start": "617616",
+   "end": "617742"
+  },
+  {
+   "name": "strchr",
+   "start": "617760",
+   "end": "617801"
+  },
+  {
+   "name": "_get_volume_info",
+   "start": "617804",
+   "end": "618231"
+  },
+  {
+   "name": "_use_lfn",
+   "start": "618236",
+   "end": "618510"
+  },
+  {
+   "name": "strncat",
+   "start": "618512",
+   "end": "618572"
+  },
+  {
+   "name": "__get_current_directory",
+   "start": "618576",
+   "end": "618765"
+  },
+  {
+   "name": "_fixpath",
+   "start": "618768",
+   "end": "619487"
+  },
+  {
+   "name": "memmove",
+   "start": "619488",
+   "end": "619525"
+  },
+  {
+   "name": "try",
+   "start": "619552",
+   "end": "619684"
+  },
+  {
+   "name": "tmpnam",
+   "start": "619704",
+   "end": "619937"
+  },
+  {
+   "name": "pow",
+   "start": "620158",
+   "end": "620257"
+  },
+  {
+   "name": "sin",
+   "start": "620292",
+   "end": "620311"
+  },
+  {
+   "name": "_get_dos_version",
+   "start": "620492",
+   "end": "620756"
+  },
+  {
+   "name": "itox",
+   "start": "620760",
+   "end": "620834"
+  },
+  {
+   "name": "show_call_frame",
+   "start": "621044",
+   "end": "621194"
+  },
+  {
+   "name": "dump_selector",
+   "start": "621480",
+   "end": "621646"
+  },
+  {
+   "name": "do_faulting_finish_message",
+   "start": "621820",
+   "end": "622610"
+  },
+  {
+   "name": "signal",
+   "start": "622616",
+   "end": "622675"
+  },
+  {
+   "name": "raise",
+   "start": "622812",
+   "end": "623023"
+  },
+  {
+   "name": "__djgpp_exception_toggle",
+   "start": "623180",
+   "end": "623445"
+  },
+  {
+   "name": "__djgpp_exception_setup",
+   "start": "623448",
+   "end": "623745"
+  },
+  {
+   "name": "__djgpp_set_ctrl_c",
+   "start": "623748",
+   "end": "623795"
+  },
+  {
+   "name": "_exit",
+   "start": "623796",
+   "end": "623835"
+  },
+  {
+   "name": "_write",
+   "start": "623840",
+   "end": "624073"
+  },
+  {
+   "name": "fmod",
+   "start": "624076",
+   "end": "624106"
+  },
+  {
+   "name": "strtol",
+   "start": "624108",
+   "end": "624489"
+  },
+  {
+   "name": "strpbrk",
+   "start": "624492",
+   "end": "624557"
+  },
+  {
+   "name": "_go32_dpmi_allocate_real_mode_callback_retf_with_stack",
+   "start": "624576",
+   "end": "624903"
+  },
+  {
+   "name": "_go32_dpmi_allocate_real_mode_callback_iret_with_stack",
+   "start": "624924",
+   "end": "625255"
+  },
+  {
+   "name": "_go32_dpmi_free_real_mode_callback",
+   "start": "625276",
+   "end": "625326"
+  },
+  {
+   "name": "__dpmi_get_protected_mode_interrupt_vector",
+   "start": "625328",
+   "end": "625371"
+  },
+  {
+   "name": "__dpmi_set_protected_mode_interrupt_vector",
+   "start": "625372",
+   "end": "625415"
+  },
+  {
+   "name": "__dpmi_allocate_dos_memory",
+   "start": "625416",
+   "end": "625472"
+  },
+  {
+   "name": "__dpmi_physical_address_mapping",
+   "start": "625476",
+   "end": "625541"
+  },
+  {
+   "name": "__dpmi_lock_linear_region",
+   "start": "625544",
+   "end": "625598"
+  },
+  {
+   "name": "__dpmi_free_physical_address_mapping",
+   "start": "625600",
+   "end": "625642"
+  },
+  {
+   "name": "__dpmi_allocate_ldt_descriptors",
+   "start": "625644",
+   "end": "625677"
+  },
+  {
+   "name": "__dpmi_set_segment_base_address",
+   "start": "625680",
+   "end": "625722"
+  },
+  {
+   "name": "__dpmi_set_segment_limit",
+   "start": "625724",
+   "end": "625766"
+  },
+  {
+   "name": "__dpmi_free_ldt_descriptor",
+   "start": "625768",
+   "end": "625802"
+  },
+  {
+   "name": "__dpmi_get_segment_base_address",
+   "start": "625804",
+   "end": "625847"
+  },
+  {
+   "name": "__dpmi_unlock_linear_region",
+   "start": "625848",
+   "end": "625902"
+  },
+  {
+   "name": "__djgpp_nearptr_enable",
+   "start": "625904",
+   "end": "625998"
+  },
+  {
+   "name": "__djgpp_nearptr_disable",
+   "start": "626000",
+   "end": "626080"
+  },
+  {
+   "name": "__dpmi_free_dos_memory",
+   "start": "626084",
+   "end": "626116"
+  },
+  {
+   "name": "_shell_command",
+   "start": "626208",
+   "end": "626888"
+  },
+  {
+   "name": "plainsystem",
+   "start": "626920",
+   "end": "627579"
+  },
+  {
+   "name": "check_for",
+   "start": "627580",
+   "end": "627644"
+  },
+  {
+   "name": "system1",
+   "start": "627752",
+   "end": "628184"
+  },
+  {
+   "name": "__unquote",
+   "start": "628188",
+   "end": "628308"
+  },
+  {
+   "name": "get_sym",
+   "start": "628316",
+   "end": "628659"
+  },
+  {
+   "name": "remove",
+   "start": "630884",
+   "end": "631068"
+  },
+  {
+   "name": "init_stack",
+   "start": "631072",
+   "end": "631231"
+  },
+  {
+   "name": "push_dir",
+   "start": "631232",
+   "end": "631472"
+  },
+  {
+   "name": "pop_dir",
+   "start": "631476",
+   "end": "631517"
+  },
+  {
+   "name": "is_parent",
+   "start": "631520",
+   "end": "631608"
+  },
+  {
+   "name": "_dos_setfileattr",
+   "start": "632824",
+   "end": "632922"
+  },
+  {
+   "name": "__dpmi_simulate_real_mode_procedure_retf",
+   "start": "632924",
+   "end": "632981"
+  },
+  {
+   "name": "__dpmi_simulate_real_mode_interrupt",
+   "start": "632984",
+   "end": "633039"
+  },
+  {
+   "name": "__dpmi_get_free_memory_information",
+   "start": "633040",
+   "end": "633074"
+  },
+  {
+   "name": "fflush",
+   "start": "633080",
+   "end": "633207"
+  },
+  {
+   "name": "gethostname",
+   "start": "633228",
+   "end": "633397"
+  },
+  {
+   "name": "strtok",
+   "start": "633400",
+   "end": "633531"
+  },
+  {
+   "name": "log10",
+   "start": "633532",
+   "end": "633540"
+  },
+  {
+   "name": "random",
+   "start": "634352",
+   "end": "634488"
+  },
+  {
+   "name": "__dpmi_set_coprocessor_emulation",
+   "start": "634492",
+   "end": "634530"
+  },
+  {
+   "name": "_detect_80387",
+   "start": "634532",
+   "end": "634606"
+  },
+  {
+   "name": "_control87",
+   "start": "634608",
+   "end": "634645"
+  },
+  {
+   "name": "_dxe_load",
+   "start": "634648",
+   "end": "634840"
+  },
+  {
+   "name": "longjmp",
+   "start": "634844",
+   "end": "634956"
+  },
+  {
+   "name": "__dpmi_get_version",
+   "start": "634960",
+   "end": "635014"
+  },
+  {
+   "name": "__movedata",
+   "start": "635016",
+   "end": "635056"
+  },
+  {
+   "name": "__putenv",
+   "start": "635060",
+   "end": "635671"
+  },
+  {
+   "name": "c1xmalloc",
+   "start": "635704",
+   "end": "635745"
+  },
+  {
+   "name": "far_strlen",
+   "start": "635748",
+   "end": "635777"
+  },
+  {
+   "name": "atohex",
+   "start": "635780",
+   "end": "635828"
+  },
+  {
+   "name": "new_arg",
+   "start": "635832",
+   "end": "635861"
+  },
+  {
+   "name": "delete_arg",
+   "start": "635864",
+   "end": "635964"
+  },
+  {
+   "name": "new_arglist",
+   "start": "635968",
+   "end": "636020"
+  },
+  {
+   "name": "delete_arglist",
+   "start": "636024",
+   "end": "636079"
+  },
+  {
+   "name": "parse_arg",
+   "start": "636092",
+   "end": "636298"
+  },
+  {
+   "name": "parse_bytes",
+   "start": "636300",
+   "end": "636488"
+  },
+  {
+   "name": "count_args",
+   "start": "636492",
+   "end": "636579"
+  },
+  {
+   "name": "fill_args",
+   "start": "636580",
+   "end": "636743"
+  },
+  {
+   "name": "expand_response_files",
+   "start": "636744",
+   "end": "636926"
+  },
+  {
+   "name": "expand_wildcards",
+   "start": "636928",
+   "end": "637006"
+  },
+  {
+   "name": "__crt0_setup_arguments",
+   "start": "637008",
+   "end": "638240"
+  },
+  {
+   "name": "__main",
+   "start": "639656",
+   "end": "639720"
+  },
+  {
+   "name": "__file_handle_set",
+   "start": "639980",
+   "end": "640164"
+  },
+  {
+   "name": "_filbuf",
+   "start": "640172",
+   "end": "640548"
+  },
+  {
+   "name": "__lseek",
+   "start": "640568",
+   "end": "640665"
+  },
+  {
+   "name": "_flsbuf",
+   "start": "640668",
+   "end": "640970"
+  },
+  {
+   "name": "roundl",
+   "start": "646440",
+   "end": "646749"
+  },
+  {
+   "name": "exponentl",
+   "start": "646752",
+   "end": "646956"
+  },
+  {
+   "name": "isspeciall",
+   "start": "646968",
+   "end": "647053"
+  },
+  {
+   "name": "__alloc_file",
+   "start": "647060",
+   "end": "647220"
+  },
+  {
+   "name": "__open",
+   "start": "647224",
+   "end": "647437"
+  },
+  {
+   "name": "__dj_movedata",
+   "start": "647568",
+   "end": "647607"
+  },
+  {
+   "name": "__setmode",
+   "start": "647664",
+   "end": "647891"
+  },
+  {
+   "name": "__stricmp",
+   "start": "647892",
+   "end": "647970"
+  },
+  {
+   "name": "ScreenSetCursor",
+   "start": "647972",
+   "end": "648010"
+  },
+  {
+   "name": "ScreenGetCursor",
+   "start": "648012",
+   "end": "648063"
+  },
+  {
+   "name": "ScreenPutChar",
+   "start": "648064",
+   "end": "648165"
+  },
+  {
+   "name": "kbhit",
+   "start": "648168",
+   "end": "648247"
+  },
+  {
+   "name": "_doscan",
+   "start": "648248",
+   "end": "648276"
+  },
+  {
+   "name": "_instr",
+   "start": "650096",
+   "end": "650357"
+  },
+  {
+   "name": "_getccl",
+   "start": "650360",
+   "end": "650564"
+  },
+  {
+   "name": "ScreenCols",
+   "start": "650568",
+   "end": "650595"
+  },
+  {
+   "name": "ScreenRows",
+   "start": "650596",
+   "end": "650623"
+  },
+  {
+   "name": "ScreenMode",
+   "start": "650624",
+   "end": "650650"
+  },
+  {
+   "name": "__findfirst",
+   "start": "650660",
+   "end": "651161"
+  },
+  {
+   "name": "__findnext",
+   "start": "651164",
+   "end": "651601"
+  },
+  {
+   "name": "__gettimeofday",
+   "start": "651604",
+   "end": "651819"
+  },
+  {
+   "name": "__dpmi_get_real_mode_interrupt_vector",
+   "start": "651820",
+   "end": "651864"
+  },
+  {
+   "name": "__dpmi_set_real_mode_interrupt_vector",
+   "start": "651868",
+   "end": "651912"
+  },
+  {
+   "name": "__dpmi_get_processor_exception_handler_vector",
+   "start": "651916",
+   "end": "651959"
+  },
+  {
+   "name": "__dpmi_set_processor_exception_handler_vector",
+   "start": "651960",
+   "end": "652003"
+  },
+  {
+   "name": "__dpmi_allocate_real_mode_callback",
+   "start": "652004",
+   "end": "652068"
+  },
+  {
+   "name": "__dpmi_free_real_mode_callback",
+   "start": "652072",
+   "end": "652111"
+  },
+  {
+   "name": "__dpmi_get_segment_limit",
+   "start": "652112",
+   "end": "652129"
+  },
+  {
+   "name": "_dos_getdrive",
+   "start": "652132",
+   "end": "652168"
+  },
+  {
+   "name": "_preserve_fncase",
+   "start": "652180",
+   "end": "652232"
+  },
+  {
+   "name": "msdos_toupper_fname",
+   "start": "652236",
+   "end": "652267"
+  },
+  {
+   "name": "_lfn_gen_short_fname",
+   "start": "652268",
+   "end": "652571"
+  },
+  {
+   "name": "__access",
+   "start": "652572",
+   "end": "652779"
+  },
+  {
+   "name": "__read",
+   "start": "652780",
+   "end": "652945"
+  },
+  {
+   "name": "__write",
+   "start": "652948",
+   "end": "653280"
+  },
+  {
+   "name": "__FSEXT_set_function",
+   "start": "653432",
+   "end": "653581"
+  },
+  {
+   "name": "__FSEXT_get_function",
+   "start": "653584",
+   "end": "653653"
+  },
+  {
+   "name": "__doserr_to_errno",
+   "start": "653656",
+   "end": "653686"
+  },
+  {
+   "name": "strtod",
+   "start": "653712",
+   "end": "654099"
+  },
+  {
+   "name": "talloc",
+   "start": "654100",
+   "end": "654120"
+  },
+  {
+   "name": "check_talloc",
+   "start": "654124",
+   "end": "654163"
+  },
+  {
+   "name": "direct_exec_tail",
+   "start": "654164",
+   "end": "655734"
+  },
+  {
+   "name": "_dos_exec",
+   "start": "655736",
+   "end": "655794"
+  },
+  {
+   "name": "list_member",
+   "start": "655868",
+   "end": "655960"
+  },
+  {
+   "name": "direct_exec",
+   "start": "656008",
+   "end": "656447"
+  },
+  {
+   "name": "go32_exec",
+   "start": "656504",
+   "end": "658253"
+  },
+  {
+   "name": "__dosexec_command_exec",
+   "start": "658296",
+   "end": "659029"
+  },
+  {
+   "name": "script_exec",
+   "start": "659048",
+   "end": "659744"
+  },
+  {
+   "name": "__dosexec_find_on_path",
+   "start": "659792",
+   "end": "660400"
+  },
+  {
+   "name": "__spawnve",
+   "start": "660404",
+   "end": "660856"
+  },
+  {
+   "name": "fputs",
+   "start": "660860",
+   "end": "661139"
+  },
+  {
+   "name": "strerror",
+   "start": "661156",
+   "end": "661346"
+  },
+  {
+   "name": "__fsync",
+   "start": "661348",
+   "end": "661444"
+  },
+  {
+   "name": "__chdir",
+   "start": "661448",
+   "end": "661656"
+  },
+  {
+   "name": "__getcwd",
+   "start": "661660",
+   "end": "662186"
+  },
+  {
+   "name": "__dup",
+   "start": "662188",
+   "end": "662276"
+  },
+  {
+   "name": "__dup2",
+   "start": "662280",
+   "end": "662402"
+  },
+  {
+   "name": "__isatty",
+   "start": "662404",
+   "end": "662458"
+  },
+  {
+   "name": "_chmod",
+   "start": "662460",
+   "end": "662597"
+  },
+  {
+   "name": "__mkdir",
+   "start": "662600",
+   "end": "662748"
+  },
+  {
+   "name": "_rename",
+   "start": "662772",
+   "end": "663464"
+  },
+  {
+   "name": "__getdisk",
+   "start": "663468",
+   "end": "663494"
+  },
+  {
+   "name": "_truename",
+   "start": "663496",
+   "end": "664000"
+  },
+  {
+   "name": "strrchr",
+   "start": "664004",
+   "end": "664041"
+  },
+  {
+   "name": "__file_tree_walk",
+   "start": "664052",
+   "end": "664489"
+  },
+  {
+   "name": "_put_path2",
+   "start": "664536",
+   "end": "664730"
+  },
+  {
+   "name": "_open",
+   "start": "664732",
+   "end": "664948"
+  },
+  {
+   "name": "_read",
+   "start": "664952",
+   "end": "665173"
+  },
+  {
+   "name": "_close",
+   "start": "665176",
+   "end": "665272"
+  },
+  {
+   "name": "__crt0_glob_function",
+   "start": "665276",
+   "end": "665311"
+  },
+  {
+   "name": "memchr",
+   "start": "665316",
+   "end": "665361"
+  },
+  {
+   "name": "__modfl",
+   "start": "665376",
+   "end": "665419"
+  },
+  {
+   "name": "__file_exists",
+   "start": "665420",
+   "end": "665466"
+  },
+  {
+   "name": "_creat",
+   "start": "665468",
+   "end": "665682"
+  },
+  {
+   "name": "_fwalk",
+   "start": "665684",
+   "end": "665747"
+  },
+  {
+   "name": "detzcode",
+   "start": "665868",
+   "end": "665901"
+  },
+  {
+   "name": "settzname",
+   "start": "665904",
+   "end": "666045"
+  },
+  {
+   "name": "tzdir",
+   "start": "666072",
+   "end": "666202"
+  },
+  {
+   "name": "tzload",
+   "start": "666232",
+   "end": "667203"
+  },
+  {
+   "name": "getzname",
+   "start": "667308",
+   "end": "667352"
+  },
+  {
+   "name": "getnum",
+   "start": "667356",
+   "end": "667457"
+  },
+  {
+   "name": "getsecs",
+   "start": "667460",
+   "end": "667598"
+  },
+  {
+   "name": "getoffset",
+   "start": "667600",
+   "end": "667682"
+  },
+  {
+   "name": "getrule",
+   "start": "667684",
+   "end": "667877"
+  },
+  {
+   "name": "transtime",
+   "start": "667880",
+   "end": "668395"
+  },
+  {
+   "name": "tzparse",
+   "start": "668396",
+   "end": "669545"
+  },
+  {
+   "name": "gmtload",
+   "start": "669548",
+   "end": "669590"
+  },
+  {
+   "name": "__tzset",
+   "start": "669596",
+   "end": "669773"
+  },
+  {
+   "name": "tzsetwall",
+   "start": "669776",
+   "end": "669827"
+  },
+  {
+   "name": "localsub",
+   "start": "669828",
+   "end": "670031"
+  },
+  {
+   "name": "gmtsub",
+   "start": "670060",
+   "end": "670145"
+  },
+  {
+   "name": "timesub",
+   "start": "670176",
+   "end": "670672"
+  },
+  {
+   "name": "asctime",
+   "start": "670764",
+   "end": "670833"
+  },
+  {
+   "name": "normalize",
+   "start": "670856",
+   "end": "670952"
+  },
+  {
+   "name": "tmcomp",
+   "start": "670956",
+   "end": "671010"
+  },
+  {
+   "name": "time2",
+   "start": "671012",
+   "end": "671723"
+  },
+  {
+   "name": "time1",
+   "start": "671724",
+   "end": "672022"
+  },
+  {
+   "name": "mktime",
+   "start": "672024",
+   "end": "672043"
+  },
+  {
+   "name": "_get_magic",
+   "start": "672044",
+   "end": "672500"
+  },
+  {
+   "name": "_is_executable",
+   "start": "672504",
+   "end": "672813"
+  },
+  {
+   "name": "__crlf2nl",
+   "start": "672816",
+   "end": "672862"
+  },
+  {
+   "name": "__sync",
+   "start": "672864",
+   "end": "672896"
+  },
+  {
+   "name": "__FSEXT_call_open_handlers",
+   "start": "673032",
+   "end": "673095"
+  },
+  {
+   "name": "msdos_tolower_fname",
+   "start": "673096",
+   "end": "673116"
+  },
+  {
+   "name": "add",
+   "start": "673120",
+   "end": "673258"
+  },
+  {
+   "name": "glob_dirs",
+   "start": "673264",
+   "end": "673769"
+  },
+  {
+   "name": "glob2",
+   "start": "673776",
+   "end": "675271"
+  },
+  {
+   "name": "__glob",
+   "start": "675292",
+   "end": "675739"
+  },
+  {
+   "name": "_strtold",
+   "start": "675772",
+   "end": "676179"
+  },
+  {
+   "name": "_file_time_stamp",
+   "start": "676180",
+   "end": "676287"
+  },
+  {
+   "name": "_invent_inode",
+   "start": "676380",
+   "end": "676768"
+  },
+  {
+   "name": "find_slash",
+   "start": "676772",
+   "end": "676809"
+  },
+  {
+   "name": "rangematch",
+   "start": "676812",
+   "end": "677024"
+  },
+  {
+   "name": "__fnmatch",
+   "start": "677032",
+   "end": "677521"
+  },
+  {
+   "name": "qst",
+   "start": "677524",
+   "end": "677958"
+  },
+  {
+   "name": "qsort",
+   "start": "677960",
+   "end": "678251"
+  }
+ ]
+}
