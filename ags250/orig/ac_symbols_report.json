@@ -9,7 +9,23 @@
   "base_symbols_file": "work/symtransfer_ext/out_220_symbols.txt",
   "target_stream": "work/symtransfer_ext/stream_250.json",
   "method": "chain transfer 2.06 -> 2.07 -> 2.20 -> 2.50: export anchors from research/export_chain.json; exact normalised-instruction matching on a resynchronised disassembly stream; monotonic disambiguation; fuzzy matching >= 0.85 (or >= 0.80 with margin >= 0.10) at function starts inside neighbour bounds; exports without any transferred body get start from the registration table and end from the end rule",
-  "end_rule": "last ret before the next function prologue (55 89 e5); validated 588/614 (95.8%) on the 2.06 base list"
+  "end_rule": "last ret before the next function prologue (55 89 e5); validated 588/614 (95.8%) on the 2.06 base list",
+  "boundary_corrections": [
+   {
+    "start": "0x234c",
+    "from": 9443,
+    "to": 9578,
+    "name": "printchar",
+    "was": "add"
+   },
+   {
+    "start": "0x4ddf0",
+    "from": 319392,
+    "to": 319531,
+    "name": "mgetgraphpos",
+    "was": "je"
+   }
+  ]
  },
  "counts": {
   "before": {
@@ -60,6 +76,7 @@
   "transferred_fuzzy": 172,
   "export_aliases": 1,
   "export_boundary_only": 94,
+  "boundary_corrections": 2,
   "unresolved_base_groups": 61,
   "unresolved_base_entries": 61,
   "mislabels_dropped": 0,
@@ -2932,7 +2949,7 @@
   {
    "name": "printchar",
    "start": 9036,
-   "end": 9443,
+   "end": 9578,
    "kind": "transferred",
    "source_version": "2.20",
    "method": "fuzzy",
@@ -2943,10 +2960,15 @@
    "base_insns": 140,
    "target_insns": 140,
    "export_name_of_target": null,
-   "note": "best similarity over ret-bounded windows at function starts (margin 0.8143)",
+   "note": "best similarity over ret-bounded windows at function starts (margin 0.8143); end corrected 24e3 -> 256a (base end was 'add')",
    "origin_version": "2.06",
    "match": "fuzzy",
-   "boundary_source": "matched instruction window"
+   "boundary_source": "end-rule correction (base boundary was mid-function)",
+   "boundary_correction": {
+    "from": 9443,
+    "to": 9578,
+    "reason": "base boundary ended on 'add' (mid-function); corrected with next-prologue+last-ret ending on 'ret'"
+   }
   },
   {
    "name": "wgettextheight",
@@ -9530,7 +9552,7 @@
   {
    "name": "mgetgraphpos",
    "start": 318960,
-   "end": 319392,
+   "end": 319531,
    "kind": "transferred",
    "source_version": "2.20",
    "method": "fuzzy",
@@ -9541,10 +9563,15 @@
    "base_insns": 116,
    "target_insns": 116,
    "export_name_of_target": null,
-   "note": "best similarity over ret-bounded windows at function starts (margin None)",
+   "note": "best similarity over ret-bounded windows at function starts (margin None); end corrected 4dfa0 -> 4e02b (base end was 'je')",
    "origin_version": "2.06",
    "match": "fuzzy",
-   "boundary_source": "matched instruction window"
+   "boundary_source": "end-rule correction (base boundary was mid-function)",
+   "boundary_correction": {
+    "from": 319392,
+    "to": 319531,
+    "reason": "base boundary ended on 'je' (mid-function); corrected with next-prologue+last-ret ending on 'ret'"
+   }
   },
   {
    "name": "domouse",
@@ -11031,7 +11058,7 @@
   {
    "name": "StrCaseComp",
    "start": 1216624,
-   "end": 1216629,
+   "end": 1216624,
    "kind": "export-boundary",
    "source_version": "2.50",
    "method": "export-boundary",

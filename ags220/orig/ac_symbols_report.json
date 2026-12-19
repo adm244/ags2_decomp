@@ -9,7 +9,51 @@
   "base_symbols_file": "work/symtransfer_ext/out_207_symbols.txt",
   "target_stream": "work/symtransfer_ext/stream_220.json",
   "method": "chain transfer 2.06 -> 2.07 -> 2.20 -> 2.50: export anchors from research/export_chain.json; exact normalised-instruction matching on a resynchronised disassembly stream; monotonic disambiguation; fuzzy matching >= 0.85 (or >= 0.80 with margin >= 0.10) at function starts inside neighbour bounds; exports without any transferred body get start from the registration table and end from the end rule",
-  "end_rule": "last ret before the next function prologue (55 89 e5); validated 588/614 (95.8%) on the 2.06 base list"
+  "end_rule": "last ret before the next function prologue (55 89 e5); validated 588/614 (95.8%) on the 2.06 base list",
+  "boundary_corrections": [
+   {
+    "start": "0x1fd8",
+    "from": 8559,
+    "to": 8694,
+    "name": "printchar",
+    "was": "add"
+   },
+   {
+    "start": "0x21f8",
+    "from": 8828,
+    "to": 8829,
+    "name": "wgettextwidth",
+    "was": "leave"
+   },
+   {
+    "start": "0x2280",
+    "from": 8980,
+    "to": 8981,
+    "name": "wgettextheight",
+    "was": "leave"
+   },
+   {
+    "start": "0x15650",
+    "from": 89449,
+    "to": 90001,
+    "name": "run_event_block",
+    "was": "mov"
+   },
+   {
+    "start": "0x17630",
+    "from": 95930,
+    "to": 95969,
+    "name": "stopmusic",
+    "was": "cmp"
+   },
+   {
+    "start": "0x2b9ec",
+    "from": 178748,
+    "to": 178749,
+    "name": "GetLanguageString",
+    "was": "leave"
+   }
+  ]
  },
  "counts": {
   "before": {
@@ -59,6 +103,7 @@
   "transferred_fuzzy": 106,
   "export_aliases": 1,
   "export_boundary_only": 59,
+  "boundary_corrections": 6,
   "unresolved_base_groups": 59,
   "unresolved_base_entries": 60,
   "mislabels_dropped": 0,
@@ -2328,7 +2373,7 @@
   {
    "name": "printchar",
    "start": 8152,
-   "end": 8559,
+   "end": 8694,
    "kind": "transferred",
    "source_version": "2.07",
    "method": "fuzzy",
@@ -2339,15 +2384,20 @@
    "base_insns": 140,
    "target_insns": 140,
    "export_name_of_target": null,
-   "note": "best similarity over ret-bounded windows at function starts (margin None)",
+   "note": "best similarity over ret-bounded windows at function starts (margin None); end corrected 216f -> 21f6 (base end was 'add')",
    "origin_version": "2.06",
    "match": "fuzzy",
-   "boundary_source": "matched instruction window"
+   "boundary_source": "end-rule correction (base boundary was mid-function)",
+   "boundary_correction": {
+    "from": 8559,
+    "to": 8694,
+    "reason": "base boundary ended on 'add' (mid-function); corrected with next-prologue+last-ret ending on 'ret'"
+   }
   },
   {
    "name": "wgettextwidth",
    "start": 8696,
-   "end": 8828,
+   "end": 8829,
    "kind": "transferred",
    "source_version": "2.07",
    "method": "exact",
@@ -2358,15 +2408,20 @@
    "base_insns": 44,
    "target_insns": 44,
    "export_name_of_target": null,
-   "note": "",
+   "note": "end corrected 227c -> 227d (base end was 'leave')",
    "origin_version": "2.06",
    "match": "exact",
-   "boundary_source": "matched instruction window"
+   "boundary_source": "end-rule correction (base boundary was mid-function)",
+   "boundary_correction": {
+    "from": 8828,
+    "to": 8829,
+    "reason": "base boundary ended on 'leave' (mid-function); corrected with next-prologue+last-ret ending on 'ret'"
+   }
   },
   {
    "name": "wgettextheight",
    "start": 8832,
-   "end": 8980,
+   "end": 8981,
    "kind": "transferred",
    "source_version": "2.07",
    "method": "exact",
@@ -2377,10 +2432,15 @@
    "base_insns": 50,
    "target_insns": 50,
    "export_name_of_target": null,
-   "note": "",
+   "note": "end corrected 2314 -> 2315 (base end was 'leave')",
    "origin_version": "2.06",
    "match": "exact",
-   "boundary_source": "matched instruction window"
+   "boundary_source": "end-rule correction (base boundary was mid-function)",
+   "boundary_correction": {
+    "from": 8980,
+    "to": 8981,
+    "reason": "base boundary ended on 'leave' (mid-function); corrected with next-prologue+last-ret ending on 'ret'"
+   }
   },
   {
    "name": "wouttextxy",
@@ -4579,7 +4639,7 @@
   {
    "name": "run_event_block",
    "start": 87632,
-   "end": 89449,
+   "end": 90001,
    "kind": "transferred",
    "source_version": "2.07",
    "method": "fuzzy",
@@ -4590,10 +4650,15 @@
    "base_insns": 515,
    "target_insns": 515,
    "export_name_of_target": null,
-   "note": "best similarity over ret-bounded windows at function starts (margin None)",
+   "note": "best similarity over ret-bounded windows at function starts (margin None); end corrected 15d69 -> 15f91 (base end was 'mov')",
    "origin_version": "2.06",
    "match": "fuzzy",
-   "boundary_source": "matched instruction window"
+   "boundary_source": "end-rule correction (base boundary was mid-function)",
+   "boundary_correction": {
+    "from": 89449,
+    "to": 90001,
+    "reason": "base boundary ended on 'mov' (mid-function); corrected with next-prologue+last-ret ending on 'ret'"
+   }
   },
   {
    "name": "isposinbox",
@@ -4805,7 +4870,7 @@
   {
    "name": "stopmusic",
    "start": 95792,
-   "end": 95930,
+   "end": 95969,
    "kind": "transferred",
    "source_version": "2.07",
    "method": "fuzzy",
@@ -4816,10 +4881,15 @@
    "base_insns": 30,
    "target_insns": 30,
    "export_name_of_target": null,
-   "note": "best similarity over ret-bounded windows at function starts (margin 0.4)",
+   "note": "best similarity over ret-bounded windows at function starts (margin 0.4); end corrected 176ba -> 176e1 (base end was 'cmp')",
    "origin_version": "2.06",
    "match": "fuzzy",
-   "boundary_source": "matched instruction window"
+   "boundary_source": "end-rule correction (base boundary was mid-function)",
+   "boundary_correction": {
+    "from": 95930,
+    "to": 95969,
+    "reason": "base boundary ended on 'cmp' (mid-function); corrected with next-prologue+last-ret ending on 'ret'"
+   }
   },
   {
    "name": "IsMusicPlaying",
@@ -7766,7 +7836,7 @@
   {
    "name": "GetLanguageString",
    "start": 178668,
-   "end": 178748,
+   "end": 178749,
    "kind": "transferred",
    "source_version": "2.07",
    "method": "exact",
@@ -7777,10 +7847,15 @@
    "base_insns": 29,
    "target_insns": 29,
    "export_name_of_target": null,
-   "note": "same name as export registered at 0x1a5d8",
+   "note": "same name as export registered at 0x1a5d8; end corrected 2ba3c -> 2ba3d (base end was 'leave')",
    "origin_version": "2.06",
    "match": "exact",
-   "boundary_source": "matched instruction window"
+   "boundary_source": "end-rule correction (base boundary was mid-function)",
+   "boundary_correction": {
+    "from": 178748,
+    "to": 178749,
+    "reason": "base boundary ended on 'leave' (mid-function); corrected with next-prologue+last-ret ending on 'ret'"
+   }
   },
   {
    "name": "cd_installed",

@@ -12,9 +12,9 @@ wfreesprites;7168;7265
 wsavesprites;7284;7825
 wloadfont;7880;8133
 wtextbackground;8136;8148
-printchar;8152;8559
-wgettextwidth;8696;8828
-wgettextheight;8832;8980
+printchar;8152;8694
+wgettextwidth;8696;8829
+wgettextheight;8832;8981
 wouttextxy;8984;9081
 wgtprintf;9084;9156
 wputblock;9160;9244
@@ -136,7 +136,7 @@ AddInventory;86920;86986
 add_inventory;86920;86986
 LoseInventory;87028;87210
 RunDialog;87256;87337
-run_event_block;87632;89449
+run_event_block;87632;90001
 isposinbox;90004;90081
 GetObjectAt;90376;90733
 check_click_on_character;92092;92353
@@ -150,7 +150,7 @@ DisableHotspot;95412;95471
 EnableHotspot;95516;95575
 SetWalkBehindBase;95632;95703
 FlipScreen;95740;95788
-stopmusic;95792;95930
+stopmusic;95792;95969
 IsMusicPlaying;95972;96101
 SeekMODPattern;96104;96140
 SetMusicVolume;96400;96448
@@ -314,7 +314,7 @@ draw_text_centre;172000;172057
 cgetch;172060;172109
 domessagebox;173792;174022
 setupmain;174880;176606
-GetLanguageString;178668;178748
+GetLanguageString;178668;178749
 cd_installed;181640;181721
 cd_getversion;181724;181793
 cd_getdriveletters;181796;181889
