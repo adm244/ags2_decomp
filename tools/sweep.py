@@ -25,7 +25,7 @@ import sys
 import time
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-for _p in (_HERE, os.path.join(os.path.dirname(_HERE), 'tools'), '/workspace/tools'):
+for _p in ('/workspace/tools', os.path.join(os.path.dirname(_HERE), 'tools'), _HERE):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import judge as J  # noqa: E402
