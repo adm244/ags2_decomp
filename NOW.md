@@ -16,7 +16,11 @@ what is running right now, what is next, and what is measured.
 - 2.06: 281 of 297 engine functions bit-matched (94.6%); 16 differ
   (research/targets_206.json). The drafts of s04/s05 cover THREE of those 16
   (draw_box, setupmain, GetLanguageString).
-- 2.07 / 2.20 / 2.50: 0 instruction-matched. That is where the mass is.
+- 2.07: the sweep is DONE (work/sweep_207.json): 230 of 254 engine functions
+  bit-matched, 24 differ -> research/targets_207.json (the list was built
+  from the result that is already on disk; the sweep is NOT re-run).
+- 2.20 / 2.50: 0 instruction-matched and NO sweep yet: everything is a
+  candidate there. 2.20 does not build (SCOM3/AGSScript).
 - 2.20 does NOT build (the SCOM3/AGSScript rewrite is not reconstructed).
 - The lanes (research/lanes.json): groq (needs a browser User-Agent), nvidia
   (slow with a long prompt), cohere (/v2/chat, different body shape), gemini
@@ -33,7 +37,9 @@ what is running right now, what is next, and what is measured.
 ## THE NEXT ACTIONS (in order)
 1. Read the artefacts ags-sweep-2.07 / -2.20 / -2.50 of the run above and
    merge the drafts into work/parasite/2.07/ , 2.20/ , 2.50/ (never into
-   src/: the gate is STRATEGY.md section 1).
+   src/: the gate is STRATEGY.md section 1). The drafts of 2.07 that are NOT
+   in research/targets_207.json are dropped (policy 2): the run was dispatched
+   before the list existed.
 2. Land the 2.07 externals report (the resolver run of this session) so the
    prompts of 2.07 carry the resolved callee names; do the same for 2.20 and
    2.50.
@@ -41,6 +47,16 @@ what is running right now, what is next, and what is measured.
 4. Reconstruct the SCOM3/AGSScript layer of 2.20 (it blocks that build).
 5. Rotate the PAT and the private key of the pool when the work is over (they
    are in the git history of the mirror: a git rm does not erase a commit).
+
+## THE TOKEN EMERGENCY POLICY (enforced on every side)
+1. Nobody re-runs a sweep that already has a measured result on disk.
+2. Nobody drafts a function that already matches: the shards are built from
+   the MISMATCHING lists (research/targets_206.json, research/targets_207.json
+   and, when they exist, 220/250).
+3. No long exploratory reads: read the board files (NOW.md, STATUS.md,
+   TRAPS.md, STRATEGY.md) and act.
+4. Batch 12-16 drafts per DOSBox build (~32 s per compile).
+5. A workflow that moves credentials is announced before it is dispatched.
 
 ## THE RULES THAT MUST SURVIVE
 - The gate: compile + EXACT normalized-instruction match. A draft never
