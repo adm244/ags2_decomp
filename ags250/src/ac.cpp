@@ -171,6 +171,13 @@ MIDI*midiptr=NULL;
 JGMOD*modptr=NULL;
 int current_music=0;
 int frames_per_second=40;
+// 2.20: script-driven GUIs (replaces the 2.06 icon-bar iface[10]) and the
+// viewport / coordinate-scaling globals the 2.20-2.50 exports use
+// (DELTA 220 4.4; the 2.50 DELTA does not locate them -> see acruntim.h).
+InterfaceGUI *guis=NULL;        // 2.20: 0xbff78, malloc(0x1e50) = 20 * 0x184
+int numguis=0;                  // 2.20: 0xbd414
+int scalex=1, scaley=1;         // 2.20: 0xaf204 / 0xaf208
+int viewport_x=0, viewport_y=0; // 2.20: 0xbff60 / 0xbff64
 int in_new_room=0, new_room_was = 0;  // 1 in new room, 2 first time in new room, 3 loading saved game
 int new_room_pos=0;
 int move_speed=3;
@@ -3800,91 +3807,2561 @@ int GetGlobalInt(int index) {
   return play.globalscriptvars[index];
 }
 
+// ===========================================================================
+// >>> AGS 2.50 EXPORT DELTA BLOCK (see docs/source_delta_250.md)
+// Everything between the two >>> / <<< markers is the 2.50 export delta:
+// 99 C transcriptions + 70 disassembly-only stubs, followed by the 2.50
+// setup_script_exports() (249 registrations in the 2.50 order).
+// ===========================================================================
+// ===========================================================================
+// 2.50 SCRIPT EXPORTS - the functions that 2.06 does not have.
+//
+// Scope: every 2.50 registration whose name is not in the 2.06 table
+// (ags206 is the committed baseline; the 2.50 table has 249 entries,
+// research/export_chain.md).  170 functions + 2 data objects (palette,
+// savegameindex).  They arrived in three waves and each body below says which
+// one it is:
+//
+//   * 2.07  (16 functions)  - transcribed in work/ags220/DELTA.md (the 2.07
+//                             report has no bodies); body as transcribed.
+//   * 2.20  (53 functions)  - transcribed in work/ags220/DELTA.md 3.4.N
+//   * 2.50  (101 functions) - 36 transcribed in work/ags250/DELTA.md 3.4,
+//                             the other 65 are DISASSEMBLY-ONLY (stubs).
+//
+// THREE KINDS OF DEFINITION appear below:
+//
+//  1. TRANSCRIBED - the body is the hand transcription from the DELTA.  The
+//     inline /* 0x... */ comments are the original evidence addresses (2.20
+//     addresses in the 2.20 transcriptions!).  Minimal adaptations to make the
+//     body compile against the 2.50 structs are marked ADAPT:
+//       play.char_sprwidth/char_sprheight -> play.char_width/char_height
+//       play.fade_effect      -> play.fade_effect
+//     A 2.20 transcription is NOT a claim about the 2.50 body: the 2.50
+//     annotated listing for the same function is in new_exports_disasm.txt and
+//     must be diffed before any instruction-level matching.
+//
+//  2. DISASSEMBLY-ONLY - no C transcription exists (DELTA 250 U1 / the "C
+//     transcribed: no" column of 3.3).  The definition is a stub that reports the
+//     name and the original 2.50 address through quit(); the measured facts
+//     (argc, quit strings, play/game offsets) are in the comment and the full
+//     annotated CFG listing is work/ags250/new_exports_disasm.txt entry
+//     "<idx> <Name>".  No behaviour is invented here.
+//
+//  3. `AnimateCharacter` (2.50 @0x23bd0, 15 insns) is NOT here: the 2.06 body
+//     already exists in ac.cpp and is now exported.  The 2.50 body is a 5-arg
+//     wrapper to 0x23c98 (new_exports_disasm.txt entry "1 AnimateCharacter"),
+//     i.e. the 2.06 body is stale - see docs/source_delta_250.md.
+//
+//  4. The two data objects are registered at the end of setup_script_exports().
+// ===========================================================================
+
+// ---------------------------------------------------------------------------
+// 2.20/2.50 engine symbols the transcriptions reference but this tree does NOT
+// define.  They belong to subsystems that arrived with 2.20 (script-driven
+// GUIs, SOUNDCLIP audio, the parser, i18n, screen overlays, viewports) and are
+// NOT part of the 2.06 baseline source: the 2.50 delta reconstructed the export
+// BODIES only.  Declaring them here lets those bodies compile.
+//   * "2.20: 0x..." / "2.50: 0x..." = the address in that image (DELTA 220 3.4
+//     preamble / 4.4 for 2.20; DELTA 250 3.4 for the 2.50 callees).
+//   * an open argument list (...) means the prototype was NOT established.
+// ---------------------------------------------------------------------------
+typedef struct SOUNDCLIP SOUNDCLIP;     // 2.20 sound-clip type (2.06 uses Allegro SAMPLE/MIDI)
+
+extern ObjectInfo  *objects;            // 2.20: 0xcf76c  (0x20 each)
+extern block        spritebitmaps[];    // 2.20: 0xe5be0  (sprite slot -> bitmap; 2.06 calls this array images[])
+extern char        *room;               // 2.20: 0xbff74  (current room struct; the 2.06 tree's croom, a pointer)
+extern int          pause_count;        // 2.20: 0xbff58  (PauseGame/UnPauseGame/IsGamePaused)
+extern int          crover_id;          // 2.20: 0xc0390  (overlay id being created)
+extern char        *transtree;          // 2.50: 0x181878 (translation map root)
+extern SOUNDCLIP   *ambient_channel;    // 2.50: 0x1b5360 (the ambient sound clip)
+extern int          music_type;         // 2.50: 0x1817c4 (5 = MOD, 2 = MP3)
+extern int          scrnheight;         // 2.20: 0xc529c
+extern int          numdialogs;         // 2.20: 0xbcbf4
+extern int          move_speed_global;  // 2.20: 0xf8c14 (write feeds walking_speed)
+extern int          walking_speed;      // 2.20: 0xaf210
+extern scInstance  *curscript;          // 2.20: 0xc0240 (currently running script)
+extern short        room_width, room_height; // 2.20 globals (the 2.50 form is thisroom.width/height @0x174ff8/0x174ffa)
+
+extern void  soundclip_set_volume(...);       // 2.50: virtual call, vtable slot +0x18 (SOUNDCLIP layout UNMEASURED)
+extern int   get_control_type(...);          // 2.20: 0x248c0
+extern int   get_hotspot_at(...);            // 2.20: 0xf370
+extern int   get_region_at(...);             // 2.20: 0x163c0
+extern int   get_walkable_area_pixel(...);   // 2.50: 0x3dbd4
+extern int   get_message_text(...);          // 2.50: 0x229ac
+extern int   read_savegame_description(...); // 2.20: 0x31700
+extern int   parse_sentence(...);            // 2.50: the parser entry
+extern int   audio_clip_is_playing(...);     // 2.20: 0x54c8c
+extern int   get_listbox(...);               // 2.50: 0x2a104 (guin, objn)
+extern int   listbox_add_item(...);          // 2.50: 0x9310
+extern void  enter_gui_mode(...);            // 2.50: 0xd90c
+extern void  leave_gui_mode(...);            // 2.50: 0xd950
+extern void  run_input_box(...);             // 2.50: 0x3fba8
+extern int   play_music_or_mod(...);         // 2.50: 0xba08
+extern int   play_mp3(...);                  // 2.50: 0xb7e8
+extern void  printf_something(...);          // 2.50: log helper
+extern void  restore_game(...);              // 2.20: 0x1cb60
+extern void  mod_seek_pattern(...);          // 2.50: 0x89008
+extern void  update_ambient_sound_vol(...);  // 2.50: 0xc48c
+extern void  update_inv_cursor(...);         // 2.20: 0xa464
+extern void  update_palette_range(...);      // 2.50: 0x4e980
+extern SOUNDCLIP *load_sound(...);           // 2.50: 0xc2a4
+extern void  blit_sprite(...);               // 2.50: 0xd92c
+extern void  move_character_to_xy(...);      // 2.50: 0xf914
+extern int   find_overlay_of_type(...);      // 2.50: 0x7828
+extern void  helper_0x94c04(...);            // 2.50: 0x94c04 varargs formatter
+extern void  helper_0xdc48(...);             // 2.20: 0xdc48 (per-object pre-step)
+extern void  helper_0x8060(...);             // 2.20: 0x8060 (recalculation hook)
+extern char *treemap_find(...);              // 2.50: 0x3c1b0
+extern void  get_time(...);                  // 2.50: 0x129560
+extern void  get_date(...);                  // 2.50: 0x1295a0
+extern int   get_int(...);                   // 2.20: 0x94f38 (read 4 bytes)
+
+// ---- the stub helper the DISASSEMBLY-ONLY exports call --------------------
+static int export_not_implemented(const char *name, int addr) {
+  char tmp[160];
+  sprintf(tmp, "!unimplemented in this tree: %s (original 2.50 0x%05x)", name, addr);
+  quit(tmp);
+  return 0;
+}
+
+// ---- forward declarations: export bodies that call an export defined later --
+void FollowCharacterEx(int cchar, int follow, int dist, int info);
+int  GetObjectAt(int x, int y);
+int  IsTranslationAvailable(void);
+void MoveCharacterDirect(int cchar, int x, int y);
+int  StopAmbientSound(int p0);
+int  StopMusic(void);
+void UpdatePalette(void);
+
+// ---------------------------------------------------------------------------
+// 1. TRANSCRIBED EXPORTS (99)
+// ---------------------------------------------------------------------------
+
+/* ---- AreCharactersColliding
+ * 2.50 @ 0x24eb8 (229 insns, extent 0x251ac)
+ * C transcription: work/ags220/DELTA.md 3.4.AreCharactersColliding (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x149f0 */
+int AreCharactersColliding(int cchar1, int cchar2) {
+  if (!is_valid_character(cchar1)) quit("!AreCharactersColliding: invalid char1");
+  if (!is_valid_character(cchar2)) quit("!AreCharactersColliding: invalid char2");
+
+  CharacterInfo *chi1 = &game.chars[cchar1];      /* 0xb5264, stride 0x140 */
+  CharacterInfo *chi2 = &game.chars[cchar2];
+
+  if (chi1->room != chi2->room) return 0;                 /* +0x0c */
+  if (chi1->y <= chi2->y - 5) return 0;                   /* +0x18 */
+  if (chi1->y >= chi2->y + 5) return 0;
+
+  int w1;
+  if (play.char_width[cchar1] == 0) {                  /* play+0x374 (short) */
+    int pic = views[chi1->view].frames[chi1->loop][chi1->frame].pic /* ADAPT: 2.06 ViewStruct is frames[loop][frame] */;
+    /* views base 0xbff88; strides: view 2260, loop 280, frame 28; pic at +0x14 */
+    w1 = spritewidth[pic];                                /* 0xc5b2c */
+  } else
+    w1 = play.char_width[cchar1];
+
+  int w2;
+  if (play.char_width[cchar2] == 0) {
+    int pic = views[chi2->view].frames[chi2->loop][chi2->frame].pic /* ADAPT: as above */;
+    w2 = spritewidth[pic];
+  } else
+    w2 = play.char_width[cchar2];
+
+  w1 /= scalex;                                           /* 0xaf204 */
+  w2 /= scalex;
+
+  int cx1 = chi1->x - w1 / 2;                             /* +0x14 */
+  int cx2 = chi2->x - w2 / 2;
+  return (cx1 >= cx2 - w1) && (cx1 <= cx2 + w2);
+}
+
+/* ---- ChangeCharacterView
+ * 2.50 @ 0x2cc90 (74 insns, extent 0x2cdb0)
+ * C transcription: work/ags220/DELTA.md 3.4.ChangeCharacterView (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x1a014 */
+void ChangeCharacterView(int charid, int viewnum) {
+  if (!is_valid_character(charid))
+    quit("!ChangeCharacterView: invalid character specified");
+  viewnum--;                                    /* script views are 1-based */
+  CharacterInfo *chi = &game.chars[charid];
+  chi->defview   = viewnum;      /* +0x00 */
+  chi->view      = viewnum;      /* +0x08 */
+  chi->animating = 0;            /* +0x3e (short) */
+  chi->frame     = 0;            /* +0x3a (short) */
+  chi->wait      = 0;            /* +0x1c */
+  if (views[viewnum].numloops /* WORD at +0 */ <= chi->loop)   /* chi->loop = +0x38 */
+    chi->loop = 0;
+}
+
+/* ---- CreateGraphicOverlay
+ * 2.50 @ 0x20314 (80 insns, extent 0x20408)
+ * C transcription: work/ags220/DELTA.md 3.4.CreateGraphicOverlay (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x11660 */
+int CreateGraphicOverlay(int xx, int yy, int slot, int trans) {
+  int bmp = create_bitmap(spritewidth[slot] /*0xc5b2c*/, spriteheight[slot] /*0xca94c*/); /* 0x482b4 */
+  wsetscreen(bmp);                                              /* 0x1668 */
+  clear_to_color(bmp, bitmap_mask_color(bmp));                  /* 0x250fc(bmp, 0x25498(bmp)) */
+  wputblock(0, 0, spritebitmaps[slot] /* 0xc0448 + slot*4 */, trans);   /* 0x23c8 */
+  int id = add_screen_overlay(xx, yy, 100 /*OVER_CUSTOM*/, bmp);        /* 0x78a0 -> index */
+  wsetscreen(abuf /*0xc5294*/);
+  return screenover[id].type;                                   /* 0xe5690 + id*0x14, +0x04 */
+}
+
+/* ---- CreateTextOverlay
+ * 2.50 @ 0x20408 (93 insns, extent 0x2055c)
+ * C transcription: work/ags220/DELTA.md 3.4.CreateTextOverlay (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x11734 */
+int CreateTextOverlay(int xx, int yy, int wii, int fontid, int clr, char *texx, ...) {
+  char buf[0x1fc];              /* the local frame was 0x1fc bytes ([ebp-0x1f4]) */
+  va_list ap; va_start(ap, texx);
+  helper_0x94c04(buf, texx, ap);   /* varargs formatting helper -- body computes a length via
+                                      0x9c8e0 and writes buf[0]=0; see UNRESOLVED */
+  va_end(ap);
+  if (xx != 0x7530 /*OVR_AUTOPLACE*/) {
+    xx  *= scalex;                 /* 0xaf204 */
+    yy  *= scaley;                 /* 0xaf208 */
+    wii *= scalex;
+  }
+  if (wii <= 7) wii = scrnwid / 2;                 /* 0xc5298 */
+  if (xx < 0)   xx = scrnwid / 2 - wii / 2;
+  if (clr == 0) clr = 0x10;
+  int saved = crover_id /*0xc0390*/;
+  crover_id = 2;
+  return _display_at(xx, yy, wii, texx, saved, fontid, -clr);   /* 0x11070 */
+}
+
+/* ---- DisableHotspot
+ * 2.50 @ 0x27d60 (19 insns, extent 0x27dc8)
+ * C transcription: work/ags220/DELTA.md 3.4.DisableHotspot (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x174b4 */
+void DisableHotspot(int hotspot) {
+  if ((hotspot <= 0) || (hotspot > 0x13 /*19*/))
+    quit("!DisableHotspot: invalid hotspot specified");
+  /* *(char**)(0xbff74) = the loaded room struct */
+  *(char *)(room + 0x135c + hotspot) = 0;     /* per-hotspot "enabled" byte */
+}
+
+/* ---- DisplaySpeechBackground
+ * 2.50 @ 0x2068c (64 insns, extent 0x20738)
+ * C transcription: work/ags220/DELTA.md 3.4.DisplaySpeechBackground (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x119a0 */
+int DisplaySpeechBackground(int charid, char *text) {
+  int talkcolour = (game.chars[charid].flags /* +0x20 */ & 0xff000000) >> 24;
+  int ovrl = CreateTextOverlay(0x7530 /*OVR_AUTOPLACE*/, charid, scrnwid / 2, 1 /*FONT_SPEECH*/,
+                               -talkcolour, text);
+  int idx = find_overlay_of_type(ovrl);            /* 0x7828 */
+  screenover[idx].timeout /* +0x10 */ =
+      (strlen(text) / play.text_speed + 1) * frames_per_second;   /* play+0xf4, 0xc031c */
+  return ovrl;
+}
+
+/* ---- EnableHotspot
+ * 2.50 @ 0x27dc8 (19 insns, extent 0x27e3c)
+ * C transcription: work/ags220/DELTA.md 3.4.EnableHotspot (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x1751c */
+void EnableHotspot(int hotspot) {
+  if ((hotspot <= 0) || (hotspot > 0x13 /*19*/))
+    quit("!EnableHotspot: invalid hotspot specified");
+  *(char *)(room + 0x135c + hotspot) = 1;
+}
+
+/* ---- EndCutscene
+ * 2.50 @ 0x34198 (18 insns, extent 0x35198)
+ * C transcription: work/ags250/DELTA.md 3.4 "EndCutscene" (2.50 body)
+ */
+int EndCutscene(void) {
+    if (play.in_cutscene == 0)                  /* play+0x148 */
+        quit("!EndCutscene: not in a cutscene");
+    int retval = play.fast_forward;             /* play+0x14C */
+    play.in_cutscene = 0;                       /* play+0x148 */
+    play.fast_forward = 0;                      /* play+0x14C */
+    UpdatePalette();                            /* call 0xcb50 = the UpdatePalette export */
+    return retval;                              /* 1 = the player fast-forwarded it */
+}
+
+/* ---- FileReadInt
+ * 2.50 @ 0x29730 (35 insns, extent 0x297a8)
+ * C transcription: work/ags220/DELTA.md 3.4.FileReadInt (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x180d4 */
+int FileReadInt(FILE *f) {
+  int ch = fgetc(f);                              /* 0x94e54 */
+  if (ch != 'I') quit("!FileReadInt: File read back in wrong order");
+  return get_int(f);                              /* 0x94f38 */
+}
+
+/* ---- FileReadRawChar
+ * 2.50 @ 0x297a8 (25 insns, extent 0x29800)
+ * C transcription: work/ags220/DELTA.md 3.4.FileReadRawChar (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x18110 */
+int FileReadRawChar(FILE *f) { return fgetc(f); }   /* 0x94e54 */
+
+/* ---- FileReadRawInt
+ * 2.50 @ 0x29800 (25 insns, extent 0x2986c)
+ * C transcription: work/ags220/DELTA.md 3.4.FileReadRawInt (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x1812c */
+int FileReadRawInt(FILE *f) { return get_int(f); }  /* 0x94f38 */
+
+/* ---- FileWriteInt
+ * 2.50 @ 0x296c4 (20 insns, extent 0x29730)
+ * C transcription: work/ags220/DELTA.md 3.4.FileWriteInt (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x18084 */
+void FileWriteInt(FILE *f, int valuetoWrite) {
+  fputc('I', f);                                  /* 0x94c3c(0x49, f) */
+  putw(valuetoWrite, f);                          /* 0x94edc */
+}
+
+/* ---- FlipScreen
+ * 2.50 @ 0x27ea8 (17 insns, extent 0x27edc)
+ * C transcription: work/ags220/DELTA.md 3.4.FlipScreen (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x175fc */
+void FlipScreen(int way) {
+  if ((way < 0) || (way > 3)) quit("!FlipScreen: invalid argument (0-3)");
+  play.screen_flipped = (short)way;               /* play+0x450 */
+}
+
+/* ---- FollowCharacter
+ * 2.50 @ 0x28a10 (12 insns, extent 0x28a60)
+ * C transcription: work/ags220/DELTA.md 3.4.FollowCharacter (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x17e50 */
+void FollowCharacter(int cchar, int follow) {
+  FollowCharacterEx(cchar, follow, 0x0a, 0x61);   /* distance 10, flags 0x61 */
+}
+
+/* ---- FollowCharacterEx
+ * 2.50 @ 0x2896c (55 insns, extent 0x28a10)
+ * C transcription: work/ags220/DELTA.md 3.4.FollowCharacterEx (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x17dbc */
+void FollowCharacterEx(int cchar, int follow, int dist, int info) {
+  if ((cchar < 0) || (cchar >= game.numcharacters /*0xb5260*/) ||
+      (follow < -1) || (follow >= game.numcharacters))
+    quit("!FollowCharacter: Invalid character specified");
+  game.chars[cchar].following /* +0x24 (short) */ = (short)follow;
+  game.chars[cchar].followinfo /* +0x26 (short) */ = (short)((dist << 8) | info);
+}
+
+/* ---- GetBackgroundFrame
+ * 2.50 @ 0x2d8d4 (7 insns, extent 0x2da24)
+ * C transcription: work/ags220/DELTA.md 3.4.GetBackgroundFrame (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x1a73c */
+int GetBackgroundFrame(void) { return play.bg_frame; }     /* play+0x100 */
+
+/* ---- GetCurrentMusic
+ * 2.50 @ 0x283c4 (7 insns, extent 0x283d8)
+ * C transcription: work/ags250/DELTA.md 3.4 "GetCurrentMusic" (2.50 body)
+ */
+int GetCurrentMusic(void) {
+    return play.cur_music_number;      /* play+0x61C */
+}
+
+/* ---- GetGameSpeed
+ * 2.50 @ 0x2b5f0 (7 insns, extent 0x2b628)
+ * C transcription: work/ags220/DELTA.md 3.4.GetGameSpeed (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x18ee8 */
+int GetGameSpeed(void) { return frames_per_second; }   /* 0xc031c */
+
+/* ---- GetHotspotAt
+ * 2.50 @ 0x2bb2c (42 insns, extent 0x2bbac)
+ * C transcription: work/ags220/DELTA.md 3.4.GetHotspotAt (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x193bc */
+int GetHotspotAt(int x, int y) {
+  x += viewport_x /*0xbff60*/ / scalex;     /* 0xaf204 */
+  y += viewport_y /*0xbff64*/ / scaley;     /* 0xaf208 */
+  if ((x >= *(short *)0xb2a8c /*room width*/) || (x < 0) || (y < 0) ||
+      (y >= *(short *)0xb2a8e /*room height*/))
+    return 0;
+  return get_hotspot_at(x, y);              /* 0xf370 */
+}
+
+/* ---- GetLocationType
+ * 2.50 @ 0x2bc44 (82 insns, extent 0x2bd44)
+ * C transcription: work/ags220/DELTA.md 3.4.GetLocationType (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x1943c */
+int GetLocationType(int x, int y) {
+  if (*(int *)0xc0298 >= 0) return 0;        /* guard: "room is (still) changing" - see UNRESOLVED */
+  x += viewport_x / scalex;
+  y += viewport_y / scaley;
+  if ((x >= room_width) || (x < 0) || (y < 0) || (y >= room_height)) return 0;
+
+  if (get_region_at(x, y) /* 0x163c0 */ >= 0) return 2;      /* on a region */
+  /* the call re-subtracts the viewport offset (the callee adds it again) */
+  if (GetObjectAt(x - viewport_x / scalex, y - viewport_y / scaley) >= 0) return 3;
+  if (get_hotspot_at(x, y) /* 0xf370 */ > 0) return 1;
+  return 0;
+}
+
+/* ---- GetMessageText
+ * 2.50 @ 0x22acc (16 insns, extent 0x22b84)
+ * C transcription: work/ags250/DELTA.md 3.4 "GetMessageText" (2.50 body)
+ */
+void GetMessageText(int msg, char *buffer) {
+    if ((unsigned long)buffer <= 0x1000)        /* NULL / non-pointer guard, [ebp+0xc] */
+        quit("!String argument was null: make sure you pass a string, not an int, as a buffer");
+    get_message_text(msg, buffer, 0);           /* call 0x229ac(msg, buffer, 0) */
+}
+
+/* ---- GetObjectAt
+ * 2.50 @ 0x2668c (121 insns, extent 0x2685c)
+ * C transcription: work/ags220/DELTA.md 3.4.GetObjectAt (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x16108 */
+int GetObjectAt(int x, int y) {
+  int best = -1, bestbase = -1;
+  x += viewport_x / scalex;
+  y += viewport_y / scaley;
+  for (int i = 0; i < *(int *)(room /*0xbff74*/ + 4) /*numobj*/; i++) {
+    if (objects[i].on /* 0xcf76c + i*0x20, byte +0x1c */ != 1) continue;
+    int ox = objects[i].x;                        /* +0x00 */
+    int oy = objects[i].y;                        /* +0x04 */
+    int pic = *(short *)((char *)&objects[i] + 0x0c);
+    if (!is_pos_in_sprite(x, y, ox, oy - spriteheight[pic] /*0xca94c*/ / scaley,
+                          pic, 0, 0, 0) /* 0x15fe4 */)
+      continue;
+    int base = *(short *)((char *)&objects[i] + 0x0e);
+    if (base <= 0) base = objects[i].y;
+    if (bestbase > base) continue;
+    best = i; bestbase = base;
+  }
+  return best;
+}
+
+/* ---- GetObjectX
+ * 2.50 @ 0x270a0 (22 insns, extent 0x27104)
+ * C transcription: work/ags220/DELTA.md 3.4.GetObjectX (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x168e8 */
+int GetObjectX(int object) {
+  if (!is_valid_object(object)) quit("!GetObjectX: invalid object number");
+  return objects[object].x;                 /* 0xcf76c + object*0x20 */
+}
+
+/* ---- GetObjectY
+ * 2.50 @ 0x27104 (22 insns, extent 0x2716c)
+ * C transcription: work/ags220/DELTA.md 3.4.GetObjectY (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x1694c */
+int GetObjectY(int object) {
+  if (!is_valid_object(object)) quit("!GetObjectY: invalid object number");
+  return objects[object].y;                 /* +0x04 */
+}
+
+/* ---- GetSaveSlotDescription
+ * 2.50 @ 0x0d9b0 (29 insns, extent 0xda28)
+ * C transcription: work/ags250/DELTA.md 3.4 "GetSaveSlotDescription" (2.50 body)
+ */
+void GetSaveSlotDescription(int slnum, char *buffer) {
+    if ((unsigned long)buffer <= 0x1000)
+        quit("!String argument was null: make sure you pass a string, not an int, as a buffer");
+    if (read_savegame_description(slnum, buffer) != 0)   /* call 0x31700(slnum, buffer) */
+        return;
+    sprintf(buffer, "INVALID SLOT %d", slnum);           /* call 0x129150; string verbatim */
+}
+
+/* ---- GetSliderValue
+ * 2.50 @ 0x2ade8 (59 insns, extent 0x2aec8)
+ * C transcription: work/ags220/DELTA.md 3.4.GetSliderValue (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x18844 */
+int GetSliderValue(int guin, int objn) {
+  if ((guin < 0) || (guin >= numguis /*0xbd414*/)) quit("!GetSliderValue: invalid GUI number");
+  if (get_control_type(&guis[guin], objn) /* 0x248c0 */ != 4 /*kButtonSlider*/)
+    quit("!GetSliderValue: specified control is not a slider");
+  /* guis base 0xbff78, stride 0x1c1? -> guis[guin] address = 0xbff78 + guin*0x1c4-ish,
+     control pointer table at +0x94 */
+  Control *ctl = guis[guin].controls[objn];
+  return ctl->value;                        /* +0x28 */
+}
+
+/* ---- GetTime
+ * 2.50 @ 0x252c0 (43 insns, extent 0x25694)
+ * C transcription: work/ags250/DELTA.md 3.4 "GetTime" (2.50 body)
+ *
+ * UNRESOLVED: which component (hour/minute/second/day/month) each byte is. 3.2.1 maps
+ * 1..5 to hour/min/sec/mday/mon+1; the byte order of these DOS time/date blocks cannot be
+ * settled without tracing 0x12a810's INT 21h/31h wrapper.
+ */
+int GetTime(int param) {
+    unsigned char t[4], d[4];
+    get_time(t);          /* call 0x129560 -> 4 bytes at [ebp-4]   */
+    get_date(d);          /* call 0x1295a0 -> 4 bytes at [ebp-8]   */
+    switch (param) {
+        case 1: return t[1];          /* movzx byte [ebp-3] */
+        case 2: return t[0];          /* movzx byte [ebp-4] */
+        case 3: return t[3];          /* movzx byte [ebp-1] */
+        case 4: return (signed char)d[2];   /* movsx [ebp-6] */
+        case 5: return (signed char)d[3];   /* movsx [ebp-5] */
+    }
+    quit("!GetTime: invalid parameter passed");
+    return 0;
+}
+
+/* ---- GetTranslation
+ * 2.50 @ 0x0d1ec (51 insns, extent 0xd28c)
+ * C transcription: work/ags250/DELTA.md 3.4 "GetTranslation" (2.50 body)
+ *
+ * The '&'-prefix branch is the 2.50 form of the unfactor_speech_from_textlength feature.
+ */
+const char *GetTranslation(const char *s) {
+    static int translation_len;                 /* ds:0x13a2e8 */
+    translation_len = strlen(s);                /* call 0x127bf0 */
+    if (s[0] == '&' && play.unfactor_speech_from_textlength != 0) {  /* play+0x140 */
+        int i = 0;
+        while (s[i] != ' ' && s[i] != 0) i++;
+        i++;
+        translation_len -= i;
+    }
+    if (transtree != NULL) {                    /* ds:0x181878 */
+        const char *t = (const char*)treemap_find(transtree, s);   /* call 0x3c1b0 */
+        if (t != NULL) return t;
+    }
+    return s;
+}
+
+/* ---- GetTranslationName
+ * 2.50 @ 0x0d2fc (36 insns, extent 0xd36c)
+ * C transcription: work/ags250/DELTA.md 3.4 "GetTranslationName" (2.50 body)
+ *
+ * 2.50 does NOT strip a directory prefix (the 3.2.1 "copyFrom = strchr(copyFrom,'\\')+1"
+ * loops are absent), and the ".tra" strip only matches the FIRST occurrence.
+ */
+int GetTranslationName(char *buffer) {
+    if ((unsigned long)buffer <= 0x1000)
+        quit("!String argument was null: make sure you pass a string, not an int, as a buffer");
+    strcpy(buffer, (const char*)0x181880);      /* transFileName - copied WHOLESALE */
+    if (strstr(buffer, ".tra") != NULL)         /* call 0x1278c0 */
+        strstr(buffer, ".tra")[0] = 0;
+    return IsTranslationAvailable();            /* call 0xd28c */
+}
+
+/* ---- GetViewportX
+ * 2.50 @ 0x2d7b8 (13 insns, extent 0x2d7dc)
+ * C transcription: work/ags220/DELTA.md 3.4.GetViewportX (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x1a668 */
+int GetViewportX(void) { return viewport_x /*0xbff60*/ / scalex; }   /* 0xaf204 */
+
+/* ---- GetViewportY
+ * 2.50 @ 0x2d7dc (13 insns, extent 0x2d874)
+ * C transcription: work/ags220/DELTA.md 3.4.GetViewportY (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x1a68c */
+int GetViewportY(void) { return viewport_y /*0xbff64*/ / scaley; }   /* 0xaf208 */
+
+/* ---- GetWalkableAreaAt
+ * 2.50 @ 0x2bbac (51 insns, extent 0x2bc44)
+ * C transcription: work/ags250/DELTA.md 3.4 "GetWalkableAreaAt" (2.50 body)
+ */
+int GetWalkableAreaAt(int xxx, int yyy) {
+    xxx += offsetx / *(int *)0x1728e4;      /* divide_down_coordinate(offsetx) */
+    yyy += offsety / *(int *)0x1728e8;
+    if ((xxx >= thisroom.width) || (xxx < 0) || (yyy < 0) || (yyy >= thisroom.height))
+        /* thisroom.width = word 0x174ff8, thisroom.height = word 0x174ffa */
+        return 0;
+    int result = get_walkable_area_pixel(*(block*)0x1728ec, xxx, yyy);  /* call 0x3dbd4 */
+    if (result <= 0) return 0;
+    return result;
+}
+
+/* ---- InputBox
+ * 2.50 @ 0x28ca8 (21 insns, extent 0x28d80)
+ * C transcription: work/ags250/DELTA.md 3.4 "InputBox" (2.50 body)
+ *
+ * The call at 0x28cce passes only one argument to 0xd1ec (msg) and then pushes the return
+ * value plus [ebp+0xc] (buffer) into 0x3fba8.
+ */
+void InputBox(const char *msg, char *buffer) {
+    if ((unsigned long)buffer <= 0x1000)
+        quit("!String argument was null: make sure you pass a string, not an int, as a buffer");
+    enter_gui_mode();                    /* call 0xd90c */
+    /* NOTE the odd register use: the translated message goes through call 0xd1ec
+       (GetTranslation) and the RESULT is what is passed on */
+    run_input_box(GetTranslation(msg), buffer);   /* call 0x3fba8(translated, buffer) */
+    leave_gui_mode();                    /* call 0xd950 */
+}
+
+/* ---- IsButtonDown
+ * 2.50 @ 0x14b98 (24 insns, extent 0x14ca4)
+ * C transcription: work/ags250/DELTA.md 3.4 "IsButtonDown" (2.50 body)
+ *
+ * 2.50 only accepts 1..2 (LEFT/RIGHT); the middle button arrives elsewhere (2.50's
+ * "mouse wheel and middle button support", game.options[21]).
+ */
+int IsButtonDown(int which) {
+    if ((which < 1) || (which > 2))
+        quit("!IsButtonDown: requires LEFT or RIGHT as input");
+    return misbuttondown(which - 1) ? 1 : 0;          /* call 0x4e588 */
+}
+
+/* ---- IsMusicPlaying
+ * 2.50 @ 0x27fa0 (45 insns, extent 0x28040)
+ * C transcription: work/ags220/DELTA.md 3.4.IsMusicPlaying (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x176e4 */
+int IsMusicPlaying(void) {
+  if (*(int *)0xc0348) return 1;                    /* CD-audio channel active */
+  if (*(int *)0xc0310 && *(int *)0xfadc0 >= 0) return 1;      /* MOD/stream channel */
+  if (*(int *)0xbff48 && poll_mp3() /*0x890c0*/) return 1;
+  if (*(int *)0xc03a8 && *(int *)0xc03ac >= 0 &&
+      audio_clip_is_playing(*(int *)0xc03a4) /*0x54c8c*/ >= 0) return 1;
+  return 0;
+}
+
+/* ---- IsObjectAnimating
+ * 2.50 @ 0x2716c (24 insns, extent 0x271dc)
+ * C transcription: work/ags220/DELTA.md 3.4.IsObjectAnimating (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x169b4 */
+int IsObjectAnimating(int object) {
+  if (!is_valid_object(object)) quit("!IsObjectAnimating: invalid object number");
+  return objects[object].animating /* byte +0x1a */ != 0;
+}
+
+/* ---- IsSoundPlaying
+ * 2.50 @ 0x16a40 (13 insns, extent 0x16ad4)
+ * C transcription: work/ags220/DELTA.md 3.4.IsSoundPlaying (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x15230 */
+int IsSoundPlaying(void) {
+  if (*(int *)0xc03a4 /*current sound clip*/ < 0) return 0;
+  return audio_clip_is_playing(*(int *)0xc03a4) /*0x54c8c*/ >= 0;
+}
+
+/* ---- IsTimerExpired
+ * 2.50 @ 0x2e580 (27 insns, extent 0x2e640)
+ * C transcription: work/ags250/DELTA.md 3.4 "IsTimerExpired" (2.50 body)
+ */
+int IsTimerExpired(int timnum) {
+    if ((timnum < 1) || (timnum > 20))
+        quit("!IsTimerExpired: invalid timer number");
+    if (play.script_timers[timnum] == 1) {            /* play+0xC34 + timnum*4 */
+        play.script_timers[timnum] = 0;
+        return 1;
+    }
+    return 0;
+}
+
+/* ---- IsTranslationAvailable
+ * 2.50 @ 0x0d28c (10 insns, extent 0xd2fc)
+ * C transcription: work/ags250/DELTA.md 3.4 "IsTranslationAvailable" (2.50 body)
+ */
+int IsTranslationAvailable(void) {
+    return (transtree != NULL) ? 1 : 0;         /* ds:0x181878 */
+}
+
+/* ---- ListBoxAdd
+ * 2.50 @ 0x2a258 (25 insns, extent 0x2a298)
+ * C transcription: work/ags250/DELTA.md 3.4 "ListBoxAdd" (2.50 body)
+ */
+void ListBoxAdd(int guin, int objn, const char *newitem) {
+    int listid = get_listbox(guin, objn);        /* call 0x2a104(guin, objn) */
+    if (listbox_add_item(listid, newitem) < 0)   /* call 0x9310(listid, newitem) */
+        quit("!ListBoxAdd: too many items added, list is full.");
+}
+
+/* ---- LoseInventory
+ * 2.50 @ 0x25f78 (99 insns, extent 0x26170)
+ * C transcription: work/ags220/DELTA.md 3.4.LoseInventory (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x153f4 */
+void LoseInventory(int item) {
+  if ((item < 0) || (item > 0x63 /*99*/)) quit("!LoseInventory: invalid inventory number");
+  if (playerchar /*0xcf770*/->inv[item] /* +0x44, short */ > 0)
+    playerchar->inv[item]--;
+  if (item == playerchar->activeinv /* +0x34 */ && playerchar->inv[item] <= 0) {
+    playerchar->activeinv = -1;
+    if (GetCursorMode() /*0x19378*/ == 4 /*MODE_USE*/)
+      set_cursor_mode(0);              /* 0xa674 */
+  }
+  update_invorder();                   /* 0xd468 */
+}
+
+/* ---- MergeObject
+ * 2.50 @ 0x2418c (91 insns, extent 0x242ec)
+ * C transcription: work/ags220/DELTA.md 3.4.MergeObject (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x13fc0 */
+void MergeObject(int object) {
+  if (!is_valid_object(object)) quit("!MergeObject: invalid object specified");
+  helper_0xdc48(object);                       /* per-object pre-step (unidentified, see UNRESOLVED) */
+  int oldabuf = abuf;                          /* 0xc03f4 */
+  abuf = thisroom.ebscene[play.bg_frame];      /* ebscene[] array base 0xb2c14, play.bg_frame = play+0x100 */
+  if (bitmap_color_depth(abuf) /*0x254ac*/ !=
+      bitmap_color_depth(spritebitmaps[object] /* 0xe5be0 + object*4 */))
+    quit("!MergeObject: unable to merge object due to color depth differences");
+  blit_sprite(objects[object].x /*+0*/ * scalex,
+              objects[object].y /*+4*/ * scaley - spriteheight[objects[object].pic /* +0x0c */] /*0xca94c*/ / 1,
+              spritebitmaps[object]);      /* 0xd92c(x, y, bmp) */
+  abuf = oldabuf;
+  objects[object].on /* +0x1c */ = 2;          /* merged into the background */
+}
+
+/* ---- MoveCharacterBlocking
+ * 2.50 @ 0x2d6a4 (48 insns, extent 0x2d728)
+ * C transcription: work/ags220/DELTA.md 3.4.MoveCharacterBlocking (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x1a528 */
+void MoveCharacterBlocking(int cchar, int x, int y, int direct) {
+  if (direct) MoveCharacterDirect(cchar, x, y);     /* 0x19990 */
+  else        MoveCharacter(cchar, x, y);           /* 0x19970 */
+  do_main_cycle(2, &game.chars[cchar].walking /* +0x3c */);     /* 0x20480 */
+}
+
+/* ---- MoveCharacterDirect
+ * 2.50 @ 0x2c2a4 (14 insns, extent 0x2c338)
+ * C transcription: work/ags220/DELTA.md 3.4.MoveCharacterDirect (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x19990 */
+void MoveCharacterDirect(int cchar, int x, int y) {
+  walk_character(cchar, x, y, 1, 0);                /* 0x16b98 */
+}
+
+/* ---- MoveCharacterStraight
+ * 2.50 @ 0x2c338 (85 insns, extent 0x2c4e8)
+ * C transcription: work/ags220/DELTA.md 3.4.MoveCharacterStraight (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x19a24 */
+void MoveCharacterStraight(int cchar, int x, int y) {
+  if (!is_valid_character(cchar)) quit("!MoveCharacterStraight: invalid character specified");
+  if (game.chars[cchar].room /* +0x0c */ != displayed_room /*0xc0290*/)
+    quit("!MoveCharacterStraight: specified character not in current room");
+  int x1 = x, y1 = y;
+  move_speed_global /*0xf8c14*/ = walking_speed;          /* 0xaf210 */
+  if (!can_see_from(game.chars[cchar].x, game.chars[cchar].y, x, y) /* 0x3f854 */) {
+    x1 = *(int *)0xf8c18;       /* "straight line" endpoint set by the pathfinder */
+    y1 = *(int *)0xf8c1c;
+  }
+  walk_character(cchar, x1, y1, 1, 0);
+}
+
+/* ---- MoveObjectDirect
+ * 2.50 @ 0x2c680 (15 insns, extent 0x2c6a0)
+ * C transcription: work/ags220/DELTA.md 3.4.MoveObjectDirect (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x19b20 */
+void MoveObjectDirect(int object, int x, int y, int blocking) {
+  move_object(object, x, y, blocking, 1);        /* 0x16a4c(object, x, y, arg4, 1) */
+}
+
+/* ---- MoveOverlay
+ * 2.50 @ 0x2060c (38 insns, extent 0x2068c)
+ * C transcription: work/ags220/DELTA.md 3.4.MoveOverlay (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x11920 */
+void MoveOverlay(int id, int x, int y) {
+  x *= scalex;
+  y *= scaley;
+  int idx = find_overlay_of_type(id);            /* 0x7828 */
+  if (idx < 0) quit("!MoveOverlay: invalid overlay ID specified");
+  screenover[idx].x /* +0x08 */ = x;
+  screenover[idx].y /* +0x0c */ = y;
+}
+
+/* ---- MoveToWalkableArea
+ * 2.50 @ 0x0fac8 (40 insns, extent 0xfbe4)
+ * C transcription: work/ags250/DELTA.md 3.4 "MoveToWalkableArea" (2.50 body)
+ */
+void MoveToWalkableArea(int charid) {
+    if (!is_valid_character(charid))            /* call 0x3bec8 */
+        quit("!MoveToWalkableArea: invalid character specified");
+    CharacterInfo *ch = &game.chars[charid];    /* game.chars = pointer at game+0xF28
+                                                   (0x1774c0), stride 0x30C */
+    move_character_to_xy(ch, ch->x, ch->y);     /* call 0xf914(&ch->x(+0x14), &ch->y(+0x18)) */
+}
+
+/* ---- ParseText
+ * 2.50 @ 0x29168 (12 insns, extent 0x29188)
+ * C transcription: work/ags250/DELTA.md 3.4 "ParseText" (2.50 body)
+ */
+void ParseText(char *text) {
+    parse_sentence(text, &play.num_parsed_words, play.parsed_words, NULL, 0);
+    /* call 0x28e54(text, &play+0xCAC, play+0xCB0, NULL, 0) */
+}
+
+/* ---- PauseGame
+ * 2.50 @ 0x29d18 (5 insns, extent 0x29d24)
+ * C transcription: work/ags220/DELTA.md 3.4.PauseGame (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x184ec */
+void PauseGame(void) { pause_count /*0xbff58*/++; }      /* IsGamePaused (0x184d0) tests it */
+
+/* ---- PlayAmbientSound
+ * 2.50 @ 0x0c710 (112 insns, extent 0xcae4)
+ * C transcription: work/ags250/DELTA.md 3.4 "PlayAmbientSound" (2.50 body)
+ *
+ * PARTIAL transcription: the prologue above is complete and verbatim; the tail
+ * (0xc79d..0xcae4) was not transcribed.
+ */
+void PlayAmbientSound(int channel, int sndnum, int vol, int x, int y) {
+    char buf[64];                                           /* ADAPT: the engine's shared buffer, undeclared in the transcription */
+    if (channel != 1)
+        quit("!PlayAmbientSound: channel must be 1");       /* 2.50: only channel 1 */
+    if ((vol < 1) || (vol > 255))
+        quit("!PlayAmbientSound: volume must be 1 to 255");
+    StopAmbientSound(channel);                              /* call 0xc61c */
+    sprintf(buf, "sound%d.ogg", sndnum);                    /* call 0x129150 */
+    ambient_channel = load_sound(buf, vol, 1);              /* call 0xc2a4 -> ds:0x1b5360 */
+    if (ambient_channel == NULL) {
+        sprintf(buf, "sound%d.mp3", sndnum);
+        /* UNRESOLVED: the tail of PlayAmbientSound (0xc79d..0xcae4) was NOT
+         * transcribed (DELTA 250 U15, "PARTIAL").  Listing:
+         * new_exports_disasm.txt entry "220 PlayAmbientSound". */
+    }
+}
+
+/* ---- PlayMP3File
+ * 2.50 @ 0x28438 (58 insns, extent 0x285b0)
+ * C transcription: work/ags250/DELTA.md 3.4 "PlayMP3File" (2.50 body)
+ *
+ * The 0x24 / 0x18 bound check is the strcpy target size-1 (playmp3file_name[25]).
+ * 2.50 accepts BOTH MOD (type 5) and MP3 (type 2) through this one export; 3.2.1 is MP3-only.
+ */
+void PlayMP3File(char *filename) {
+    if (strlen(filename) > 0x18)                /* call 0x127bf0, jbe -> >24 is fatal */
+        quit("!PlayMP3File: filename too long");
+    StopMusic();                                /* call 0x27edc = the StopMusic export */
+    if (play_music_or_mod(filename, play.music_repeat)) {   /* call 0xba08(name, repeat) */
+        music_type = 5;                         /* dword 0x1817c4 */
+        play.cur_music_number = 1000;           /* play+0x61C */
+        if (filename != play.playmp3file_name)  /* play+0xD68 */
+            strcpy(play.playmp3file_name, filename);
+    }
+    else if (play_mp3(filename, play.music_repeat)) {       /* call 0xb7e8(name, repeat) */
+        music_type = 2;
+        play.cur_music_number = 1000;
+        if (filename != play.playmp3file_name)
+            strcpy(play.playmp3file_name, filename);
+    }
+    else
+        printf_something("PlayMP3File: file '%s' not found or cannot play", filename);
+        /* call 0xb640(fmt, filename) - a non-fatal message helper, NOT quit() */
+}
+
+/* ---- ReleaseViewport
+ * 2.50 @ 0x2d7a8 (5 insns, extent 0x2d7b8)
+ * C transcription: work/ags220/DELTA.md 3.4.ReleaseViewport (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x1a658 */
+void ReleaseViewport(void) { play.offsets_locked = 0; }   /* play+0x452 (short) */
+
+/* ---- RemoveOverlay
+ * 2.50 @ 0x202e4 (18 insns, extent 0x20314)
+ * C transcription: work/ags220/DELTA.md 3.4.RemoveOverlay (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x11630 */
+void RemoveOverlay(int id) {
+  if (find_overlay_of_type(id) /*0x7828*/ < 0) quit("!RemoveOverlay: invalid overlay id passed");
+  remove_screen_overlay(id);                     /* 0x76b8 */
+}
+
+/* ---- RemoveWalkableArea
+ * 2.50 @ 0x27c74 (20 insns, extent 0x27cf4)
+ * C transcription: work/ags220/DELTA.md 3.4.RemoveWalkableArea (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x173c8 */
+void RemoveWalkableArea(int area) {
+  if ((area <= 0) || (area > 0xf)) quit("!RemoveWalkableArea: invalid area number specified (1-15).");
+  play.walkable_areas_on[area] = 0;              /* play+0x440 */
+  helper_0x8060();                               /* recalculation hook (see UNRESOLVED) */
+}
+
+/* ---- ResetRoom
+ * 2.50 @ 0x2b37c (104 insns, extent 0x2b53c)
+ * C transcription: work/ags220/DELTA.md 3.4.ResetRoom (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x18d00 */
+void ResetRoom(int roomnum) {
+  if (roomnum == displayed_room) quit("!ResetRoom: cannot reset current room");
+  if ((roomnum < 0) || (roomnum > 0x12b /*299*/)) quit("!ResetRoom: invalid room number");
+  RoomStatus *rs = &roomstats[roomnum];          /* roomstats 0xc52a8, stride 0x1390 */
+  if (rs->beenhere /* +0x000 */ != 0) {
+    if (rs->tsdata /* +0x16c */ != NULL) free(rs->tsdata);       /* 0x94af0 */
+    rs->tsdata = NULL;
+    rs->tsdatasize /* +0x168 */ = 0;
+  }
+  rs->beenhere = 0;
+}
+
+/* ---- RestoreGameSlot
+ * 2.50 @ 0x0d974 (15 insns, extent 0xd9b0)
+ * C transcription: work/ags220/DELTA.md 3.4.RestoreGameSlot (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x6e7c */
+void RestoreGameSlot(int slot) {
+  if (inside_script)                       /* *(int*)0xc0328 */
+    *(int *)((char *)curscript /*0xc0240*/ + 0x0c) = slot;    /* defer until the script ends */
+  else
+    restore_game(0, slot);                 /* 0x1cb60(0, slot) */
+}
+
+/* ---- RestoreWalkableArea
+ * 2.50 @ 0x27cf4 (20 insns, extent 0x27d60)
+ * C transcription: work/ags220/DELTA.md 3.4.RestoreWalkableArea (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x17448 */
+void RestoreWalkableArea(int area) {
+  if ((area <= 0) || (area > 0xf)) quit("!RestoreWalkableArea: invalid area number specified (1-15).");
+  play.walkable_areas_on[area] = 1;              /* play+0x440 */
+  helper_0x8060();
+}
+
+/* ---- Said
+ * 2.50 @ 0x29188 (20 insns, extent 0x292ec)
+ * C transcription: work/ags250/DELTA.md 3.4 "Said" (2.50 body)
+ */
+int Said(char *checkwords) {
+    short words[15];
+    int numword = 0;
+    return parse_sentence(checkwords, &numword, words,
+                          play.parsed_words, play.num_parsed_words);
+    /* call 0x28e54(checkwords, &numword, words, play+0xCB0, play+0xCAC) */
+}
+
+/* ---- SaidUnknownWord
+ * 2.50 @ 0x28d80 (20 insns, extent 0x29168)
+ * C transcription: work/ags250/DELTA.md 3.4 "SaidUnknownWord" (2.50 body)
+ */
+int SaidUnknownWord(char *buffer) {
+    if ((unsigned long)buffer <= 0x1000)
+        quit("!String argument was null: make sure you pass a string, not an int, as a buffer");
+    strcpy(buffer, play.bad_parsed_word);        /* play+0xCCE */
+    if (play.bad_parsed_word[0] == 0) return 0;
+    return 1;
+}
+
+/* ---- SaveGameSlot
+ * 2.50 @ 0x30ea4 (484 insns, extent 0x31ea4)
+ * C transcription: work/ags220/DELTA.md 3.4.SaveGameSlot (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x1c454 -- full save writer (the script export wrapper; 459 instructions) */
+void SaveGameSlot(int slot, char *descript) {
+  char nametouse[20];
+  sprintf(nametouse, "agssave.%03d", slot);      /* template at 0xc03b0 */
+  FILE *f = fopen(nametouse, "wb");              /* 0x94cbc */
+  fwrite(sgsig /*0xc03b4*/, sgsiglen /*0xc03b8 = 32*/, 1, f);      /* 0x94754 */
+  fputstring(descript, f);                       /* 0x2fec */
+  putw(7, f);                                    /* SGVERSION, 0x94edc */
+  fwrite("2.20.154", 8, 1, f);                   /* string at 0x1c44a */
+  putw(scrnheight /*0xc529c*/, f);
+  putw(frames_per_second /*0xc031c*/, f);
+  putw(0xc5b1c /*cursor state 1*/, f);
+  putw(0xc5b20 /*cur_mode*/, f);
+  putw(viewport_x /*0xbff60*/, f);
+  putw(viewport_y /*0xbff64*/, f);
+  putw(0xbff6c /*loopcounter?*/, f);
+  int gdatasize = *(int *)((char *)gameinst + 0x08);  /* global script data segment */
+  putw(gdatasize, f);
+  fwrite(*(void **)((char *)gameinst + 0x04), gdatasize, 1, f);
+  if (croom /*0xbff84*/ != NULL) {               /* sync the room script's data copy */
+    /* UNRESOLVED: these two lines were NOT transcribed (SaveGameSlot is a
+     * PARTIAL transcription, DELTA 220 3.4.47).  The 2.20 code wrote
+     * croom->tsdatasize (+0x168) from the room script instance at +0x08. */
+  }
+  int roomnum = find_highest_room_entered() /*0x1c3d8*/ + 1;
+  putw(roomnum, f);
+  fwrite(roomstats /*0xc52a8*/, 0x1390, roomnum, f);
+  for (int i = 0; i < roomnum; i++)
+    if (roomstats[i].tsdatasize /*+0x168*/ > 0)
+      fwrite(roomstats[i].tsdata /*+0x16c*/, roomstats[i].tsdatasize, 1, f);
+
+  fwrite(&play /*0xc52ac*/, 0x468, 1, f);        /* GameState */
+  fwrite(mls /*0xdf78c*/, 0x110, 0x3c /*60 MoveLists*/, f);
+  fwrite(&game /*0xb2c28*/, 0xbf84, 1, f);       /* GameStruct */
+  fwrite(game.chars /*0xb5264*/, 0x140, game.numcharacters /*0xb5260*/, f);
+  putw(displayed_room /*0xc0290*/, f);
+  fwrite(palette /*0xc5714*/, 4, 0x100, f);
+  for (int i = 0; i < numdialogs /*0xbcbf4*/; i++)
+    fwrite(&dialog[i].optionflags /*0xe374c + i*0x484 + 0x41c*/, 4, 0xf, f);
+  putw(0xc0298, f); putw(0xc029c, f); putw(0xc02a0, f);
+  putw(pause_count /*0xbff58*/, f);
+  putw(0x131158, f);
+  save_room_data_segment(f, guis /*0xbff78*/, &game /*0xb2c28*/);   /* 0x683c(f, guis, game) */
+  putw(numscreenover /*0xc0288*/, f);
+  fwrite(screenover /*0xe5690*/, 0x14, numscreenover, f);
+  for (int i = 0; i < numscreenover; i++) {
+    if (screenover[i].pic /*+0x00*/) {
+      putw(screenover[i].pic->w, f);
+      putw(screenover[i].pic->h, f);
+      putw(bitmap_color_depth(screenover[i].pic) /*0x254ac*/, f);
+      int bytes_per_pixel = (bitmap_color_depth(screenover[i].pic) + 7) / 8;
+      for (int y = 0; y < screenover[i].pic->h; y++)
+        fwrite(screenover[i].pic->line[y], 1, screenover[i].pic->w * bytes_per_pixel, f);
+    }
+  }
+  fclose(f);                                     /* 0x945a8 */
+}
+
+/* ---- SeekMODPattern
+ * 2.50 @ 0x28040 (14 insns, extent 0x28068)
+ * C transcription: work/ags220/DELTA.md 3.4.SeekMODPattern (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x17768 */
+void SeekMODPattern(int patnum) {
+  if (*(int *)0xbff48 /*MOD music in use*/ && poll_mp3() /*0x890c0*/)
+    mod_seek_pattern(patnum);                    /* 0x89008 */
+}
+
+/* ---- SetActiveInventory
+ * 2.50 @ 0x14aa0 (48 insns, extent 0x14b4c)
+ * C transcription: work/ags220/DELTA.md 3.4.SetActiveInventory (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0xae30 */
+void SetActiveInventory(int ninv) {
+  if (ninv == -1) {
+    playerchar->activeinv /* +0x34 */ = -1;
+    if (GetCursorMode() /*0x19378*/ == 4) set_cursor_mode(0);
+  } else {
+    if ((ninv <= 0) || (ninv > 100)) quit("!SetActiveInventory: invalid inventory number");
+    if (playerchar->inv[ninv] /* +0x44 short */ <= 0)
+      quit("!SetActiveInventory: player doesn't have any of that inventory");
+    update_inv_cursor(ninv);                     /* 0xa464 = set_inv_item_cursor */
+    playerchar->activeinv = ninv;
+    set_cursor_mode(4 /*MODE_USE*/);
+  }
+}
+
+/* ---- SetButtonPic
+ * 2.50 @ 0x2afbc (132 insns, extent 0x2b15c)
+ * C transcription: work/ags220/DELTA.md 3.4.SetButtonPic (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x18994 */
+void SetButtonPic(int guin, int objn, int pictype, int newpic) {
+  if ((guin < 0) || (guin >= numguis /*0xbd414*/)) quit("!SetButtonPic: invalid GUI number");
+  if ((objn < 0) || (objn >= guis[guin].numControls /* +0x3c */))
+    quit("!SetButtonPic: invalid object number");
+  if (get_control_type(&guis[guin], objn) /*0x248c0*/ != 1 /*kButton*/)
+    quit("!SetButtonPic: specified control is not a button");
+  if ((pictype <= 0) || (pictype > 3)) quit("!SetButtonPic: invalid pic type");
+  Control *but = guis[guin].controls[objn];      /* guis[guin] + 0x94 + objn*4 */
+  if (pictype == 1) {
+    if (*(int *)((char *)but + 0x68) == 0 && *(int *)((char *)but + 0x64) == 0)
+      *(int *)((char *)but + 0x60) = newpic;      /* default pic, if none set */
+    *(int *)((char *)but + 0x54) = newpic;
+  } else if (pictype == 2) {
+    if (*(int *)((char *)but + 0x68) != 0 && *(int *)((char *)but + 0x64) == 0)
+      *(int *)((char *)but + 0x60) = newpic;
+    *(int *)((char *)but + 0x58) = newpic;
+  } else {
+    if (*(int *)((char *)but + 0x64) != 0)
+      *(int *)((char *)but + 0x60) = newpic;
+    *(int *)((char *)but + 0x5c) = newpic;
+  }
+}
+
+/* ---- SetCharacterClickable
+ * 2.50 @ 0x2cdb0 (63 insns, extent 0x2cea8)
+ * C transcription: work/ags220/DELTA.md 3.4.SetCharacterClickable (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x1a104 */
+void SetCharacterClickable(int charid, int clickable) {
+  if (!is_valid_character(charid)) quit("!SetCharacterClickable: Invalid character specified");
+  CharacterInfo *chi = &game.chars[charid];
+  chi->flags /* +0x20 */ &= ~0x4;                /* bit 2 = "no clickable" */
+  if (!clickable) chi->flags |= 0x4;
+}
+
+/* ---- SetCharacterIdle
+ * 2.50 @ 0x14ca4 (99 insns, extent 0x14de0)
+ * C transcription: work/ags220/DELTA.md 3.4.SetCharacterIdle (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x17e98 */
+void SetCharacterIdle(int charid, int idleview, int timeout) {
+  if (!is_valid_character(charid)) quit("!SetCharacterIdle: Invalid character specified");
+  CharacterInfo *chi = &game.chars[charid];
+  chi->idleview /* +0x28 */ = idleview - 1;      /* script views are 1-based */
+  *(short *)((char *)chi + 0x2c) /* idletime */ = (short)timeout;
+  *(short *)((char *)chi + 0x2e) /* idleleft */ = (short)timeout;
+}
+
+/* ---- SetCharacterProperty
+ * 2.50 @ 0x28b80 (75 insns, extent 0x28c70)
+ * C transcription: work/ags250/DELTA.md 3.4 "SetCharacterProperty" (2.50 body)
+ *
+ * The tail of the function (0x28c0a..0x28c70) repeats the same compute-and-test to apply
+ * the change to the runtime render state; it touches only game.chars[who]+0x20.
+ */
+void SetCharacterProperty(int who, int flag, int yesorno) {
+    if (!is_valid_character(who))                       /* call 0x3bec8 */
+        quit("!SetCharacterProperty: Invalid character specified");
+    if ((yesorno < 0) || (yesorno > 1))
+        quit("!SetCharacterProperty: parameter 3 must be 0 or 1");
+    CharacterInfo *ch = &game.chars[who];               /* game+0xF28, stride 0x30C */
+    if (yesorno) ch->flags |= flag;                     /* ch+0x20 */
+    else         ch->flags &= ~flag;                    /* ch+0x20 */
+}
+
+/* ---- SetCharacterSpeed
+ * 2.50 @ 0x2c738 (51 insns, extent 0x2c7fc)
+ * C transcription: work/ags220/DELTA.md 3.4.SetCharacterSpeed (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x19bd8 */
+void SetCharacterSpeed(int charid, int speed) {
+  if (!is_valid_character(charid)) quit("!SetCharacterSpeed: invalid character");
+  if ((speed <= 0) || (speed > 0x32 /*50*/)) quit("!SetCharacterSpeed: invalid speed value");
+  CharacterInfo *chi = &game.chars[charid];
+  if (chi->walking /* +0x3c short */ != 0)
+    quit("!SetCharacterSpeed: cannot change speed while walking");
+  chi->walkspeed /* +0x40 short */ = (short)speed;
+}
+
+/* ---- SetCharacterTransparency
+ * 2.50 @ 0x23a58 (120 insns, extent 0x23bd0)
+ * C transcription: work/ags220/DELTA.md 3.4.SetCharacterTransparency (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x13a10 */
+void SetCharacterTransparency(int charid, int trans) {
+  if (!is_valid_character(charid)) quit("!SetCharTransparent: invalid object number specified");
+  if ((trans < 0) || (trans > 100))
+    quit("!SetCharTransparent: transparency value must be between 0 and 100");
+  CharacterInfo *chi = &game.chars[charid];
+  if (trans == 0)
+    *(short *)((char *)chi + 0x30) = 0;                 /* transparency (short) */
+  else
+    *(short *)((char *)chi + 0x30) = (short)((100 - trans) * 25 / 10);   /* *2.5 -> 0..250 */
+}
+
+/* ---- SetGUIPosition
+ * 2.50 @ 0x29c48 (65 insns, extent 0x29d18)
+ * C transcription: work/ags220/DELTA.md 3.4.SetGUIPosition (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x18410 */
+void SetGUIPosition(int guin, int x, int y) {
+  if ((guin < 0) || (guin >= numguis)) quit("!SetGUIPosition: invalid GUI number");
+  if ((x < 0) || (y < 0) || (x > 0x13f) || (y > 0xc7))
+    quit("!SetGUIPosition: co-ordinates must lie in range (0,0) - (319,199)");
+  guis[guin].x /* +0x28 */ = x * scalex;
+  guis[guin].y /* +0x2c */ = y * scaley;
+}
+
+/* ---- SetInvItemPic
+ * 2.50 @ 0x14334 (36 insns, extent 0x143b0)
+ * C transcription: work/ags220/DELTA.md 3.4.SetInvItemPic (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0xa71c */
+void SetInvItemPic(int item, int newpic) {
+  /* ADAPT (2.50): the 2.20 body read *(short *)0xbb160 (= game.numinvitems) and
+     wrote *(int *)(game_base + 0x8558 + item*0x14) (the 2.20 stride-0x14 table).
+     The 2.50 GameStruct has invinfo[300] of 0x44 with pic at +0x1C, PROVEN by
+     DELTA 250 4.3. */
+  if ((item <= 1) || (item > game.numinvitems))
+    quit("!SetInvItemPic: invalid inventory item specified");
+  game.invinfo[item].pic = newpic;
+  if (cur_mode /*0xc5b20*/ == 4 && playerchar->activeinv /*+0x34*/ == item) {
+    update_inv_cursor(item);                     /* 0xa464 */
+    set_mouse_cursor(cur_mode);                  /* 0xa534 */
+  }
+}
+
+/* ---- SetInvDimensions
+ * 2.50 @ 0x340c0 (9 insns, extent 0x34138)
+ * C transcription: work/ags250/DELTA.md 3.4 "SetInvDimensions" (2.50 body)
+ *
+ * 2.50 has no GUI itemWidth/itemHeight propagation (no guiinv[], no guis_need_update).
+ */
+void SetInvDimensions(int ww, int hh) {
+    play.inv_item_wid = ww;        /* play+0x100 */
+    play.inv_item_hit = hh;        /* play+0x104 */
+    play.inv_numdisp  = 0;         /* play+0xE8  */
+}
+
+/* ---- SetLabelText
+ * 2.50 @ 0x2a940 (110 insns, extent 0x2ab30)
+ * C transcription: work/ags220/DELTA.md 3.4.SetLabelText (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x18598 */
+void SetLabelText(int guin, int objn, char *text) {
+  if (StrLen(text) /*0x94be0*/ > 0xbe /*190*/) quit("!SetLabelText: text too long");
+  if ((guin < 0) || (guin >= numguis)) quit("!SetLabelText: invalid GUI number");
+  if ((objn < 0) || (objn >= guis[guin].numControls /*+0x3c*/))
+    quit("!SetLabelTexT: invalid object number");        /* capital T verbatim */
+  if (get_control_type(&guis[guin], objn) /*0x248c0*/ != 2 /*kLabel*/)
+    quit("!SetLabelText: specified control is not a label");
+  Control *lab = guis[guin].controls[objn];
+  strcpy((char *)lab + 0x20, text);                      /* 0x94ff0; label text at +0x20 */
+}
+
+/* ---- SetMusicMasterVolume
+ * 2.50 @ 0x282e0 (21 insns, extent 0x28354)
+ * C transcription: work/ags250/DELTA.md 3.4 "SetMusicMasterVolume" (2.50 body)
+ *
+ * Identical in shape to 3.2.1 ac.cpp:18378, including the +60.
+ */
+void SetMusicMasterVolume(int newvol) {
+    if ((newvol < 0) | (newvol > 100))     /* compiled as (newvol>>31) | (newvol>100) */
+        quit("!SetMusicMasterVolume: invalid volume - must be from 0-100");
+    play.music_master_volume = newvol + 60;   /* play+0xC04 */
+    update_music_volume();                    /* call 0x28150 */
+}
+
+/* ---- SetMusicRepeat
+ * 2.50 @ 0x283d8 (6 insns, extent 0x28438)
+ * C transcription: work/ags250/DELTA.md 3.4 "SetMusicRepeat" (2.50 body)
+ */
+void SetMusicRepeat(int loopflag) {
+    play.music_repeat = loopflag;      /* play+0x620 */
+}
+
+/* ---- SetMusicVolume
+ * 2.50 @ 0x28274 (15 insns, extent 0x282e0)
+ * C transcription: work/ags250/DELTA.md 3.4 "SetMusicVolume" (2.50 body)
+ *
+ * 2.50 is the older, stricter form (1..5). 3.2.1 allows -3..5 and words the quit text
+ * differently, so the 2.50 string is the one above, verbatim.
+ */
+void SetMusicVolume(int newvol) {
+    if ((newvol < 1) || (newvol > 5))
+        quit("!SetMusicVolume: invalid volume number. Must be from 1 to 5.");
+    thisroom.options[ST_VOLUME] = (char)newvol;   /* ONE byte at 0x17322d - thisroom, not play */
+    update_music_volume();                        /* call 0x28150 */
+}
+
+/* ---- SetNormalFont
+ * 2.50 @ 0x20bf8 (15 insns, extent 0x20c64)
+ * C transcription: work/ags250/DELTA.md 3.4 "SetNormalFont" (2.50 body)
+ */
+void SetNormalFont(int fontnum) {
+    if ((fontnum < 0) || (fontnum >= game.numfonts))   /* game+0x6E0 = 0x176c78 */
+        quit("!SetNormalFont: invalid font number.");
+    play.normal_font = fontnum;                        /* play+0xC90 */
+}
+
+/* ---- SetObjectTransparency
+ * 2.50 @ 0x237bc (97 insns, extent 0x23924)
+ * C transcription: work/ags220/DELTA.md 3.4.SetObjectTransparency (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x138a0 */
+void SetObjectTransparency(int object, int trans) {
+  if (!is_valid_object(object)) quit("!SetObjectTransparent: invalid object number specified");
+  if ((trans < 0) || (trans > 0x64 /*100*/))
+    quit("!SetObjectTransparent: transparency value must be between 0 and 100");
+  if (trans == 0)
+    objects[object].transparency /* +0x08 */ = 0;
+  else
+    objects[object].transparency = (100 - trans) * 25 / 10;    /* same *2.5 scaling as characters */
+}
+
+/* ---- SetScreenTransition
+ * 2.50 @ 0x223e8 (14 insns, extent 0x2244c)
+ * C transcription: work/ags250/DELTA.md 3.4 "SetScreenTransition" (2.50 body)
+ */
+void SetScreenTransition(int newtrans) {
+    if ((newtrans < 0) || (newtrans > 2))       /* FADE_LAST == 2 in 2.50 */
+        quit("!SetScreenTransition: invalid transition type");
+    play.fade_effect = newtrans;                /* play+0x164 */
+}
+
+/* ---- SetSkipSpeech
+ * 2.50 @ 0x2244c (14 insns, extent 0x224d4)
+ * C transcription: work/ags250/DELTA.md 3.4 "SetSkipSpeech" (2.50 body)
+ *
+ * 2.50 stores the user value 0..3 directly; there is no user_to_internal_skip_speech()
+ * translation (that indirection is what 3.2.1 adds, together with mode 4). The read side
+ * (speech skip) compares play+0xC2C against 1 / 2 / 3 at 0x15ac1, 0x15c0d and 0x19173.
+ */
+void SetSkipSpeech(int newval) {
+    if ((newval < 0) || (newval > 3))
+        quit("!SetSkipSpeech: invalid skip mode specified (0,1,2,3)");
+    play.cant_skip_speech = newval;      /* play+0xC2C, stored RAW */
+}
+
+/* ---- SetSliderValue
+ * 2.50 @ 0x2acac (73 insns, extent 0x2ade8)
+ * C transcription: work/ags220/DELTA.md 3.4.SetSliderValue (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x18710 */
+void SetSliderValue(int guin, int objn, int value) {
+  if ((guin < 0) || (guin >= numguis)) quit("!SetSliderValue: invalid GUI number");
+  if (get_control_type(&guis[guin], objn) /*0x248c0*/ != 4 /*kButtonSlider*/)
+    quit("!SetSliderValue: specified control is not a slider");
+  Control *sl = guis[guin].controls[objn];
+  if (value > *(int *)((char *)sl + 0x24) /*max*/) value = *(int *)((char *)sl + 0x24);
+  if (value < *(int *)((char *)sl + 0x20) /*min*/) value = *(int *)((char *)sl + 0x20);
+  *(int *)((char *)sl + 0x28) /*value*/ = value;
+}
+
+/* ---- SetSoundVolume
+ * 2.50 @ 0x28354 (39 insns, extent 0x283c4)
+ * C transcription: work/ags250/DELTA.md 3.4 "SetSoundVolume" (2.50 body)
+ */
+void SetSoundVolume(int newvol) {
+    if ((newvol < 0) | (newvol > 255))
+        quit("!SetSoundVolume: invalid volume - must be from 0-255");
+    play.sound_volume = newvol;              /* play+0xC88 */
+    if (IsSoundPlaying()) {                  /* call 0x16a40 = the IsSoundPlaying export */
+        SOUNDCLIP *ch = *(SOUNDCLIP**)0x181860;   /* the single legacy sound channel */
+        /* UNRESOLVED: the 2.50 body makes a virtual call through vtable slot
+         * +0x18 (MSVC this-adjust); the SOUNDCLIP layout was not measured. */
+        soundclip_set_volume(ch, newvol);
+    }
+    update_ambient_sound_vol();              /* call 0xc48c */
+}
+
+/* ---- SetSpeechFont
+ * 2.50 @ 0x20ba4 (15 insns, extent 0x20bf8)
+ * C transcription: work/ags250/DELTA.md 3.4 "SetSpeechFont" (2.50 body)
+ */
+void SetSpeechFont(int fontnum) {
+    if ((fontnum < 0) || (fontnum >= game.numfonts))   /* game+0x6E0 */
+        quit("!SetSpeechFont: invalid font number.");
+    play.speech_font = fontnum;                        /* play+0xC94 */
+}
+
+/* ---- SetSpeechStyle
+ * 2.50 @ 0x20c64 (14 insns, extent 0x20cb0)
+ * C transcription: work/ags250/DELTA.md 3.4 "SetSpeechStyle" (2.50 body)
+ */
+void SetSpeechStyle(int newstyle) {
+    if ((newstyle < 0) || (newstyle > 3))
+        quit("!SetSpeechStyle: must use a SPEECH_* constant as parameter");
+    game.options[OPT_SPEECHTYPE] = newstyle;    /* game.options[10] at 0x1765f4 */
+}
+
+/* ---- SetSpeechVolume
+ * 2.50 @ 0x20b18 (36 insns, extent 0x20ba4)
+ * C transcription: work/ags250/DELTA.md 3.4 "SetSpeechVolume" (2.50 body)
+ *
+ * Note the ordering difference vs 3.2.1 (there the volume is stored first).
+ */
+void SetSpeechVolume(int newvol) {
+    if ((newvol < 0) | (newvol > 255))
+        quit("!SetSpeechVolume: invalid volume - must be from 0-255");
+    SOUNDCLIP *ch = *(SOUNDCLIP**)0x18185c;       /* the speech channel */
+    if (ch != NULL) {
+        /* UNRESOLVED: virtual call, vtable slot +0x18 (as in SetSoundVolume) */
+        soundclip_set_volume(ch, newvol);
+    }
+    play.speech_volume = newvol;                  /* play+0xC8C - stored AFTER the call */
+}
+
+/* ---- SetTalkingColor
+ * 2.50 @ 0x2c7fc (25 insns, extent 0x2c89c)
+ * C transcription: work/ags220/DELTA.md 3.4.SetTalkingColor (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x19cb8 */
+void SetTalkingColor(int charid, int color) {
+  if (!is_valid_character(charid)) quit("!SetTalkingColor: invalid character");
+  if ((color < 0) || (color > 0xff)) quit("!SetTAlkingColor: invalid colour specified"); /* capital A verbatim */
+  char *chi = (char *)&game.chars[charid];
+  *(int *)(chi + 0x20) /*flags*/ =
+      (*(int *)(chi + 0x20) & 0x00ffffff) | (color << 24);   /* talk colour in the flags' top byte */
+}
+
+/* ---- SetTextOverlay
+ * 2.50 @ 0x2055c (45 insns, extent 0x2060c)
+ * C transcription: work/ags220/DELTA.md 3.4.SetTextOverlay (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x1187c */
+void SetTextOverlay(int ovrid, int xx, int yy, int wii, int fontid, int clr, char *texx, ...) {
+  char buf[0x1f4];              /* the local frame was 0x1f4 bytes ([ebp-0x1f4]) */
+  va_list ap; va_start(ap, texx);
+  helper_0x94c04(buf, texx, ap);          /* varargs formatter (see CreateTextOverlay) */
+  va_end(ap);
+  RemoveOverlay(ovrid);
+  crover_id /*0xc0390*/ = ovrid;          /* so CreateTextOverlay reuses this type id */
+  if (CreateTextOverlay(xx, yy, wii, fontid, clr, buf) != ovrid)
+    quit("SetTextOverlay internal error: inconsistent type ids");
+}
+
+/* ---- SetTimer
+ * 2.50 @ 0x2e51c (18 insns, extent 0x2e580)
+ * C transcription: work/ags250/DELTA.md 3.4 "SetTimer" (2.50 body)
+ */
+void SetTimer(int timnum, int timeout) {          /* exported as "SetTimer", the 2.50 name */
+    if ((timnum < 1) || (timnum > 20))
+        quit("!StartTimer: invalid timer number");    /* NOTE: the string still says StartTimer */
+    play.script_timers[timnum] = timeout;             /* play+0xC34 + timnum*4 */
+}
+
+/* ---- SetViewport
+ * 2.50 @ 0x2d774 (12 insns, extent 0x2d7a8)
+ * C transcription: work/ags220/DELTA.md 3.4.SetViewport (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x1a62c */
+void SetViewport(int x, int y) {
+  viewport_x /*0xbff60*/ = x * scalex;    /* 0xaf204 */
+  viewport_y /*0xbff64*/ = y * scaley;    /* 0xaf208 */
+  play.offsets_locked /* play+0x452 (short) */ = 1;
+}
+
+/* ---- SetVoiceMode
+ * 2.50 @ 0x20cf8 (26 insns, extent 0x20d48)
+ * C transcription: work/ags250/DELTA.md 3.4 "SetVoiceMode" (2.50 body)
+ */
+void SetVoiceMode(int newmode) {
+    if ((newmode < 0) | (newmode > 2))                /* unsigned-style test, as in 3.2.1 */
+        quit("!SetVoiceMode: invalid mode number (must be 0,1,2)");
+    if (play.want_speech < 0)                         /* play+0xC28 */
+        play.want_speech = (-newmode) - 1;
+    else
+        play.want_speech = newmode;
+}
+
+/* ---- SetWalkBehindBase
+ * 2.50 @ 0x27e3c (22 insns, extent 0x27ea8)
+ * C transcription: work/ags220/DELTA.md 3.4.SetWalkBehindBase (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x17590 */
+void SetWalkBehindBase(int area, int baseline) {
+  if ((area <= 0) || (area > 0xe)) quit("!SetWalkBehindBase: invalid walk-behind area specified");
+  *(short *)(room /*0xbff74*/ + 0x1370 + area * 2) = (short)baseline;   /* per-area baseline */
+}
+
+/* ---- ShakeScreen
+ * 2.50 @ 0x2b918 (71 insns, extent 0x2b9f0)
+ * C transcription: work/ags250/DELTA.md 3.4 "ShakeScreen" (2.50 body)
+ *
+ * The 2.50 form is fully inlined: no shakesc_length/shakesc_delay fields in play, no
+ * separate render_graphics() call - just 40 x (delay 50ms + blit + update).
+ */
+void ShakeScreen(int severe) {
+    if (play.fast_forward) return;                /* play+0x14C */
+    block old = *(block *)0x181c04;                      /* saved screen descriptor */
+    severe *= *(int *)0x1728e8;                        /* multiply_up_coordinate */
+    *(block *)0x181c04 = *(block*)0x1d20a0;              /* switch to the offscreen buffer */
+    int buf = create_bitmap(0, 0);                /* UNRESOLVED: call 0x180c(0,0,...) - the extra args were not identified */
+    for (int hh = 0; hh < 40; hh++) {             /* cmp 0x27 = 39 -> 40 passes */
+        platform_delay(50);                       /* call 0x129610(0x32) */
+        if ((hh & 1) == 0) blit(buf, 0, 0);       /* call 0x1ef0(0,0,buf,0) */
+        else               blit(buf, severe, 0);
+        update_screen();                          /* call 0x1eca0 */
+    }
+    blit(buf, 0, 0);
+    destroy_bitmap(buf);                          /* call 0x552ec */
+    *(block *)0x181c04 = old;
+}
+
+/* ---- StartCutscene
+ * 2.50 @ 0x34138 (19 insns, extent 0x34198)
+ * C transcription: work/ags250/DELTA.md 3.4 "StartCutscene" (2.50 body)
+ *
+ * 2.50 has no skippable-cutscene half (no end_cutscene_music, no EndSkippingUntilCharStops).
+ */
+void StartCutscene(int skipwith) {
+    if (play.in_cutscene)                       /* play+0x148 */
+        quit("!StartCutscene: already in a cutscene");
+    if ((skipwith < 1) || (skipwith > 5))
+        quit("!StartCutscene: invalid argument, must be 1 to 5.");
+    play.in_cutscene = skipwith;                /* play+0x148 */
+}
+
+/* ---- StopDialog
+ * 2.50 @ 0x2b628 (10 insns, extent 0x2b6b0)
+ * C transcription: work/ags220/DELTA.md 3.4.StopDialog (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x18f20 */
+void StopDialog(void) {
+  /* ADAPT (2.50): the 2.20 body read/wrote a char at play+0x464; 2.50 has
+     play.stop_dialog_at_end as an int at play+0xC30 (DELTA 250 2). */
+  if (play.stop_dialog_at_end == 0)
+    quit("!StopDialog: not in a dialog script");
+  play.stop_dialog_at_end = 2;            /* DIALOG_STOP */
+}
+
+/* ---- StrFormat
+ * 2.50 @ 0x2e744 (41 insns, extent 0x2f744)
+ * C transcription: work/ags220/DELTA.md 3.4.StrFormat (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x1ac58 */
+void StrFormat(char *dest, char *fmt, ...) {
+  char buf[0x190];
+  va_list ap; va_start(ap, fmt);
+  helper_0x94c04(buf, fmt, ap);           /* varargs formatter */
+  va_end(ap);
+  strncpy(dest, buf, 0xc8 /*200*/);       /* 0x963a4 */
+  dest[0xc7 /*199*/] = 0;
+}
+
+/* ---- StringToInt
+ * 2.50 @ 0x25248 (11 insns, extent 0x25264)
+ * C transcription: work/ags220/DELTA.md 3.4.StringToInt (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x14cf4 */
+int StringToInt(char *s) { return atoi(s); }    /* 0x950d8 */
+
+/* ---- TintScreen
+ * 2.50 @ 0x0d714 (94 insns, extent 0xd8f4)
+ * C transcription: work/ags250/DELTA.md 3.4 "TintScreen" (2.50 body)
+ *
+ * The packing instructions after 0xd840 were not single-stepped; the 0-100 -> 0-255
+ * scaling (25/10) is exact from the multiply/shift sequence.
+ */
+void TintScreen(int red, int green, int blue) {
+    if ((red < 0) || (green < 0) || (blue < 0) ||
+        (red > 100) || (green > 100) || (blue > 100))
+        quit("!TintScreen: RGB values must be 0-100");
+    if ((red == 0) && (green == 0) && (blue == 0)) {
+        play.screen_tint = -1;                 /* play+0xCA8 = "no tint" */
+    }
+    else {
+        /* each channel: (v * 25) / 10  ==  (v * 255) / 100, via the 0x66666667 magic */
+        red = (red * 25) / 10;
+        green = (green * 25) / 10;
+        blue = (blue * 25) / 10;
+        play.screen_tint = 0;                  /* UNRESOLVED: packed RGB written at 0xd840; the packing was not single-stepped (DELTA 250 U15) */
+    }
+}
+
+/* ---- UnPauseGame
+ * 2.50 @ 0x29d24 (7 insns, extent 0x29db8)
+ * C transcription: work/ags220/DELTA.md 3.4.UnPauseGame (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x184f8 */
+void UnPauseGame(void) { pause_count /*0xbff58*/--; }
+
+/* ---- UpdatePalette
+ * 2.50 @ 0x0cb50 (10 insns, extent 0xd1ec)
+ * C transcription: work/ags220/DELTA.md 3.4.UpdatePalette (2.20 body)
+ * NOTE: the transcription is of the 2.20 body; 2.50 changed the structs
+ *       (GameState 0x468->0xD84, CharacterInfo 0x140->0x30C), so every
+ *       field access must be re-derived from the 2.50 listing.
+ */
+/* 0x6bcc -- the transferred symbol list names this address setpal */
+void UpdatePalette(void) {
+  update_palette_range(palette /*0xc5714, = play+0x468*/, 0, 0xff, 0);   /* 0x4e980(pal,0,0xff,0) */
+}
+
+// ---------------------------------------------------------------------------
+// 2. DISASSEMBLY-ONLY EXPORTS (70) - no C transcription exists
+// ---------------------------------------------------------------------------
+
+/* ---- CallRoomScript
+ * 2.50 @ 0x2b584 (18 insns, extent 0x2b5c4)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "6 CallRoomScript"
+ * play offsets touched: 0x0124
+ * quit string: '!CallRoomScript: not inside a script???'
+ * argc measured from the prologue: 1 (script args are 32-bit)
+ */
+int CallRoomScript(int p0) { return export_not_implemented("CallRoomScript", 0x2b584); }
+
+/* ---- ChangeCursorGraphic
+ * 2.50 @ 0x14084 (32 insns, extent 0x1411c)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "9 ChangeCursorGraphic"
+ * game offsets touched: 0x0000
+ * quit string: '!ChangeCursorGraphic: invalid mouse cursor'
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int ChangeCursorGraphic(int p0, int p1) { return export_not_implemented("ChangeCursorGraphic", 0x14084); }
+
+/* ---- ChangeCursorHotspot
+ * 2.50 @ 0x1411c (37 insns, extent 0x141a8)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "10 ChangeCursorHotspot"
+ * game offsets touched: 0x0000
+ * quit string: '!ChangeCursorHotspot: invalid mouse cursor'
+ * argc measured from the prologue: 3 (script args are 32-bit)
+ */
+int ChangeCursorHotspot(int p0, int p1, int p2) { return export_not_implemented("ChangeCursorHotspot", 0x1411c); }
+
+/* ---- DisplayAtY
+ * 2.50 @ 0x224d4 (60 insns, extent 0x22584)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "20 DisplayAtY"
+ * game offsets touched: 0x0058, 0x06CC
+ * quit string: '!DisplayAtY: invalid Y co-ordinate supplied'
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int DisplayAtY(int p0, int p1) { return export_not_implemented("DisplayAtY", 0x224d4); }
+
+/* ---- DisplayMessageAtY
+ * 2.50 @ 0x22b84 (94 insns, extent 0x22cfc)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "22 DisplayMessageAtY"
+ * quit string: '!DisplayMessage: data column specified a character for local\nmessage; use the message editor to select the character for room\nmessages.\n'
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int DisplayMessageAtY(int p0, int p1) { return export_not_implemented("DisplayMessageAtY", 0x22b84); }
+
+/* ---- DisplaySpeechAt
+ * 2.50 @ 0x22270 (42 insns, extent 0x2230c)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "24 DisplaySpeechAt"
+ * game offsets touched: 0x0F28
+ * quit string: '!DisplaySpeechAt: invalid cahracetr name'
+ * argc measured from the prologue: 5 (script args are 32-bit)
+ */
+int DisplaySpeechAt(int p0, int p1, int p2, int p3, int p4) { return export_not_implemented("DisplaySpeechAt", 0x22270); }
+
+/* ---- FileIsEOF
+ * 2.50 @ 0x29628 (51 insns, extent 0x296c4)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "35 FileIsEOF"
+ * argc measured from the prologue: 1 (script args are 32-bit)
+ */
+int FileIsEOF(int p0) { return export_not_implemented("FileIsEOF", 0x29628); }
+
+/* ---- FileWriteRawLine
+ * 2.50 @ 0x294f4 (32 insns, extent 0x29580)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "43 FileWriteRawLine"
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int FileWriteRawLine(int p0, int p1) { return export_not_implemented("FileWriteRawLine", 0x294f4); }
+
+/* ---- GetCharacterAt
+ * 2.50 @ 0x26ea4 (23 insns, extent 0x26f20)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "48 GetCharacterAt"
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int GetCharacterAt(int p0, int p1) { return export_not_implemented("GetCharacterAt", 0x26ea4); }
+
+/* ---- GetGUIAt
+ * 2.50 @ 0x261d8 (140 insns, extent 0x26394)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "53 GetGUIAt"
+ * game offsets touched: 0x06F8
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int GetGUIAt(int p0, int p1) { return export_not_implemented("GetGUIAt", 0x261d8); }
+
+/* ---- GetGUIObjectAt
+ * 2.50 @ 0x26394 (79 insns, extent 0x264b8)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "54 GetGUIObjectAt"
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int GetGUIObjectAt(int p0, int p1) { return export_not_implemented("GetGUIObjectAt", 0x26394); }
+
+/* ---- GetMIDIPosition
+ * 2.50 @ 0x2811c (15 insns, extent 0x28150)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "60 GetMIDIPosition"
+ * play offsets touched: 0x014C
+ * argc measured from the prologue: 0 (script args are 32-bit)
+ */
+int GetMIDIPosition(void) { return export_not_implemented("GetMIDIPosition", 0x2811c); }
+
+/* ---- GetMP3PosMillis
+ * 2.50 @ 0x280a8 (28 insns, extent 0x28100)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "61 GetMP3PosMillis"
+ * play offsets touched: 0x014C
+ * argc measured from the prologue: 0 (script args are 32-bit)
+ */
+int GetMP3PosMillis(void) { return export_not_implemented("GetMP3PosMillis", 0x280a8); }
+
+/* ---- GetObjectGraphic
+ * 2.50 @ 0x2445c (22 insns, extent 0x244cc)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "63 GetObjectGraphic"
+ * quit string: '!GetObjectGraphic: invalid object specified'
+ * argc measured from the prologue: 1 (script args are 32-bit)
+ */
+int GetObjectGraphic(int p0) { return export_not_implemented("GetObjectGraphic", 0x2445c); }
+
+/* ---- GetTextBoxText
+ * 2.50 @ 0x29db8 (88 insns, extent 0x29f6c)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "69 GetTextBoxText"
+ * game offsets touched: 0x06F8
+ * quit string: '!String argument was null: make sure you pass a string, not an int, as a buffer'
+ * quit string: '!GetTextBoxText: invalid GUI number'
+ * quit string: '!GetTextBoxText: invalid object number'
+ * quit string: '!GetTextBoxText: specified control is not a text box'
+ * argc measured from the prologue: 3 (script args are 32-bit)
+ */
+int GetTextBoxText(int p0, int p1, int p2) { return export_not_implemented("GetTextBoxText", 0x29db8); }
+
+/* ---- IsGUIOn
+ * 2.50 @ 0x264b8 (27 insns, extent 0x26510)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "83 IsGUIOn"
+ * game offsets touched: 0x06F8
+ * quit string: '!IsGUIOn: invalid GUI number specified'
+ * argc measured from the prologue: 1 (script args are 32-bit)
+ */
+int IsGUIOn(int p0) { return export_not_implemented("IsGUIOn", 0x264b8); }
+
+/* ---- IsInterfaceEnabled
+ * 2.50 @ 0x2b1ac (9 insns, extent 0x2b230)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "84 IsInterfaceEnabled"
+ * play offsets touched: 0x0008
+ * argc measured from the prologue: 0 (script args are 32-bit)
+ */
+int IsInterfaceEnabled(void) { return export_not_implemented("IsInterfaceEnabled", 0x2b1ac); }
+
+/* ---- IsKeyPressed
+ * 2.50 @ 0x14de0 (161 insns, extent 0x15108)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "85 IsKeyPressed"
+ * argc measured from the prologue: 1 (script args are 32-bit)
+ */
+int IsKeyPressed(int p0) { return export_not_implemented("IsKeyPressed", 0x14de0); }
+
+/* ---- IsMusicVoxAvailable
+ * 2.50 @ 0x20d64 (7 insns, extent 0x21d64)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "87 IsMusicVoxAvailable"
+ * play offsets touched: 0x0CA0
+ * argc measured from the prologue: 0 (script args are 32-bit)
+ */
+int IsMusicVoxAvailable(void) { return export_not_implemented("IsMusicVoxAvailable", 0x20d64); }
+
+/* ---- IsObjectMoving
+ * 2.50 @ 0x271dc (24 insns, extent 0x273cc)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "89 IsObjectMoving"
+ * quit string: '!IsObjectMoving: invalid object number'
+ * argc measured from the prologue: 1 (script args are 32-bit)
+ */
+int IsObjectMoving(int p0) { return export_not_implemented("IsObjectMoving", 0x271dc); }
+
+/* ---- IsVoxAvailable
+ * 2.50 @ 0x20d48 (10 insns, extent 0x20d64)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "93 IsVoxAvailable"
+ * play offsets touched: 0x0C28
+ * argc measured from the prologue: 0 (script args are 32-bit)
+ */
+int IsVoxAvailable(void) { return export_not_implemented("IsVoxAvailable", 0x20d48); }
+
+/* ---- ListBoxClear
+ * 2.50 @ 0x2a1fc (17 insns, extent 0x2a258)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "95 ListBoxClear"
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int ListBoxClear(int p0, int p1) { return export_not_implemented("ListBoxClear", 0x2a1fc); }
+
+/* ---- ListBoxDirList
+ * 2.50 @ 0x2a824 (43 insns, extent 0x2a940)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "96 ListBoxDirList"
+ * argc measured from the prologue: 3 (script args are 32-bit)
+ */
+int ListBoxDirList(int p0, int p1, int p2) { return export_not_implemented("ListBoxDirList", 0x2a824); }
+
+/* ---- ListBoxGetItemText
+ * 2.50 @ 0x2a34c (38 insns, extent 0x2a3c4)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "97 ListBoxGetItemText"
+ * quit string: '!String argument was null: make sure you pass a string, not an int, as a buffer'
+ * quit string: '!ListBoxGetItemText: invalid item specified'
+ * argc measured from the prologue: 4 (script args are 32-bit)
+ */
+int ListBoxGetItemText(int p0, int p1, int p2, int p3) { return export_not_implemented("ListBoxGetItemText", 0x2a34c); }
+
+/* ---- ListBoxGetNumItems
+ * 2.50 @ 0x2a2f4 (17 insns, extent 0x2a34c)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "98 ListBoxGetNumItems"
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int ListBoxGetNumItems(int p0, int p1) { return export_not_implemented("ListBoxGetNumItems", 0x2a2f4); }
+
+/* ---- ListBoxGetSelected
+ * 2.50 @ 0x2a298 (28 insns, extent 0x2a2f4)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "99 ListBoxGetSelected"
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int ListBoxGetSelected(int p0, int p1) { return export_not_implemented("ListBoxGetSelected", 0x2a298); }
+
+/* ---- ListBoxSaveGameList
+ * 2.50 @ 0x2a4b0 (208 insns, extent 0x2a824)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "100 ListBoxSaveGameList"
+ * play offsets touched: 0x0000
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int ListBoxSaveGameList(int p0, int p1) { return export_not_implemented("ListBoxSaveGameList", 0x2a4b0); }
+
+/* ---- ListBoxSetSelected
+ * 2.50 @ 0x2a3c4 (16 insns, extent 0x2a434)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "101 ListBoxSetSelected"
+ * argc measured from the prologue: 3 (script args are 32-bit)
+ */
+int ListBoxSetSelected(int p0, int p1, int p2) { return export_not_implemented("ListBoxSetSelected", 0x2a3c4); }
+
+/* ---- ListBoxSetTopItem
+ * 2.50 @ 0x2a434 (33 insns, extent 0x2a4b0)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "102 ListBoxSetTopItem"
+ * quit string: '!ListBoxSetTopItem: tried to set top to beyond top or bottom of list'
+ * argc measured from the prologue: 3 (script args are 32-bit)
+ */
+int ListBoxSetTopItem(int p0, int p1, int p2) { return export_not_implemented("ListBoxSetTopItem", 0x2a434); }
+
+/* ---- MoveCharacterPath
+ * 2.50 @ 0x2c4e8 (118 insns, extent 0x2c660)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "108 MoveCharacterPath"
+ * game offsets touched: 0x0F28
+ * quit string: '!MoveCharacterPath: invalid character specified'
+ * quit string: '!MoveCharacterPath: specified character not in current room'
+ * quit string: '!MoveCharacterPath: move is too complex, cannot add any further paths'
+ * argc measured from the prologue: 3 (script args are 32-bit)
+ */
+int MoveCharacterPath(int p0, int p1, int p2) { return export_not_implemented("MoveCharacterPath", 0x2c4e8); }
+
+/* ---- PlaySpeech
+ * 2.50 @ 0x20cb0 (7 insns, extent 0x20cf8)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "127 PlaySpeech"
+ * quit string: 'PlaySpeech not yet implemented'
+ * argc measured from the prologue: 0 (script args are 32-bit)
+ */
+int PlaySpeech(void) { return export_not_implemented("PlaySpeech", 0x20cb0); }
+
+/* ---- PlayVideo
+ * 2.50 @ 0x25b18 (7 insns, extent 0x25c90)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "128 PlayVideo"
+ * play offsets touched: 0x014C
+ * argc measured from the prologue: 0 (script args are 32-bit)
+ */
+int PlayVideo(void) { return export_not_implemented("PlayVideo", 0x25b18); }
+
+/* ---- RawClearScreen
+ * 2.50 @ 0x22e4c (21 insns, extent 0x22e94)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "132 RawClearScreen"
+ * play offsets touched: 0x0150, 0x0D38
+ * argc measured from the prologue: 1 (script args are 32-bit)
+ */
+int RawClearScreen(int p0) { return export_not_implemented("RawClearScreen", 0x22e4c); }
+
+/* ---- RawDrawImage
+ * 2.50 @ 0x23124 (47 insns, extent 0x231d0)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "133 RawDrawImage"
+ * play offsets touched: 0x0150, 0x0D38
+ * quit string: '!RawDrawImage: invalid sprite slot number specified'
+ * argc measured from the prologue: 3 (script args are 32-bit)
+ */
+int RawDrawImage(int p0, int p1, int p2) { return export_not_implemented("RawDrawImage", 0x23124); }
+
+/* ---- RawDrawLine
+ * 2.50 @ 0x231d0 (58 insns, extent 0x2329c)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "134 RawDrawLine"
+ * play offsets touched: 0x0150, 0x0D34, 0x0D38
+ * argc measured from the prologue: 4 (script args are 32-bit)
+ */
+int RawDrawLine(int p0, int p1, int p2, int p3) { return export_not_implemented("RawDrawLine", 0x231d0); }
+
+/* ---- RawDrawTriangle
+ * 2.50 @ 0x2329c (45 insns, extent 0x23340)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "135 RawDrawTriangle"
+ * play offsets touched: 0x0150, 0x0D34, 0x0D38
+ * argc measured from the prologue: 6 (script args are 32-bit)
+ */
+int RawDrawTriangle(int p0, int p1, int p2, int p3, int p4, int p5) { return export_not_implemented("RawDrawTriangle", 0x2329c); }
+
+/* ---- RawPrint
+ * 2.50 @ 0x22eac (49 insns, extent 0x22f94)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "136 RawPrint"
+ * play offsets touched: 0x0150, 0x0C90, 0x0D34, 0x0D38
+ * argc measured from the prologue: 4 (script args are 32-bit)
+ */
+int RawPrint(int p0, int p1, int p2, int p3) { return export_not_implemented("RawPrint", 0x22eac); }
+
+/* ---- RawPrintMessageWrapped
+ * 2.50 @ 0x22f94 (89 insns, extent 0x23124)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "137 RawPrintMessageWrapped"
+ * play offsets touched: 0x0150, 0x0D34, 0x0D38
+ * quit string: '!RawPrintMessageWrapped: message too long'
+ * argc measured from the prologue: 5 (script args are 32-bit)
+ */
+int RawPrintMessageWrapped(int p0, int p1, int p2, int p3, int p4) { return export_not_implemented("RawPrintMessageWrapped", 0x22f94); }
+
+/* ---- RawRestoreScreen
+ * 2.50 @ 0x22de4 (33 insns, extent 0x22e4c)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "138 RawRestoreScreen"
+ * play offsets touched: 0x0150
+ * argc measured from the prologue: 0 (script args are 32-bit)
+ */
+int RawRestoreScreen(void) { return export_not_implemented("RawRestoreScreen", 0x22de4); }
+
+/* ---- RawSaveScreen
+ * 2.50 @ 0x22d10 (43 insns, extent 0x22de4)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "139 RawSaveScreen"
+ * play offsets touched: 0x0150
+ * argc measured from the prologue: 0 (script args are 32-bit)
+ */
+int RawSaveScreen(void) { return export_not_implemented("RawSaveScreen", 0x22d10); }
+
+/* ---- RawSetColor
+ * 2.50 @ 0x22e94 (10 insns, extent 0x22eac)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "140 RawSetColor"
+ * play offsets touched: 0x0D34
+ * argc measured from the prologue: 1 (script args are 32-bit)
+ */
+int RawSetColor(int p0) { return export_not_implemented("RawSetColor", 0x22e94); }
+
+/* ---- RunCharacterInteraction
+ * 2.50 @ 0x26f20 (75 insns, extent 0x270a0)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "151 RunCharacterInteraction"
+ * play offsets touched: 0x00E0
+ * game offsets touched: 0x0000
+ * quit string: '!RunCharacterInteraction: invalid character'
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int RunCharacterInteraction(int p0, int p1) { return export_not_implemented("RunCharacterInteraction", 0x26f20); }
+
+/* ---- RunHotspotInteraction
+ * 2.50 @ 0x27548 (105 insns, extent 0x276c0)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "153 RunHotspotInteraction"
+ * play offsets touched: 0x00E0
+ * game offsets touched: 0x003C, 0x06CC
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int RunHotspotInteraction(int p0, int p1) { return export_not_implemented("RunHotspotInteraction", 0x27548); }
+
+/* ---- RunInventoryInteraction
+ * 2.50 @ 0x15108 (86 insns, extent 0x16108)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "154 RunInventoryInteraction"
+ * play offsets touched: 0x00E0
+ * game offsets touched: 0x0000, 0x06D4
+ * quit string: '!RunInventoryInteraction: invalid inventory number'
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int RunInventoryInteraction(int p0, int p1) { return export_not_implemented("RunInventoryInteraction", 0x15108); }
+
+/* ---- RunObjectInteraction
+ * 2.50 @ 0x2685c (93 insns, extent 0x26ea4)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "155 RunObjectInteraction"
+ * play offsets touched: 0x00E0
+ * quit string: '!RunObjectInteraction: invalid object number for current room'
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int RunObjectInteraction(int p0, int p1) { return export_not_implemented("RunObjectInteraction", 0x2685c); }
+
+/* ---- SeekMIDIPosition
+ * 2.50 @ 0x28100 (10 insns, extent 0x2811c)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "161 SeekMIDIPosition"
+ * argc measured from the prologue: 1 (script args are 32-bit)
+ */
+int SeekMIDIPosition(int p0) { return export_not_implemented("SeekMIDIPosition", 0x28100); }
+
+/* ---- SeekMP3PosMillis
+ * 2.50 @ 0x28068 (21 insns, extent 0x280a8)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "163 SeekMP3PosMillis"
+ * argc measured from the prologue: 1 (script args are 32-bit)
+ */
+int SeekMP3PosMillis(int p0) { return export_not_implemented("SeekMP3PosMillis", 0x28068); }
+
+/* ---- SetAreaLightLevel
+ * 2.50 @ 0x0f8b4 (25 insns, extent 0xfac8)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "165 SetAreaLightLevel"
+ * quit string: '!SetAreaLightLevel: invalid welkable area'
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int SetAreaLightLevel(int p0, int p1) { return export_not_implemented("SetAreaLightLevel", 0x0f8b4); }
+
+/* ---- SetCharacterBaseline
+ * 2.50 @ 0x23998 (25 insns, extent 0x23a58)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "168 SetCharacterBaseline"
+ * game offsets touched: 0x0F28
+ * quit string: '!SetCharacterBaseline: invalid object number specified'
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int SetCharacterBaseline(int p0, int p1) { return export_not_implemented("SetCharacterBaseline", 0x23998); }
+
+/* ---- SetCharacterIgnoreLight
+ * 2.50 @ 0x28a60 (63 insns, extent 0x28b80)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "171 SetCharacterIgnoreLight"
+ * game offsets touched: 0x0F28
+ * quit string: '!SetCharacterIgnoreLight: Invalid character specified'
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int SetCharacterIgnoreLight(int p0, int p1) { return export_not_implemented("SetCharacterIgnoreLight", 0x28a60); }
+
+/* ---- SetCharacterIgnoreWalkbehinds
+ * 2.50 @ 0x2cea8 (63 insns, extent 0x2cf98)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "172 SetCharacterIgnoreWalkbehinds"
+ * game offsets touched: 0x0F28
+ * quit string: '!SetCharacterIgnoreWalkbehinds: Invalid character specified'
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int SetCharacterIgnoreWalkbehinds(int p0, int p1) { return export_not_implemented("SetCharacterIgnoreWalkbehinds", 0x2cea8); }
+
+/* ---- SetFrameSound
+ * 2.50 @ 0x16ad4 (90 insns, extent 0x17ad4)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "180 SetFrameSound"
+ * game offsets touched: 0x06C4
+ * quit string: '!SetFrameSound: invalid view number'
+ * quit string: '!SetFrameSound: invalid loop number'
+ * quit string: '!SetFrameSound: invlaid frame number'
+ * argc measured from the prologue: 4 (script args are 32-bit)
+ */
+int SetFrameSound(int p0, int p1, int p2, int p3) { return export_not_implemented("SetFrameSound", 0x16ad4); }
+
+/* ---- SetGUIBackgroundPic
+ * 2.50 @ 0x2aec8 (28 insns, extent 0x2afbc)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "183 SetGUIBackgroundPic"
+ * game offsets touched: 0x06F8
+ * quit string: '!SetGUIBackgroundPic: invalid GUI number'
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int SetGUIBackgroundPic(int p0, int p1) { return export_not_implemented("SetGUIBackgroundPic", 0x2aec8); }
+
+/* ---- SetLabelFont
+ * 2.50 @ 0x2ab30 (89 insns, extent 0x2acac)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "187 SetLabelFont"
+ * game offsets touched: 0x06E0, 0x06F8
+ * quit string: '!SetLabelFont: invalid font number.'
+ * quit string: '!SetLabelFont: invalid GUI number'
+ * quit string: '!SetLabelFont: invalid object number'
+ * quit string: '!SetLabelFont: specified control is not a label'
+ * argc measured from the prologue: 3 (script args are 32-bit)
+ */
+int SetLabelFont(int p0, int p1, int p2) { return export_not_implemented("SetLabelFont", 0x2ab30); }
+
+/* ---- SetMouseBounds
+ * 2.50 @ 0x0fbe4 (94 insns, extent 0x10be4)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "189 SetMouseBounds"
+ * play offsets touched: 0x015A, 0x015C, 0x015E, 0x0160
+ * quit string: '!SetMouseBounds: invalid co-ordinates, must be within (0,0) - (320,200)'
+ * argc measured from the prologue: 4 (script args are 32-bit)
+ */
+int SetMouseBounds(int p0, int p1, int p2, int p3) { return export_not_implemented("SetMouseBounds", 0x0fbe4); }
+
+/* ---- SetNextCursorMode
+ * 2.50 @ 0x14260 (13 insns, extent 0x14280)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "194 SetNextCursorMode"
+ * argc measured from the prologue: 0 (script args are 32-bit)
+ */
+int SetNextCursorMode(void) { return export_not_implemented("SetNextCursorMode", 0x14260); }
+
+/* ---- SetObjectBaseline
+ * 2.50 @ 0x23924 (21 insns, extent 0x23998)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "196 SetObjectBaseline"
+ * quit string: '!SetObjectBaseline: invalid object number specified'
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int SetObjectBaseline(int p0, int p1) { return export_not_implemented("SetObjectBaseline", 0x23924); }
+
+/* ---- SetObjectClickable
+ * 2.50 @ 0x2cf98 (52 insns, extent 0x2d068)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "197 SetObjectClickable"
+ * quit string: '!SetObjectClickable: Invalid object specified'
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int SetObjectClickable(int p0, int p1) { return export_not_implemented("SetObjectClickable", 0x2cf98); }
+
+/* ---- SetObjectIgnoreWalkbehinds
+ * 2.50 @ 0x2d068 (52 insns, extent 0x2d130)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "200 SetObjectIgnoreWalkbehinds"
+ * quit string: '!SetObjectIgnoreWalkbehinds: Invalid object specified'
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int SetObjectIgnoreWalkbehinds(int p0, int p1) { return export_not_implemented("SetObjectIgnoreWalkbehinds", 0x2d068); }
+
+/* ---- SetRestartPoint
+ * 2.50 @ 0x2b53c (8 insns, extent 0x2b584)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "205 SetRestartPoint"
+ * argc measured from the prologue: 0 (script args are 32-bit)
+ */
+int SetRestartPoint(void) { return export_not_implemented("SetRestartPoint", 0x2b53c); }
+
+/* ---- SetTextBoxText
+ * 2.50 @ 0x29f6c (94 insns, extent 0x2a1fc)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "214 SetTextBoxText"
+ * game offsets touched: 0x06F8
+ * quit string: '!SetTextBoxText: text too long'
+ * quit string: '!SetTextBoxText: invalid GUI number'
+ * quit string: '!SetTextBoxText: invalid object number'
+ * quit string: '!SetTextBoxText: specified control is not a text box'
+ * argc measured from the prologue: 3 (script args are 32-bit)
+ */
+int SetTextBoxText(int p0, int p1, int p2) { return export_not_implemented("SetTextBoxText", 0x29f6c); }
+
+/* ---- StopAmbientSound
+ * 2.50 @ 0x0c61c (31 insns, extent 0xc710)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "222 StopAmbientSound"
+ * quit string: '!StopAmbientSound: invalid channel'
+ * argc measured from the prologue: 1 (script args are 32-bit)
+ */
+int StopAmbientSound(int p0) { return export_not_implemented("StopAmbientSound", 0x0c61c); }
+
+/* ---- StopMusic
+ * 2.50 @ 0x27edc (42 insns, extent 0x27fa0)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "225 StopMusic"
+ * play offsets touched: 0x061C
+ * argc measured from the prologue: 0 (script args are 32-bit)
+ */
+int StopMusic(void) { return export_not_implemented("StopMusic", 0x27edc); }
+
+/* ---- StrCaseComp
+ * 2.50 @ 0x129070 (1 insns, extent 0x12a070)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "227 StrCaseComp"
+ * argc measured from the prologue: 0 (script args are 32-bit)
+ */
+int StrCaseComp(void) { return export_not_implemented("StrCaseComp", 0x129070); }
+
+/* ---- StrGetCharAt
+ * 2.50 @ 0x25264 (22 insns, extent 0x252c0)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "231 StrGetCharAt"
+ * argc measured from the prologue: 2 (script args are 32-bit)
+ */
+int StrGetCharAt(int p0, int p1) { return export_not_implemented("StrGetCharAt", 0x25264); }
+
+/* ---- StrToLowerCase
+ * 2.50 @ 0x2e6dc (17 insns, extent 0x2e710)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "234 StrToLowerCase"
+ * quit string: '!String argument was null: make sure you pass a string, not an int, as a buffer'
+ * argc measured from the prologue: 1 (script args are 32-bit)
+ */
+int StrToLowerCase(int p0) { return export_not_implemented("StrToLowerCase", 0x2e6dc); }
+
+/* ---- StrToUpperCase
+ * 2.50 @ 0x2e710 (17 insns, extent 0x2e744)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "235 StrToUpperCase"
+ * quit string: '!String argument was null: make sure you pass a string, not an int, as a buffer'
+ * argc measured from the prologue: 1 (script args are 32-bit)
+ */
+int StrToUpperCase(int p0) { return export_not_implemented("StrToUpperCase", 0x2e710); }
+
+/* ---- UpdateInventory
+ * 2.50 @ 0x199e0 (27 insns, extent 0x19dc8)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "238 UpdateInventory"
+ * play offsets touched: 0x0000, 0x00EC
+ * game offsets touched: 0x06D4
+ * argc measured from the prologue: 0 (script args are 32-bit)
+ */
+int UpdateInventory(void) { return export_not_implemented("UpdateInventory", 0x199e0); }
+
+/* ---- WaitKey
+ * 2.50 @ 0x251d0 (17 insns, extent 0x2520c)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "241 WaitKey"
+ * play offsets touched: 0x0158, 0x0C98
+ * argc measured from the prologue: 1 (script args are 32-bit)
+ */
+int WaitKey(int p0) { return export_not_implemented("WaitKey", 0x251d0); }
+
+/* ---- WaitMouseKey
+ * 2.50 @ 0x2520c (17 insns, extent 0x25248)  DISASSEMBLY-ONLY
+ * Listing: work/ags250/new_exports_disasm.txt entry "242 WaitMouseKey"
+ * play offsets touched: 0x0158, 0x0C98
+ * argc measured from the prologue: 1 (script args are 32-bit)
+ */
+int WaitMouseKey(int p0) { return export_not_implemented("WaitMouseKey", 0x2520c); }
+
+
+// <<< AGS 2.50 EXPORT DELTA BLOCK end
+
 void setup_script_exports() {
   scAdd_External_Symbol("AddInventory",(void *)add_inventory);
+  scAdd_External_Symbol("AnimateCharacter",(void *)AnimateCharacter);
   scAdd_External_Symbol("AnimateObject",(void *)AnimateObject);
+  scAdd_External_Symbol("AreCharactersColliding",(void *)AreCharactersColliding);
   scAdd_External_Symbol("AreCharObjColliding",(void *)AreCharObjColliding);
   scAdd_External_Symbol("AreObjectsColliding",(void *)AreObjectsColliding);
-  scAdd_External_Symbol("CapturedPrint",(void *)CapturedPrint);
-  scAdd_External_Symbol("CaptureScreen",(void *)CaptureScreen);
+  scAdd_External_Symbol("CallRoomScript",(void *)CallRoomScript);
   scAdd_External_Symbol("CDAudio",(void *)cd_player_control);
+  scAdd_External_Symbol("ChangeCharacterView",(void *)ChangeCharacterView);
+  scAdd_External_Symbol("ChangeCursorGraphic",(void *)ChangeCursorGraphic);
+  scAdd_External_Symbol("ChangeCursorHotspot",(void *)ChangeCursorHotspot);
+  scAdd_External_Symbol("CreateGraphicOverlay",(void *)CreateGraphicOverlay);
+  scAdd_External_Symbol("CreateTextOverlay",(void *)CreateTextOverlay);
   scAdd_External_Symbol("CyclePalette",(void *)CyclePalette);
   scAdd_External_Symbol("Debug",(void *)script_debug);
   scAdd_External_Symbol("DisableCursorMode",(void *)disable_cursor_mode);
+  scAdd_External_Symbol("DisableHotspot",(void *)DisableHotspot);
   scAdd_External_Symbol("DisableInterface",(void *)DisableInterface);
   scAdd_External_Symbol("Display",(void *)Display);
   scAdd_External_Symbol("DisplayAt",(void *)DisplayAt);
+  scAdd_External_Symbol("DisplayAtY",(void *)DisplayAtY);
   scAdd_External_Symbol("DisplayMessage",(void *)DisplayMessage);
+  scAdd_External_Symbol("DisplayMessageAtY",(void *)DisplayMessageAtY);
   scAdd_External_Symbol("DisplaySpeech",(void *)__sc_displayspeech);
+  scAdd_External_Symbol("DisplaySpeechAt",(void *)DisplaySpeechAt);
+  scAdd_External_Symbol("DisplaySpeechBackground",(void *)DisplaySpeechBackground);
   scAdd_External_Symbol("EnableCursorMode",(void *)enable_cursor_mode);
+  scAdd_External_Symbol("EnableHotspot",(void *)EnableHotspot);
   scAdd_External_Symbol("EnableInterface",(void *)EnableInterface);
-  scAdd_External_Symbol("EndCapture",(void *)EndCapture);
+  scAdd_External_Symbol("EndCutscene",(void *)EndCutscene);
   scAdd_External_Symbol("FaceCharacter",(void *)FaceCharacter);
   scAdd_External_Symbol("FaceLocation",(void *)FaceLocation);
   scAdd_External_Symbol("FadeIn",(void *)FadeIn);
   scAdd_External_Symbol("FadeOut",(void *)FadeOut);
   scAdd_External_Symbol("FileClose",(void *)FileClose);
+  scAdd_External_Symbol("FileIsEOF",(void *)FileIsEOF);
   scAdd_External_Symbol("FileOpen",(void *)FileOpen);
   scAdd_External_Symbol("FileRead",(void *)FileRead);
+  scAdd_External_Symbol("FileReadInt",(void *)FileReadInt);
+  scAdd_External_Symbol("FileReadRawChar",(void *)FileReadRawChar);
+  scAdd_External_Symbol("FileReadRawInt",(void *)FileReadRawInt);
   scAdd_External_Symbol("FileWrite",(void *)FileWrite);
+  scAdd_External_Symbol("FileWriteInt",(void *)FileWriteInt);
+  scAdd_External_Symbol("FileWriteRawLine",(void *)FileWriteRawLine);
+  scAdd_External_Symbol("FlipScreen",(void *)FlipScreen);
+  scAdd_External_Symbol("FollowCharacter",(void *)FollowCharacter);
+  scAdd_External_Symbol("FollowCharacterEx",(void *)FollowCharacterEx);
+  scAdd_External_Symbol("GetBackgroundFrame",(void *)GetBackgroundFrame);
+  scAdd_External_Symbol("GetCharacterAt",(void *)GetCharacterAt);
+  scAdd_External_Symbol("GetCurrentMusic",(void *)GetCurrentMusic);
   scAdd_External_Symbol("GetCursorMode",(void *)GetCursorMode);
+  scAdd_External_Symbol("GetGameSpeed",(void *)GetGameSpeed);
   scAdd_External_Symbol("GetGlobalInt",(void *)GetGlobalInt);
+  scAdd_External_Symbol("GetGUIAt",(void *)GetGUIAt);
+  scAdd_External_Symbol("GetGUIObjectAt",(void *)GetGUIObjectAt);
+  scAdd_External_Symbol("GetHotspotAt",(void *)GetHotspotAt);
   scAdd_External_Symbol("GetInvName",(void *)GetInvName);
-  scAdd_External_Symbol("GetLanguageString",(void *)GetLanguageString);
   scAdd_External_Symbol("GetLocationName",(void *)GetLocationName);
-  scAdd_External_Symbol("GetPalette",(void *)scGetPal);
+  scAdd_External_Symbol("GetLocationType",(void *)GetLocationType);
+  scAdd_External_Symbol("GetMessageText",(void *)GetMessageText);
+  scAdd_External_Symbol("GetMIDIPosition",(void *)GetMIDIPosition);
+  scAdd_External_Symbol("GetMP3PosMillis",(void *)GetMP3PosMillis);
+  scAdd_External_Symbol("GetObjectAt",(void *)GetObjectAt);
+  scAdd_External_Symbol("GetObjectGraphic",(void *)GetObjectGraphic);
+  scAdd_External_Symbol("GetObjectX",(void *)GetObjectX);
+  scAdd_External_Symbol("GetObjectY",(void *)GetObjectY);
   scAdd_External_Symbol("GetPlayerCharacter",(void *)GetPlayerCharacter);
+  scAdd_External_Symbol("GetSaveSlotDescription",(void *)GetSaveSlotDescription);
+  scAdd_External_Symbol("GetSliderValue",(void *)GetSliderValue);
+  scAdd_External_Symbol("GetTextBoxText",(void *)GetTextBoxText);
+  scAdd_External_Symbol("GetTime",(void *)GetTime);
+  scAdd_External_Symbol("GetTranslation",(void *)GetTranslation);
+  scAdd_External_Symbol("GetTranslationName",(void *)GetTranslationName);
+  scAdd_External_Symbol("GetViewportX",(void *)GetViewportX);
+  scAdd_External_Symbol("GetViewportY",(void *)GetViewportY);
+  scAdd_External_Symbol("GetWalkableAreaAt",(void *)GetWalkableAreaAt);
   scAdd_External_Symbol("GiveScore",(void *)GiveScore);
+  scAdd_External_Symbol("InputBox",(void *)InputBox);
   scAdd_External_Symbol("InterfaceOff",(void *)InterfaceOff);
   scAdd_External_Symbol("InterfaceOn",(void *)InterfaceOn);
   scAdd_External_Symbol("InventoryScreen",(void *)sc_invscreen);
+  scAdd_External_Symbol("IsButtonDown",(void *)IsButtonDown);
   scAdd_External_Symbol("IsGamePaused",(void *)IsGamePaused);
+  scAdd_External_Symbol("IsGUIOn",(void *)IsGUIOn);
+  scAdd_External_Symbol("IsInterfaceEnabled",(void *)IsInterfaceEnabled);
+  scAdd_External_Symbol("IsKeyPressed",(void *)IsKeyPressed);
+  scAdd_External_Symbol("IsMusicPlaying",(void *)IsMusicPlaying);
+  scAdd_External_Symbol("IsMusicVoxAvailable",(void *)IsMusicVoxAvailable);
+  scAdd_External_Symbol("IsObjectAnimating",(void *)IsObjectAnimating);
+  scAdd_External_Symbol("IsObjectMoving",(void *)IsObjectMoving);
+  scAdd_External_Symbol("IsSoundPlaying",(void *)IsSoundPlaying);
+  scAdd_External_Symbol("IsTimerExpired",(void *)IsTimerExpired);
+  scAdd_External_Symbol("IsTranslationAvailable",(void *)IsTranslationAvailable);
+  scAdd_External_Symbol("IsVoxAvailable",(void *)IsVoxAvailable);
+  scAdd_External_Symbol("ListBoxAdd",(void *)ListBoxAdd);
+  scAdd_External_Symbol("ListBoxClear",(void *)ListBoxClear);
+  scAdd_External_Symbol("ListBoxDirList",(void *)ListBoxDirList);
+  scAdd_External_Symbol("ListBoxGetItemText",(void *)ListBoxGetItemText);
+  scAdd_External_Symbol("ListBoxGetNumItems",(void *)ListBoxGetNumItems);
+  scAdd_External_Symbol("ListBoxGetSelected",(void *)ListBoxGetSelected);
+  scAdd_External_Symbol("ListBoxSaveGameList",(void *)ListBoxSaveGameList);
+  scAdd_External_Symbol("ListBoxSetSelected",(void *)ListBoxSetSelected);
+  scAdd_External_Symbol("ListBoxSetTopItem",(void *)ListBoxSetTopItem);
+  scAdd_External_Symbol("LoseInventory",(void *)LoseInventory);
+  scAdd_External_Symbol("MergeObject",(void *)MergeObject);
   scAdd_External_Symbol("MoveCharacter",(void *)MoveCharacter);
+  scAdd_External_Symbol("MoveCharacterBlocking",(void *)MoveCharacterBlocking);
+  scAdd_External_Symbol("MoveCharacterDirect",(void *)MoveCharacterDirect);
+  scAdd_External_Symbol("MoveCharacterPath",(void *)MoveCharacterPath);
+  scAdd_External_Symbol("MoveCharacterStraight",(void *)MoveCharacterStraight);
   scAdd_External_Symbol("MoveCharacterToHotspot",(void *)MoveCharacterToHotspot);
   scAdd_External_Symbol("MoveCharacterToObject",(void *)MoveCharacterToObject);
   scAdd_External_Symbol("MoveObject",(void *)MoveObject);
+  scAdd_External_Symbol("MoveObjectDirect",(void *)MoveObjectDirect);
+  scAdd_External_Symbol("MoveOverlay",(void *)MoveOverlay);
+  scAdd_External_Symbol("MoveToWalkableArea",(void *)MoveToWalkableArea);
   scAdd_External_Symbol("NewRoom",(void *)NewRoom);
   scAdd_External_Symbol("NewRoomEx",(void *)NewRoomEx);
   scAdd_External_Symbol("ObjectOff",(void *)ObjectOff);
   scAdd_External_Symbol("ObjectOn",(void *)ObjectOn);
+  scAdd_External_Symbol("ParseText",(void *)ParseText);
+  scAdd_External_Symbol("PauseGame",(void *)PauseGame);
+  scAdd_External_Symbol("PlayAmbientSound",(void *)PlayAmbientSound);
   scAdd_External_Symbol("PlayFlic",(void *)play_flc_file);
+  scAdd_External_Symbol("PlayMP3File",(void *)PlayMP3File);
   scAdd_External_Symbol("PlayMusic",(void *)newmusic);
   scAdd_External_Symbol("PlaySound",(void *)play_audio_clip_by_index);
+  scAdd_External_Symbol("PlaySpeech",(void *)PlaySpeech);
+  scAdd_External_Symbol("PlayVideo",(void *)PlayVideo);
   scAdd_External_Symbol("ProcessClick",(void *)ProcessClick);
   scAdd_External_Symbol("QuitGame",(void *)QuitGame);
   scAdd_External_Symbol("Random",(void *)__Rand);
+  scAdd_External_Symbol("RawClearScreen",(void *)RawClearScreen);
+  scAdd_External_Symbol("RawDrawImage",(void *)RawDrawImage);
+  scAdd_External_Symbol("RawDrawLine",(void *)RawDrawLine);
+  scAdd_External_Symbol("RawDrawTriangle",(void *)RawDrawTriangle);
+  scAdd_External_Symbol("RawPrint",(void *)RawPrint);
+  scAdd_External_Symbol("RawPrintMessageWrapped",(void *)RawPrintMessageWrapped);
+  scAdd_External_Symbol("RawRestoreScreen",(void *)RawRestoreScreen);
+  scAdd_External_Symbol("RawSaveScreen",(void *)RawSaveScreen);
+  scAdd_External_Symbol("RawSetColor",(void *)RawSetColor);
   scAdd_External_Symbol("RefreshMouse",(void *)RefreshMouse);
   scAdd_External_Symbol("ReleaseCharacterView",(void *)ReleaseCharacterView);
+  scAdd_External_Symbol("ReleaseViewport",(void *)ReleaseViewport);
+  scAdd_External_Symbol("RemoveOverlay",(void *)RemoveOverlay);
+  scAdd_External_Symbol("RemoveWalkableArea",(void *)RemoveWalkableArea);
+  scAdd_External_Symbol("ResetRoom",(void *)ResetRoom);
   scAdd_External_Symbol("RestartGame",(void *)restart_game);
   scAdd_External_Symbol("RestoreGameDialog",(void *)restore_game_dialog);
+  scAdd_External_Symbol("RestoreGameSlot",(void *)RestoreGameSlot);
+  scAdd_External_Symbol("RestoreWalkableArea",(void *)RestoreWalkableArea);
+  scAdd_External_Symbol("RunCharacterInteraction",(void *)RunCharacterInteraction);
   scAdd_External_Symbol("RunDialog",(void *)RunDialog);
-  scAdd_External_Symbol("SaveScreenShot",(void *)SaveScreenShot);
+  scAdd_External_Symbol("RunHotspotInteraction",(void *)RunHotspotInteraction);
+  scAdd_External_Symbol("RunInventoryInteraction",(void *)RunInventoryInteraction);
+  scAdd_External_Symbol("RunObjectInteraction",(void *)RunObjectInteraction);
+  scAdd_External_Symbol("Said",(void *)Said);
+  scAdd_External_Symbol("SaidUnknownWord",(void *)SaidUnknownWord);
   scAdd_External_Symbol("SaveGameDialog",(void *)save_game_dialog);
+  scAdd_External_Symbol("SaveGameSlot",(void *)SaveGameSlot);
+  scAdd_External_Symbol("SaveScreenShot",(void *)SaveScreenShot);
+  scAdd_External_Symbol("SeekMIDIPosition",(void *)SeekMIDIPosition);
+  scAdd_External_Symbol("SeekMODPattern",(void *)SeekMODPattern);
+  scAdd_External_Symbol("SeekMP3PosMillis",(void *)SeekMP3PosMillis);
+  scAdd_External_Symbol("SetActiveInventory",(void *)SetActiveInventory);
+  scAdd_External_Symbol("SetAreaLightLevel",(void *)SetAreaLightLevel);
   scAdd_External_Symbol("SetBackgroundFrame",(void *)SetBackgroundFrame);
+  scAdd_External_Symbol("SetButtonPic",(void *)SetButtonPic);
+  scAdd_External_Symbol("SetCharacterBaseline",(void *)SetCharacterBaseline);
+  scAdd_External_Symbol("SetCharacterClickable",(void *)SetCharacterClickable);
+  scAdd_External_Symbol("SetCharacterIdle",(void *)SetCharacterIdle);
+  scAdd_External_Symbol("SetCharacterIgnoreLight",(void *)SetCharacterIgnoreLight);
+  scAdd_External_Symbol("SetCharacterIgnoreWalkbehinds",(void *)SetCharacterIgnoreWalkbehinds);
+  scAdd_External_Symbol("SetCharacterProperty",(void *)SetCharacterProperty);
+  scAdd_External_Symbol("SetCharacterSpeed",(void *)SetCharacterSpeed);
+  scAdd_External_Symbol("SetCharacterTransparency",(void *)SetCharacterTransparency);
   scAdd_External_Symbol("SetCharacterView",(void *)SetCharacterView);
   scAdd_External_Symbol("SetCursorMode",(void *)set_cursor_mode);
   scAdd_External_Symbol("SetDefaultCursor",(void *)set_default_cursor);
   scAdd_External_Symbol("SetDialogOption",(void *)SetDialogOption);
+  scAdd_External_Symbol("SetFrameSound",(void *)SetFrameSound);
   scAdd_External_Symbol("SetGameSpeed",(void *)SetGameSpeed);
   scAdd_External_Symbol("SetGlobalInt",(void *)SetGlobalInt);
+  scAdd_External_Symbol("SetGUIBackgroundPic",(void *)SetGUIBackgroundPic);
+  scAdd_External_Symbol("SetGUIPosition",(void *)SetGUIPosition);
+  scAdd_External_Symbol("SetInvItemPic",(void *)SetInvItemPic);
+  scAdd_External_Symbol("SetInvDimensions",(void *)SetInvDimensions);
+  scAdd_External_Symbol("SetLabelFont",(void *)SetLabelFont);
+  scAdd_External_Symbol("SetLabelText",(void *)SetLabelText);
+  scAdd_External_Symbol("SetMouseBounds",(void *)SetMouseBounds);
   scAdd_External_Symbol("SetMouseCursor",(void *)set_mouse_cursor);
+  scAdd_External_Symbol("SetMusicMasterVolume",(void *)SetMusicMasterVolume);
+  scAdd_External_Symbol("SetMusicRepeat",(void *)SetMusicRepeat);
+  scAdd_External_Symbol("SetMusicVolume",(void *)SetMusicVolume);
+  scAdd_External_Symbol("SetNextCursorMode",(void *)SetNextCursorMode);
+  scAdd_External_Symbol("SetNormalFont",(void *)SetNormalFont);
+  scAdd_External_Symbol("SetObjectBaseline",(void *)SetObjectBaseline);
+  scAdd_External_Symbol("SetObjectClickable",(void *)SetObjectClickable);
   scAdd_External_Symbol("SetObjectFrame",(void *)SetObjectFrame);
   scAdd_External_Symbol("SetObjectGraphic",(void *)SetObjectGraphic);
+  scAdd_External_Symbol("SetObjectIgnoreWalkbehinds",(void *)SetObjectIgnoreWalkbehinds);
+  scAdd_External_Symbol("SetObjectTransparency",(void *)SetObjectTransparency);
   scAdd_External_Symbol("SetObjectView",(void *)SetObjectView);
-  scAdd_External_Symbol("SetPalette",(void *)scSetPal);
   scAdd_External_Symbol("SetPalRGB",(void *)SetPalRGB);
   scAdd_External_Symbol("SetPlayerCharacter",(void *)SetPlayerCharacter);
+  scAdd_External_Symbol("SetRestartPoint",(void *)SetRestartPoint);
+  scAdd_External_Symbol("SetScreenTransition",(void *)SetScreenTransition);
+  scAdd_External_Symbol("SetSkipSpeech",(void *)SetSkipSpeech);
+  scAdd_External_Symbol("SetSliderValue",(void *)SetSliderValue);
+  scAdd_External_Symbol("SetSoundVolume",(void *)SetSoundVolume);
+  scAdd_External_Symbol("SetSpeechFont",(void *)SetSpeechFont);
+  scAdd_External_Symbol("SetSpeechStyle",(void *)SetSpeechStyle);
+  scAdd_External_Symbol("SetSpeechVolume",(void *)SetSpeechVolume);
+  scAdd_External_Symbol("SetTalkingColor",(void *)SetTalkingColor);
+  scAdd_External_Symbol("SetTextBoxText",(void *)SetTextBoxText);
+  scAdd_External_Symbol("SetTextOverlay",(void *)SetTextOverlay);
+  scAdd_External_Symbol("SetTimer",(void *)SetTimer);
+  scAdd_External_Symbol("SetViewport",(void *)SetViewport);
+  scAdd_External_Symbol("SetVoiceMode",(void *)SetVoiceMode);
+  scAdd_External_Symbol("SetWalkBehindBase",(void *)SetWalkBehindBase);
+  scAdd_External_Symbol("ShakeScreen",(void *)ShakeScreen);
+  scAdd_External_Symbol("StartCutscene",(void *)StartCutscene);
+  scAdd_External_Symbol("StopAmbientSound",(void *)StopAmbientSound);
+  scAdd_External_Symbol("StopDialog",(void *)StopDialog);
   scAdd_External_Symbol("StopMoving",(void *)StopMoving);
+  scAdd_External_Symbol("StopMusic",(void *)StopMusic);
   scAdd_External_Symbol("StrCat",(void *)_sc_strcat);
+  scAdd_External_Symbol("StrCaseComp",(void *)StrCaseComp);
   scAdd_External_Symbol("StrComp",(void *)strcmp);
   scAdd_External_Symbol("StrCopy",(void *)strcpy);
+  scAdd_External_Symbol("StrFormat",(void *)StrFormat);
+  scAdd_External_Symbol("StrGetCharAt",(void *)StrGetCharAt);
+  scAdd_External_Symbol("StringToInt",(void *)StringToInt);
   scAdd_External_Symbol("StrLen",(void *)strlen);
+  scAdd_External_Symbol("StrToLowerCase",(void *)StrToLowerCase);
+  scAdd_External_Symbol("StrToUpperCase",(void *)StrToUpperCase);
+  scAdd_External_Symbol("TintScreen",(void *)TintScreen);
+  scAdd_External_Symbol("UnPauseGame",(void *)UnPauseGame);
+  scAdd_External_Symbol("UpdateInventory",(void *)UpdateInventory);
+  scAdd_External_Symbol("UpdatePalette",(void *)UpdatePalette);
   scAdd_External_Symbol("Wait",(void *)Wait);
-  scAdd_External_Symbol("interface",&game.iface[0]-1);
+  scAdd_External_Symbol("WaitKey",(void *)WaitKey);
+  scAdd_External_Symbol("WaitMouseKey",(void *)WaitMouseKey);
   scAdd_External_Symbol("game",&play);
   scAdd_External_Symbol("gs_globals",&play.globalvars[0]);
   scAdd_External_Symbol("mouse",&scmouse);
+  scAdd_External_Symbol("palette",&palette[0]);
   scAdd_External_Symbol("system",&scsystem);
+  scAdd_External_Symbol("savegameindex",&play.filenumbers[0]);
 }
 
 void mainloop() {

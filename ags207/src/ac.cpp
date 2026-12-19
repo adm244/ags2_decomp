@@ -1,6 +1,6 @@
 // Version and build numbers
-#define AC_VERSION_TEXT "2.06 "
-#define ACI_VERSION_TEXT "2.06.054"
+#define AC_VERSION_TEXT "2.07 "
+#define ACI_VERSION_TEXT "2.07.073"
 #define THIS_IS_THE_ENGINE
 
 #include <dos.h>
@@ -125,6 +125,12 @@ ViewStruct*views=NULL;
 ScriptMouse scmouse;
 ScriptSystem scsystem;
 block _old_screen=NULL;
+// 2.07: pristine copy of thisroom.walls (global 0xc99f0 in the 2.07 image),
+// used by redo_walkable_areas() to undo RemoveWalkableArea(); name provisional.
+block pristine_walls=NULL;
+// 2.07: the GUI array. The image keeps a pointer to it at 0xc99d8 and the count
+// in game.numguis (0xc8644). Only the fields SetLabelText touches are known.
+GUIMain *guis=NULL;
 int user_disabled_for=0,user_disabled_data=0,user_disabled_data2=0;
 int user_disabled_data3=0;
 int is_complete_overlay=0,is_text_overlay=0;
@@ -157,6 +163,9 @@ int numevents=0;
 #define TS_MCLICK   3
 #define EVB_HOTSPOT 1
 #define EVB_ROOM    2
+// 2.07 keeps this file-scope int (0xc9a68 in the 2.07 image, still written by
+// PlayMusic exactly where 2.06 wrote it) alongside the NEW GameState member
+// play.cur_music_number (play+0x29c), which is the script-visible one.
 int cur_music_number=0;
 
 #define REP_EXEC_NAME "repeatedly_execute"
@@ -221,6 +230,7 @@ void GetLocationName(int,int,char*);
 void save_game(int,char*);
 int  load_game(int);
 void update_music_volume();
+void redo_walkable_areas();
 int  invscreen();
 void process_interface_click(int,int);
 void do_conversation(int);
@@ -676,6 +686,34 @@ void save_room_data_segment () {
   else croom->tsdatasize=0;
 }
 
+// 2.07: restores thisroom.walls from the pristine copy taken in load_new_room,
+// then blanks every pixel whose walkable area has been turned off. Measured
+// function 0x7f8c (called by RemoveWalkableArea/RestoreWalkableArea/new room).
+void redo_walkable_areas() {
+  blit(pristine_walls,thisroom.walls,0,0,0,0,thisroom.walls->w,thisroom.walls->h);
+  for (int yy=0;yy<pristine_walls->h;yy++) {
+    for (int xx=0;xx<pristine_walls->w;xx++) {
+      int area=_getpixel(thisroom.walls,xx,yy);
+      if (play.walkable_areas_on[area]==0)
+        _putpixel(thisroom.walls,xx,yy,0);
+    }
+  }
+}
+
+void RemoveWalkableArea(int areanum) {
+  if ((areanum<1) || (areanum>15))
+    quit("!RemoveWalkableArea: invalid area number specified (1-15).");
+  play.walkable_areas_on[areanum]=0;
+  redo_walkable_areas();
+}
+
+void RestoreWalkableArea(int areanum) {
+  if ((areanum<1) || (areanum>15))
+    quit("!RestoreWalkableArea: invalid area number specified (1-15).");
+  play.walkable_areas_on[areanum]=1;
+  redo_walkable_areas();
+}
+
 // forchar = playerchar on NewRoom, or NULL if restore saved game
 void load_new_room(int newnum,CharacterInfo*forchar) {
   char rmfile[20];
@@ -694,12 +732,18 @@ void load_new_room(int newnum,CharacterInfo*forchar) {
   // load the room from disk
   load_room(rmfile,&thisroom);
   in_new_room=1;
+  // 2.07: keep a pristine copy of the walkable-area map so that
+  // RemoveWalkableArea/RestoreWalkableArea can rebuild thisroom.walls
+  if (pristine_walls!=NULL) destroy_bitmap(pristine_walls);
+  pristine_walls=wnewblock(0,0,thisroom.walls->w-1,thisroom.walls->h-1);
   for (cc=0;cc<thisroom.walls->w;cc++) {
     for (ee=0;ee<thisroom.walls->h;ee++) {
       if (_getpixel(thisroom.walls,cc,ee)!=253) ;
       else _putpixel(thisroom.walls,cc,ee,0);
     }
   }
+  blit(thisroom.walls,pristine_walls,0,0,0,0,thisroom.walls->w,thisroom.walls->h);
+  redo_walkable_areas();
   // convert background to current res
   if (thisroom.resolution==sxmult) ;
   else {
@@ -2403,6 +2447,16 @@ void add_inventory(int inum) {
   update_invorder();
 }
 
+void LoseInventory(int what) {
+  if ((what<0) || (what>99))
+    quit("!LoseInventory: invalid inventory number");
+  if (playerchar->inv[what]>0)
+    playerchar->inv[what]--;
+  if ((playerchar->activeinv==what) && (playerchar->inv[what]<1))
+    playerchar->activeinv=-1;
+  update_invorder();
+}
+
 void RunDialog(int tum) {
   if ((tum<0) | (tum>=game.numdialog))
     quit("!RunDialog: invalid topic number specified");
@@ -2708,6 +2762,7 @@ int do_movelist_move(short*mlnum,int*xx,int*yy) {
   }
 
 void stopmusic() {
+  play.cur_music_number=-1;
   if (libamp_loaded!=0) {
     libamp_loaded=0;
     unload_amp();
@@ -2731,7 +2786,9 @@ void stopmusic() {
 }
 
 void update_music_volume() {
-  int newvol=160+((int)thisroom.options[ST_VOLUME])*30;
+  int newvol=play.music_master_volume+((int)thisroom.options[ST_VOLUME])*30;
+  if (newvol>255) newvol=255;
+  if (newvol<0) newvol=0;
   if (libamp_loaded)
     amp_setvolume(newvol);
   else if ((opts.mod_player!=0) && (is_mod_playing()!=0))
@@ -2747,6 +2804,8 @@ void newmusic(int mnum) {
     stopmusic();
     return;
   }
+  if (play.cur_music_number==mnum) return;
+  play.cur_music_number=mnum;
   char fname[20];
   sprintf(fname,"music%d.mid",mnum);
 
@@ -2769,7 +2828,7 @@ void newmusic(int mnum) {
   midiptr=load_midi(fname);
   if(midiptr!=NULL) {
     cur_music_number=mnum;
-    if (play_midi(midiptr,-1)!=0) quit("!Couldn't play MIDI file");
+    if (play_midi(midiptr,play.music_repeat)!=0) quit("!Couldn't play MIDI file");
   }
   else {
     if (opts.mp3_player!=0) {
@@ -2785,7 +2844,7 @@ void newmusic(int mnum) {
     sprintf(fname,"music%d.wav",mnum);
     wavptr=load_sample(fname);
     if (wavptr!=NULL)
-      play_sample(wavptr,150,128,1000,1);
+      play_sample(wavptr,150,128,1000,play.music_repeat);
     else {
       if (opts.mod_player==0) cur_music_number=0;
       else {
@@ -2796,12 +2855,44 @@ void newmusic(int mnum) {
           sprintf(fname,"music%d.xm",mnum);
           modptr=load_mod(fname);
         }
-        if (modptr!=NULL) play_mod(modptr,-1);
+        if(modptr==NULL) {
+          sprintf(fname,"music%d.s3m",mnum);
+          modptr=load_mod(fname);
+        }
+        if (modptr!=NULL) play_mod(modptr,play.music_repeat);
       }
     }
   }
 
   update_music_volume();
+}
+
+int GetCurrentMusic() {
+  return play.cur_music_number;
+}
+
+void SetMusicRepeat(int loopflag) {
+  play.music_repeat=loopflag;
+}
+
+void SetMusicVolume(int newvol) {
+  if ((newvol<1) || (newvol>5))
+    quit("!SetMusicVolume: invalid volume number. Must be from 1 to 5.");
+  thisroom.options[ST_VOLUME]=(char)newvol;
+  update_music_volume();
+}
+
+void SetMusicMasterVolume(int newvol) {
+  if ((newvol<0) || (newvol>100))
+    quit("!SetSoundVolume: invalid volume - must be from 0-100");
+  play.music_master_volume=newvol+60;
+  update_music_volume();
+}
+
+void SetSoundVolume(int newvol) {
+  if ((newvol<0) || (newvol>255))
+    quit("!SetSoundVolume: invalid volume - must be from 0-255");
+  set_volume(newvol,-1);
 }
 
 void SetPlayerCharacter(int newchar) {
@@ -2830,15 +2921,38 @@ FILE* FileOpen(const char*fnmm, const char* mode) {
 void FileClose(FILE*hha) {
   fclose(hha);
   }
+// 2.07 writes integers in script files as THREE little-endian bytes instead of
+// putw()/getw() (measured helpers 0xa3568 / 0xa3738).
+int write_int3(int vv, FILE *hh) {
+  char *buffy=(char *)&vv;
+  for (int i=0;i<3;i++) fputc(buffy[i],hh);
+  return ferror(hh);
+  }
+int read_int3(FILE *hh) {
+  int toret=0;
+  char *buffy=(char *)&toret;
+  for (int i=0;i<3;i++) buffy[i]=(char)fgetc(hh);
+  if (feof(hh)) return -1;
+  return toret;
+  }
 void FileWrite(FILE*haa, const char *towrite) {
-  putw(strlen(towrite)+1,haa);
+  write_int3(strlen(towrite)+1,haa);
   fwrite(towrite,strlen(towrite)+1,1,haa);
   }
 void FileRead(FILE*haa,char*toread) {
-  int lle=getw(haa);
+  int lle=read_int3(haa);
   if ((lle>=200) | (lle<1)) quit("!FileRead: file was not written by FileWrite");
   fread(toread,lle,1,haa);
   }
+void FileWriteInt(FILE*haa,int into) {
+  fputc('I',haa);
+  write_int3(into,haa);
+}
+int FileReadInt(FILE*haa) {
+  int chkk=fgetc(haa);
+  if (chkk!='I') quit("!FileReadInt: File read back in wrong order");
+  return read_int3(haa);
+}
 
 void InterfaceOn(int ifn) {
   if (ifn<1)
@@ -2862,6 +2976,14 @@ int IsGamePaused() {
   if (game_paused>0) return 1;
   return 0;
   }
+
+void PauseGame() {
+  game_paused++;
+}
+
+void UnPauseGame() {
+  game_paused--;
+}
 
 void NewRoom(int nrnum) {
   if ((inside_script==0) & (in_graph_script==0)) {
@@ -2918,6 +3040,23 @@ void scGetPal(color*pptr) {
   }
 void FadeIn(int sppd) {
   my_fade_in(palette,sppd);
+}
+
+// 2.07: swaps the screen buffer for the duration of the effect (40 frames of
+// 50ms, shifting the image down by amount*symult on odd frames).
+void ShakeScreen(int amount) {
+  block old=abuf;
+  amount*=symult;
+  abuf=screen;
+  block tty=wnewblock(0,0,scrnwid-1,scrnhit-1);
+  for (int hh=0;hh<40;hh++) {
+    rest(50);
+    if (hh&1) wputblock(0,amount,tty,0);
+    else wputblock(0,0,tty,0);
+  }
+  wputblock(0,0,tty,0);
+  destroy_bitmap(tty);
+  abuf=old;
 }
 
 int __Rand(int upto) {
@@ -2987,6 +3126,10 @@ void MoveCharacter(int cc,int xx,int yy) {
   walk_character(cc,xx,yy,0,0);
   }
 
+void MoveCharacterDirect(int cc,int xx,int yy) {
+  walk_character(cc,xx,yy,1,0);
+  }
+
 void MoveObject(int objj,int xx,int yy,int spp) {
   move_object(objj,xx,yy,spp,0);
   }
@@ -3007,6 +3150,30 @@ void SetCharacterView(int chaa,int vii) {
   chap->frame=0;
   chap->wait=0;
   chap->flags|=CHF_FIXVIEW;
+}
+
+void ChangeCharacterView(int chaa,int vii) {
+  if (!is_valid_character(chaa))
+    quit("!ChangeCharacterView: invalid character specified");
+  vii--;
+  CharacterInfo*chap=&game.chars[chaa];
+  chap->defview=vii;
+  chap->view=vii;
+  chap->animating=0;
+  chap->frame=0;
+  chap->wait=0;
+}
+
+void SetLabelText(int guin,int objn,const char *newtx) {
+  if ((unsigned)strlen(newtx)>190)
+    quit("SetLabelText: text too long");
+  if ((guin<0) || (game.numguis<=guin))
+    quit("SetLabelText: invalid GUI number");
+  if ((objn<0) || (guis[guin].numcontrols<=objn))
+    quit("SetLabelTexT: invalid object number");
+  if ((guis[guin].controltype[objn]>>16)!=2)
+    quit("SetLabelText: specified control is not a label");
+  strcpy((char *)guis[guin].controls[objn]+0x20,newtx);
 }
 
 void ReleaseCharacterView(int chat) {
@@ -3702,9 +3869,11 @@ start_actinv:
 //          continue;
           }
         toret=dii[clickedon].num;
-        game.mcurs[MODE_USE].pic=game.invinfo[toret].pic;
-        game.mcurs[MODE_USE].hotx=spritewidth[game.invinfo[toret].pic]/2;
-        game.mcurs[MODE_USE].hoty=spriteheight[game.invinfo[toret].pic]/2;
+        if (game.options[OPT_DONTCHANGEINVCURSOR]==0) {
+          game.mcurs[MODE_USE].pic=game.invinfo[toret].pic;
+          game.mcurs[MODE_USE].hotx=spritewidth[game.invinfo[toret].pic]/2;
+          game.mcurs[MODE_USE].hoty=spriteheight[game.invinfo[toret].pic]/2;
+        }
         set_mouse_cursor(MODE_USE);
         cmode=MODE_USE;
 //        break
@@ -3805,6 +3974,7 @@ void setup_script_exports() {
   scAdd_External_Symbol("CapturedPrint",(void *)CapturedPrint);
   scAdd_External_Symbol("CaptureScreen",(void *)CaptureScreen);
   scAdd_External_Symbol("CDAudio",(void *)cd_player_control);
+  scAdd_External_Symbol("ChangeCharacterView",(void *)ChangeCharacterView);
   scAdd_External_Symbol("CyclePalette",(void *)CyclePalette);
   scAdd_External_Symbol("Debug",(void *)script_debug);
   scAdd_External_Symbol("DisableCursorMode",(void *)disable_cursor_mode);
@@ -3823,7 +3993,10 @@ void setup_script_exports() {
   scAdd_External_Symbol("FileClose",(void *)FileClose);
   scAdd_External_Symbol("FileOpen",(void *)FileOpen);
   scAdd_External_Symbol("FileRead",(void *)FileRead);
+  scAdd_External_Symbol("FileReadInt",(void *)FileReadInt);
   scAdd_External_Symbol("FileWrite",(void *)FileWrite);
+  scAdd_External_Symbol("FileWriteInt",(void *)FileWriteInt);
+  scAdd_External_Symbol("GetCurrentMusic",(void *)GetCurrentMusic);
   scAdd_External_Symbol("GetCursorMode",(void *)GetCursorMode);
   scAdd_External_Symbol("GetGlobalInt",(void *)GetGlobalInt);
   scAdd_External_Symbol("GetInvName",(void *)GetInvName);
@@ -3836,7 +4009,9 @@ void setup_script_exports() {
   scAdd_External_Symbol("InterfaceOn",(void *)InterfaceOn);
   scAdd_External_Symbol("InventoryScreen",(void *)sc_invscreen);
   scAdd_External_Symbol("IsGamePaused",(void *)IsGamePaused);
+  scAdd_External_Symbol("LoseInventory",(void *)LoseInventory);
   scAdd_External_Symbol("MoveCharacter",(void *)MoveCharacter);
+  scAdd_External_Symbol("MoveCharacterDirect",(void *)MoveCharacterDirect);
   scAdd_External_Symbol("MoveCharacterToHotspot",(void *)MoveCharacterToHotspot);
   scAdd_External_Symbol("MoveCharacterToObject",(void *)MoveCharacterToObject);
   scAdd_External_Symbol("MoveObject",(void *)MoveObject);
@@ -3844,6 +4019,7 @@ void setup_script_exports() {
   scAdd_External_Symbol("NewRoomEx",(void *)NewRoomEx);
   scAdd_External_Symbol("ObjectOff",(void *)ObjectOff);
   scAdd_External_Symbol("ObjectOn",(void *)ObjectOn);
+  scAdd_External_Symbol("PauseGame",(void *)PauseGame);
   scAdd_External_Symbol("PlayFlic",(void *)play_flc_file);
   scAdd_External_Symbol("PlayMusic",(void *)newmusic);
   scAdd_External_Symbol("PlaySound",(void *)play_audio_clip_by_index);
@@ -3852,11 +4028,13 @@ void setup_script_exports() {
   scAdd_External_Symbol("Random",(void *)__Rand);
   scAdd_External_Symbol("RefreshMouse",(void *)RefreshMouse);
   scAdd_External_Symbol("ReleaseCharacterView",(void *)ReleaseCharacterView);
+  scAdd_External_Symbol("RemoveWalkableArea",(void *)RemoveWalkableArea);
   scAdd_External_Symbol("RestartGame",(void *)restart_game);
   scAdd_External_Symbol("RestoreGameDialog",(void *)restore_game_dialog);
+  scAdd_External_Symbol("RestoreWalkableArea",(void *)RestoreWalkableArea);
   scAdd_External_Symbol("RunDialog",(void *)RunDialog);
-  scAdd_External_Symbol("SaveScreenShot",(void *)SaveScreenShot);
   scAdd_External_Symbol("SaveGameDialog",(void *)save_game_dialog);
+  scAdd_External_Symbol("SaveScreenShot",(void *)SaveScreenShot);
   scAdd_External_Symbol("SetBackgroundFrame",(void *)SetBackgroundFrame);
   scAdd_External_Symbol("SetCharacterView",(void *)SetCharacterView);
   scAdd_External_Symbol("SetCursorMode",(void *)set_cursor_mode);
@@ -3864,18 +4042,25 @@ void setup_script_exports() {
   scAdd_External_Symbol("SetDialogOption",(void *)SetDialogOption);
   scAdd_External_Symbol("SetGameSpeed",(void *)SetGameSpeed);
   scAdd_External_Symbol("SetGlobalInt",(void *)SetGlobalInt);
+  scAdd_External_Symbol("SetLabelText",(void *)SetLabelText);
   scAdd_External_Symbol("SetMouseCursor",(void *)set_mouse_cursor);
+  scAdd_External_Symbol("SetMusicMasterVolume",(void *)SetMusicMasterVolume);
+  scAdd_External_Symbol("SetMusicRepeat",(void *)SetMusicRepeat);
+  scAdd_External_Symbol("SetMusicVolume",(void *)SetMusicVolume);
   scAdd_External_Symbol("SetObjectFrame",(void *)SetObjectFrame);
   scAdd_External_Symbol("SetObjectGraphic",(void *)SetObjectGraphic);
   scAdd_External_Symbol("SetObjectView",(void *)SetObjectView);
   scAdd_External_Symbol("SetPalette",(void *)scSetPal);
   scAdd_External_Symbol("SetPalRGB",(void *)SetPalRGB);
   scAdd_External_Symbol("SetPlayerCharacter",(void *)SetPlayerCharacter);
+  scAdd_External_Symbol("SetSoundVolume",(void *)SetSoundVolume);
+  scAdd_External_Symbol("ShakeScreen",(void *)ShakeScreen);
   scAdd_External_Symbol("StopMoving",(void *)StopMoving);
   scAdd_External_Symbol("StrCat",(void *)_sc_strcat);
   scAdd_External_Symbol("StrComp",(void *)strcmp);
   scAdd_External_Symbol("StrCopy",(void *)strcpy);
   scAdd_External_Symbol("StrLen",(void *)strlen);
+  scAdd_External_Symbol("UnPauseGame",(void *)UnPauseGame);
   scAdd_External_Symbol("Wait",(void *)Wait);
   scAdd_External_Symbol("interface",&game.iface[0]-1);
   scAdd_External_Symbol("game",&play);
@@ -4357,6 +4542,10 @@ int main(int argc,char*argv[]) {
   play.bg_frame_locked=0;
   play.bg_anim_delay=0;
   play.wait_counter=0;
+  play.cur_music_number=-1;
+  play.music_repeat=1;
+  play.music_master_volume=160;
+  memset(&play.walkable_areas_on[0],1,sizeof(play.walkable_areas_on));
   scsystem.width=scrnwid;
   scsystem.height=scrnhit;
   scsystem.coldepth=8;

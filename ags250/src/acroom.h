@@ -1098,7 +1098,15 @@ struct CharacterInfo {
   int   room, prevroom;
   int   x, y, wait;
   int   flags;
-  int   reserved[4];
+  // 2.20/2.50: the 16 reserved bytes of 2.06 (+0x24..+0x34) carry the follow/idle
+  // fields the 2.20 exports use (DELTA 220 3.4 preamble: +0x24, +0x28 idleview,
+  // +0x2C idletime, +0x2E idleleft, +0x30 transparency).  Measured on the 2.20
+  // image; the 2.50 body was not re-checked for these four (see source_delta).
+  short following;                // +0x24  FollowCharacterEx
+  short followinfo;               // +0x26  FollowCharacterEx
+  int   idleview;                 // +0x28  SetCharacterIdle
+  short idletime, idleleft;       // +0x2C, +0x2E
+  int   transparency;             // +0x30  SetCharacterTransparency
   int   activeinv;          // this is an INT to support SeeR (no signed shorts)
   short loop, frame;
   short walking, animating;
@@ -1165,7 +1173,32 @@ struct DialogTopic {
 // = 30 pointers and 0x184-0x10C = 0x78 = 30 typeid words -> 30 controls/GUI.
 // The rest of the object is UNMEASURED (fillers keep the offsets exact).
 #define MAX_GUI_CONTROLS 30
-struct Control;                    // opaque: only the offsets used by exports are known
+// 2.20 ObjectInfo: objects[] @0xcf76c, stride 0x20 (DELTA 220 4.4, measured on the
+// 2.20 image).  It is NOT the 2.06 RoomObject (below): 2.20 moved the
+// transparency in and shrank the sprite slot to a short.  The 2.50 layout of
+// this table was NOT measured, so the struct is modelled on the 2.20 one.
+struct ObjectInfo {
+  int   x, y;                   // +0x00, +0x04
+  int   transparency;           // +0x08
+  short pic;                    // +0x0c
+  short baseline;               // +0x0e
+  char  unknown_10[0x0a];       // 0x10..0x1a
+  char  animating;              // +0x1a
+  char  unknown_1b;             // +0x1b
+  char  on;                     // +0x1c
+  char  unknown_1d[3];          // 0x1d..0x20
+};
+typedef char objectinfo_size_must_be_0x20[(sizeof(ObjectInfo) == 0x20) ? 1 : -1];
+
+// Control (2.20 GUI control object): only +0x28 is reached by name (GetSliderValue);
+// every other field the exports touch goes through raw (char*)ctl + offset casts
+// (label text +0x20, slider min +0x20, slider max +0x24, slider value +0x28,
+// button pics +0x54..+0x68).  The full layout is NOT measured (DELTA 250 U1);
+// the type is declared only as far as the 2.20/2.50 exports reference it.
+struct Control {
+  char unknown_00[0x28];
+  int  value;                        // +0x28  GetSliderValue / SetSliderValue
+};
 struct InterfaceGUI {
   char  unknown_00[0x28];
   int   x;                             // +0x28
@@ -1243,8 +1276,13 @@ struct GameStruct {
   unsigned char     fontflags[MAX_FONTS];         // 0xF30  10 bytes
   char              fontoutline[MAX_FONTS];       // 0xF3A  10 bytes
   unsigned char     spriteflags[MAX_SPRITES];     // 0xF44  6000 bytes -> 0x26B4
-  InventoryItemInfo invinfo[100];                 // 0x26B4 0x44 each -> 0x4144 (U: 2.50's 0x5374 note is wrong)
-  char              unknown_4144[0x76A8 - 0x4144];// 0x4144..0x76A8  UNRESOLVED
+  // invinfo holds MAX_INV (300) entries (MAX_INV=300 is PROVEN: play_invorder[300]
+  // and CharacterInfo.inv[300]): 0x26B4 + 300*0x44 = 0x7664.  mcurs starts at
+  // 0x76A8, so exactly ONE 0x44-byte element is left between them - not the
+  // 0x1200 the 2.50 DELTA 4.2 implies with "0x26B4 + 100*0x44 = 0x5374" (that
+  // sum is wrong twice: 100*0x44 lands at 0x4174 and 0x5374 matches nothing).
+  InventoryItemInfo invinfo[MAX_INV];             // 0x26B4 0x44 each -> 0x7664
+  char              unknown_7664[0x44];           // 0x7664..0x76A8  one 0x44 element, UNRESOLVED (a 301st entry or another field)
   MouseCursor       mcurs[MAX_CURSOR];            // 0x76A8 stride 0x18 -> 0x7798
   int              *unknown_char_ptr_array[MAX_CHARACTERS]; // 0x7798: one pointer per character (U12)
   // 0x79F0: a second pointer array (one per inventory item, fread loop at 0x1df1b)
