@@ -1304,7 +1304,10 @@ struct GameStruct {
   char              langcodes[MAXLANGUAGE][3];
   int               reserved[7];
 };
-#ifndef AGS250_NO_LAYOUT_ASSERT
+#if defined(AGS250_LAYOUT_ASSERT) && defined(__GNUC__) && __GNUC__ >= 3
+/* GCC 2.8.1 has no __builtin_offsetof: it parses it as an implicit call and errors on
+   the first ',' (acroom.h:1309). The check only compiles on GCC >= 3; the 2.8.1 build
+   has no compile-time offset assert (TRAPS: __builtin_offsetof). */
 typedef char game_struct_offsets_must_match[(
   __builtin_offsetof(GameStruct, options)          == 0x034 &&
   __builtin_offsetof(GameStruct, numviews)         == 0x6C4 &&

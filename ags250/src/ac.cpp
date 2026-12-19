@@ -3891,6 +3891,8 @@ extern int   get_message_text(...);          // 2.50: 0x229ac
 extern int   read_savegame_description(...); // 2.20: 0x31700
 extern int   parse_sentence(...);            // 2.50: the parser entry
 extern int   audio_clip_is_playing(...);     // 2.20: 0x54c8c
+extern void  delay(int ms);                  // 0x129610 = delay
+int          can_see_from(int,int,int,int);  // routefnd.cpp:52
 extern int   get_listbox(...);               // 2.50: 0x2a104 (guin, objn)
 extern int   listbox_add_item(...);          // 2.50: 0x9310
 extern void  enter_gui_mode(...);            // 2.50: 0xd90c
@@ -4043,7 +4045,11 @@ int CreateTextOverlay(int xx, int yy, int wii, int fontid, int clr, char *texx, 
   if (clr == 0) clr = 0x10;
   int saved = crover_id /*0xc0390*/;
   crover_id = 2;
-  return _display_at(xx, yy, wii, texx, saved, fontid, -clr);   /* 0x11070 */
+  _display_at(xx, yy, wii, texx, saved, fontid);   /* 0x11070
+     UNRESOLVED: the draft had a 7-arg tail call (_display_at(...,fontid,-clr)); the
+     2.50 _display_at in this tree takes 6 args and is void. The return value of
+     CreateTextOverlay is not recovered -> 0. */
+  return 0;
 }
 
 /* ---- DisableHotspot
@@ -4289,7 +4295,7 @@ int GetObjectAt(int x, int y) {
     int oy = objects[i].y;                        /* +0x04 */
     int pic = *(short *)((char *)&objects[i] + 0x0c);
     if (!is_pos_in_sprite(x, y, ox, oy - spriteheight[pic] /*0xca94c*/ / scaley,
-                          pic, 0, 0, 0) /* 0x15fe4 */)
+                          pic) /* 0x15fe4; UNRESOLVED: draft passed 3 extra 0 args */)
       continue;
     int base = *(short *)((char *)&objects[i] + 0x0e);
     if (base <= 0) base = objects[i].y;
@@ -4492,7 +4498,7 @@ int IsButtonDown(int which) {
 int IsMusicPlaying(void) {
   if (*(int *)0xc0348) return 1;                    /* CD-audio channel active */
   if (*(int *)0xc0310 && *(int *)0xfadc0 >= 0) return 1;      /* MOD/stream channel */
-  if (*(int *)0xbff48 && poll_mp3() /*0x890c0*/) return 1;
+  if (*(int *)0xbff48 && (poll_mp3(), 1) /*0x890c0; UNRESOLVED: poll_mp3 is void here*/) return 1;
   if (*(int *)0xc03a8 && *(int *)0xc03ac >= 0 &&
       audio_clip_is_playing(*(int *)0xc03a4) /*0x54c8c*/ >= 0) return 1;
   return 0;
@@ -4917,7 +4923,8 @@ void SaveGameSlot(int slot, char *descript) {
   putw(0xc0298, f); putw(0xc029c, f); putw(0xc02a0, f);
   putw(pause_count /*0xbff58*/, f);
   putw(0x131158, f);
-  save_room_data_segment(f, guis /*0xbff78*/, &game /*0xb2c28*/);   /* 0x683c(f, guis, game) */
+  save_room_data_segment();   /* UNRESOLVED: draft passed (f, guis, game); the 2.50
+     save_room_data_segment in this tree takes no args */
   putw(numscreenover /*0xc0288*/, f);
   fwrite(screenover /*0xe5690*/, 0x14, numscreenover, f);
   for (int i = 0; i < numscreenover; i++) {
@@ -4942,7 +4949,7 @@ void SaveGameSlot(int slot, char *descript) {
  */
 /* 0x17768 */
 void SeekMODPattern(int patnum) {
-  if (*(int *)0xbff48 /*MOD music in use*/ && poll_mp3() /*0x890c0*/)
+  if (*(int *)0xbff48 /*MOD music in use*/ && (poll_mp3(), 1) /*0x890c0; poll_mp3 is void here*/)
     mod_seek_pattern(patnum);                    /* 0x89008 */
 }
 
@@ -5142,7 +5149,7 @@ void SetInvDimensions(int ww, int hh) {
  */
 /* 0x18598 */
 void SetLabelText(int guin, int objn, char *text) {
-  if (StrLen(text) /*0x94be0*/ > 0xbe /*190*/) quit("!SetLabelText: text too long");
+  if (strlen(text) /*0x94be0; StrLen is registered as strlen*/ > 0xbe /*190*/) quit("!SetLabelText: text too long");
   if ((guin < 0) || (guin >= numguis)) quit("!SetLabelText: invalid GUI number");
   if ((objn < 0) || (objn >= guis[guin].numControls /*+0x3c*/))
     quit("!SetLabelTexT: invalid object number");        /* capital T verbatim */
@@ -5408,14 +5415,16 @@ void ShakeScreen(int severe) {
     block old = *(block *)0x181c04;                      /* saved screen descriptor */
     severe *= *(int *)0x1728e8;                        /* multiply_up_coordinate */
     *(block *)0x181c04 = *(block*)0x1d20a0;              /* switch to the offscreen buffer */
-    int buf = create_bitmap(0, 0);                /* UNRESOLVED: call 0x180c(0,0,...) - the extra args were not identified */
+    block buf = wnewblock(0, 0, scrnwid - 1, scrnhit - 1); /* 0x180c = wnewblock in the
+                                      anchored symtab; args 3,4 not identified in the draft
+                                      -> same as the 2.20 ShakeScreen */
     for (int hh = 0; hh < 40; hh++) {             /* cmp 0x27 = 39 -> 40 passes */
-        platform_delay(50);                       /* call 0x129610(0x32) */
-        if ((hh & 1) == 0) blit(buf, 0, 0);       /* call 0x1ef0(0,0,buf,0) */
-        else               blit(buf, severe, 0);
+        delay(50);                                /* 0x129610 = delay (anchored symtab) */
+        if ((hh & 1) == 0) wputblock(0, 0, buf, 0);    /* 0x1ef0 = wputblock(0,0,block,xray) */
+        else               wputblock(0, severe, buf, 0);
         update_screen();                          /* call 0x1eca0 */
     }
-    blit(buf, 0, 0);
+    wputblock(0, 0, buf, 0);
     destroy_bitmap(buf);                          /* call 0x552ec */
     *(block *)0x181c04 = old;
 }
