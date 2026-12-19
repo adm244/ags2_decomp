@@ -46,11 +46,11 @@ VERSIONS = {
     '2.07': {'image': 'ags207/orig/ac.coff', 'symbols': 'work/parasite/2.07/ac_symbols_resolved.txt',
              'externals': 'work/parasite/2.07/externals_report.json', 'prev_src': 'ags206/src',
              'play': 0xcbc7c, 'game': None},
-    '2.20': {'image': 'ags220/orig/ac.coff', 'symbols': 'ags220/orig/ac_symbols.txt',
-             'externals': 'ags220/orig/externals_report.json', 'prev_src': 'ags207/src',
+    '2.20': {'image': 'ags220/orig/ac.coff', 'symbols': 'work/parasite/2.20/ac_symbols_resolved.txt',
+             'externals': 'work/parasite/2.20/externals_report.json', 'prev_src': 'ags207/src',
              'play': 0xc52ac, 'game': None},
-    '2.50': {'image': 'ags250/orig/ac.coff', 'symbols': 'ags250/orig/ac_symbols.txt',
-             'externals': 'ags250/orig/externals_report.json', 'prev_src': 'ags220/src',
+    '2.50': {'image': 'ags250/orig/ac.coff', 'symbols': 'work/parasite/2.50/ac_symbols_resolved.txt',
+             'externals': 'work/parasite/2.50/externals_report.json', 'prev_src': 'ags220/src',
              'play': 0x18d820, 'game': None},
 }
 
