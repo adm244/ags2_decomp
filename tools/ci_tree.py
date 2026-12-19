@@ -99,7 +99,16 @@ def main():
             import judge as J
             J.configure(repo_root=repo, version=a.version, doswork=a.doswork,
                         toolchain=a.toolchain, dosbox=a.dosbox)
-            J._run_dosbox(['d:', 'gcc -o run2.exe run2.c'], timeout=300.0)
+            # the output of the compile goes to a file in the DOS tree: the
+            # console of DOSBox is discarded, so without it a failure would
+            # be silent
+            J._run_dosbox(['d:', 'gcc -o run2.exe run2.c > d:\gcc_run2.log'],
+                           timeout=300.0)
+            logp = os.path.join(a.doswork, 'gcc_run2.log')
+            if os.path.exists(logp):
+                txt = open(logp, errors='replace').read()
+                print('[tree] the compile of run2.exe said: ' +
+                      (txt.strip().replace(chr(10), ' | ')[:400] or '(nothing)'))
         except Exception as exc:
             print('[tree] NOTE: run2.exe was not compiled (%r): the build will use'
                   ' the DOS redirect and the diagnostics of gcc will be lost' % (exc,))
