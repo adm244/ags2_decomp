@@ -137,3 +137,12 @@ NOT VERIFIED
 - 2026-12-19 13:18Z: the first CI gate run failed on two YAML/shell mistakes
   (the shell continuations were doubled and the paths were single-quoted):
   fixed at ea3201a.
+
+- 2026-12-19 13:25Z: the artefacts of the 12-runner matrix (50489181243) and
+  of the first dispatch (50487323170) are harvested, filtered by the mismatch
+  lists and merged into work/parasite/<version>/<shard>/ (tools/merge_ci.py):
+  106 drafts kept (2.20 76, 2.50 30, 2.07 0) and 254 dropped. The 2.07 of
+  the matrix were drafted with --all and NONE of them is one of the 39
+  mismatches. FINDING for the peer: targets_207.json has 39 entries but 38
+  distinct names (DisplaySpeech twice, with two ranges) and targets_220.json
+  has 462 entries and 461 names (GameStruct twice).
