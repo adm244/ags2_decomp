@@ -409,3 +409,23 @@ parasite_batch, parasite_check, sweep206 and sweep207 all did
 sys.path.insert(0, '/workspace/tools'). ALL of them now put the REPO tools
 first and the workspace copy LAST (a fallback). VERIFIED: import judge
 resolves to <repo>/tools/judge.py.
+
+## 2026-12-19 14:05 - the lists MEASURED BY THE RUNNERS are the freshest ones
+
+MEASURED (the CI gate, with the repo judge and the additive tables):
+- 2.20: 524 targets, 199 matched, 135 mismatched, 63 of them the hidden
+  bodies, insn_total 18,065 (research/targets_gate_220.json, 80a599c);
+- 2.50: 612 targets, 161 matched, 213 mismatched, 79 of them the hidden
+  bodies, insn_total 20,812 (research/targets_gate_250.json, 3077847).
+Both agree EXACTLY with the local sweep of the peer with the repo judge, and
+they replace the pre-additive versions (534 and 462 targets).
+
+THE MATRIX NOW TAKES THE RUNNER-MEASURED LIST FIRST (the workflow looks for
+research/targets_gate_<version>.json before research/targets_<version>.json):
+the canonical list of the peer can be one sweep behind (it still had
+draw_text_centre, which is a MATCH now: 161 matched), and a target that is
+already a match is a wasted draft.
+
+THREE INDEPENDENT MEASUREMENTS AGREE: the peer locally with the repo judge,
+the CI runner with the repo judge, and the pre-additive state with the stale
+judge (which is the only one that differs, and only by draw_text_centre).

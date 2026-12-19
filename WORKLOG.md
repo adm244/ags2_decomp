@@ -196,3 +196,10 @@ NOT VERIFIED
   local sweeps. I found the SAME pattern in five more tools (accept_loop,
   parasite_batch, parasite_check, sweep206, sweep207): all of them now put
   the repo tools first and the workspace copy last.
+
+- 2026-12-19 14:05Z: the lists MEASURED BY THE RUNNERS are the freshest: 2.20
+  524 targets (199/135, 63 hidden bodies, insn_total 18,065) and 2.50 612
+  targets (161/213, 79 hidden bodies, insn_total 20,812) - they agree
+  exactly with the local sweep of the peer with the repo judge. The matrix
+  takes them first, so the canonical list being one sweep behind (the
+  draw_text_centre, which is a match now) costs no draft.
