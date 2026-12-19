@@ -166,3 +166,13 @@ NOT VERIFIED
   the CI job downloads it with its sha256: the build keeps stdout+stderr.
   MEASURED: compiling run2.exe inside the runner does NOT work (the console of
   DOSBox is discarded by the runner of the judge), so the asset is the way.
+
+- 2026-12-19 13:50Z: the peer found the HIDDEN BODIES (fc0d75a,
+  research/hidden_bodies.md, TRAPS 45): a wrapper is exported and its body is
+  an internal callee that the symbol table does not carry, so the body is
+  invisible to the sweep AND to the drafter. MEASURED: 64 uncovered callee
+  bodies in 2.20 and 80 in 2.50 - 144 functions that nobody has ever
+  drafted. The fix is ADDITIVE (they are not exports, so the export-start
+  rebuild will not find them). The drafter is ready: it uses the MEASURED
+  range of the list, and the name of the function is allowed in its
+  vocabulary.

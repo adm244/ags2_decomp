@@ -314,3 +314,33 @@ picks it up automatically and the build keeps stdout+stderr.
 The gate works WITHOUT it (the judge falls back to the redirect of the DOS
 shell and only the diagnostics of gcc are lost), so this is a diagnostics
 improvement and not a blocker.
+
+## 2026-12-19 13:50 - the HIDDEN BODIES: 144 functions that nobody has ever drafted
+
+The peer audited the wrappers (pre250 fc0d75a, research/hidden_bodies.md,
+TRAPS 45): a wrapper is EXPORTED and its body is an INTERNAL callee that the
+symbol table does not carry, so the body is invisible to the SWEEP and to the
+DRAFTER. MEASURED: 2.20 = 151 wrapper checks, 141 pairs, 64 UNCOVERED callee
+bodies; 2.50 = 213 checks, 201 pairs, 80 uncovered. The real 2.20
+DisplaySpeech body is 73164-76461 (942 instructions) and it is NOT in
+ags220/orig/ac_symbols.txt (the table carries only the 77040-77096 wrapper,
+under BOTH names); the same in 2.50 (134668-139844, 1,489 instructions), plus
+2.50 GetMessageText 141740-142027 and 2.20 processallevents 40644-41943.
+
+WHY MY ARITHMETIC CLOSED AND STILL MISSED THEM: 660 symbols = 334 measured +
+326 not in objects is a closed account OF THE TABLE, and the hidden bodies are
+not in the table. Rebuilding the table from the COFF EXPORT starts will NOT
+find them either (the wrapper is the export, the body is not): the fix has to
+be ADDITIVE - the callee bodies inserted as new entries, named from the
+wrapper that calls them (the 2.07 precedent: __sc_displayspeech is the
+wrapper of the body DisplaySpeech).
+
+THE DRAFTER IS READY FOR THE ADDITIVE ENTRIES (it is what the measured-range
+fix was for): it uses the MEASURED range of the list and only falls back to
+the symbol table when the list has none, so a body that is NOT in the symbol
+table is drafted at the right range. And the name of the function is now
+allowed in its vocabulary (an additive name would have been counted as an
+invented identifier).
+
+CONSEQUENCE FOR THE COUNT: the target lists will grow by up to 64 (2.20) and
+80 (2.50) entries. Those are 144 functions that NOBODY has ever drafted.
