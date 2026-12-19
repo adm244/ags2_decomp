@@ -1,0 +1,5 @@
+2.20 round 0 anchors 153 new 1062 ins 185782
+2.20 round 1 anchors 1215 new 133 ins 207740
+2.20 round 2 anchors 1348 new 16 ins 211223
+2.20 round 3 anchors 1364 new 0 ins 211233
+2.20 merged stream 211581 (anchored 211233, linear 210617) in 67.8s -> work/symtransfer_ext/stream_220.json

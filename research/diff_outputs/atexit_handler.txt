@@ -1,0 +1,170 @@
+
+orig/ac.coff:     file format pe-i386			      |	obj/AC.O:     file format pe-i386
+
+
+Disassembly of section .text:					Disassembly of section .text:
+
+<.text+0xc068>:						      |	<_atexit_handler__Fv>:
+	push   ebp							push   ebp
+	mov    ebp,esp							mov    ebp,esp
+	cmp    DWORD PTR ds:0xc1224,0x0			      |		cmp    DWORD PTR ds:0x28f34,0x0
+	jne    						      |		jne    <_atexit_handler__Fv+0x31>
+	mov    eax,ds:0xc1228				      |		mov    eax,ds:0x28f38
+	push   eax							push   eax
+	push   0xd056					      |		push   0xb9f6
+	push   0xccece					      |		push   0x30cc3
+	call   						      |		call   <.text>
+	add    esp,0xc							add    esp,0xc
+	push   0xccece					      |		push   0x30cc3
+	call   						      |		call   <.text>
+	add    esp,0x4							add    esp,0x4
+	leave								leave
+	ret								ret
+							      >		inc    ecx
+							      >		outs   dx,BYTE PTR ds:[esi]
+							      >		and    BYTE PTR [ebp+0x72],ah
+							      >		jb     <_atexit_handler__Fv+0xa9>
+							      >		jb     <_atexit_handler__Fv+0x5c>
+							      >		push   0x6f207361
+							      >		arpl   WORD PTR [ebx+0x75],sp
+							      >		jb     <_atexit_handler__Fv+0xab>
+							      >		fs and BYTE PTR cs:[eax+0x6c],dl
+							      >		gs popa
+							      >		jae    <_atexit_handler__Fv+0xb4>
+							      >		and    BYTE PTR [ebx+0x6f],ah
+							      >		outs   dx,BYTE PTR ds:[esi]
+							      >		je     <_atexit_handler__Fv+0xb6>
+							      >		arpl   WORD PTR [eax+eiz*1+0x74],si
+							      >		push   0x61672065
+							      >		ins    DWORD PTR es:[edi],dx
+							      >		and    BYTE PTR gs:[ecx+0x75],ah
+							      >		je     <_atexit_handler__Fv+0xcd>
+							      >		outs   dx,DWORD PTR ds:[esi]
+							      >		jb     <_atexit_handler__Fv+0x88>
+							      >		outs   dx,WORD PTR ds:[esi]
+							      >		jb     <_atexit_handler__Fv+0x8c>
+							      >		jae    <_atexit_handler__Fv+0xe3>
+							      >		jo     <_atexit_handler__Fv+0xe0>
+							      >		outs   dx,DWORD PTR ds:[esi]
+							      >		jb     <_atexit_handler__Fv+0xe7>
+							      >		sub    al,0x20
+							      >		popa
+							      >		jae    <_atexit_handler__Fv+0x98>
+							      >		je     <_atexit_handler__Fv+0xe2>
+							      >		imul   esi,DWORD PTR [ebx+0xa],0x626f7270
+							      >		ins    BYTE PTR es:[edi],dx
+							      >		gs ins DWORD PTR es:[edi],dx
+							      >		and    BYTE PTR [ecx+0x73],ch
+							      >		and    BYTE PTR [ebx+0x61],ah
+							      >		jne    <_atexit_handler__Fv+0xff>
+							      >		gs and BYTE PTR fs:[edx+0x79],ah
+							      >		and    BYTE PTR [eax+ebp*2+0x65],dh
+							      >		and    BYTE PTR [edi+0x61],ah
+							      >		ins    DWORD PTR es:[edi],dx
+							      >		and    BYTE PTR gs:[edx+0x61],dh
+							      >		je     <_atexit_handler__Fv+0x107>
+							      >		gs jb  <_atexit_handler__Fv+0xc2>
+							      >		je     <_atexit_handler__Fv+0x10c>
+							      >		popa
+							      >		outs   dx,BYTE PTR ds:[esi]
+							      >		and    BYTE PTR [eax+ebp*2+0x65],dh
+							      >		and    BYTE PTR [ecx+0x6e],ch
+							      >		je     <_atexit_handler__Fv+0x114>
+							      >		jb     <_atexit_handler__Fv+0x121>
+							      >		jb     <_atexit_handler__Fv+0x118>
+							      >		je     <_atexit_handler__Fv+0x11a>
+							      >		jb     <_atexit_handler__Fv+0xe5>
+							      >		or     ch,BYTE PTR [eax]
+							      >		inc    ecx
+							      >		inc    ebx
+							      >		dec    ecx
+							      >		and    BYTE PTR [esi+0x65],dh
+							      >		jb     <_atexit_handler__Fv+0x134>
+							      >		imul   ebp,DWORD PTR [edi+0x6e],0x302e3220
+							      >		xor    eax,0x3634302e
+							      >		sub    DWORD PTR [edx],ecx
+							      >		or     al,BYTE PTR [ebp+0x72]
+							      >		jb     <_atexit_handler__Fv+0x143>
+							      >		jb     <_atexit_handler__Fv+0x110>
+							      >		and    BYTE PTR [eax],al
+							      >		inc    ecx
+							      >		outs   dx,BYTE PTR ds:[esi]
+							      >		and    BYTE PTR [ecx+0x6e],ch
+							      >		je     <_atexit_handler__Fv+0x144>
+							      >		jb     <_atexit_handler__Fv+0x14f>
+							      >		popa
+							      >		ins    BYTE PTR es:[edi],dx
+							      >		and    BYTE PTR [ebp+0x72],ah
+							      >		jb     <_atexit_handler__Fv+0x157>
+							      >		jb     <_atexit_handler__Fv+0x10a>
+							      >		push   0x6f207361
+							      >		arpl   WORD PTR [ebx+0x75],sp
+							      >		jb     <_atexit_handler__Fv+0x159>
+							      >		fs and BYTE PTR cs:[eax+0x6c],dl
+							      >		gs popa
+							      >		jae    <_atexit_handler__Fv+0x162>
+							      >		and    BYTE PTR [esi+0x6f],ch
+							      >		je     <_atexit_handler__Fv+0x167>
+							      >		and    BYTE PTR [edi+ebp*2+0x77],ah
+							      >		outs   dx,BYTE PTR ds:[esi]
+							      >		and    BYTE PTR [eax+ebp*2+0x65],dh
+							      >		and    BYTE PTR [esi+0x6f],ah
+							      >		ins    BYTE PTR es:[edi],dx
+							      >		ins    BYTE PTR es:[edi],dx
+							      >		outs   dx,DWORD PTR ds:[esi]
+							      >		ja     <_atexit_handler__Fv+0x17c>
+							      >		outs   dx,BYTE PTR ds:[esi]
+							      >		and    BYTE PTR [bx+di+0x6e],ch
+							      >		outs   dx,WORD PTR ds:[esi]
+							      >		jb     <_atexit_handler__Fv+0x189>
+							      >		popa
+							      >		je     <_atexit_handler__Fv+0x188>
+							      >		outs   dx,DWORD PTR ds:[esi]
+							      >		outs   dx,BYTE PTR ds:[esi]
+							      >		or     cl,BYTE PTR cs:[ecx+0x66]
+							      >		and    BYTE PTR [eax+ebp*2+0x65],dh
+							      >		and    BYTE PTR [eax+0x72],dh
+							      >		outs   dx,DWORD PTR ds:[esi]
+							      >		bound  ebp,QWORD PTR [ebp+eiz*2+0x6d]
+							      >		and    BYTE PTR [eax+0x65],dh
+							      >		jb     <_quit__FPc+0x9>
+							      >		imul   esi,DWORD PTR [ebx+0x74],0x63202c73
+							      >		outs   dx,DWORD PTR ds:[esi]
+							      >		outs   dx,BYTE PTR ds:[esi]
+							      >		je     <_quit__FPc+0x2>
+							      >		arpl   WORD PTR [eax+eiz*1+0x43],si
+							      >		push   0x20736972
+							      >		dec    edx
+							      >		outs   dx,DWORD PTR ds:[esi]
+							      >		outs   dx,BYTE PTR ds:[esi]
+							      >		gs jae <_atexit_handler__Fv+0x17e>
+							      >		or     ch,BYTE PTR [eax]
+							      >		inc    ecx
+							      >		inc    ebx
+							      >		dec    ecx
+							      >		and    BYTE PTR [esi+0x65],dh
+							      >		jb     <_quit__FPc+0x2d>
+							      >		imul   ebp,DWORD PTR [edi+0x6e],0x302e3220
+							      >		xor    eax,0x3634302e
+							      >		sub    DWORD PTR [edx],ecx
+							      >		or     al,BYTE PTR [ebp+0x72]
+							      >		jb     <_quit__FPc+0x3c>
+							      >		jb     <_quit__FPc+0x9>
+							      >		and    BYTE PTR [eax],al
+							      >		and    eax,0x41000a73
+							      >		jbe    <_quit__FPc+0x3d>
+							      >		jb     <_quit__FPc+0x3b>
+							      >		and    BYTE PTR gs:[bp+0x70],ah
+							      >		jae    <_quit__FPc+0x1b>
+							      >		and    BYTE PTR ds:0x61000a64,ah
+							      >		addr16 jae <_quit__FPc+0x5d>
+							      >		popa
+							      >		jbe    <_quit__FPc+0x52>
+							      >		cmp    DWORD PTR cs:[ecx],edi
+							      >		cmp    DWORD PTR [eax],eax
+							      >		fs gs ins BYTE PTR es:[edi],dx
+							      >		and    BYTE PTR [esi+0x61],bh
+							      >		arpl   WORD PTR [edx],bp
+							      >		cs je  <_quit__FPc+0x6a>
+							      >		jo     <_atexit_handler__Fv+0x19f>
+							      >		nop

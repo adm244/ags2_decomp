@@ -1,0 +1,123 @@
+
+orig/ac.coff:     file format pe-i386			      |	obj/AC.O:     file format pe-i386
+
+
+Disassembly of section .text:					Disassembly of section .text:
+
+<.text+0x8068>:						      |	<_process_event__FP13EventHappened>:
+	push   ebp							push   ebp
+	mov    ebp,esp							mov    ebp,esp
+	sub    esp,0x4							sub    esp,0x4
+	mov    eax,DWORD PTR [ebp+0x8]					mov    eax,DWORD PTR [ebp+0x8]
+	cmp    DWORD PTR [eax],0x1					cmp    DWORD PTR [eax],0x1
+	jne    						      |		jne    <_process_event__FP13EventHappened+0x94>
+	mov    DWORD PTR [ebp-0x4],0x0					mov    DWORD PTR [ebp-0x4],0x0
+	mov    DWORD PTR ds:0xe1c08,0x0			      |		mov    DWORD PTR ds:0x0,0x0
+	mov    eax,DWORD PTR [ebp+0x8]					mov    eax,DWORD PTR [ebp+0x8]
+	cmp    DWORD PTR [eax+0x8],0xfffffc18				cmp    DWORD PTR [eax+0x8],0xfffffc18
+	jle    						      |		jle    <_process_event__FP13EventHappened+0x64>
+	mov    eax,DWORD PTR [ebp+0x8]					mov    eax,DWORD PTR [ebp+0x8]
+	mov    edx,DWORD PTR [eax+0x8]					mov    edx,DWORD PTR [eax+0x8]
+	push   edx							push   edx
+	mov    eax,DWORD PTR [ebp+0x8]					mov    eax,DWORD PTR [ebp+0x8]
+	mov    edx,DWORD PTR [eax+0x4]					mov    edx,DWORD PTR [eax+0x4]
+	mov    eax,edx							mov    eax,edx
+	lea    edx,[eax*4+0x0]						lea    edx,[eax*4+0x0]
+	mov    eax,0xc11b4				      |		mov    eax,0x28f4c
+	mov    edx,DWORD PTR [edx+eax*1]				mov    edx,DWORD PTR [edx+eax*1]
+	push   edx							push   edx
+	mov    eax,ds:0xc1150				      |		mov    eax,ds:0x28ef4
+	push   eax							push   eax
+	call   						      |		call   <_run_text_script_iparam__FP10scInstancePci>
+	add    esp,0xc							add    esp,0xc
+	mov    eax,eax							mov    eax,eax
+	mov    DWORD PTR [ebp-0x4],eax					mov    DWORD PTR [ebp-0x4],eax
+	jmp    						      |		jmp    <_process_event__FP13EventHappened+0x8f>
+	nop								nop
+	mov    eax,DWORD PTR [ebp+0x8]					mov    eax,DWORD PTR [ebp+0x8]
+	mov    edx,DWORD PTR [eax+0x4]					mov    edx,DWORD PTR [eax+0x4]
+	mov    eax,edx							mov    eax,edx
+	lea    edx,[eax*4+0x0]						lea    edx,[eax*4+0x0]
+	mov    eax,0xc11b4				      |		mov    eax,0x28f4c
+	mov    edx,DWORD PTR [edx+eax*1]				mov    edx,DWORD PTR [edx+eax*1]
+	push   edx							push   edx
+	mov    eax,ds:0xc1150				      |		mov    eax,ds:0x28ef4
+	push   eax							push   eax
+	call   						      |		call   <_run_text_script__FP10scInstancePc>
+	add    esp,0x8							add    esp,0x8
+	mov    eax,eax							mov    eax,eax
+	mov    DWORD PTR [ebp-0x4],eax					mov    DWORD PTR [ebp-0x4],eax
+	jmp    						      |		jmp    <_process_event__FP13EventHappened+0x189>
+	mov    eax,DWORD PTR [ebp+0x8]					mov    eax,DWORD PTR [ebp+0x8]
+	cmp    DWORD PTR [eax],0x2					cmp    DWORD PTR [eax],0x2
+	jne    						      |		jne    <_process_event__FP13EventHappened+0x140>
+	mov    DWORD PTR [ebp-0x4],0x0					mov    DWORD PTR [ebp-0x4],0x0
+	mov    eax,DWORD PTR [ebp+0x8]					mov    eax,DWORD PTR [ebp+0x8]
+	cmp    DWORD PTR [eax+0x4],0x1					cmp    DWORD PTR [eax+0x4],0x1
+	jne    						      |		jne    <_process_event__FP13EventHappened+0xf4>
+	mov    eax,DWORD PTR [ebp+0x8]					mov    eax,DWORD PTR [ebp+0x8]
+	mov    edx,DWORD PTR [eax+0x8]					mov    edx,DWORD PTR [eax+0x8]
+	mov    eax,edx							mov    eax,edx
+	shl    eax,0x3							shl    eax,0x3
+	add    eax,edx							add    eax,edx
+	shl    eax,0x2							shl    eax,0x2
+	add    eax,edx							add    eax,edx
+	lea    edx,[eax*4+0x0]						lea    edx,[eax*4+0x0]
+	lea    eax,[edx+0x148]						lea    eax,[edx+0x148]
+	mov    ecx,DWORD PTR ds:0xc1148			      |		mov    ecx,DWORD PTR ds:0x28eec
+	add    ecx,eax							add    ecx,eax
+	mov    DWORD PTR [ebp-0x4],ecx					mov    DWORD PTR [ebp-0x4],ecx
+	mov    DWORD PTR ds:0xccae4,0x90fb		      |		mov    DWORD PTR ds:0x3091c,0x7b67
+	mov    eax,DWORD PTR [ebp+0x8]					mov    eax,DWORD PTR [ebp+0x8]
+	mov    edx,DWORD PTR [eax+0x8]					mov    edx,DWORD PTR [eax+0x8]
+	mov    DWORD PTR ds:0xccae8,edx			      |		mov    DWORD PTR ds:0x30920,edx
+	jmp    						      |		jmp    <_process_event__FP13EventHappened+0x116>
+	mov    esi,esi					      |		lea    esi,[esi]
+	mov    eax,DWORD PTR [ebp+0x8]					mov    eax,DWORD PTR [ebp+0x8]
+	cmp    DWORD PTR [eax+0x4],0x2					cmp    DWORD PTR [eax+0x4],0x2
+	jne    						      |		jne    <_process_event__FP13EventHappened+0x116>
+	mov    ecx,DWORD PTR ds:0xc1148			      |		mov    ecx,DWORD PTR ds:0x28eec
+	add    ecx,0x12a0						add    ecx,0x12a0
+	mov    DWORD PTR [ebp-0x4],ecx					mov    DWORD PTR [ebp-0x4],ecx
+	mov    DWORD PTR ds:0xccae4,0x9105		      |		mov    DWORD PTR ds:0x3091c,0x7b71
+	cmp    DWORD PTR [ebp-0x4],0x0					cmp    DWORD PTR [ebp-0x4],0x0
+	jne    						      |		jne    <_process_event__FP13EventHappened+0x129>
+	push   0x910a					      |		push   0x7b76
+	call   						      |		call   <_quit__FPc>
+	add    esp,0x4							add    esp,0x4
+	push   0xffffffff						push   0xffffffff
+	mov    eax,DWORD PTR [ebp+0x8]					mov    eax,DWORD PTR [ebp+0x8]
+	mov    edx,DWORD PTR [eax+0xc]					mov    edx,DWORD PTR [eax+0xc]
+	push   edx							push   edx
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	push   eax							push   eax
+	call   						      |		call   <_run_event_block__FP10EventBlockii>
+	add    esp,0xc							add    esp,0xc
+	jmp    						      |		jmp    <_process_event__FP13EventHappened+0x189>
+	mov    eax,DWORD PTR [ebp+0x8]					mov    eax,DWORD PTR [ebp+0x8]
+	cmp    DWORD PTR [eax],0x3					cmp    DWORD PTR [eax],0x3
+	jne    						      |		jne    <_process_event__FP13EventHappened+0x15c>
+	push   0x5							push   0x5
+	push   0xc14a8					      |		push   0x292d0
+	call   						      |		call   <_my_fade_in__FP3RGBi>
+	add    esp,0x8							add    esp,0x8
+	jmp    						      |		jmp    <_process_event__FP13EventHappened+0x189>
+	lea    esi,[esi+0x0]						lea    esi,[esi+0x0]
+	mov    eax,DWORD PTR [ebp+0x8]					mov    eax,DWORD PTR [ebp+0x8]
+	cmp    DWORD PTR [eax],0x4					cmp    DWORD PTR [eax],0x4
+	jne    						      |		jne    <_process_event__FP13EventHappened+0x17c>
+	mov    eax,DWORD PTR [ebp+0x8]					mov    eax,DWORD PTR [ebp+0x8]
+	mov    edx,DWORD PTR [eax+0x8]					mov    edx,DWORD PTR [eax+0x8]
+	push   edx							push   edx
+	mov    eax,DWORD PTR [ebp+0x8]					mov    eax,DWORD PTR [ebp+0x8]
+	mov    edx,DWORD PTR [eax+0x4]					mov    edx,DWORD PTR [eax+0x4]
+	push   edx							push   edx
+	call   						      |		call   <_process_interface_click__Fii>
+	add    esp,0x8							add    esp,0x8
+	jmp    						      |		jmp    <_process_event__FP13EventHappened+0x189>
+	push   0x9136					      |		push   0x7ba2
+	call   						      |		call   <_quit__FPc>
+	add    esp,0x4							add    esp,0x4
+	leave								leave
+	ret								ret
+							      >		nop

@@ -29,6 +29,10 @@ Deliberately not used: `/workspace/tools/export_table.py` (it orders names by fi
 polluted where the name strings sit inside `.text`, as they do in 2.05-2.07), and
 `/workspace/ags2_decomp/ags207/orig/ac_symbols.txt` (misaligned for 2.07, as the 2.07 report already notes).
 
+Reproduce: `python3 /workspace/research/gen_export_chain.py` (writes _raw2.json), then `build_chain.py`
+(writes export_chain.json), then `render_md1.py` + `render_md2.py` and cat the two parts. The JSON is the
+machine-readable twin of this document.
+
 | version | image | md5 | size | scAdd_External_Symbol | cluster (first..last push-site) | registrations in cluster | calls to scAdd in whole .text |
 |---|---|---|---|---|---|---|---|
 | 2.05 | `/workspace/unpacked/ags-205/ac.coff` | 70613ae2b4ffa95b7c6985c50894f365 | 935424 | 0x06e3bc | 0x01739f..0x0178f7 | 77 | 157 |

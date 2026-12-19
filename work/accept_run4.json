@@ -1,0 +1,69 @@
+{
+ "stats": {
+  "builds": 1,
+  "build_time": 37.93469786643982
+ },
+ "results": [
+  {
+   "draft": "/workspace/work/parasite/ci37/INIeof.c",
+   "name": "INIeof",
+   "file": "ac.cpp",
+   "baseline": "match",
+   "result": "mismatch",
+   "target_insns": 11,
+   "object_insns": 11,
+   "first_diff_index": 4,
+   "first_diff": {
+    "target": "jge    0x67c4",
+    "object": "jle    51ac <_INIeof__Fv+0x18>"
+   },
+   "status": "rejected"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/add_to_eventblock.c",
+   "name": "add_to_eventblock",
+   "file": "acroom.h",
+   "baseline": "match",
+   "result": "mismatch",
+   "target_insns": 44,
+   "object_insns": 53,
+   "first_diff_index": 6,
+   "first_diff": {
+    "target": "mov    edx,DWORD PTR [ebp+0x8]",
+    "object": "sub    eax,0xffffff80"
+   },
+   "status": "rejected"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/encrypt_text.c",
+   "name": "encrypt_text",
+   "file": "acroom.h",
+   "baseline": "match",
+   "result": "mismatch",
+   "target_insns": 33,
+   "object_insns": 31,
+   "first_diff_index": 2,
+   "first_diff": {
+    "target": "sub    esp,0xc",
+    "object": "sub    esp,0x8"
+   },
+   "status": "rejected"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/freemessage.c",
+   "name": "freemessage",
+   "file": "acroom.h",
+   "baseline": "match",
+   "result": "mismatch",
+   "target_insns": 27,
+   "object_insns": 30,
+   "first_diff_index": 3,
+   "first_diff": {
+    "target": "push   ebx",
+    "object": "mov    DWORD PTR [ebp-0x4],0x0"
+   },
+   "status": "rejected"
+  }
+ ],
+ "landed": []
+}

@@ -1,0 +1,194 @@
+{
+ "printchar": {
+  "start": 8064,
+  "end": 8076,
+  "T": 6,
+  "O": 134,
+  "fd_obj_sym": "_printchar",
+  "boundary_match": null
+ },
+ "wgettextwidth": {
+  "start": 8628,
+  "end": 8761,
+  "T": 41,
+  "O": 40,
+  "fd_obj_sym": "_wgettextwidth",
+  "boundary_match": null
+ },
+ "wgettextheight": {
+  "start": 8764,
+  "end": 8913,
+  "T": 47,
+  "O": 46,
+  "fd_obj_sym": "_wgettextheight",
+  "boundary_match": null
+ },
+ "wremap": {
+  "start": 9180,
+  "end": 9731,
+  "T": 117,
+  "O": 117,
+  "fd_obj_sym": "_wremap",
+  "boundary_match": null
+ },
+ "fix_player_sprite": {
+  "start": 44144,
+  "end": 44492,
+  "T": 97,
+  "O": 97,
+  "fd_obj_sym": "_fix_player_sprite__FP8MoveList",
+  "boundary_match": null
+ },
+ "DisplaySpeech": {
+  "start": 63140,
+  "end": 63196,
+  "T": 20,
+  "O": 427,
+  "fd_obj_sym": "_DisplaySpeech__FPcii",
+  "boundary_match": null
+ },
+ "AreCharObjColliding": {
+  "start": 67368,
+  "end": 68383,
+  "T": 304,
+  "O": 306,
+  "fd_obj_sym": "_AreCharObjColliding__Fii",
+  "boundary_match": null
+ },
+ "LoseInventory": {
+  "start": 69624,
+  "end": 69784,
+  "T": 46,
+  "O": 36,
+  "fd_obj_sym": "_LoseInventory__Fi",
+  "boundary_match": null
+ },
+ "RemoveWalkableArea": {
+  "start": 77020,
+  "end": 77084,
+  "T": 20,
+  "O": 16,
+  "fd_obj_sym": "_RemoveWalkableArea__Fi",
+  "boundary_match": null
+ },
+ "RestoreWalkableArea": {
+  "start": 77148,
+  "end": 77212,
+  "T": 20,
+  "O": 16,
+  "fd_obj_sym": "_RestoreWalkableArea__Fi",
+  "boundary_match": null
+ },
+ "SetMusicMasterVolume": {
+  "start": 77744,
+  "end": 77804,
+  "T": 21,
+  "O": 16,
+  "fd_obj_sym": "_SetMusicMasterVolume__Fi",
+  "boundary_match": null
+ },
+ "SetSoundVolume": {
+  "start": 77860,
+  "end": 77916,
+  "T": 20,
+  "O": 17,
+  "fd_obj_sym": "_SetSoundVolume__Fi",
+  "boundary_match": null
+ },
+ "FileReadInt": {
+  "start": 79320,
+  "end": 79377,
+  "T": 20,
+  "O": 22,
+  "fd_obj_sym": "_FileReadInt__FP4FILE",
+  "boundary_match": null
+ },
+ "InterfaceOn": {
+  "start": 79416,
+  "end": 79665,
+  "T": 72,
+  "O": 34,
+  "fd_obj_sym": "_InterfaceOn__Fi",
+  "boundary_match": null
+ },
+ "InterfaceOff": {
+  "start": 79704,
+  "end": 79953,
+  "T": 72,
+  "O": 34,
+  "fd_obj_sym": "_InterfaceOff__Fi",
+  "boundary_match": null
+ },
+ "SetLabelText": {
+  "start": 80152,
+  "end": 80447,
+  "T": 91,
+  "O": 82,
+  "fd_obj_sym": "_SetLabelText__FiiPCc",
+  "boundary_match": null
+ },
+ "NewRoomEx": {
+  "start": 80704,
+  "end": 80783,
+  "T": 25,
+  "O": 33,
+  "fd_obj_sym": "_NewRoomEx__Fiii",
+  "boundary_match": null
+ },
+ "ShakeScreen": {
+  "start": 81480,
+  "end": 81675,
+  "T": 66,
+  "O": 65,
+  "fd_obj_sym": "_ShakeScreen__Fi",
+  "boundary_match": null
+ },
+ "GetLocationName": {
+  "start": 82024,
+  "end": 83215,
+  "T": 339,
+  "O": 239,
+  "fd_obj_sym": "_GetLocationName__FiiPc",
+  "boundary_match": null
+ },
+ "FaceLocation": {
+  "start": 84008,
+  "end": 84270,
+  "T": 79,
+  "O": 77,
+  "fd_obj_sym": "_FaceLocation__Fiii",
+  "boundary_match": null
+ },
+ "draw_box": {
+  "start": 138376,
+  "end": 139109,
+  "T": 200,
+  "O": 200,
+  "fd_obj_sym": "_draw_box__Fiiiii",
+  "boundary_match": null
+ },
+ "setupmain": {
+  "start": 142216,
+  "end": 143942,
+  "T": 466,
+  "O": 466,
+  "fd_obj_sym": "_setupmain__Fv",
+  "boundary_match": null
+ },
+ "clibfilesize": {
+  "start": 151092,
+  "end": 151241,
+  "T": 41,
+  "O": 41,
+  "fd_obj_sym": "_clibfilesize",
+  "boundary_match": null
+ },
+ "cliboffset": {
+  "start": 151244,
+  "end": 151413,
+  "T": 45,
+  "O": 45,
+  "fd_obj_sym": "_cliboffset",
+  "boundary_match": null
+ }
+}
