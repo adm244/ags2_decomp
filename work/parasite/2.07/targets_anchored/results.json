@@ -621,6 +621,32 @@
    "model": "command-a-03-2025",
    "attempts": [
     {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 17.92,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 17.92,
+   "flags": [
+    "raw_addresses:3",
+    "invented_identifiers:5"
+   ],
+   "unknown_identifiers": [
+    "call",
+    "esp",
+    "leave",
+    "push",
+    "ret"
+   ],
+   "function": "__sc_displayspeech"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
      "lane": "gemini",
      "model": "gemini-3.5-flash-lite",
      "seconds": 0.1,

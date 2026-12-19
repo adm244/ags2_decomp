@@ -2,24 +2,24 @@
  "version": "2.07",
  "targets": [
   {
-   "name": "check_click_on_object",
-   "start": "72724",
-   "end": "73185",
-   "target_insns": 122,
-   "object_insns": 121,
+   "name": "__sc_displayspeech",
+   "start": "63140",
+   "end": "63196",
+   "target_insns": 20,
+   "object_insns": 427,
    "first_diff": {
     "target": {
-     "addr": 72863,
-     "text": "push   0x0",
-     "norm": "push 0x0"
+     "addr": 63143,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     },
     "object": {
-     "addr": 66143,
-     "text": "mov    eax,DWORD PTR [ebp-0x4]",
-     "norm": "mov eax,DWORD PTR [ebp-0x4]"
+     "addr": 55175,
+     "text": "sub    esp,0x34",
+     "norm": "sub esp,0x34"
     }
    },
-   "note": ""
+   "note": "__sc_displayspeech wrapper (0xf6a4): 20 insns, push ebp/mov ebp,esp, arg guard (cmp [ebp+0x8],0 / jl), then call 0xeeec = 61164 (the real 494-insn DisplaySpeech body) + add esp,4, leave, ret; normalized stream differs from the 61164 body (20 vs 494 insns, not a duplicate); anchored table line 118 already has __sc_displayspeech;63140;63196; 2.07 anchored sweep matched the built ___sc_displayspeech__FiPc 20/20 insns (work/sweep_207_anchored.json). Renamed from DisplaySpeech so the two entries no longer share a name; the 61164-62942 entry stays DisplaySpeech."
   }
  ]
 }

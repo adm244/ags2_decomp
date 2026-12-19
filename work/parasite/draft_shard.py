@@ -600,11 +600,29 @@ def main():
             if name in UNRESOLVED_NAMES:
                 skipped.append(name)
                 continue
-            if name in SYMS:
-                st, en = SYMS[name][0], SYMS[name][1]
-            else:
-                st, en = int(t['start']), int(t['end'])
-            items.append({'name': name, 'start': st, 'end': en})
+            # THE RANGE OF THE LIST IS THE MEASURED ONE (the anchored sweep
+            # knows the exact function). The symbol table is only a fallback.
+            # A DISAGREEMENT IS A SIGNAL: MEASURED 2026-12-19, a mislabeled
+            # symbol (a wrapper that carries the name of the body) hides the
+            # real body from a name-based drafter (2.20 DisplaySpeech at
+            # 77040). The note is printed and kept in the results.
+            st = en = None
+            try:
+                if t.get('start') is not None and t.get('end') is not None:
+                    st, en = int(t['start']), int(t['end'])
+            except (TypeError, ValueError):
+                st = en = None
+            if st is None or en is None or en <= st:
+                if name in SYMS:
+                    st, en = SYMS[name][0], SYMS[name][1]
+                else:
+                    st, en = int(t['start']), int(t['end'])
+            note = ''
+            if name in SYMS and (SYMS[name][0] != st or SYMS[name][1] != en):
+                note = ('the list and the symbol table disagree: table=%d-%d '
+                        'list=%d-%d' % (SYMS[name][0], SYMS[name][1], st, en))
+                print('::notice::%s: %s' % (name, note), flush=True)
+            items.append({'name': name, 'start': st, 'end': en, 'note': note})
         if skipped:
             print('::notice::the base name of these is NOT re-established (they are not drafted):'
                   ' '.join(skipped))
@@ -651,6 +669,8 @@ def main():
             start, end = fn_rec['start'], fn_rec['end']
             body, info = draft_one(fn, start, end, lanes, allowed, fn_hash, a.max_wait)
             info['function'] = fn
+            if fn_rec.get('note'):
+                info['note'] = fn_rec['note']
             with lock:
                 if body:
                     with open(os.path.join(outdir, fn + '.c'), 'w') as fh:
