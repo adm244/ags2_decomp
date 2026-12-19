@@ -98,3 +98,19 @@ NOT VERIFIED
   (gs_globals - 0x14) are selected per version. The mass is in 2.07, 2.20 and
   2.50, which are at ZERO instruction-matched functions.
 - research/lanes.json updated with the measured corrections; TRAPS.md 25-30.
+
+- 2026-12-19 13:15Z: THE QUOTAS were the bottleneck, not the runners. The
+  anchored re-draft of the 24 mismatches of 2.07 landed 19 and lost 5 to
+  429s; the drafter now cools the LANE down (not the target), the per-lane
+  interval is the measured RPM of the lane, the limiter is global and
+  --lane-share/--lane-offset spread the 12 CI runners over the 4 keys. The
+  workflow looked for the wrong name of the mismatch list (targets_2.07.json
+  vs targets_207.json) and was drafting every function of 2.07: both names
+  are tried now. tools/harvest_ci.py harvests the artefacts of a run: 154
+  drafts measured on run 50489181243, the 55 of 2.07 dropped by policy 2.
+- 2026-12-19 13:05Z: the DJGPP 2.8.1 toolchain is NOT in any repository: it
+  lives in the workspace of the other session (the peer mirror has its judge
+  and its build notes, not the compiler). The gate is therefore serial and
+  lives on a peer that is nearly out of budget. A sub-agent is putting the
+  toolchain and the judge into CI: the gate is CPU-bound, so THAT is the
+  parallelism that does not depend on the free quotas.

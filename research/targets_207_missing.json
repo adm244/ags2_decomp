@@ -1,0 +1,105 @@
+{
+ "version": "2.07",
+ "targets": [
+  {
+   "name": "SetLabelText",
+   "start": "80152",
+   "end": "80447",
+   "target_insns": 91,
+   "object_insns": 82,
+   "first_diff": {
+    "target": {
+     "addr": 80155,
+     "text": "sub    esp,0x4",
+     "norm": "sub esp,0x4"
+    },
+    "object": {
+     "addr": 75831,
+     "text": "push   ebx",
+     "norm": "push ebx"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "draw_box",
+   "start": "138376",
+   "end": "139109",
+   "target_insns": 200,
+   "object_insns": 200,
+   "first_diff": {
+    "target": {
+     "addr": 138559,
+     "text": "push   0x21c6c",
+     "norm": "push T"
+    },
+    "object": {
+     "addr": 187,
+     "text": "push   0x15ac",
+     "norm": "push G"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "setupmain",
+   "start": "142216",
+   "end": "143942",
+   "target_insns": 466,
+   "object_insns": 466,
+   "first_diff": {
+    "target": {
+     "addr": 143288,
+     "text": "push   0x9",
+     "norm": "push 0x9"
+    },
+    "object": {
+     "addr": 4892,
+     "text": "push   0x8",
+     "norm": "push 0x8"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "clibfilesize",
+   "start": "151092",
+   "end": "151241",
+   "target_insns": 41,
+   "object_insns": 41,
+   "first_diff": {
+    "target": {
+     "addr": 151205,
+     "text": "mov    ecx,DWORD PTR [eax+edx*1+0x328]",
+     "norm": "mov ecx,DWORD PTR [eax+edx*1+0x328]"
+    },
+    "object": {
+     "addr": 897,
+     "text": "mov    ecx,DWORD PTR [eax+edx*1+0x148]",
+     "norm": "mov ecx,DWORD PTR [eax+edx*1+0x148]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "cliboffset",
+   "start": "151244",
+   "end": "151413",
+   "target_insns": 45,
+   "object_insns": 45,
+   "first_diff": {
+    "target": {
+     "addr": 151373,
+     "text": "mov    eax,DWORD PTR [eax+edx*1+0x328]",
+     "norm": "mov eax,DWORD PTR [eax+edx*1+0x328]"
+    },
+    "object": {
+     "addr": 1065,
+     "text": "mov    eax,DWORD PTR [eax+edx*1+0x148]",
+     "norm": "mov eax,DWORD PTR [eax+edx*1+0x148]"
+    }
+   },
+   "note": ""
+  }
+ ]
+}

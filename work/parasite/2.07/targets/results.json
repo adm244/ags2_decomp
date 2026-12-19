@@ -771,6 +771,38 @@
     "condition"
    ],
    "function": "cliboffset"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 49.33,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 5.28,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 5.28,
+   "flags": [
+    "invented_identifiers:6"
+   ],
+   "unknown_identifiers": [
+    "buffer",
+    "file_data",
+    "file_handles",
+    "file_sizes",
+    "max_file_handles",
+    "options"
+   ],
+   "function": "clibfilesize"
   }
  ]
 }
