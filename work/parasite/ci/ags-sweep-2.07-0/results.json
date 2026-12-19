@@ -1,0 +1,213 @@
+{
+ "version": "2.07",
+ "target": "targets_2.07",
+ "lanes": [
+  "groq",
+  "nvidia",
+  "cohere",
+  "gemini"
+ ],
+ "results": [
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "attempts": [
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.11,
+     "result": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    },
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.97,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 0.97,
+   "flags": [
+    "raw_addresses:1"
+   ],
+   "unknown_identifiers": [],
+   "function": "printchar"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 1.64,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 1.64,
+   "flags": [
+    "raw_addresses:1",
+    "invented_identifiers:7"
+   ],
+   "unknown_identifiers": [
+    "area",
+    "at",
+    "external",
+    "invalid",
+    "number",
+    "specified",
+    "unresolved"
+   ],
+   "function": "RemoveWalkableArea"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 21.19,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 21.19,
+   "flags": [
+    "invented_identifiers:12"
+   ],
+   "unknown_identifiers": [
+    "Assuming",
+    "are",
+    "c",
+    "defined",
+    "elsewhere",
+    "following",
+    "globals",
+    "h",
+    "include",
+    "stdio",
+    "stdlib",
+    "the"
+   ],
+   "function": "draw_box"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 32.36,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 3.58,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 3.58,
+   "flags": [],
+   "unknown_identifiers": [],
+   "function": "fix_player_sprite"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.05,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199227, Re"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 29.09,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 2.89,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 2.89,
+   "flags": [
+    "invented_identifiers:1"
+   ],
+   "unknown_identifiers": [
+    "was"
+   ],
+   "function": "NewRoomEx"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.1,
+     "result": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    },
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3594s left)"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 37.27,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 0.1,
+     "result": "HTTP 429 {\"id\":\"44391482-016c-41d2-b805-e95ccd832cd3\",\"message\":\"You are using a Trial key, which is limited to 20 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production "
+    },
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3491s left)"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 38.12,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 1.27,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 1.27,
+   "flags": [
+    "invented_identifiers:8"
+   ],
+   "unknown_identifiers": [
+    "File",
+    "I",
+    "back",
+    "in",
+    "order",
+    "read",
+    "stream",
+    "wrong"
+   ],
+   "function": "FileReadInt"
+  }
+ ]
+}

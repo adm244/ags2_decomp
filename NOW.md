@@ -186,8 +186,68 @@ should reach its budget of 480.
   needed), so the build now runs make -k and every function that is not
   defined in the broken file becomes measurable at once; a function whose
   object is missing is UNMEASURED and STAYS in the target list.
-- THE ONLY PIECE LEFT FOR THE GATE TO RUN ON THE RUNNERS: the DJGPP 2.8.1
-  DOS tree itself. It is in a workspace (the peer's), in NO repository.
-  Requested: the tree in the repo or in a release asset, with its sha256.
-- The drafting is green: 24/24 of the old 2.07 list, the 15 new ones being
-  drafted, and the CI matrix (run 50490265724, 12 runners) uses the 39.
+- THE GATE RUNS ON THE RUNNERS (MEASURED, run 50492044170, success): the
+  toolchain came as release assets (toolchain-djgpp281: DJGPP 2.8.1 and
+  DOSBox-Staging 0.83.1 with their sha256) and .github/workflows/ags-gate.yml
+  (boolforge/megadaemon) downloads them, verifies the sha256, prepares the DOS
+  tree (tools/ci_tree.py), builds the engine with the ORIGINAL compiler inside
+  DOSBox and runs tools/sweep.py. The result of the runner for 2.20 is
+  IDENTICAL to the local one of the peer: 198 matched, 136 mismatched, 326
+  not in objects, 462 targets. The gate is CPU-bound: it needs no free quota,
+  so it scales with the runners.
+- The drafting is green: the anchored set of 2.07 is 39/39 (the 15 that the
+  anchored sweep added came back with the cooldown drafter) and the CI matrix
+  (12 runners) uses the 39.
+- THE WORKLOAD THAT IS LEFT: 462 targets of 2.20 and 534 of 2.50 (plus the 39
+  of 2.07). The gate says how many of them MATCH first: 198 of 2.20 and 160
+  of 2.50 already match, so the drafting is only for the rest.
+
+## 2026-12-19 13:20 - THE GATE IS ON THE RUNNERS (measured)
+
+The toolchain arrived as release assets (tag toolchain-djgpp281) and the job
+ags-gate.yml (boolforge/megadaemon) uses them: download, sha256, DOS tree
+(tools/ci_tree.py), build with the ORIGINAL compiler inside DOSBox, sweep
+(tools/sweep.py), artefact with the mismatch list.
+
+MEASURED (run 50492044170, success): the runner judged the whole tree of 2.20
+and got EXACTLY the numbers of the peer locally: 198 matched, 136 mismatched,
+326 not in objects, 462 targets. The gate is now CPU-bound and parallel: one
+runner per version, no free quota involved.
+
+THE STATE OF THE THREE VERSIONS THAT MATTER:
+- 2.07: 283/322 matched (87.9%), 39 mismatches DRAFTED 39/39.
+- 2.20: 198/334 matched (59.3%), 136 mismatched -> 462 targets.
+- 2.50: 160/374 matched (42.8%), 214 mismatched -> 534 targets.
+
+## 2026-12-19 13:25 - the matrix harvested, filtered and merged
+
+tools/merge_ci.py downloads the artefacts of a run and merges the drafts into
+work/parasite/<version>/<shard>/, keeping ONLY the functions of
+research/targets_<version>.json (policy 2). Two runs were merged:
+
+| run | what | kept | dropped |
+|---|---|---|---|
+| 50489181243 | the 12-runner matrix (12 artefacts) | 75 | 166 |
+| 50487323170 | the first dispatch (1 artefact: ags-sweep-2.20) | 31 | 88 |
+| total | | 106 | 254 |
+
+- 2.07: 0 kept, 55 dropped. MEASURED: NONE of the drafts of the matrix of
+  2.07 is one of the 39 mismatches: that run drafted with --all (the
+  workflow looked for research/targets_2.07.json while the file is
+  targets_207.json) and the functions it picked are the ones that already
+  match. The 39 mismatches are drafted in the ANCHORED set
+  (work/parasite/2.07/targets_anchored: 38 distinct names of the 39
+  entries).
+- 2.20: 76 kept (shards 42/13/10/11), 101 dropped.
+- 2.50: 30 kept (shards 7/4/12/7), 11 dropped.
+
+TWO FINDINGS FOR THE PEER (they are in their lists):
+1. research/targets_207.json has 39 ENTRIES but 38 distinct names:
+   DisplaySpeech appears twice, with two different ranges (61164-62942 and
+   63140-63196). Same in research/targets_220.json: GameStruct twice
+   (146880-147015 and 147016-147040). The drafter resolves a name against
+   the symbol table, so the second range of each pair is never drafted.
+   targets_250.json has 534 entries and 534 distinct names.
+2. The counts of the gate and of the lists agree with the runner: 2.07
+   283 matched + 39 mismatches + 338 not in objects = 377 targets;
+   2.20 198 + 136 + 326 = 462; 2.50 160 + 214 + 320 = 534.
