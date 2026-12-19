@@ -1,0 +1,34 @@
+{
+  "_comment": "Extra address ranges for the AGS 2.06 judge (orig/ac.coff inclusive VMAs; range end = final ret, as in orig/ac_symbols.txt) and the export-name -> internal-function aliases (from the source's setup_script_exports table; used only to find the object symbol when an export name differs from the C++ function name).",
+  "symbols": {
+    "run_animation_stage": [
+      "0x8cde",
+      "0x90c4"
+    ],
+    "newmusic": [
+      "0x12898",
+      "0x12af6"
+    ]
+  },
+  "aliases": {
+    "AddInventory": "add_inventory",
+    "CDAudio": "cd_player_control",
+    "Debug": "script_debug",
+    "DisableCursorMode": "disable_cursor_mode",
+    "EnableCursorMode": "enable_cursor_mode",
+    "GetPalette": "scGetPal",
+    "InventoryScreen": "sc_invscreen",
+    "PlayFlic": "play_flc_file",
+    "PlayMusic": "newmusic",
+    "PlaySound": "play_audio_clip_by_index",
+    "Random": "__Rand",
+    "RestartGame": "restart_game",
+    "RestoreGameDialog": "restore_game_dialog",
+    "SaveGameDialog": "save_game_dialog",
+    "SetCursorMode": "set_cursor_mode",
+    "SetDefaultCursor": "set_default_cursor",
+    "SetMouseCursor": "set_mouse_cursor",
+    "SetPalette": "scSetPal",
+    "StrCat": "_sc_strcat"
+  }
+}

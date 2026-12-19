@@ -1,0 +1,55 @@
+name: worker-lane
+
+# The externalized worker on GitHub Actions (the fallback lane of tools/lanes/provision.sh).
+# It does the CPU work that is NOT the DOSBox compile:
+#   (a) object-dump / normalize / diff sweep (tools/lanes/sweep_worker.py)
+#   (b) external resolution (tools/resolve_externals.py)
+#   (c) LLM drafting (work/parasite/draft_shard.py) -- only if the lane keys exist as secrets
+# Results go to work/lanes/<lane>/ and are pushed to refs/heads/worker/<lane> (never force).
+on:
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: 'lane label (branch worker/<lane>)'
+        default: 'ci'
+      version:
+        description: 'AGS version to sweep/draft'
+        default: '2.06'
+      max_drafts:
+        description: 'drafts per shard'
+        default: '40'
+permissions:
+  contents: write
+concurrency:
+  group: worker-lane
+  cancel-in-progress: false
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      WORKER_LANE: ${{ inputs.lane }}
+      WORKER_VERSION: ${{ inputs.version }}
+      WORKER_MAX_DRAFTS: ${{ inputs.max_drafts }}
+      WORKER_REPO: ${{ github.workspace }}
+      GITHUB_TOKEN: ${{ github.token }}
+      MEGADAEMON_LLM_GROQ: ${{ secrets.MEGADAEMON_LLM_GROQ }}
+      MEGADAEMON_LLM_COHERE: ${{ secrets.MEGADAEMON_LLM_COHERE }}
+      MEGADAEMON_LLM_GEMINI: ${{ secrets.MEGADAEMON_LLM_GEMINI }}
+      MEGADAEMON_LLM_NVIDIA: ${{ secrets.MEGADAEMON_LLM_NVIDIA }}
+    steps:
+      - name: checkout pre250
+        uses: actions/checkout@v4
+        with:
+          ref: pre250
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: binutils (objdump) for the sweep
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq binutils >/dev/null
+          objdump --version | head -1
+      - name: the worker (sweep + externals + drafts, then push worker/<lane>)
+        run: bash tools/lanes/worker_run.sh
