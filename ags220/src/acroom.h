@@ -246,24 +246,38 @@ struct InterfaceButton {
     reserved_for_future = 0;
   }
   };
+// ---------------------------------------------------------------------------
+// 2.20 GUI model (the GUI structures were rewritten in 2.20; measured in the
+// 2.20 image, see work/ags220/DELTA.md 3.4.50-3.4.57, 5.3 #4):
+//   sizeof(InterfaceElement) == 0x184; x at +0x28, y at +0x2C, numcontrols
+//   at +0x3C and a pointer table of control objects at +0x94, indexed by
+//   control number (guis[g] + 0x94 + objn*4).
+// The live GUI array is a heap block (guis = malloc(0x1e50) = 20 * 0x184).
+// Only the offsets marked MEASURED below are measured; the rest keeps the
+// 2.06 member names as placeholders so the rest of the reconstruction still
+// has something to refer to. InterfaceButton is kept as the placeholder type
+// of a control object (the 2.20 control object is larger: see SetButtonPic).
+// ---------------------------------------------------------------------------
+#define MAX_GUIS     20
+#define MAXCONTROLS  60   // (0x184 - 0x94) / 4 pointers, measured span
 // this struct should go in a Game struct, not the room structure.
 struct InterfaceElement {
-  int             x, y, x2, y2;
-  int             bgcol, fgcol, bordercol;
-  int             vtextxp, vtextyp, vtextalign;  // X & Y relative to topleft of interface
-  char            vtext[40];
-  int             numbuttons;
-  InterfaceButton button[MAXBUTTON];
-  int             flags;
-  int             reserved_for_future;
-  int             popupyp;   // pops up when mousey < this
-  char            popup;     // does it pop up? (like sierra icon bar)
-  char            on;
-  InterfaceElement() {
-    vtextxp = 0; vtextyp = 1; strcpy(vtext,"@SCORETEXT@$r@GAMENAME@");
-    numbuttons = 0; bgcol = 8; fgcol = 15; bordercol = 0; on = 1; flags = 0;
-  }
-  };
+  int             x2, y2;                    // +0x00, +0x04  (placeholder)
+  int             bgcol, fgcol, bordercol;   // +0x08..+0x10  (placeholder)
+  int             vtextxp, vtextyp, vtextalign; // +0x14..+0x1C (placeholder)
+  int             reserved_for_future2[2];   // +0x20, +0x24  (placeholder)
+  int             x, y;                      // +0x28, +0x2C  MEASURED
+  int             flags;                     // +0x30         (placeholder)
+  int             reserved_for_future;       // +0x34         (placeholder)
+  int             popupyp;                   // +0x38         (placeholder)
+  int             numcontrols;               // +0x3C         MEASURED
+  char            popup;                     // +0x40         (placeholder)
+  char            on;                        // +0x41         (placeholder)
+  char            unknown_42[2];             // +0x42         padding
+  char            vtext[40];                 // +0x44..+0x6C  (placeholder)
+  char            unknown_6c[0x28];          // +0x6C..+0x94  not derived
+  InterfaceButton *controls[MAXCONTROLS];    // +0x94         MEASURED table
+};
 /*struct InterfaceStyle {
   int  playareax1,playareay1,playareax2,playareay2; // where the game takes place
   int  vtextxp,vtextyp;
@@ -1109,14 +1123,18 @@ struct CharacterInfo {
 };
 
 #define IFLG_STARTWITH 1
+// 2.20: the inventory item table (game+0x8558) has stride 0x14 (2.06: 0x44)
+// and field 0 is the picture (SetInvItemPic). The inline name[25] of 2.06 is
+// not part of this record any more; where 2.20 keeps the item name is NOT
+// derived (work/ags220/DELTA.md 5.3 #6) - see inv_item_names[] in ac.cpp.
 struct InventoryItemInfo {
-  char name[25];
-  int  pic;
-  int  cursorPic, hotx, hoty;
-  int  reserved[5];
-  char flags;
-};
-
+  int   pic;                // +0x00  MEASURED (SetInvItemPic)
+  int   cursorPic;          // +0x04  (2.06 field, kept; not measured)
+  short hotx, hoty;         // +0x08, +0x0A (2.06 fields, kept; not measured)
+  char  flags;              // +0x0C  IFLG_STARTWITH (2.06 field, kept)
+  char  pad[3];             // +0x0D..+0x0F
+  int   reserved;           // +0x10
+};                          // 0x14
 #define MAXTOPICOPTIONS     15
 #define DFLG_ON             1  // currently enabled
 #define DFLG_OFFPERM        2  // off forever (can't be trurned on)
@@ -1161,40 +1179,73 @@ struct DialogTopic {
 #define OPT_SPEECHTYPE      10
 #define OPT_PIXPERFECT      11
 #define OPT_NOWALKMODE      12
+#define OPT_LETTERBOX       13
+// 2.20 live option slots that 2.06 did not read (measured use sites in
+// work/ags220/DELTA.md 4.2; names from 3.2.1):
+#define OPT_FIXEDINVCURSOR  14   // "don't modify inventory cursor" (live since 2.07)
+#define OPT_NOLOSEINV       15   // don't lose inventory items on use
+#define OPT_NOSCALEFNT      16   // don't scale fonts
+// 2.20 refines 2.06's provisional OPT_INSTANTCHANGE(19): the byte is copied
+// into play.next_screen_transition before every room change and holds the
+// transition type 0..2 (0 fade, 1 instant, 2 dissolve) - the same values
+// SetScreenTransition accepts. Name taken from 3.2.1.
+#define OPT_FADETYPE        19
 #define SPF_640x400         1
 
+// ---------------------------------------------------------------------------
+// 2.20 GameStruct: base 0xb2c28, saved size 0xbf84 (2.06: 0xb67d0 / 0xa814).
+// Only the anchors marked MEASURED below are measured. The 2.20 head is 0x2000
+// bytes larger than 2.06's (numcharacters moved from +0x2638 to +0x4638) and
+// could NOT be reconstructed (work/ags220/DELTA.md 5.3 #3): every
+// `unknown_*` member is filler. The 2.06 members that the engine still uses
+// are parked in the unmeasured regions so the rest of the reconstruction
+// keeps compiling - their 2.20 offsets are NOT measured.
+// ---------------------------------------------------------------------------
 struct OriGameStruct {
-  char              gamename[30];
-  char              options[20];
-  unsigned char     paluses[256];
-  color             defpal[256];
-  InterfaceElement  iface[10];
-  int               numiface;
-  int               numviews;
-  MouseCursor       mcurs[10];
-  char              *globalscript;
-  int               numcharacters;
-  CharacterInfo     *chars;
-  EventBlock        charcond[50];
-  EventBlock        invcond[100];
-  scScript          compiled_script;
-  int               playercharacter;
-  unsigned char     spriteflags[MAX_SPRITES];
-  int               totalscore;
-  short             numinvitems;
-  InventoryItemInfo invinfo[100];
-  int               numdialog, numdlgmessage;
-  int               numfonts;
-  int               reserved[7];
-  short             numlang;
-  char              langcodes[MAXLANGUAGE][3];
-  char              *messages[MAXGLOBALMES];
+  char              gamename[30];       // +0x0000
+  char              options[20];        // +0x001E  MEASURED
+  char              unknown_head1[0x200 - 0x032];  // +0x0032..+0x0200 filler
+  InterfaceElement *iface;              // +0x0200  MEASURED: address registered
+                                        //   as the script object `interface`;
+                                        //   no engine code reads it (5.3 #4).
+                                        //   The live GUI array is guis[].
+  unsigned char     paluses[256];       // (placeholder, position not measured)
+  color             defpal[256];        // (placeholder, position not measured)
+  int               numviews;           // (placeholder)
+  MouseCursor       mcurs[MAX_CURSOR];  // (placeholder)
+  char             *globalscript;       // (placeholder)
+  scScript          compiled_script;    // (placeholder)
+  unsigned char     spriteflags[MAX_SPRITES]; // (placeholder)
+  // 2.20: the 2.06 inline charcond[50]/invcond[100] (150 * EventBlock = 22 200
+  // bytes) cannot fit in the 0xBF84 struct together with the measured anchors;
+  // they are not inline arrays any more in 2.20 (representation NOT derived).
+  EventBlock       *charcond;           // (was EventBlock charcond[50])
+  EventBlock       *invcond;            // (was EventBlock invcond[100])
+  char              unknown_head2[0x4638 - 0x103C]; // filler to numcharacters
+  int               numcharacters;      // +0x4638  MEASURED
+  CharacterInfo    *chars;              // +0x463C  MEASURED
+  char              unknown_mid1[0x7CFC - 0x4640]; // +0x4640..+0x7CFC filler
+  int               playercharacter;    // +0x7CFC  MEASURED
+  int               totalscore;         // +0x7D00  (placeholder)
+  int               numdialog;          // (placeholder)
+  int               numdlgmessage;      // (placeholder)
+  int               numfonts;           // (placeholder)
+  int               reserved[7];        // (placeholder)
+  short             numlang;            // (placeholder)
+  char              langcodes[MAXLANGUAGE][3]; // (placeholder)
+  char             *messages[MAXGLOBALMES];    // (placeholder)
+  unsigned char     fontflags[MAX_FONTS];      // (placeholder)
+  char              fontoutline[MAX_FONTS];    // (placeholder)
+  char              unknown_mid2[0x8538 - 0x8524]; // filler to numinvitems
+  short             numinvitems;        // +0x8538  MEASURED
+  char              unknown_inv[0x8558 - 0x853A];  // filler
+  InventoryItemInfo invinfo[100];       // +0x8558  MEASURED, stride 0x14
+  int               reserved2[10];      // (placeholder)
+  char              unknown_tail[0xBF84 - 0x8D50]; // filler to 0xBF84
 };
 
 struct GameStruct : public OriGameStruct {
-  unsigned char     fontflags[MAX_FONTS];
-  char              fontoutline[MAX_FONTS];
-  int               reserved2[10];
+  // 2.20 adds nothing after OriGameStruct: sizeof(GameStruct) == 0xBF84.
 };
 
 #ifndef ROOMEDIT

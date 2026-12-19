@@ -6,6 +6,7 @@
 
 #define MAX_MAXSTRLEN 200
 #define MAXGLOBALVARS 50
+#define MAXGSVALUES 100
 
 // This struct is only used in save games and by plugins
 struct RoomObject {
@@ -81,18 +82,47 @@ struct ScreenOverlay {
 };
 
 struct GameState {
-  int  score;      // player's current score
-  int  usedmode;   // set by ProcessClick to last cursor mode used
-  int  disabled_user_interface;  // >0 while in cutscene/etc
-  int  gscript_timer;    // graphical script timer
-  int  debug_mode;       // whether we're in debug mode
-  int  globalvars[MAXGLOBALVARS];  // graphical script variables
-  int  messagetime;      // time left for auto-remove messages
-  int  usedinv;          // inventory item last used
-  int  inv_top,inv_numdisp,inv_numorder,inv_numinline;
-  int  text_speed;       // how quickly text is removed
-  int  bg_frame,bg_anim_delay;  // for animating backgrounds
-  short inv_order[100];
+  int  score;      // player's current score                                   +0x000
+  int  usedmode;   // set by ProcessClick to last cursor mode used             +0x004
+  int  disabled_user_interface;  // >0 while in cutscene/etc                 +0x008
+  int  gscript_timer;    // graphical script timer                           +0x00C
+  int  debug_mode;       // whether we're in debug mode                      +0x010
+  int  globalvars[MAXGLOBALVARS];  // graphical script variables              +0x014
+  int  messagetime;      // time left for auto-remove messages              +0x0DC
+  int  usedinv;          // inventory item last used                         +0x0E0
+  int  inv_top,inv_numdisp,inv_numorder,inv_numinline;               // +0x0E4..+0x0F0
+  int  text_speed;       // how quickly text is removed                     +0x0F4
+  // ---- 2.20: inserted in front of the background block (+8 displacement) ----
+  int  sierra_inv_color; // NEW in 2.20, default 7 (name INFERRED from 3.2.1
+                         //   init order; the reset writes 7 then 5)          +0x0F8
+  int  talkanim_speed;   // NEW in 2.20, default 5 (PROVED: packed into
+                         //   chi->animating as (speed<<8)|3)                +0x0FC
+  // ---- background animation block, moved +8 (was 0x0F8..0x108) ----
+  int  bg_frame,bg_anim_delay;  // for animating backgrounds            +0x100,+0x104
+  int  wait_counter;     // countdown used by the Wait() script function    +0x108
+  int  next_screen_transition; // NEW in 2.20: 0 fade, 1 instant, 2 dissolve
+                         //   (replaces the 2.06 no_fade; written by
+                         //   SetScreenTransition and from game.options[19]
+                         //   before every room change). 2.20 never writes -1. +0x10C
+  int  bg_frame_locked;  // background frame pinned by SetBackgroundFrame   +0x110
+  int  globalscriptvars[MAXGSVALUES];  // SetGlobalInt/GetGlobalInt storage  +0x114
+  // ---- NEW 2.20 tail (the 2.06 struct stopped at 0x29C) ----
+  int  cur_music_number; // -1 when nothing is playing                     +0x2A4
+  int  music_repeat;     // 1 = loop (reset value 1)                       +0x2A8
+  short inv_order[100];  // moved +0x10 (was 0x29C in 2.06)                +0x2AC
+  short char_sprwidth[MAX_CHARACTERS];  // NEW: cached scaled sprite width
+                         //   per character (0 = use the raw sprite table);
+                         //   50 shorts = 100 bytes (DELTA says [100], but the
+                         //   measured span 0x374..0x3D8 is 0x64 bytes)      +0x374
+  short char_sprheight[MAX_CHARACTERS]; // NEW: cached scaled sprite height  +0x3D8
+  int  music_master_volume; // NEW: stored with a +60 bias, 60..160         +0x43C
+  char walkable_areas_on[MAX_WALK_AREAS+1]; // NEW: indexed 1..15, [0] unused +0x440
+  short screen_flipped;  // NEW (FlipScreen / update_screen)                +0x450
+  short offsets_locked;  // NEW (SetViewport / ReleaseViewport)             +0x452
+  int  entered_at_x,entered_at_y;  // NEW: follower placement on room entry +0x454,+0x458
+  int  want_speech;      // NEW: negative = speech unavailable              +0x45C
+  int  skip_display;     // NEW: SetSkipSpeech, reset from options[7]       +0x460
+  char stop_dialog_at_end;  // NEW: 0 none, 1 running, 2 stop (StopDialog)  +0x464
 };
 
 #define NUM_DIGI_VOICES     16
@@ -135,6 +165,10 @@ struct GameState {
 #define STD_BUFFER_SIZE 1000
 
 #define MAXLINE 15
+
+// 2.20 dialogs: values of GameState::stop_dialog_at_end
+#define DIALOG_RUNNING 1
+#define DIALOG_STOP    2
 
 extern GameStruct game;
 extern RoomStatus *croom;

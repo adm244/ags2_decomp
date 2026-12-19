@@ -1,0 +1,788 @@
+{
+ "207": {
+  "GetCurrentMusic": {
+   "c": [
+    "int GetCurrentMusic(void) {\n  return play.cur_music_number;          /* GameState + 0x29c */\n}\n"
+   ],
+   "lines": 21
+  },
+  "SetMusicRepeat": {
+   "c": [
+    "void SetMusicRepeat(int loopflag) {\n  play.music_repeat = loopflag;          /* GameState + 0x2a0 */\n}\n"
+   ],
+   "lines": 20
+  },
+  "SetMusicVolume": {
+   "c": [
+    "void SetMusicVolume(int newvol) {\n  if ((newvol < 1) || (newvol > 5))\n    quit(\"!SetMusicVolume: invalid volume number. Must be from 1 to 5.\");\n  thisroom.options[ST_VOLUME /* 4 */] = (char)newvol;   /* abs 0xbaf0d */\n  update_music_volume();                                /* 0x12e48 */\n}\n"
+   ],
+   "lines": 40
+  },
+  "SetMusicMasterVolume": {
+   "c": [
+    "void SetMusicMasterVolume(int newvol) {\n  if ((newvol < 0) || (newvol > 100))\n    quit(\"!SetSoundVolume: invalid volume - must be from 0-100\");   /* verbatim: copy/paste bug */\n  play.music_master_volume = newvol + 60;      /* GameState + 0x434 */\n  update_music_volume();                       /* 0x12e48 */\n}\n"
+   ],
+   "lines": 45
+  },
+  "SetSoundVolume": {
+   "c": [
+    "void SetSoundVolume(int newvol) {\n  if ((newvol < 0) || (newvol > 255))\n    quit(\"!SetSoundVolume: invalid volume - must be from 0-255\");\n  set_volume(newvol, -1);          /* 0x4a4ac(newvol, -1); semantics in UNRESOLVED 5.4 */\n}\n"
+   ],
+   "lines": 45
+  },
+  "PauseGame": {
+   "c": [
+    "void PauseGame(void) {\n  game_paused++;          /* global int at 0xc99b8, read by IsGamePaused (0x13854) */\n}\n"
+   ],
+   "lines": 19
+  },
+  "UnPauseGame": {
+   "c": [
+    "void UnPauseGame(void) {\n  game_paused--;          /* no \"if (game_paused > 0)\" guard in 2.07 */\n}\n"
+   ],
+   "lines": 20
+  },
+  "MoveCharacterDirect": {
+   "c": [
+    "void MoveCharacterDirect(int chac, int tox, int toy) {\n  walk_character(chac, tox, toy, 1, 0);   /* 0x12478 */\n}\n"
+   ],
+   "lines": 47
+  },
+  "RemoveWalkableArea": {
+   "c": [
+    "void RemoveWalkableArea(int areanum) {\n  if ((areanum < 1) || (areanum > 15))\n    quit(\"!RemoveWalkableArea: invalid area number specified (1-15).\");\n  play.walkable_areas_on[areanum] = 0;    /* GameState + 0x438 */\n  redo_walkable_areas();                  /* 0x7f8c */\n}\n"
+   ],
+   "lines": 42
+  },
+  "RestoreWalkableArea": {
+   "c": [
+    "void RestoreWalkableArea(int areanum) {\n  if ((areanum < 1) || (areanum > 15))\n    quit(\"!RestoreWalkableArea: invalid area number specified (1-15).\");\n  play.walkable_areas_on[areanum] = 1;    /* GameState + 0x438 */\n  redo_walkable_areas();                  /* 0x7f8c */\n}\n"
+   ],
+   "lines": 40
+  },
+  "LoseInventory": {
+   "c": [
+    "void LoseInventory(int what) {\n  if ((what < 0) || (what > 99))\n    quit(\"!LoseInventory: invalid inventory number\");\n  CharacterInfo *chap = &game.chars[game.playercharacter];   /* via pointer global 0xd0680 */\n  if (chap->inv[what] > 0)          /* short inv[100], offset +0x44 */\n    chap->inv[what]--;\n  if ((chap->activeinv == what) && (chap->inv[what] < 1))    /* activeinv offset +0x34 */\n    chap->activeinv = -1;\n  update_invorder();                /* 0xbac0 */\n}\n"
+   ],
+   "lines": 77
+  },
+  "ChangeCharacterView": {
+   "c": [
+    "void ChangeCharacterView(int chaa, int vii) {\n  if (!is_valid_character(chaa))\n    quit(\"!ChangeCharacterView: invalid character specified\");\n  vii--;                                    /* 1-based script view -> 0-based engine view */\n  CharacterInfo *chap = &game.chars[chaa];  /* stride 0x140, chars pointer at 0xc0494 */\n  chap->defview = vii;      /* +0x00 */\n  chap->view = vii;         /* +0x08 */\n  chap->animating = 0;      /* +0x3e (short) */\n  chap->frame = 0;          /* +0x3a (short) */\n  chap->wait = 0;           /* +0x1c (int) */\n}\n"
+   ],
+   "lines": 68
+  },
+  "FileWriteInt": {
+   "c": [
+    "void FileWriteInt(FILE *haa, int into) {\n  fputc('I', haa);        /* 0xa32c8 */\n  write_int3(into, haa);  /* 0xa3568: three bytes, little-endian */\n}\n"
+   ],
+   "lines": 37
+  },
+  "FileReadInt": {
+   "c": [
+    "int FileReadInt(FILE *haa) {\n  int c = fgetc(haa);          /* 0xa34e0 */\n  if (c != 'I')\n    quit(\"!FileReadInt: File read back in wrong order\");\n  return read_int3(haa);       /* 0xa3738: reads 3 bytes into a 32-bit int */\n}\n"
+   ],
+   "lines": 41
+  },
+  "SetLabelText": {
+   "c": [
+    "void SetLabelText(int guin, int objn, const char *newtx) {\n  if ((unsigned)strlen(newtx) > 190)\n    quit(\"SetLabelText: text too long\");\n  if ((guin < 0) || (game.numguis <= guin))                 /* numguis at 0xc8644 */\n    quit(\"SetLabelText: invalid GUI number\");\n  if ((objn < 0) || (guis[guin].numcontrols <= objn))       /* guis[] at 0xc99d8, stride 0x184 */\n    quit(\"SetLabelTexT: invalid object number\");\n  if ((guis[guin].controls[objn].typeid >> 16) != 2)        /* +0x10c array, label type == 2 */\n    quit(\"SetLabelText: specified control is not a label\");\n  strcpy((char *)guis[guin].controls[objn].object + 0x20, newtx);\n}\n"
+   ],
+   "lines": 126
+  },
+  "ShakeScreen": {
+   "c": [
+    "void ShakeScreen(int amount) {\n  void *old = (void *)scr_buf_global_0xc9b14;          /* saved screen buffer pointer */\n  amount *= ymul_global_0xba5c4;                       /* multiply_up_coordinate-ish (y) */\n  scr_buf_global_0xc9b14 = (void *)0xdafa4_ptr;        /* redirect the screen pointer */\n  /* create a full-screen bitmap: args (0, 0, screen_width-1, screen_height-1) */\n  void *tty = create_bitmap(0, 0, screen_width_0xcbc68 - 1, screen_height_0xcbc6c - 1);\n  for (int hh = 0; hh < 40; hh++) {                    /* cmp hh, 0x27 -> 0..39 */\n    delay(50);                                         /* 0xa49d4(50) */\n    if (hh & 1)\n      blit(tty, 0, amount, 0);                         /* 0x2384(tty, 0, amount, 0) */\n    else\n      blit(tty, 0, 0, 0);                              /* 0x2384(tty, 0, 0, 0) */\n  }\n  blit(tty, 0, 0, 0);\n  free_bitmap(tty);                                    /* 0x3cc5c */\n  scr_buf_global_0xc9b14 = old;\n}\n"
+   ],
+   "lines": 108
+  }
+ },
+ "220": {
+  "AreCharactersColliding": {
+   "c": [
+    "/* 0x149f0 */\nint AreCharactersColliding(int cchar1, int cchar2) {\n  if (!is_valid_character(cchar1)) quit(\"!AreCharactersColliding: invalid char1\");\n  if (!is_valid_character(cchar2)) quit(\"!AreCharactersColliding: invalid char2\");\n\n  CharacterInfo *chi1 = &game.chars[cchar1];      /* 0xb5264, stride 0x140 */\n  CharacterInfo *chi2 = &game.chars[cchar2];\n\n  if (chi1->room != chi2->room) return 0;                 /* +0x0c */\n  if (chi1->y <= chi2->y - 5) return 0;                   /* +0x18 */\n  if (chi1->y >= chi2->y + 5) return 0;\n\n  int w1;\n  if (play.char_sprwidth[cchar1] == 0) {                  /* play+0x374 (short) */\n    int pic = views[chi1->view].loops[chi1->loop].frames[chi1->frame].pic;\n    /* views base 0xbff88; strides: view 2260, loop 280, frame 28; pic at +0x14 */\n    w1 = spritewidth[pic];                                /* 0xc5b2c */\n  } else\n    w1 = play.char_sprwidth[cchar1];\n\n  int w2;\n  if (play.char_sprwidth[cchar2] == 0) {\n    int pic = views[chi2->view].loops[chi2->loop].frames[chi2->frame].pic;\n    w2 = spritewidth[pic];\n  } else\n    w2 = play.char_sprwidth[cchar2];\n\n  w1 /= scalex;                                           /* 0xaf204 */\n  w2 /= scalex;\n\n  int cx1 = chi1->x - w1 / 2;                             /* +0x14 */\n  int cx2 = chi2->x - w2 / 2;\n  return (cx1 >= cx2 - w1) && (cx1 <= cx2 + w2);\n}\n"
+   ],
+   "lines": 272
+  },
+  "CallGlobalScript": {
+   "c": [
+    "/* 0x18e6c */\nvoid CallGlobalScript(char *scriptname) {\n  if (inside_script) {                       /* *(int*)0xc0328 */\n    /* inside a script: queue the request, to be executed after the current\n       script finishes */\n    sprintf(curscript->scriptname, \"!%s\", \"gscript_request\");   /* curscript 0xc0240, name at +0x14 */\n    *(char **)(curscript + 0x34) = scriptname;                  /* deferred argument */\n  } else\n    run_text_script_2iparam(gameinst /*0xbff80*/, \"gscript_request\", scriptname);\n}\n"
+   ],
+   "lines": 45
+  },
+  "ChangeCharacterView": {
+   "c": [
+    "/* 0x1a014 */\nvoid ChangeCharacterView(int charid, int viewnum) {\n  if (!is_valid_character(charid))\n    quit(\"!ChangeCharacterView: invalid character specified\");\n  viewnum--;                                    /* script views are 1-based */\n  CharacterInfo *chi = &game.chars[charid];\n  chi->defview   = viewnum;      /* +0x00 */\n  chi->view      = viewnum;      /* +0x08 */\n  chi->animating = 0;            /* +0x3e (short) */\n  chi->frame     = 0;            /* +0x3a (short) */\n  chi->wait      = 0;            /* +0x1c */\n  if (views[viewnum].numLoops /* WORD at +0 */ <= chi->loop)   /* chi->loop = +0x38 */\n    chi->loop = 0;\n}\n"
+   ],
+   "lines": 84
+  },
+  "CreateGraphicOverlay": {
+   "c": [
+    "/* 0x11660 */\nint CreateGraphicOverlay(int xx, int yy, int slot, int trans) {\n  int bmp = create_bitmap(spritewidth[slot] /*0xc5b2c*/, spriteheight[slot] /*0xca94c*/); /* 0x482b4 */\n  wsetscreen(bmp);                                              /* 0x1668 */\n  clear_to_color(bmp, bitmap_mask_color(bmp));                  /* 0x250fc(bmp, 0x25498(bmp)) */\n  wputblock(0, 0, spritebitmaps[slot] /* 0xc0448 + slot*4 */, trans);   /* 0x23c8 */\n  int id = add_screen_overlay(xx, yy, 100 /*OVER_CUSTOM*/, bmp);        /* 0x78a0 -> index */\n  wsetscreen(abuf /*0xc5294*/);\n  return screenover[id].type;                                   /* 0xe5690 + id*0x14, +0x04 */\n}\n"
+   ],
+   "lines": 92
+  },
+  "CreateTextOverlay": {
+   "c": [
+    "/* 0x11734 */\nint CreateTextOverlay(int xx, int yy, int wii, int fontid, int clr, char *texx, ...) {\n  char buf[/* -0x1f4, 0x1fc bytes */];\n  va_list ap; va_start(ap, texx);\n  helper_0x94c04(buf, texx, ap);   /* varargs formatting helper -- body computes a length via\n                                      0x9c8e0 and writes buf[0]=0; see UNRESOLVED */\n  va_end(ap);\n  if (xx != 0x7530 /*OVR_AUTOPLACE*/) {\n    xx  *= scalex;                 /* 0xaf204 */\n    yy  *= scaley;                 /* 0xaf208 */\n    wii *= scalex;\n  }\n  if (wii <= 7) wii = scrnwid / 2;                 /* 0xc5298 */\n  if (xx < 0)   xx = scrnwid / 2 - wii / 2;\n  if (clr == 0) clr = 0x10;\n  int saved = crover_id /*0xc0390*/;\n  crover_id = 2;\n  return _display_at(xx, yy, wii, texx, saved, fontid, -clr);   /* 0x11070 */\n}\n"
+   ],
+   "lines": 119
+  },
+  "DisableHotspot": {
+   "c": [
+    "/* 0x174b4 */\nvoid DisableHotspot(int hotspot) {\n  if ((hotspot <= 0) || (hotspot > 0x13 /*19*/))\n    quit(\"!DisableHotspot: invalid hotspot specified\");\n  /* *(char**)(0xbff74) = the loaded room struct */\n  *(char *)(room + 0x135c + hotspot) = 0;     /* per-hotspot \"enabled\" byte */\n}\n"
+   ],
+   "lines": 37
+  },
+  "DisplaySpeechBackground": {
+   "c": [
+    "/* 0x119a0 */\nint DisplaySpeechBackground(int charid, char *text) {\n  int talkcolour = (game.chars[charid].flags /* +0x20 */ & 0xff000000) >> 24;\n  int ovrl = CreateTextOverlay(0x7530 /*OVR_AUTOPLACE*/, charid, scrnwid / 2, 1 /*FONT_SPEECH*/,\n                               -talkcolour, text);\n  int idx = find_overlay_of_type(ovrl);            /* 0x7828 */\n  screenover[idx].timeout /* +0x10 */ =\n      (strlen(text) / play.text_speed + 1) * frames_per_second;   /* play+0xf4, 0xc031c */\n  return ovrl;\n}\n"
+   ],
+   "lines": 91
+  },
+  "EnableHotspot": {
+   "c": [
+    "/* 0x1751c */\nvoid EnableHotspot(int hotspot) {\n  if ((hotspot <= 0) || (hotspot > 0x13 /*19*/))\n    quit(\"!EnableHotspot: invalid hotspot specified\");\n  *(char *)(room + 0x135c + hotspot) = 1;\n}\n"
+   ],
+   "lines": 36
+  },
+  "FileReadInt": {
+   "c": [
+    "/* 0x180d4 */\nint FileReadInt(FILE *f) {\n  int ch = fgetc(f);                              /* 0x94e54 */\n  if (ch != 'I') quit(\"!FileReadInt: File read back in wrong order\");\n  return get_int(f);                              /* 0x94f38 */\n}\n"
+   ],
+   "lines": 39
+  },
+  "FileReadRawChar": {
+   "c": [
+    "/* 0x18110 */\nint FileReadRawChar(FILE *f) { return fgetc(f); }   /* 0x94e54 */\n"
+   ],
+   "lines": 25
+  },
+  "FileReadRawInt": {
+   "c": [
+    "/* 0x1812c */\nint FileReadRawInt(FILE *f) { return get_int(f); }  /* 0x94f38 */\n"
+   ],
+   "lines": 25
+  },
+  "FileWriteInt": {
+   "c": [
+    "/* 0x18084 */\nvoid FileWriteInt(FILE *f, int valuetoWrite) {\n  fputc('I', f);                                  /* 0x94c3c(0x49, f) */\n  putw(valuetoWrite, f);                          /* 0x94edc */\n}\n"
+   ],
+   "lines": 31
+  },
+  "FlipScreen": {
+   "c": [
+    "/* 0x175fc */\nvoid FlipScreen(int way) {\n  if ((way < 0) || (way > 3)) quit(\"!FlipScreen: invalid argument (0-3)\");\n  play.screen_flipped = (short)way;               /* play+0x450 */\n}\n"
+   ],
+   "lines": 33
+  },
+  "FollowCharacter": {
+   "c": [
+    "/* 0x17e50 */\nvoid FollowCharacter(int cchar, int follow) {\n  FollowCharacterEx(cchar, follow, 0x0a, 0x61);   /* distance 10, flags 0x61 */\n}\n"
+   ],
+   "lines": 27
+  },
+  "FollowCharacterEx": {
+   "c": [
+    "/* 0x17dbc */\nvoid FollowCharacterEx(int cchar, int follow, int dist, int info) {\n  if ((cchar < 0) || (cchar >= game.numcharacters /*0xb5260*/) ||\n      (follow < -1) || (follow >= game.numcharacters))\n    quit(\"!FollowCharacter: Invalid character specified\");\n  game.chars[cchar].following /* +0x24 (short) */ = (short)follow;\n  game.chars[cchar].followinfo /* +0x26 (short) */ = (short)((dist << 8) | info);\n}\n"
+   ],
+   "lines": 70
+  },
+  "GetBackgroundFrame": {
+   "c": [
+    "/* 0x1a73c */\nint GetBackgroundFrame(void) { return play.bg_frame; }     /* play+0x100 */\n"
+   ],
+   "lines": 21
+  },
+  "GetCurrentMusic": {
+   "c": [
+    "/* 0x179a8 */\nint GetCurrentMusic(void) { return play.cur_music_number; }   /* play+0x2a4 */\n"
+   ],
+   "lines": 21
+  },
+  "GetGameSpeed": {
+   "c": [
+    "/* 0x18ee8 */\nint GetGameSpeed(void) { return frames_per_second; }   /* 0xc031c */\n"
+   ],
+   "lines": 21
+  },
+  "GetHotspotAt": {
+   "c": [
+    "/* 0x193bc */\nint GetHotspotAt(int x, int y) {\n  x += viewport_x /*0xbff60*/ / scalex;     /* 0xaf204 */\n  y += viewport_y /*0xbff64*/ / scaley;     /* 0xaf208 */\n  if ((x >= *(short *)0xb2a8c /*room width*/) || (x < 0) || (y < 0) ||\n      (y >= *(short *)0xb2a8e /*room height*/))\n    return 0;\n  return get_hotspot_at(x, y);              /* 0xf370 */\n}\n"
+   ],
+   "lines": 64
+  },
+  "GetLocationType": {
+   "c": [
+    "/* 0x1943c */\nint GetLocationType(int x, int y) {\n  if (*(int *)0xc0298 >= 0) return 0;        /* guard: \"room is (still) changing\" - see UNRESOLVED */\n  x += viewport_x / scalex;\n  y += viewport_y / scaley;\n  if ((x >= room_width) || (x < 0) || (y < 0) || (y >= room_height)) return 0;\n\n  if (get_region_at(x, y) /* 0x163c0 */ >= 0) return 2;      /* on a region */\n  /* the call re-subtracts the viewport offset (the callee adds it again) */\n  if (GetObjectAt(x - viewport_x / scalex, y - viewport_y / scaley) >= 0) return 3;\n  if (get_hotspot_at(x, y) /* 0xf370 */ > 0) return 1;\n  return 0;\n}\n"
+   ],
+   "lines": 111
+  },
+  "GetObjectAt": {
+   "c": [
+    "/* 0x16108 */\nint GetObjectAt(int x, int y) {\n  int best = -1, bestbase = -1;\n  x += viewport_x / scalex;\n  y += viewport_y / scaley;\n  for (int i = 0; i < *(int *)(room /*0xbff74*/ + 4) /*numobj*/; i++) {\n    if (objects[i].on /* 0xcf76c + i*0x20, byte +0x1c */ != 1) continue;\n    int ox = objects[i].x;                        /* +0x00 */\n    int oy = objects[i].y;                        /* +0x04 */\n    int pic = *(short *)((char *)&objects[i] + 0x0c);\n    if (!is_pos_in_sprite(x, y, ox, oy - spriteheight[pic] /*0xca94c*/ / scaley,\n                          pic, 0, 0, 0) /* 0x15fe4 */)\n      continue;\n    int base = *(short *)((char *)&objects[i] + 0x0e);\n    if (base <= 0) base = objects[i].y;\n    if (bestbase > base) continue;\n    best = i; bestbase = base;\n  }\n  return best;\n}\n"
+   ],
+   "lines": 145
+  },
+  "GetObjectX": {
+   "c": [
+    "/* 0x168e8 */\nint GetObjectX(int object) {\n  if (!is_valid_object(object)) quit(\"!GetObjectX: invalid object number\");\n  return objects[object].x;                 /* 0xcf76c + object*0x20 */\n}\n"
+   ],
+   "lines": 39
+  },
+  "GetObjectY": {
+   "c": [
+    "/* 0x1694c */\nint GetObjectY(int object) {\n  if (!is_valid_object(object)) quit(\"!GetObjectY: invalid object number\");\n  return objects[object].y;                 /* +0x04 */\n}\n"
+   ],
+   "lines": 39
+  },
+  "GetSaveSlotDescription": {
+   "c": [
+    "/* 0x6eb8 */\nint GetSaveSlotDescription(int slnum, char *description) {\n  if (!read_save_slot_description(slnum, description) /* 0x1cb60 */) {\n    strcpy(description, \"INVALID SLOT\");\n    return 0;\n  }\n  return 1;\n}\n"
+   ],
+   "lines": 42
+  },
+  "GetSliderValue": {
+   "c": [
+    "/* 0x18844 */\nint GetSliderValue(int guin, int objn) {\n  if ((guin < 0) || (guin >= numguis /*0xbd414*/)) quit(\"!GetSliderValue: invalid GUI number\");\n  if (get_control_type(&guis[guin], objn) /* 0x248c0 */ != 4 /*kButtonSlider*/)\n    quit(\"!GetSliderValue: specified control is not a slider\");\n  /* guis base 0xbff78, stride 0x1c1? -> guis[guin] address = 0xbff78 + guin*0x1c4-ish,\n     control pointer table at +0x94 */\n  Control *ctl = guis[guin].controls[objn];\n  return ctl->value;                        /* +0x28 */\n}\n"
+   ],
+   "lines": 81
+  },
+  "GetTime": {
+   "c": [
+    "/* 0x14d34 */\nint GetTime(int what) {\n  struct time t;   /* MSVC/DOS: ti_min(+0) ti_hour(+1) ti_hund(+2) ti_sec(+3) -- buffer at ebp-4 */\n  struct date d;   /* MSVC/DOS: da_year(+0..+1) da_day(+2) da_mon(+3)          -- buffer at ebp-8 */\n  gettime(&t);     /* 0x9641c */\n  getdate(&d);     /* 0x96454 */\n  switch (what) {\n    case 1: return (unsigned char)t.ti_hour;    /* [ebp-0x3], movzx */\n    case 2: return (unsigned char)t.ti_min;     /* [ebp-0x4], movzx */\n    case 3: return (unsigned char)t.ti_sec;     /* [ebp-0x1], movzx */\n    case 4: return (signed char)  d.da_day;     /* [ebp-0x6], movsx */\n    case 5: return (signed char)  d.da_mon;     /* [ebp-0x5], movsx */\n    default: quit(\"!GetTime: invalid parameter passed\");\n  }\n  return 0;\n}\n"
+   ],
+   "lines": 78
+  },
+  "GetViewportX": {
+   "c": [
+    "/* 0x1a668 */\nint GetViewportX(void) { return viewport_x /*0xbff60*/ / scalex; }   /* 0xaf204 */\n"
+   ],
+   "lines": 27
+  },
+  "GetViewportY": {
+   "c": [
+    "/* 0x1a68c */\nint GetViewportY(void) { return viewport_y /*0xbff64*/ / scaley; }   /* 0xaf208 */\n"
+   ],
+   "lines": 27
+  },
+  "InputBox": {
+   "c": [
+    "/* 0x17f60 */\nvoid InputBox(char *prompt, char *buffer) {\n  setup_for_dialog();              /* 0x6e30 */\n  do_input_box(prompt, buffer);    /* 0x278d8 */\n  restore_after_dialog();          /* 0x6e58 */\n}\n"
+   ],
+   "lines": 29
+  },
+  "IsMusicPlaying": {
+   "c": [
+    "/* 0x176e4 */\nint IsMusicPlaying(void) {\n  if (*(int *)0xc0348) return 1;                    /* CD-audio channel active */\n  if (*(int *)0xc0310 && *(int *)0xfadc0 >= 0) return 1;      /* MOD/stream channel */\n  if (*(int *)0xbff48 && poll_mp3() /*0x890c0*/) return 1;\n  if (*(int *)0xc03a8 && *(int *)0xc03ac >= 0 &&\n      audio_clip_is_playing(*(int *)0xc03a4) /*0x54c8c*/ >= 0) return 1;\n  return 0;\n}\n"
+   ],
+   "lines": 62
+  },
+  "IsObjectAnimating": {
+   "c": [
+    "/* 0x169b4 */\nint IsObjectAnimating(int object) {\n  if (!is_valid_object(object)) quit(\"!IsObjectAnimating: invalid object number\");\n  return objects[object].animating /* byte +0x1a */ != 0;\n}\n"
+   ],
+   "lines": 41
+  },
+  "IsSoundPlaying": {
+   "c": [
+    "/* 0x15230 */\nint IsSoundPlaying(void) {\n  if (*(int *)0xc03a4 /*current sound clip*/ < 0) return 0;\n  return audio_clip_is_playing(*(int *)0xc03a4) /*0x54c8c*/ >= 0;\n}\n"
+   ],
+   "lines": 36
+  },
+  "LoseInventory": {
+   "c": [
+    "/* 0x153f4 */\nvoid LoseInventory(int item) {\n  if ((item < 0) || (item > 0x63 /*99*/)) quit(\"!LoseInventory: invalid inventory number\");\n  if (playerchar /*0xcf770*/->inv[item] /* +0x44, short */ > 0)\n    playerchar->inv[item]--;\n  if (item == playerchar->activeinv /* +0x34 */ && playerchar->inv[item] <= 0) {\n    playerchar->activeinv = -1;\n    if (GetCursorMode() /*0x19378*/ == 4 /*MODE_USE*/)\n      set_cursor_mode(0);              /* 0xa674 */\n  }\n  update_invorder();                   /* 0xd468 */\n}\n"
+   ],
+   "lines": 76
+  },
+  "MergeObject": {
+   "c": [
+    "/* 0x13fc0 */\nvoid MergeObject(int object) {\n  if (!is_valid_object(object)) quit(\"!MergeObject: invalid object specified\");\n  helper_0xdc48(object);                       /* per-object pre-step (unidentified, see UNRESOLVED) */\n  int oldabuf = abuf;                          /* 0xc03f4 */\n  abuf = thisroom.ebscene[play.bg_frame];      /* ebscene[] array base 0xb2c14, play.bg_frame = play+0x100 */\n  if (bitmap_color_depth(abuf) /*0x254ac*/ !=\n      bitmap_color_depth(spritebitmaps[object] /* 0xe5be0 + object*4 */))\n    quit(\"!MergeObject: unable to merge object due to color depth differences\");\n  blit_sprite(objects[object].x /*+0*/ * scalex,\n              objects[object].y /*+4*/ * scaley - spriteheight[pic /* +0x0c */] /*0xca94c*/ / 1,\n              spritebitmaps[object]);      /* 0xd92c(x, y, bmp) */\n  abuf = oldabuf;\n  objects[object].on /* +0x1c */ = 2;          /* merged into the background */\n}\n"
+   ],
+   "lines": 117
+  },
+  "MoveCharacterBlocking": {
+   "c": [
+    "/* 0x1a528 */\nvoid MoveCharacterBlocking(int cchar, int x, int y, int direct) {\n  if (direct) MoveCharacterDirect(cchar, x, y);     /* 0x19990 */\n  else        MoveCharacter(cchar, x, y);           /* 0x19970 */\n  do_main_cycle(2, &game.chars[cchar].walking /* +0x3c */);     /* 0x20480 */\n}\n"
+   ],
+   "lines": 54
+  },
+  "MoveCharacterDirect": {
+   "c": [
+    "/* 0x19990 */\nvoid MoveCharacterDirect(int cchar, int x, int y) {\n  walk_character(cchar, x, y, 1, 0);                /* 0x16b98 */\n}\n"
+   ],
+   "lines": 29
+  },
+  "MoveCharacterStraight": {
+   "c": [
+    "/* 0x19a24 */\nvoid MoveCharacterStraight(int cchar, int x, int y) {\n  if (!is_valid_character(cchar)) quit(\"!MoveCharacterStraight: invalid character specified\");\n  if (game.chars[cchar].room /* +0x0c */ != displayed_room /*0xc0290*/)\n    quit(\"!MoveCharacterStraight: specified character not in current room\");\n  int x1 = x, y1 = y;\n  move_speed_global /*0xf8c14*/ = walking_speed;          /* 0xaf210 */\n  if (!can_see_from(game.chars[cchar].x, game.chars[cchar].y, x, y) /* 0x3f854 */) {\n    x1 = *(int *)0xf8c18;       /* \"straight line\" endpoint set by the pathfinder */\n    y1 = *(int *)0xf8c1c;\n  }\n  walk_character(cchar, x1, y1, 1, 0);\n}\n"
+   ],
+   "lines": 99
+  },
+  "MoveObjectDirect": {
+   "c": [
+    "/* 0x19b20 */\nvoid MoveObjectDirect(int object, int x, int y, int blocking) {\n  move_object(object, x, y, blocking, 1);        /* 0x16a4c(object, x, y, arg4, 1) */\n}\n"
+   ],
+   "lines": 30
+  },
+  "MoveOverlay": {
+   "c": [
+    "/* 0x11920 */\nvoid MoveOverlay(int id, int x, int y) {\n  x *= scalex;\n  y *= scaley;\n  int idx = find_overlay_of_type(id);            /* 0x7828 */\n  if (idx < 0) quit(\"!MoveOverlay: invalid overlay ID specified\");\n  screenover[idx].x /* +0x08 */ = x;\n  screenover[idx].y /* +0x0c */ = y;\n}\n"
+   ],
+   "lines": 58
+  },
+  "PauseGame": {
+   "c": [
+    "/* 0x184ec */\nvoid PauseGame(void) { pause_count /*0xbff58*/++; }      /* IsGamePaused (0x184d0) tests it */\n"
+   ],
+   "lines": 18
+  },
+  "ReleaseViewport": {
+   "c": [
+    "/* 0x1a658 */\nvoid ReleaseViewport(void) { play.offsets_locked = 0; }   /* play+0x452 (short) */\n"
+   ],
+   "lines": 18
+  },
+  "RemoveOverlay": {
+   "c": [
+    "/* 0x11630 */\nvoid RemoveOverlay(int id) {\n  if (find_overlay_of_type(id) /*0x7828*/ < 0) quit(\"!RemoveOverlay: invalid overlay id passed\");\n  remove_screen_overlay(id);                     /* 0x76b8 */\n}\n"
+   ],
+   "lines": 34
+  },
+  "RemoveWalkableArea": {
+   "c": [
+    "/* 0x173c8 */\nvoid RemoveWalkableArea(int area) {\n  if ((area <= 0) || (area > 0xf)) quit(\"!RemoveWalkableArea: invalid area number specified (1-15).\");\n  play.walkable_areas_on[area] = 0;              /* play+0x440 */\n  helper_0x8060();                               /* recalculation hook (see UNRESOLVED) */\n}\n"
+   ],
+   "lines": 37
+  },
+  "ResetRoom": {
+   "c": [
+    "/* 0x18d00 */\nvoid ResetRoom(int roomnum) {\n  if (roomnum == displayed_room) quit(\"!ResetRoom: cannot reset current room\");\n  if ((roomnum < 0) || (roomnum > 0x12b /*299*/)) quit(\"!ResetRoom: invalid room number\");\n  RoomStatus *rs = &roomstats[roomnum];          /* roomstats 0xc52a8, stride 0x1390 */\n  if (rs->beenhere /* +0x000 */ != 0) {\n    if (rs->tsdata /* +0x16c */ != NULL) free(rs->tsdata);       /* 0x94af0 */\n    rs->tsdata = NULL;\n    rs->tsdatasize /* +0x168 */ = 0;\n  }\n  rs->beenhere = 0;\n}\n"
+   ],
+   "lines": 121
+  },
+  "RestoreGameSlot": {
+   "c": [
+    "/* 0x6e7c */\nvoid RestoreGameSlot(int slot) {\n  if (inside_script)                       /* *(int*)0xc0328 */\n    *(int *)(curscript /*0xc0240*/ + 0x0c) = slot;    /* defer until the script ends */\n  else\n    restore_game(0, slot);                 /* 0x1cb60(0, slot) */\n}\n"
+   ],
+   "lines": 34
+  },
+  "RestoreWalkableArea": {
+   "c": [
+    "/* 0x17448 */\nvoid RestoreWalkableArea(int area) {\n  if ((area <= 0) || (area > 0xf)) quit(\"!RestoreWalkableArea: invalid area number specified (1-15).\");\n  play.walkable_areas_on[area] = 1;              /* play+0x440 */\n  helper_0x8060();\n}\n"
+   ],
+   "lines": 37
+  },
+  "SaveGameSlot": {
+   "c": [
+    "/* 0x1c454 -- full save writer (the script export wrapper; 459 instructions) */\nvoid SaveGameSlot(int slot, char *descript) {\n  char nametouse[20];\n  sprintf(nametouse, \"agssave.%03d\", slot);      /* template at 0xc03b0 */\n  FILE *f = fopen(nametouse, \"wb\");              /* 0x94cbc */\n  fwrite(sgsig /*0xc03b4*/, sgsiglen /*0xc03b8 = 32*/, 1, f);      /* 0x94754 */\n  fputstring(descript, f);                       /* 0x2fec */\n  putw(7, f);                                    /* SGVERSION, 0x94edc */\n  fwrite(\"2.20.154\", 8, 1, f);                   /* string at 0x1c44a */\n  putw(scrnheight /*0xc529c*/, f);\n  putw(frames_per_second /*0xc031c*/, f);\n  putw(0xc5b1c /*cursor state 1*/, f);\n  putw(0xc5b20 /*cur_mode*/, f);\n  putw(viewport_x /*0xbff60*/, f);\n  putw(viewport_y /*0xbff64*/, f);\n  putw(0xbff6c /*loopcounter?*/, f);\n  int gdatasize = *(int *)(gameinst + 0x08);     /* global script data segment */\n  putw(gdatasize, f);\n  fwrite(*(void **)(gameinst + 0x04), gdatasize, 1, f);\n  if (croom /*0xbff84*/ != NULL) {               /* sync the room script's data copy */\n    croom->tsdatasize /*+0x168*/ = *(int *)(croom + 0x08)?? ;\n    ...\n  }\n  int roomnum = find_highest_room_entered() /*0x1c3d8*/ + 1;\n  putw(roomnum, f);\n  fwrite(roomstats /*0xc52a8*/, 0x1390, roomnum, f);\n  for (int i = 0; i < roomnum; i++)\n    if (roomstats[i].tsdatasize /*+0x168*/ > 0)\n      fwrite(roomstats[i].tsdata /*+0x16c*/, roomstats[i].tsdatasize, 1, f);\n\n  fwrite(&play /*0xc52ac*/, 0x468, 1, f);        /* GameState */\n  fwrite(mls /*0xdf78c*/, 0x110, 0x3c /*60 MoveLists*/, f);\n  fwrite(&game /*0xb2c28*/, 0xbf84, 1, f);       /* GameStruct */\n  fwrite(game.chars /*0xb5264*/, 0x140, game.numcharacters /*0xb5260*/, f);\n  putw(displayed_room /*0xc0290*/, f);\n  fwrite(palette /*0xc5714*/, 4, 0x100, f);\n  for (int i = 0; i < numdialogs /*0xbcbf4*/; i++)\n    fwrite(&dialog[i].optionflags /*0xe374c + i*0x484 + 0x41c*/, 4, 0xf, f);\n  putw(0xc0298, f); putw(0xc029c, f); putw(0xc02a0, f);\n  putw(pause_count /*0xbff58*/, f);\n  putw(0x131158, f);\n  save_room_data_segment(f, guis /*0xbff78*/, &game /*0xb2c28*/);   /* 0x683c(f, guis, game) */\n  putw(numscreenover /*0xc0288*/, f);\n  fwrite(screenover /*0xe5690*/, 0x14, numscreenover, f);\n  for (int i = 0; i < numscreenover; i++) {\n    if (screenover[i].bitmap /*+0x00*/) {\n      putw(screenover[i].bitmap->w, f);\n      putw(screenover[i].bitmap->h, f);\n      putw(bitmap_color_depth(screenover[i].bitmap) /*0x254ac*/, f);\n      int bytes_per_pixel = (bitmap_color_depth(screenover[i].bitmap) + 7) / 8;\n      for (int y = 0; y < screenover[i].bitmap->h; y++)\n        fwrite(screenover[i].bitmap->line[y], 1, screenover[i].bitmap->w * bytes_per_pixel, f);\n    }\n  }\n  fclose(f);                                     /* 0x945a8 */\n}\n"
+   ],
+   "lines": 526
+  },
+  "SeekMODPattern": {
+   "c": [
+    "/* 0x17768 */\nvoid SeekMODPattern(int patnum) {\n  if (*(int *)0xbff48 /*MOD music in use*/ && poll_mp3() /*0x890c0*/)\n    mod_seek_pattern(patnum);                    /* 0x89008 */\n}\n"
+   ],
+   "lines": 30
+  },
+  "SetActiveInventory": {
+   "c": [
+    "/* 0xae30 */\nvoid SetActiveInventory(int ninv) {\n  if (ninv == -1) {\n    playerchar->activeinv /* +0x34 */ = -1;\n    if (GetCursorMode() /*0x19378*/ == 4) set_cursor_mode(0);\n  } else {\n    if ((ninv <= 0) || (ninv > 100)) quit(\"!SetActiveInventory: invalid inventory number\");\n    if (playerchar->inv[ninv] /* +0x44 short */ <= 0)\n      quit(\"!SetActiveInventory: player doesn't have any of that inventory\");\n    update_inv_cursor(ninv);                     /* 0xa464 = set_inv_item_cursor */\n    playerchar->activeinv = ninv;\n    set_cursor_mode(4 /*MODE_USE*/);\n  }\n}\n"
+   ],
+   "lines": 73
+  },
+  "SetButtonPic": {
+   "c": [
+    "/* 0x18994 */\nvoid SetButtonPic(int guin, int objn, int pictype, int newpic) {\n  if ((guin < 0) || (guin >= numguis /*0xbd414*/)) quit(\"!SetButtonPic: invalid GUI number\");\n  if ((objn < 0) || (objn >= guis[guin].numControls /* +0x3c */))\n    quit(\"!SetButtonPic: invalid object number\");\n  if (get_control_type(&guis[guin], objn) /*0x248c0*/ != 1 /*kButton*/)\n    quit(\"!SetButtonPic: specified control is not a button\");\n  if ((pictype <= 0) || (pictype > 3)) quit(\"!SetButtonPic: invalid pic type\");\n  Control *but = guis[guin].controls[objn];      /* guis[guin] + 0x94 + objn*4 */\n  if (pictype == 1) {\n    if (*(int *)((char *)but + 0x68) == 0 && *(int *)((char *)but + 0x64) == 0)\n      *(int *)((char *)but + 0x60) = newpic;      /* default pic, if none set */\n    *(int *)((char *)but + 0x54) = newpic;\n  } else if (pictype == 2) {\n    if (*(int *)((char *)but + 0x68) != 0 && *(int *)((char *)but + 0x64) == 0)\n      *(int *)((char *)but + 0x60) = newpic;\n    *(int *)((char *)but + 0x58) = newpic;\n  } else {\n    if (*(int *)((char *)but + 0x64) != 0)\n      *(int *)((char *)but + 0x60) = newpic;\n    *(int *)((char *)but + 0x5c) = newpic;\n  }\n}\n"
+   ],
+   "lines": 162
+  },
+  "SetCharacterClickable": {
+   "c": [
+    "/* 0x1a104 */\nvoid SetCharacterClickable(int charid, int clickable) {\n  if (!is_valid_character(charid)) quit(\"!SetCharacterClickable: Invalid character specified\");\n  CharacterInfo *chi = &game.chars[charid];\n  chi->flags /* +0x20 */ &= ~0x4;                /* bit 2 = \"no clickable\" */\n  if (!clickable) chi->flags |= 0x4;\n}\n"
+   ],
+   "lines": 73
+  },
+  "SetCharacterIdle": {
+   "c": [
+    "/* 0x17e98 */\nvoid SetCharacterIdle(int charid, int idleview, int timeout) {\n  if (!is_valid_character(charid)) quit(\"!SetCharacterIdle: Invalid character specified\");\n  CharacterInfo *chi = &game.chars[charid];\n  chi->idleview /* +0x28 */ = idleview - 1;      /* script views are 1-based */\n  *(short *)((char *)chi + 0x2c) /* idletime */ = (short)timeout;\n  *(short *)((char *)chi + 0x2e) /* idleleft */ = (short)timeout;\n}\n"
+   ],
+   "lines": 63
+  },
+  "SetCharacterSpeed": {
+   "c": [
+    "/* 0x19bd8 */\nvoid SetCharacterSpeed(int charid, int speed) {\n  if (!is_valid_character(charid)) quit(\"!SetCharacterSpeed: invalid character\");\n  if ((speed <= 0) || (speed > 0x32 /*50*/)) quit(\"!SetCharacterSpeed: invalid speed value\");\n  CharacterInfo *chi = &game.chars[charid];\n  if (chi->walking /* +0x3c short */ != 0)\n    quit(\"!SetCharacterSpeed: cannot change speed while walking\");\n  chi->walkspeed /* +0x40 short */ = (short)speed;\n}\n"
+   ],
+   "lines": 67
+  },
+  "SetCharacterTransparency": {
+   "c": [
+    "/* 0x13a10 */\nvoid SetCharacterTransparency(int charid, int trans) {\n  if (!is_valid_character(charid)) quit(\"!SetCharTransparent: invalid object number specified\");\n  if ((trans < 0) || (trans > 100))\n    quit(\"!SetCharTransparent: transparency value must be between 0 and 100\");\n  CharacterInfo *chi = &game.chars[charid];\n  if (trans == 0)\n    *(short *)((char *)chi + 0x30) = 0;                 /* transparency (short) */\n  else\n    *(short *)((char *)chi + 0x30) = (short)((100 - trans) * 25 / 10);   /* *2.5 -> 0..250 */\n}\n"
+   ],
+   "lines": 110
+  },
+  "SetGUIPosition": {
+   "c": [
+    "/* 0x18410 */\nvoid SetGUIPosition(int guin, int x, int y) {\n  if ((guin < 0) || (guin >= numguis)) quit(\"!SetGUIPosition: invalid GUI number\");\n  if ((x < 0) || (y < 0) || (x > 0x13f) || (y > 0xc7))\n    quit(\"!SetGUIPosition: co-ordinates must lie in range (0,0) - (319,199)\");\n  guis[guin].x /* +0x28 */ = x * scalex;\n  guis[guin].y /* +0x2c */ = y * scaley;\n}\n"
+   ],
+   "lines": 77
+  },
+  "SetInvItemPic": {
+   "c": [
+    "/* 0xa71c */\nvoid SetInvItemPic(int item, int newpic) {\n  if ((item <= 1) || (item > *(short *)0xbb160 /*game.numinvitems*/))\n    quit(\"!SetInvItemPic: invalid inventory item specified\");\n  /* game + 0x8558: inventory-item table, stride 0x14, picture at +0 */\n  *(int *)(game_base /*0xb2c28*/ + 0x8558 + item * 0x14) = newpic;\n  if (cur_mode /*0xc5b20*/ == 4 && playerchar->activeinv /*+0x34*/ == item) {\n    update_inv_cursor(item);                     /* 0xa464 */\n    set_mouse_cursor(cur_mode);                  /* 0xa534 */\n  }\n}\n"
+   ],
+   "lines": 59
+  },
+  "SetLabelText": {
+   "c": [
+    "/* 0x18598 */\nvoid SetLabelText(int guin, int objn, char *text) {\n  if (StrLen(text) /*0x94be0*/ > 0xbe /*190*/) quit(\"!SetLabelText: text too long\");\n  if ((guin < 0) || (guin >= numguis)) quit(\"!SetLabelText: invalid GUI number\");\n  if ((objn < 0) || (objn >= guis[guin].numControls /*+0x3c*/))\n    quit(\"!SetLabelTexT: invalid object number\");        /* capital T verbatim */\n  if (get_control_type(&guis[guin], objn) /*0x248c0*/ != 2 /*kLabel*/)\n    quit(\"!SetLabelText: specified control is not a label\");\n  Control *lab = guis[guin].controls[objn];\n  strcpy((char *)lab + 0x20, text);                      /* 0x94ff0; label text at +0x20 */\n}\n"
+   ],
+   "lines": 115
+  },
+  "SetMusicMasterVolume": {
+   "c": [
+    "/* 0x178f8 */\nvoid SetMusicMasterVolume(int vol) {\n  if ((vol < 0) || (vol > 0x64 /*100*/))\n    quit(\"!SetSoundVolume: invalid volume - must be from 0-100\");  /* message says SetSoundVolume (verbatim) */\n  play.music_master_volume /* play+0x43c */ = vol + 0x3c /*60*/;\n  update_music_volume();                        /* 0x17790 */\n}\n"
+   ],
+   "lines": 39
+  },
+  "SetMusicRepeat": {
+   "c": [
+    "/* 0x179bc */\nvoid SetMusicRepeat(int repeat) { play.music_repeat /* play+0x2a8 */ = repeat; }\n"
+   ],
+   "lines": 19
+  },
+  "SetMusicVolume": {
+   "c": [
+    "/* 0x17890 */\nvoid SetMusicVolume(int vol) {\n  if ((vol <= 0) || (vol > 5))\n    quit(\"!SetMusicVolume: invalid volume number. Must be from 1 to 5.\");\n  music_volume_global /* *(char*)0xafb51 */ = (char)vol;   /* 0..5 */\n  update_music_volume();                        /* 0x17790: vol = master + 30*this */\n}\n"
+   ],
+   "lines": 34
+  },
+  "SetObjectTransparency": {
+   "c": [
+    "/* 0x138a0 */\nvoid SetObjectTransparency(int object, int trans) {\n  if (!is_valid_object(object)) quit(\"!SetObjectTransparent: invalid object number specified\");\n  if ((trans < 0) || (trans > 0x64 /*100*/))\n    quit(\"!SetObjectTransparent: transparency value must be between 0 and 100\");\n  if (trans == 0)\n    objects[object].transparency /* +0x08 */ = 0;\n  else\n    objects[object].transparency = (100 - trans) * 25 / 10;    /* same *2.5 scaling as characters */\n}\n"
+   ],
+   "lines": 104
+  },
+  "SetScreenTransition": {
+   "c": [
+    "/* 0x12ba0 */\nvoid SetScreenTransition(int newtrans) {\n  if ((newtrans < 0) || (newtrans > 2)) quit(\"!SetScreenTransition: invalid transition type\");\n  play.next_screen_transition /* play+0x10c */ = newtrans;\n}\n"
+   ],
+   "lines": 31
+  },
+  "SetSkipSpeech": {
+   "c": [
+    "/* 0x12c00 */\nvoid SetSkipSpeech(int newmode) {\n  if ((newmode < 0) || (newmode > 2))\n    quit(\"!SetSkipSpeech: invalid skip mode specified (0,1,2)\");\n  play.skip_display /* play+0x460 */ = newmode;\n}\n"
+   ],
+   "lines": 32
+  },
+  "SetSliderValue": {
+   "c": [
+    "/* 0x18710 */\nvoid SetSliderValue(int guin, int objn, int value) {\n  if ((guin < 0) || (guin >= numguis)) quit(\"!SetSliderValue: invalid GUI number\");\n  if (get_control_type(&guis[guin], objn) /*0x248c0*/ != 4 /*kButtonSlider*/)\n    quit(\"!SetSliderValue: specified control is not a slider\");\n  Control *sl = guis[guin].controls[objn];\n  if (value > *(int *)((char *)sl + 0x24) /*max*/) value = *(int *)((char *)sl + 0x24);\n  if (value < *(int *)((char *)sl + 0x20) /*min*/) value = *(int *)((char *)sl + 0x20);\n  *(int *)((char *)sl + 0x28) /*value*/ = value;\n}\n"
+   ],
+   "lines": 93
+  },
+  "SetSoundVolume": {
+   "c": [
+    "/* 0x1796c */\nvoid SetSoundVolume(int vol) {\n  if ((vol < 0) || (vol > 0xff)) quit(\"!SetSoundVolume: invalid volume - must be from 0-255\");\n  volume_all_channels(vol, -1);          /* 0x54768(vol, -1) */\n}\n"
+   ],
+   "lines": 36
+  },
+  "SetTalkingColor": {
+   "c": [
+    "/* 0x19cb8 */\nvoid SetTalkingColor(int charid, int color) {\n  if (!is_valid_character(charid)) quit(\"!SetTalkingColor: invalid character\");\n  if ((color < 0) || (color > 0xff)) quit(\"!SetTAlkingColor: invalid colour specified\"); /* capital A verbatim */\n  char *chi = (char *)&game.chars[charid];\n  *(int *)(chi + 0x20) /*flags*/ =\n      (*(int *)(chi + 0x20) & 0x00ffffff) | (color << 24);   /* talk colour in the flags' top byte */\n}\n"
+   ],
+   "lines": 91
+  },
+  "SetTextOverlay": {
+   "c": [
+    "/* 0x1187c */\nvoid SetTextOverlay(int ovrid, int xx, int yy, int wii, int fontid, int clr, char *texx, ...) {\n  char buf[/* -0x1f4 */];\n  va_list ap; va_start(ap, texx);\n  helper_0x94c04(buf, texx, ap);          /* varargs formatter (see CreateTextOverlay) */\n  va_end(ap);\n  RemoveOverlay(ovrid);\n  crover_id /*0xc0390*/ = ovrid;          /* so CreateTextOverlay reuses this type id */\n  if (CreateTextOverlay(xx, yy, wii, fontid, clr, buf) != ovrid)\n    quit(\"SetTextOverlay internal error: inconsistent type ids\");\n}\n"
+   ],
+   "lines": 63
+  },
+  "SetViewport": {
+   "c": [
+    "/* 0x1a62c */\nvoid SetViewport(int x, int y) {\n  viewport_x /*0xbff60*/ = x * scalex;    /* 0xaf204 */\n  viewport_y /*0xbff64*/ = y * scaley;    /* 0xaf208 */\n  play.offsets_locked /* play+0x452 (short) */ = 1;\n}\n"
+   ],
+   "lines": 28
+  },
+  "SetVoiceMode": {
+   "c": [
+    "/* 0x11cf8 */\nvoid SetVoiceMode(int newmod) {\n  if ((newmod < 0) || (newmod > 2))\n    quit(\"!SetVoiceMode: invalid mode number (must be 0,1,2)\");\n  if (play.want_speech /* play+0x45c */ >= 0)        /* >=0: speech is available */\n    play.want_speech = newmod;\n}\n"
+   ],
+   "lines": 39
+  },
+  "SetWalkBehindBase": {
+   "c": [
+    "/* 0x17590 */\nvoid SetWalkBehindBase(int area, int baseline) {\n  if ((area <= 0) || (area > 0xe)) quit(\"!SetWalkBehindBase: invalid walk-behind area specified\");\n  *(short *)(room /*0xbff74*/ + 0x1370 + area * 2) = (short)baseline;   /* per-area baseline */\n}\n"
+   ],
+   "lines": 38
+  },
+  "ShakeScreen": {
+   "c": [
+    "/* 0x191d0 */\nvoid ShakeScreen(int amount) {\n  int oldabuf = abuf;                     /* 0xc03f4 */\n  amount *= scaley;                       /* 0xaf208 */\n  abuf = screen_block /*0xf9f9c*/;\n  int tmp = wnewblock(0, 0, scrnwid - 1, scrnheight - 1);      /* 0x17d0 */\n  for (int i = 0; i <= 0x27 /*39*/; i++) {\n    delay(50);                            /* 0x9653c(0x32) */\n    if ((i & 1) == 0) wputblock(0, 0, tmp, 0);                 /* 0x23c8 */\n    else              wputblock(0, amount, tmp, 0);\n  }\n  wputblock(0, 0, tmp, 0);\n  destroy_bitmap(tmp);                    /* 0x482cc */\n  abuf = oldabuf;\n}\n"
+   ],
+   "lines": 96
+  },
+  "StopDialog": {
+   "c": [
+    "/* 0x18f20 */\nvoid StopDialog(void) {\n  if (stop_dialog_at_end /* *(char*)0xc5710 = play+0x464 */ == 0)\n    quit(\"!StopDialog: not in a dialog script\");\n  *(char *)0xc5710 = 2;                   /* DIALOG_STOP */\n}\n"
+   ],
+   "lines": 27
+  },
+  "StrFormat": {
+   "c": [
+    "/* 0x1ac58 */\nvoid StrFormat(char *dest, char *fmt, ...) {\n  char buf[0x190];\n  va_list ap; va_start(ap, fmt);\n  helper_0x94c04(buf, fmt, ap);           /* varargs formatter */\n  va_end(ap);\n  strncpy(dest, buf, 0xc8 /*200*/);       /* 0x963a4 */\n  dest[0xc7 /*199*/] = 0;\n}\n"
+   ],
+   "lines": 45
+  },
+  "StringToInt": {
+   "c": [
+    "/* 0x14cf4 */\nint StringToInt(char *s) { return atoi(s); }    /* 0x950d8 */\n"
+   ],
+   "lines": 25
+  },
+  "UnPauseGame": {
+   "c": [
+    "/* 0x184f8 */\nvoid UnPauseGame(void) { pause_count /*0xbff58*/--; }\n"
+   ],
+   "lines": 18
+  },
+  "UpdatePalette": {
+   "c": [
+    "/* 0x6bcc -- the transferred symbol list names this address setpal */\nvoid UpdatePalette(void) {\n  update_palette_range(palette /*0xc5714, = play+0x468*/, 0, 0xff, 0);   /* 0x4e980(pal,0,0xff,0) */\n}\n"
+   ],
+   "lines": 25
+  },
+  "palette": {
+   "c": [
+    "/* data export, not a function: registered at 0x1fe5b, pointer */\nint palette[256];        /* 0xc5714 == play (0xc52ac) + 0x468, i.e. immediately after GameState */\n"
+   ],
+   "lines": 17
+  }
+ },
+ "250": {
+  "EndCutscene": {
+   "c": [
+    "int EndCutscene(void) {\n    if (play.in_cutscene == 0)                  /* play+0x148 */\n        quit(\"!EndCutscene: not in a cutscene\");\n    int retval = play.fast_forward;             /* play+0x14C */\n    play.in_cutscene = 0;                       /* play+0x148 */\n    play.fast_forward = 0;                      /* play+0x14C */\n    UpdatePalette();                            /* call 0xcb50 = the UpdatePalette export */\n    return retval;                              /* 1 = the player fast-forwarded it */\n}"
+   ],
+   "lines": 35
+  },
+  "GetCurrentMusic": {
+   "c": [
+    "int GetCurrentMusic(void) {\n    return play.cur_music_number;      /* play+0x61C */\n}"
+   ],
+   "lines": 17
+  },
+  "GetMessageText": {
+   "c": [
+    "void GetMessageText(int msg, char *buffer) {\n    if ((unsigned long)buffer <= 0x1000)        /* NULL / non-pointer guard, [ebp+0xc] */\n        quit(\"!String argument was null: make sure you pass a string, not an int, as a buffer\");\n    get_message_text(msg, buffer, 0);           /* call 0x229ac(msg, buffer, 0) */\n}"
+   ],
+   "lines": 28
+  },
+  "GetSaveSlotDescription": {
+   "c": [
+    "void GetSaveSlotDescription(int slnum, char *buffer) {\n    if ((unsigned long)buffer <= 0x1000)\n        quit(\"!String argument was null: make sure you pass a string, not an int, as a buffer\");\n    if (read_savegame_description(slnum, buffer) != 0)   /* call 0x31700(slnum, buffer) */\n        return;\n    sprintf(buffer, \"INVALID SLOT %d\", slnum);           /* call 0x129150; string verbatim */\n}"
+   ],
+   "lines": 43
+  },
+  "GetTime": {
+   "c": [
+    "int GetTime(int param) {\n    unsigned char t[4], d[4];\n    get_time(t);          /* call 0x129560 -> 4 bytes at [ebp-4]   */\n    get_date(d);          /* call 0x1295a0 -> 4 bytes at [ebp-8]   */\n    switch (param) {\n        case 1: return t[1];          /* movzx byte [ebp-3] */\n        case 2: return t[0];          /* movzx byte [ebp-4] */\n        case 3: return t[3];          /* movzx byte [ebp-1] */\n        case 4: return (signed char)d[2];   /* movsx [ebp-6] */\n        case 5: return (signed char)d[3];   /* movsx [ebp-5] */\n    }\n    quit(\"!GetTime: invalid parameter passed\");\n    return 0;\n}\nUNRESOLVED: which component (hour/minute/second/day/month) each byte is. 3.2.1 maps\n1..5 to hour/min/sec/mday/mon+1; the byte order of these DOS time/date blocks cannot be\nsettled without tracing 0x12a810's INT 21h/31h wrapper."
+   ],
+   "lines": 67
+  },
+  "GetTranslation": {
+   "c": [
+    "const char *GetTranslation(const char *s) {\n    static int translation_len;                 /* ds:0x13a2e8 */\n    translation_len = strlen(s);                /* call 0x127bf0 */\n    if (s[0] == '&' && play.unfactor_speech_from_textlength != 0) {  /* play+0x140 */\n        int i = 0;\n        while (s[i] != ' ' && s[i] != 0) i++;\n        i++;\n        translation_len -= i;\n    }\n    if (transtree != NULL) {                    /* ds:0x181878 */\n        const char *t = (const char*)treemap_find(transtree, s);   /* call 0x3c1b0 */\n        if (t != NULL) return t;\n    }\n    return s;\n}\nThe '&'-prefix branch is the 2.50 form of the unfactor_speech_from_textlength feature."
+   ],
+   "lines": 74
+  },
+  "GetTranslationName": {
+   "c": [
+    "int GetTranslationName(char *buffer) {\n    if ((unsigned long)buffer <= 0x1000)\n        quit(\"!String argument was null: make sure you pass a string, not an int, as a buffer\");\n    strcpy(buffer, (const char*)0x181880);      /* transFileName - copied WHOLESALE */\n    if (strstr(buffer, \".tra\") != NULL)         /* call 0x1278c0 */\n        strstr(buffer, \".tra\")[0] = 0;\n    return IsTranslationAvailable();            /* call 0xd28c */\n}\n2.50 does NOT strip a directory prefix (the 3.2.1 \"copyFrom = strchr(copyFrom,'\\\\')+1\"\nloops are absent), and the \".tra\" strip only matches the FIRST occurrence."
+   ],
+   "lines": 53
+  },
+  "GetWalkableAreaAt": {
+   "c": [
+    "int GetWalkableAreaAt(int xxx, int yyy) {\n    xxx += offsetx / ds:0x1728e4;      /* divide_down_coordinate(offsetx) */\n    yyy += offsety / ds:0x1728e8;\n    if ((xxx >= thisroom.width) || (xxx < 0) || (yyy < 0) || (yyy >= thisroom.height))\n        /* thisroom.width = word 0x174ff8, thisroom.height = word 0x174ffa */\n        return 0;\n    int result = get_walkable_area_pixel(*(block*)0x1728ec, xxx, yyy);  /* call 0x3dbd4 */\n    if (result <= 0) return 0;\n    return result;\n}"
+   ],
+   "lines": 67
+  },
+  "InputBox": {
+   "c": [
+    "void InputBox(const char *msg, char *buffer) {\n    if ((unsigned long)buffer <= 0x1000)\n        quit(\"!String argument was null: make sure you pass a string, not an int, as a buffer\");\n    enter_gui_mode();                    /* call 0xd90c */\n    /* NOTE the odd register use: the translated message goes through call 0xd1ec\n       (GetTranslation) and the RESULT is what is passed on */\n    run_input_box(GetTranslation(msg), buffer);   /* call 0x3fba8(translated, buffer) */\n    leave_gui_mode();                    /* call 0xd950 */\n}\nThe call at 0x28cce passes only one argument to 0xd1ec (msg) and then pushes the return\nvalue plus [ebp+0xc] (buffer) into 0x3fba8."
+   ],
+   "lines": 39
+  },
+  "IsButtonDown": {
+   "c": [
+    "int IsButtonDown(int which) {\n    if ((which < 1) || (which > 2))\n        quit(\"!IsButtonDown: requires LEFT or RIGHT as input\");\n    return misbuttondown(which - 1) ? 1 : 0;          /* call 0x4e588 */\n}\n2.50 only accepts 1..2 (LEFT/RIGHT); the middle button arrives elsewhere (2.50's\n\"mouse wheel and middle button support\", game.options[21])."
+   ],
+   "lines": 38
+  },
+  "IsTimerExpired": {
+   "c": [
+    "int IsTimerExpired(int timnum) {\n    if ((timnum < 1) || (timnum > 20))\n        quit(\"!IsTimerExpired: invalid timer number\");\n    if (play.script_timers[timnum] == 1) {            /* play+0xC34 + timnum*4 */\n        play.script_timers[timnum] = 0;\n        return 1;\n    }\n    return 0;\n}"
+   ],
+   "lines": 44
+  },
+  "IsTranslationAvailable": {
+   "c": [
+    "int IsTranslationAvailable(void) {\n    return (transtree != NULL) ? 1 : 0;         /* ds:0x181878 */\n}"
+   ],
+   "lines": 19
+  },
+  "ListBoxAdd": {
+   "c": [
+    "void ListBoxAdd(int guin, int objn, const char *newitem) {\n    int listid = get_listbox(guin, objn, ...);   /* call 0x2a104(guin, objn) */\n    if (listbox_add_item(listid, newitem) < 0)   /* call 0x9310(listid, newitem) */\n        quit(\"!ListBoxAdd: too many items added, list is full.\");\n}"
+   ],
+   "lines": 37
+  },
+  "MoveToWalkableArea": {
+   "c": [
+    "void MoveToWalkableArea(int charid) {\n    if (!is_valid_character(charid))            /* call 0x3bec8 */\n        quit(\"!MoveToWalkableArea: invalid character specified\");\n    CharacterInfo *ch = &game.chars[charid];    /* game.chars = pointer at game+0xF28\n                                                   (0x1774c0), stride 0x30C */\n    move_character_to_xy(ch, ch->x, ch->y);     /* call 0xf914(&ch->x(+0x14), &ch->y(+0x18)) */\n}"
+   ],
+   "lines": 55
+  },
+  "ParseText": {
+   "c": [
+    "void ParseText(char *text) {\n    parse_sentence(text, &play.num_parsed_words, play.parsed_words, NULL, 0);\n    /* call 0x28e54(text, &play+0xCAC, play+0xCB0, NULL, 0) */\n}"
+   ],
+   "lines": 23
+  },
+  "PlayAmbientSound": {
+   "c": [
+    "void PlayAmbientSound(int channel, int sndnum, int vol, int x, int y) {\n    if (channel != 1)\n        quit(\"!PlayAmbientSound: channel must be 1\");       /* 2.50: only channel 1 */\n    if ((vol < 1) || (vol > 255))\n        quit(\"!PlayAmbientSound: volume must be 1 to 255\");\n    StopAmbientSound(channel);                              /* call 0xc61c */\n    sprintf(buf, \"sound%d.ogg\", sndnum);                    /* call 0x129150 */\n    ambient_channel = load_sound(buf, vol, 1);              /* call 0xc2a4 -> ds:0x1b5360 */\n    if (ambient_channel == NULL) {\n        sprintf(buf, \"sound%d.mp3\", sndnum);\n        ... (identification of the remainder of the 112 instructions NOT completed -\n             see the full annotated listing in new_exports_disasm.txt)\n    }\n}\nPARTIAL transcription: the prologue above is complete and verbatim; the tail\n(0xc79d..0xcae4) was not transcribed."
+   ],
+   "lines": 136
+  },
+  "PlayMP3File": {
+   "c": [
+    "void PlayMP3File(char *filename) {\n    if (strlen(filename) > 0x18)                /* call 0x127bf0, jbe -> >24 is fatal */\n        quit(\"!PlayMP3File: filename too long\");\n    StopMusic();                                /* call 0x27edc = the StopMusic export */\n    if (play_music_or_mod(filename, play.music_repeat)) {   /* call 0xba08(name, repeat) */\n        music_type = 5;                         /* dword 0x1817c4 */\n        play.cur_music_number = 1000;           /* play+0x61C */\n        if (filename != play.playmp3file_name)  /* play+0xD68 */\n            strcpy(play.playmp3file_name, filename);\n    }\n    else if (play_mp3(filename, play.music_repeat)) {       /* call 0xb7e8(name, repeat) */\n        music_type = 2;\n        play.cur_music_number = 1000;\n        if (filename != play.playmp3file_name)\n            strcpy(play.playmp3file_name, filename);\n    }\n    else\n        printf_something(\"PlayMP3File: file '%s' not found or cannot play\", filename);\n        /* call 0xb640(fmt, filename) - a non-fatal message helper, NOT quit() */\n}\nThe 0x24 / 0x18 bound check is the strcpy target size-1 (playmp3file_name[25]).\n2.50 accepts BOTH MOD (type 5) and MP3 (type 2) through this one export; 3.2.1 is MP3-only."
+   ],
+   "lines": 88
+  },
+  "Said": {
+   "c": [
+    "int Said(char *checkwords) {\n    short words[15];\n    int numword = 0;\n    return parse_sentence(checkwords, &numword, words,\n                          play.parsed_words, play.num_parsed_words);\n    /* call 0x28e54(checkwords, &numword, words, play+0xCB0, play+0xCAC) */\n}"
+   ],
+   "lines": 34
+  },
+  "SaidUnknownWord": {
+   "c": [
+    "int SaidUnknownWord(char *buffer) {\n    if ((unsigned long)buffer <= 0x1000)\n        quit(\"!String argument was null: make sure you pass a string, not an int, as a buffer\");\n    strcpy(buffer, play.bad_parsed_word);        /* play+0xCCE */\n    if (play.bad_parsed_word[0] == 0) return 0;\n    return 1;\n}"
+   ],
+   "lines": 35
+  },
+  "SetCharacterProperty": {
+   "c": [
+    "void SetCharacterProperty(int who, int flag, int yesorno) {\n    if (!is_valid_character(who))                       /* call 0x3bec8 */\n        quit(\"!SetCharacterProperty: Invalid character specified\");\n    if ((yesorno < 0) || (yesorno > 1))\n        quit(\"!SetCharacterProperty: parameter 3 must be 0 or 1\");\n    CharacterInfo *ch = &game.chars[who];               /* game+0xF28, stride 0x30C */\n    if (yesorno) ch->flags |= flag;                     /* ch+0x20 */\n    else         ch->flags &= ~flag;                    /* ch+0x20 */\n}\nThe tail of the function (0x28c0a..0x28c70) repeats the same compute-and-test to apply\nthe change to the runtime render state; it touches only game.chars[who]+0x20."
+   ],
+   "lines": 95
+  },
+  "SetInvDimensions": {
+   "c": [
+    "void SetInvDimensions(int ww, int hh) {\n    play.inv_item_wid = ww;        /* play+0x100 */\n    play.inv_item_hit = hh;        /* play+0x104 */\n    play.inv_numdisp  = 0;         /* play+0xE8  */\n}\n2.50 has no GUI itemWidth/itemHeight propagation (no guiinv[], no guis_need_update)."
+   ],
+   "lines": 22
+  },
+  "SetMusicMasterVolume": {
+   "c": [
+    "void SetMusicMasterVolume(int newvol) {\n    if ((newvol < 0) | (newvol > 100))     /* compiled as (newvol>>31) | (newvol>100) */\n        quit(\"!SetMusicMasterVolume: invalid volume - must be from 0-100\");\n    play.music_master_volume = newvol + 60;   /* play+0xC04 */\n    update_music_volume();                    /* call 0x28150 */\n}\nIdentical in shape to 3.2.1 ac.cpp:18378, including the +60."
+   ],
+   "lines": 36
+  },
+  "SetMusicRepeat": {
+   "c": [
+    "void SetMusicRepeat(int loopflag) {\n    play.music_repeat = loopflag;      /* play+0x620 */\n}"
+   ],
+   "lines": 16
+  },
+  "SetMusicVolume": {
+   "c": [
+    "void SetMusicVolume(int newvol) {\n    if ((newvol < 1) || (newvol > 5))\n        quit(\"!SetMusicVolume: invalid volume number. Must be from 1 to 5.\");\n    thisroom.options[ST_VOLUME] = (char)newvol;   /* ONE byte at 0x17322d - thisroom, not play */\n    update_music_volume();                        /* call 0x28150 */\n}\n2.50 is the older, stricter form (1..5). 3.2.1 allows -3..5 and words the quit text\ndifferently, so the 2.50 string is the one above, verbatim."
+   ],
+   "lines": 30
+  },
+  "SetNormalFont": {
+   "c": [
+    "void SetNormalFont(int fontnum) {\n    if ((fontnum < 0) || (fontnum >= game.numfonts))   /* game+0x6E0 = 0x176c78 */\n        quit(\"!SetNormalFont: invalid font number.\");\n    play.normal_font = fontnum;                        /* play+0xC90 */\n}"
+   ],
+   "lines": 29
+  },
+  "SetScreenTransition": {
+   "c": [
+    "void SetScreenTransition(int newtrans) {\n    if ((newtrans < 0) || (newtrans > 2))       /* FADE_LAST == 2 in 2.50 */\n        quit(\"!SetScreenTransition: invalid transition type\");\n    play.fade_effect = newtrans;                /* play+0x164 */\n}"
+   ],
+   "lines": 27
+  },
+  "SetSkipSpeech": {
+   "c": [
+    "void SetSkipSpeech(int newval) {\n    if ((newval < 0) || (newval > 3))\n        quit(\"!SetSkipSpeech: invalid skip mode specified (0,1,2,3)\");\n    play.cant_skip_speech = newval;      /* play+0xC2C, stored RAW */\n}\n2.50 stores the user value 0..3 directly; there is no user_to_internal_skip_speech()\ntranslation (that indirection is what 3.2.1 adds, together with mode 4). The read side\n(speech skip) compares play+0xC2C against 1 / 2 / 3 at 0x15ac1, 0x15c0d and 0x19173."
+   ],
+   "lines": 30
+  },
+  "SetSoundVolume": {
+   "c": [
+    "void SetSoundVolume(int newvol) {\n    if ((newvol < 0) | (newvol > 255))\n        quit(\"!SetSoundVolume: invalid volume - must be from 0-255\");\n    play.sound_volume = newvol;              /* play+0xC88 */\n    if (IsSoundPlaying()) {                  /* call 0x16a40 = the IsSoundPlaying export */\n        SOUNDCLIP *ch = *(SOUNDCLIP**)0x181860;   /* the single legacy sound channel */\n        ch->vtable->set_volume(ch, newvol);       /* vtable slot +0x18, MSVC this-adjust */\n    }\n    update_ambient_sound_vol();              /* call 0xc48c */\n}"
+   ],
+   "lines": 57
+  },
+  "SetSpeechFont": {
+   "c": [
+    "void SetSpeechFont(int fontnum) {\n    if ((fontnum < 0) || (fontnum >= game.numfonts))   /* game+0x6E0 */\n        quit(\"!SetSpeechFont: invalid font number.\");\n    play.speech_font = fontnum;                        /* play+0xC94 */\n}"
+   ],
+   "lines": 29
+  },
+  "SetSpeechStyle": {
+   "c": [
+    "void SetSpeechStyle(int newstyle) {\n    if ((newstyle < 0) || (newstyle > 3))\n        quit(\"!SetSpeechStyle: must use a SPEECH_* constant as parameter\");\n    game.options[OPT_SPEECHTYPE] = newstyle;    /* game.options[10] at 0x1765f4 */\n}"
+   ],
+   "lines": 27
+  },
+  "SetSpeechVolume": {
+   "c": [
+    "void SetSpeechVolume(int newvol) {\n    if ((newvol < 0) | (newvol > 255))\n        quit(\"!SetSpeechVolume: invalid volume - must be from 0-255\");\n    if (*(SOUNDCLIP**)0x18185c != NULL) {         /* the speech channel */\n        (*ch)->vtable->set_volume(ch, newvol);\n    }\n    play.speech_volume = newvol;                  /* play+0xC8C - stored AFTER the call */\n}\nNote the ordering difference vs 3.2.1 (there the volume is stored first)."
+   ],
+   "lines": 53
+  },
+  "SetTimer": {
+   "c": [
+    "void SetTimer(int timnum, int timeout) {          /* exported as \"SetTimer\", the 2.50 name */\n    if ((timnum < 1) || (timnum > 20))\n        quit(\"!StartTimer: invalid timer number\");    /* NOTE: the string still says StartTimer */\n    play.script_timers[timnum] = timeout;             /* play+0xC34 + timnum*4 */\n}"
+   ],
+   "lines": 31
+  },
+  "SetVoiceMode": {
+   "c": [
+    "void SetVoiceMode(int newmode) {\n    if ((newmode < 0) | (newmode > 2))                /* unsigned-style test, as in 3.2.1 */\n        quit(\"!SetVoiceMode: invalid mode number (must be 0,1,2)\");\n    if (play.want_speech < 0)                         /* play+0xC28 */\n        play.want_speech = (-newmode) - 1;\n    else\n        play.want_speech = newmode;\n}"
+   ],
+   "lines": 42
+  },
+  "ShakeScreen": {
+   "c": [
+    "void ShakeScreen(int severe) {\n    if (play.fast_forward) return;                /* play+0x14C */\n    block old = ds:0x181c04;                      /* saved screen descriptor */\n    severe *= ds:0x1728e8;                        /* multiply_up_coordinate */\n    ds:0x181c04 = *(block*)0x1d20a0;              /* switch to the offscreen buffer */\n    int buf = create_bitmap(0, 0, ...);           /* call 0x180c(0,0, ...) */\n    for (int hh = 0; hh < 40; hh++) {             /* cmp 0x27 = 39 -> 40 passes */\n        platform_delay(50);                       /* call 0x129610(0x32) */\n        if ((hh & 1) == 0) blit(buf, 0, 0);       /* call 0x1ef0(0,0,buf,0) */\n        else               blit(buf, severe, 0);\n        update_screen();                          /* call 0x1eca0 */\n    }\n    blit(buf, 0, 0);\n    destroy_bitmap(buf);                          /* call 0x552ec */\n    ds:0x181c04 = old;\n}\nThe 2.50 form is fully inlined: no shakesc_length/shakesc_delay fields in play, no\nseparate render_graphics() call - just 40 x (delay 50ms + blit + update)."
+   ],
+   "lines": 96
+  },
+  "StartCutscene": {
+   "c": [
+    "void StartCutscene(int skipwith) {\n    if (play.in_cutscene)                       /* play+0x148 */\n        quit(\"!StartCutscene: already in a cutscene\");\n    if ((skipwith < 1) || (skipwith > 5))\n        quit(\"!StartCutscene: invalid argument, must be 1 to 5.\");\n    play.in_cutscene = skipwith;                /* play+0x148 */\n}\n2.50 has no skippable-cutscene half (no end_cutscene_music, no EndSkippingUntilCharStops)."
+   ],
+   "lines": 36
+  },
+  "TintScreen": {
+   "c": [
+    "void TintScreen(int red, int green, int blue) {\n    if ((red < 0) || (green < 0) || (blue < 0) ||\n        (red > 100) || (green > 100) || (blue > 100))\n        quit(\"!TintScreen: RGB values must be 0-100\");\n    if ((red == 0) && (green == 0) && (blue == 0)) {\n        play.screen_tint = -1;                 /* play+0xCA8 = \"no tint\" */\n    }\n    else {\n        /* each channel: (v * 25) / 10  ==  (v * 255) / 100, via the 0x66666667 magic */\n        red = (red * 25) / 10;\n        green = (green * 25) / 10;\n        blue = (blue * 25) / 10;\n        play.screen_tint = ...;                /* packed RGB, written at 0xd840 */\n    }\n}\nThe packing instructions after 0xd840 were not single-stepped; the 0-100 -> 0-255\nscaling (25/10) is exact from the multiply/shift sequence."
+   ],
+   "lines": 123
+  },
+  "game": {
+   "c": [
+    "  instruction-level commentary. Settling it needs per-function reading; the scan is done."
+   ],
+   "lines": 130
+  }
+ }
+}

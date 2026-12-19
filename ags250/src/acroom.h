@@ -7,7 +7,8 @@ extern FILE *clibfopen(char *, char *);
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
-#include <seer.h>
+// 2.20: SeeR (seer.h) is gone; the script engine is AGSScript/SCOM (CSCOMP/CSRUN).
+#include "cscomp.h"
 
 #define ROOM_FILE_VERSION 11
 /* room file versions history
@@ -323,7 +324,7 @@ struct roomstruct {
   short  walk_area_zoom[MAX_WALK_AREAS];       // 0 = 100%, 1 = 101%, -1 = 99%
   char   objectnames[MAX_INIT_SPR][MAXOBJNAMELEN];
   char   *scripts;
-  scScript compiled_script;
+  ccScript *compiled_script;
   int    cscriptsize;
   int    num_bscenes,bscene_anim_speed;
   block  ebscene[MAX_BSCENE];
@@ -992,7 +993,7 @@ void load_room(char *files, roomstruct *rstruc) {
         int hh;
 
         fread(&hh, 4, 1, opty);
-        rstruc->compiled_script = (scScript)malloc(hh + 5);
+        rstruc->compiled_script = (ccScript *)malloc(hh + 5);
         fread(rstruc->compiled_script, hh, 1, opty);
       }
       else if (thisblock == BLOCKTYPE_COMPSCRIPT)
@@ -1082,7 +1083,8 @@ struct MouseCursor {
   MouseCursor() { pic = 2054; hotx = 0; hoty = 0; name[0] = 0; flags = 0; view = -1; }
 };
 
-#define MAX_INV             100
+// 2.50: maximum inventory items 99 -> 300 (play.play_invorder[300], CharacterInfo.inv[300]).
+#define MAX_INV             300
 #define CHF_MANUALSCALING   1
 #define CHF_FIXVIEW         2     // between SetCharView and ReleaseCharView
 #define CHF_NOINTERACT      4
@@ -1106,7 +1108,12 @@ struct CharacterInfo {
   char  name[30];
   char  scrname[16];
   char  on;
+  // 2.50 stride is 0x30C (PROVEN: game.chars indexed with an imul 0x30C, DELTA 250 4.3).
+  // With inv[300] the 2.06 field order reaches 0x2D0; the remaining 0x3C bytes are
+  // UNMEASURED (only x +0x14, y +0x18, flags +0x20 and the stride are proven for 2.50).
+  char  unknown_tail[0x30C - 0x2D0];
 };
+typedef char character_info_size_must_be_0x30C[(sizeof(CharacterInfo) == 0x30C) ? 1 : -1];
 
 #define IFLG_STARTWITH 1
 struct InventoryItemInfo {
@@ -1139,15 +1146,38 @@ struct DialogTopic {
   int           numoptions;
 };
 
-#define MAX_SPRITES         2100
+// 2.50: sprite slots 2100 -> 6000 (spriteflags[6000] at game+0xF44, DELTA 250 4.3),
+// maximum characters 50 -> 150 (char_width/height/zoom[150], DELTA 250 2.1).
+#define MAX_SPRITES         6000
 #define MAX_CURSOR          10
-#define MAX_CHARACTERS      50
+#define MAX_CHARACTERS      150
 #define PAL_GAMEWIDE        0
 #define PAL_LOCKED          1
 #define PAL_BACKGROUND      2
 #define MAXGLOBALMES        500
 #define MAXLANGUAGE         5
 #define MAX_FONTS           10
+// ---- 2.20/2.50 GUI objects -------------------------------------------------
+// 2.20 replaced the fixed icon-bar InterfaceElement[] with a script-driven GUI
+// system (DELTA 220 4.2/4.3: guis = malloc(0x1e50) = 20 objects of 0x184).
+// Measured fields: x +0x28, y +0x2C, numControls +0x3C, control pointer table
+// +0x94, control type/id table +0x10C (2.50 SetLabelText).  0x10C-0x94 = 0x78
+// = 30 pointers and 0x184-0x10C = 0x78 = 30 typeid words -> 30 controls/GUI.
+// The rest of the object is UNMEASURED (fillers keep the offsets exact).
+#define MAX_GUI_CONTROLS 30
+struct Control;                    // opaque: only the offsets used by exports are known
+struct InterfaceGUI {
+  char  unknown_00[0x28];
+  int   x;                             // +0x28
+  int   y;                             // +0x2C
+  char  unknown_30[0x0C];              // 0x30..0x3C
+  int   numControls;                   // +0x3C
+  char  unknown_40[0x54];              // 0x40..0x94
+  Control *controls[MAX_GUI_CONTROLS]; // +0x94
+  int   control_typeid[MAX_GUI_CONTROLS]; // +0x10C (>>16: 1 button, 2 label, 4 slider)
+};
+typedef char interface_gui_size_must_be_0x184[(sizeof(InterfaceGUI) == 0x184) ? 1 : -1];
+
 #define OPT_DEBUGMODE       0
 #define OPT_SCORESOUND      1
 #define OPT_WALKONLOOK      2
@@ -1161,42 +1191,99 @@ struct DialogTopic {
 #define OPT_SPEECHTYPE      10
 #define OPT_PIXPERFECT      11
 #define OPT_NOWALKMODE      12
+// Indices 0..12 keep the 2.05/2.06 numbering (2.50 DELTA 4.4).
+#define OPT_LETTERBOX       13   // 2.06; 2.20 copies it to a global (DELTA 220 4.2)
+#define OPT_FIXEDINVCURSOR  14   // 2.07: 'don't modify inventory cursor' (DELTA 207 4.3)
+#define OPT_DONTLOSEINV     15   // 2.20 (there named OPT_NOLOSEINV): don't lose inv on use
+#define OPT_NOSCALEFNT      16   // 2.20 (provisional name)
+// index 17: present in the 22-entry grid, never read by the 2.50 engine
+// index 18: read at 0x16787, semantics not established (DELTA 250 4.4)
+#define OPT_FADETYPE        19   // 2.06 measured index 19; 2.20/2.50 name (transition type 0..2)
+#define OPT_HANDLEINVCLICKS 20   // 2.50: handle inventory clicks in script
+#define OPT_MOUSEWHEEL      21   // 2.50: mouse wheel support
 #define SPF_640x400         1
 
-struct OriGameStruct {
-  char              gamename[30];
-  char              options[20];
+// ---------------------------------------------------------------------------
+// 2.50 GameStruct (the global `game`), base 0x176598 (PROVEN, DELTA 250 4.1).
+//
+//   * game.options is int[22] at game+0x34 (PROVEN, DELTA 250 4.4) - in 2.06 it
+//     was char[20] at game+0x1E.
+//   * 2.50 keeps the 2.4b 0xBF84 struct (struct OriGameSetupStruct, whose
+//     constructor is the symbol 0x3cd94 named 'GameStruct' in the symbol file)
+//     only as a SAVE-UPGRADE type; it is NOT this struct (DELTA 250 4.2).
+//   * Everything marked UNRESOLVED is a filler that keeps the PROVEN offsets
+//     exact; the fields in the 'UNPLACED' block are 2.06 members whose 2.50
+//     offset was not located (DELTA 250 U10) - they are modelled here only so
+//     the 2.06-derived engine code still has members to reference and their
+//     offsets must NOT be treated as measurements.
+// ---------------------------------------------------------------------------
+struct GameStruct {
+  char              gamename[52];                 // 0x000  (0x34 bytes; U9)
+  int               options[22];                  // 0x034  2.50: int[22]
+  char              unknown_08C[0x6C4 - 0x08C];   // 0x08C..0x6C4  UNRESOLVED (U10)
+  int               numviews;                     // 0x6C4
+  int               numcharacters;                // 0x6C8
+  int               unknown_6CC;                  // 0x6CC  (U11)
+  int               totalscore;                   // 0x6D0
+  short             numinvitems;                  // 0x6D4
+  short             pad_6D6;                      // 0x6D6
+  int               numdialog;                    // 0x6D8  (inf.)
+  int               numdlgmessage;                // 0x6DC
+  int               numfonts;                     // 0x6E0
+  int               color_depth;                  // 0x6E4  (inf.)
+  int               target_win;                   // 0x6E8  (inf.)
+  int               dialog_bullet;                // 0x6EC  (inf.)
+  short             hotdot, hotdotouter;          // 0x6F0, 0x6F2
+  int               uniqueid;                     // 0x6F4
+  int               unknown_6F8;                  // 0x6F8  reserved/numlang/langcodes (U10)
+  int               numcursors;                   // 0x6FC  fread count for mcurs
+  char              unknown_700[0xF28 - 0x700];   // 0x700..0xF28  UNRESOLVED
+  CharacterInfo    *chars;                        // 0xF28  pointer; stride 0x30C
+  int               unknown_F2C;                  // 0xF2C  4-byte gap between chars and fontflags (UNRESOLVED)
+  unsigned char     fontflags[MAX_FONTS];         // 0xF30  10 bytes
+  char              fontoutline[MAX_FONTS];       // 0xF3A  10 bytes
+  unsigned char     spriteflags[MAX_SPRITES];     // 0xF44  6000 bytes -> 0x26B4
+  InventoryItemInfo invinfo[100];                 // 0x26B4 0x44 each -> 0x4144 (U: 2.50's 0x5374 note is wrong)
+  char              unknown_4144[0x76A8 - 0x4144];// 0x4144..0x76A8  UNRESOLVED
+  MouseCursor       mcurs[MAX_CURSOR];            // 0x76A8 stride 0x18 -> 0x7798
+  int              *unknown_char_ptr_array[MAX_CHARACTERS]; // 0x7798: one pointer per character (U12)
+  // 0x79F0: a second pointer array (one per inventory item, fread loop at 0x1df1b)
+  // begins here - its length is unmeasured (U12).
+
+  // ---- UNPLACED: 2.06 members whose 2.50 offset was NOT located (U10) -------
+  // The offsets of this block are placeholders starting at 0x79F0, NOT measurements.
   unsigned char     paluses[256];
   color             defpal[256];
-  InterfaceElement  iface[10];
+  InterfaceElement  iface[10];                    // 2.06 icon-bar interface; 2.50 uses `guis`
   int               numiface;
-  int               numviews;
-  MouseCursor       mcurs[10];
-  char              *globalscript;
-  int               numcharacters;
-  CharacterInfo     *chars;
+  char             *globalscript;
   EventBlock        charcond[50];
   EventBlock        invcond[100];
-  scScript          compiled_script;
+  ccScript         *compiled_script;
   int               playercharacter;
-  unsigned char     spriteflags[MAX_SPRITES];
-  int               totalscore;
-  short             numinvitems;
-  InventoryItemInfo invinfo[100];
-  int               numdialog, numdlgmessage;
-  int               numfonts;
-  int               reserved[7];
+  char             *messages[MAXGLOBALMES];
   short             numlang;
   char              langcodes[MAXLANGUAGE][3];
-  char              *messages[MAXGLOBALMES];
+  int               reserved[7];
 };
-
-struct GameStruct : public OriGameStruct {
-  unsigned char     fontflags[MAX_FONTS];
-  char              fontoutline[MAX_FONTS];
-  int               reserved2[10];
-};
-
+#ifndef AGS250_NO_LAYOUT_ASSERT
+typedef char game_struct_offsets_must_match[(
+  __builtin_offsetof(GameStruct, options)          == 0x034 &&
+  __builtin_offsetof(GameStruct, numviews)         == 0x6C4 &&
+  __builtin_offsetof(GameStruct, numcharacters)    == 0x6C8 &&
+  __builtin_offsetof(GameStruct, totalscore)       == 0x6D0 &&
+  __builtin_offsetof(GameStruct, numinvitems)      == 0x6D4 &&
+  __builtin_offsetof(GameStruct, numfonts)         == 0x6E0 &&
+  __builtin_offsetof(GameStruct, uniqueid)         == 0x6F4 &&
+  __builtin_offsetof(GameStruct, chars)            == 0xF28 &&
+  __builtin_offsetof(GameStruct, unknown_F2C)      == 0xF2C &&
+  __builtin_offsetof(GameStruct, fontflags)        == 0xF30 &&
+  __builtin_offsetof(GameStruct, fontoutline)      == 0xF3A &&
+  __builtin_offsetof(GameStruct, spriteflags)      == 0xF44 &&
+  __builtin_offsetof(GameStruct, invinfo)          == 0x26B4 &&
+  __builtin_offsetof(GameStruct, mcurs)            == 0x76A8 &&
+  sizeof(GameStruct::options) / sizeof(int)        == 22) ? 1 : -1];
+#endif
 #ifndef ROOMEDIT
 #define MAXNEEDSTAGES 20
 struct MoveList {

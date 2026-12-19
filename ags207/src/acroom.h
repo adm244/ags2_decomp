@@ -264,6 +264,22 @@ struct InterfaceElement {
     numbuttons = 0; bgcol = 8; fgcol = 15; bordercol = 0; on = 1; flags = 0;
   }
   };
+
+// 2.07 replaced the interface system with the GUI system (CHANGES.TXT).
+// Only what the 2.07 SetLabelText code touches is MEASURED so far: guis[] is a
+// module-level array of 0x184-byte records (0xc99d8 in the 2.07 image); +0x3c
+// is numcontrols, +0x94 is an array of control object pointers, +0x10c an
+// array of (type << 16) | number where type 2 is a label, and the label's text
+// buffer sits at control_object + 0x20. The identifiers are provisional and
+// the rest of the record is not reconstructed yet (see README.md).
+#define MAX_GUI_CONTROLS 30
+struct GUIMain {
+  char          unknown_000[0x3c];
+  int           numcontrols;                      // +0x3c
+  char          unknown_040[0x54];
+  void         *controls[MAX_GUI_CONTROLS];       // +0x94
+  int           controltype[MAX_GUI_CONTROLS];    // +0x10c
+};
 /*struct InterfaceStyle {
   int  playareax1,playareay1,playareax2,playareay2; // where the game takes place
   int  vtextxp,vtextyp;
@@ -1161,6 +1177,15 @@ struct DialogTopic {
 #define OPT_SPEECHTYPE      10
 #define OPT_PIXPERFECT      11
 #define OPT_NOWALKMODE      12
+#define OPT_LETTERBOX       13
+// 2.07 added an option to stop the inventory cursor taking the item's graphic.
+// Its index is MEASURED (game.options[14] at 0xbde84 gates the cursor-graphic
+// change); the identifier below is provisional.
+#define OPT_DONTCHANGEINVCURSOR 14
+// 2.06 added an option for instant-change between rooms instead of fading.
+// Its index is MEASURED (game.options[19] is loaded into play.no_fade); the
+// identifier below is provisional - the binary cannot tell us the spelling.
+#define OPT_INSTANTCHANGE   19
 #define SPF_640x400         1
 
 struct OriGameStruct {
@@ -1195,6 +1220,9 @@ struct GameStruct : public OriGameStruct {
   unsigned char     fontflags[MAX_FONTS];
   char              fontoutline[MAX_FONTS];
   int               reserved2[10];
+  // 2.07: number of GUIs. MEASURED at game+0xa7ec (0xc8644 in the 2.07
+  // image); its position at the end of the reconstructed struct is provisional.
+  int               numguis;
 };
 
 #ifndef ROOMEDIT

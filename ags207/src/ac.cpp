@@ -1,6 +1,6 @@
 // Version and build numbers
-#define AC_VERSION_TEXT "2.05 "
-#define ACI_VERSION_TEXT "2.05.046"
+#define AC_VERSION_TEXT "2.06 "
+#define ACI_VERSION_TEXT "2.06.054"
 #define THIS_IS_THE_ENGINE
 
 #include <dos.h>
@@ -656,7 +656,12 @@ block fix_bitmap_size(block todubl) {
 #define hdrStackSize 12
 void save_room_data_segment () {
   int ff;
-  FadeOut(5);
+  if (play.no_fade==0)
+    FadeOut(5);
+  else if (play.no_fade==1) {
+    clear(screen);
+    set_pallete_range(black_pallete,0,255,0);
+  }
   for (ff=0;ff<croom->numobj;ff++)
     objs[ff].moving=0;
   if (croom==NULL) return;
@@ -675,6 +680,8 @@ void save_room_data_segment () {
 void load_new_room(int newnum,CharacterInfo*forchar) {
   char rmfile[20];
   int cc,ee;
+  play.bg_frame=0;
+  play.bg_frame_locked=0;
   displayed_room=newnum;
   sprintf(rmfile,"room%d.crm",newnum);
   if (newnum==0) {
@@ -854,28 +861,31 @@ void main_loop_until(int untilwhat,int udata,int mousestuff) {
 //         5: place at
 void run_animation_stage(AnimationStruct*stage) {
   if (stage->action==0) quit("!undefined animation command");
-  if (stage->object==MANOBJNUM) ;
+  if ((stage->object>=MANOBJNUM) & (stage->object<game.numcharacters+100)) ;
   else if (stage->object>=10)
-    quit("!invalid object number specified for animation. must be 0-9 or 99.");
+    quit("!invalid object number specified for animation. must be 0-9 or CHAR+100.");
+  CharacterInfo*chin=NULL;
+  if (stage->object==MANOBJNUM) chin=playerchar;
+  else if (stage->object>=100) chin=&game.chars[stage->object-100];
   if (stage->action==1) { // set object view
     if (stage->data==0) stage->data=playerchar->defview;
-    if (stage->object==MANOBJNUM) {
-      playerchar->view=stage->data-1;
-      playerchar->loop=0;
-      playerchar->frame=0;
+    if (chin!=NULL) {
+      chin->view=stage->data-1;
+      chin->loop=0;
+      chin->frame=0;
     }
     else SetObjectView(stage->object,stage->data);
   }
   else if (stage->action==2) { // animate
-    if (stage->object==MANOBJNUM) {
-      playerchar->animating=1;
-      if ((stage->y & 1)!=0) playerchar->animating|=CHANIM_REPEAT;
-      playerchar->animating|=stage->speed<<8;
-      playerchar->loop=stage->data;
-      playerchar->frame=0;
-      playerchar->wait=views[playerchar->view].frames[playerchar->loop][0].speed+playerchar->animspeed;
+    if (chin!=NULL) {
+      chin->animating=1;
+      if ((stage->y & 1)!=0) chin->animating|=CHANIM_REPEAT;
+      chin->animating|=stage->speed<<8;
+      chin->loop=stage->data;
+      chin->frame=0;
+      chin->wait=views[chin->view].frames[chin->loop][0].speed+chin->animspeed;
       if (stage->wait)
-        do_main_cycle(UNTIL_CHARIS0,(int)&playerchar->animating);
+        do_main_cycle(UNTIL_CHARIS0,(int)&chin->animating);
     }
     else {
       AnimateObject(stage->object,stage->data,stage->speed,stage->y & 1);
@@ -886,18 +896,20 @@ void run_animation_stage(AnimationStruct*stage) {
   else if ((stage->action==3) | (stage->action==4)) { // move to
     int ignwal=0;
     if (stage->action==4) ignwal=1;
-    if (stage->object!=MANOBJNUM) {
+    if (chin==NULL) {
       move_object(stage->object,stage->x,stage->y,stage->speed,ignwal);
       if (stage->wait) do_main_cycle(UNTIL_MOVEEND,(int)&objs[stage->object].moving);
     } else {
-      walk_character(game.playercharacter,stage->x,stage->y,ignwal,false);
-      if (stage->wait) do_main_cycle(UNTIL_MOVEEND,(int)&playerchar->walking);
+      int chnum=game.playercharacter;
+      if (stage->object>MANOBJNUM) chnum=stage->object-100;
+      walk_character(chnum,stage->x,stage->y,ignwal,false);
+      if (stage->wait) do_main_cycle(UNTIL_MOVEEND,(int)&chin->walking);
     }
   }
   else if (stage->action==5) { // place at
-    if (stage->object==MANOBJNUM) {
-      playerchar->x=stage->x;
-      playerchar->y=stage->y;
+    if (chin!=NULL) {
+      chin->x=stage->x;
+      chin->y=stage->y;
     }
     else {
       objs[stage->object].x=stage->x;
@@ -959,8 +971,13 @@ void process_event(EventHappened*evp) {
       quit("process_event: RunEvBlock: unknown evb type");
     run_event_block(evpt,evp->data3,-1);
   }
-  else if (evp->type==EV_FADEIN)
-    my_fade_in(palette,5);
+  else if (evp->type==EV_FADEIN) {
+    if (play.no_fade==0)
+      my_fade_in(palette,5);
+    else if (play.no_fade==1)
+      set_pallete_range(palette,0,255,0);
+    play.no_fade=game.options[OPT_INSTANTCHANGE];
+  }
   else if (evp->type==EV_IFACECLICK)
     process_interface_click(evp->data1,evp->data2);
   else quit("process_event: unknown event to process");
@@ -2264,6 +2281,31 @@ void SetObjectGraphic(int obn,int slott) {
   objs[obn].cycling=0;
   }
 
+int AreCharObjColliding(int charid,int objid) {
+  if (!is_valid_object(objid))
+    quit("!AreCharObjColliding: invalid object number");
+  if ((charid<0) | (charid>=game.numcharacters))
+    quit("!AreCharObjColliding: invalid character");
+
+  CharacterInfo *chin=&game.chars[charid];
+  if (chin->room!=displayed_room) return 0;
+
+  int sppic=views[chin->view].frames[chin->loop][chin->frame].pic;
+  int w1=spritewidth[sppic]/sxmult;
+  int h1=spriteheight[sppic]/symult;
+  int o1x=objs[objid].x;
+  int o1y=objs[objid].y-spriteheight[objs[objid].num]/symult;
+  int o2x=chin->x-w1/2;
+  int o2y=chin->y-5;
+
+  if ((o2x>=o1x-w1) &&
+      (o2x<=o1x+spritewidth[objs[objid].num]/sxmult) &&
+      (o2y>=o1y-h1) &&
+      (o2y<=o1y+spriteheight[objs[objid].num]/symult))
+    return 1;
+  return 0;
+}
+
 int AreObjectsColliding(int obj1,int obj2) {
   if ((!is_valid_object(obj1)) | (!is_valid_object(obj2)))
     quit("!AreObjectsColliding: invalid object specified");
@@ -2323,6 +2365,9 @@ void play_flc_file(int numb,int playflags) {
 // FLIC player end
 
 SAMPLE*soundfx=NULL;
+// 2.06: WAV background music sample (BSS 0xc2438). The spelling "wavptr" is
+// descriptive/provisional - the 2.06 binary has no symbol for this global.
+SAMPLE*wavptr=NULL;
 void play_sound(char*val1) {
   if (soundfx!=NULL) destroy_sample(soundfx);
   soundfx=load_sample(val1);
@@ -2667,6 +2712,10 @@ void stopmusic() {
     libamp_loaded=0;
     unload_amp();
   }
+  if (wavptr!=NULL) {
+    destroy_sample(wavptr);
+    wavptr=NULL;
+  }
   if (opts.mod_player!=0) {
     if (is_mod_playing()!=0) {
       stop_mod();
@@ -2687,6 +2736,8 @@ void update_music_volume() {
     amp_setvolume(newvol);
   else if ((opts.mod_player!=0) && (is_mod_playing()!=0))
     set_mod_volume(newvol);
+  else if (wavptr!=NULL)
+    adjust_sample(wavptr,newvol,128,1000,1);
   else set_volume(-1,newvol);
 }
 
@@ -2699,6 +2750,10 @@ void newmusic(int mnum) {
   char fname[20];
   sprintf(fname,"music%d.mid",mnum);
 
+  if (wavptr!=NULL) {
+    destroy_sample(wavptr);
+    wavptr=NULL;
+  }
   if (libamp_loaded!=0) unload_amp();
   libamp_loaded=0;
   if (opts.mod_player!=0) {
@@ -2727,16 +2782,22 @@ void newmusic(int mnum) {
   if (libamp_loaded!=0) ;
   else if (midiptr!=NULL) ;
   else {
-    if (opts.mod_player==0) cur_music_number=0;
+    sprintf(fname,"music%d.wav",mnum);
+    wavptr=load_sample(fname);
+    if (wavptr!=NULL)
+      play_sample(wavptr,150,128,1000,1);
     else {
-      cur_music_number=0;
-      sprintf(fname,"music%d.mod",mnum);
-      modptr=load_mod(fname);
-      if(modptr==NULL) {
-        sprintf(fname,"music%d.xm",mnum);
+      if (opts.mod_player==0) cur_music_number=0;
+      else {
+        cur_music_number=0;
+        sprintf(fname,"music%d.mod",mnum);
         modptr=load_mod(fname);
+        if(modptr==NULL) {
+          sprintf(fname,"music%d.xm",mnum);
+          modptr=load_mod(fname);
+        }
+        if (modptr!=NULL) play_mod(modptr,-1);
       }
-      if (modptr!=NULL) play_mod(modptr,-1);
     }
   }
 
@@ -3695,9 +3756,51 @@ void sc_invscreen() {
   request_invscreen=1;
   }
 
+void Wait(int n) {
+  play.wait_counter=n;
+  do_main_cycle(UNTIL_MOVEEND,(long)&play.wait_counter);
+}
+
+void DisableInterface() {
+  play.disabled_user_interface++;
+  set_mouse_cursor(CURS_WAIT);
+}
+
+void EnableInterface() {
+  play.disabled_user_interface--;
+  if (play.disabled_user_interface<1) {
+    play.disabled_user_interface=0;
+    set_default_cursor();
+  }
+}
+
+void SetBackgroundFrame(int frnum) {
+  if ((frnum<-1) | (frnum>=thisroom.num_bscenes))
+    quit("!SetBackgrondFrame: invalid frame number specified");
+  if (frnum<0) {
+    play.bg_frame_locked=0;
+    return;
+  }
+  play.bg_frame_locked=1;
+  play.bg_frame=frnum;
+}
+
+void SetGlobalInt(int index,int valu) {
+  if ((index<0) | (index>=MAXGSVALUES))
+    quit("!SetGlobalInt: invalid index");
+  play.globalscriptvars[index]=valu;
+}
+
+int GetGlobalInt(int index) {
+  if ((index<0) | (index>=MAXGSVALUES))
+    quit("!GetGlobalInt: invalid index");
+  return play.globalscriptvars[index];
+}
+
 void setup_script_exports() {
   scAdd_External_Symbol("AddInventory",(void *)add_inventory);
   scAdd_External_Symbol("AnimateObject",(void *)AnimateObject);
+  scAdd_External_Symbol("AreCharObjColliding",(void *)AreCharObjColliding);
   scAdd_External_Symbol("AreObjectsColliding",(void *)AreObjectsColliding);
   scAdd_External_Symbol("CapturedPrint",(void *)CapturedPrint);
   scAdd_External_Symbol("CaptureScreen",(void *)CaptureScreen);
@@ -3705,11 +3808,13 @@ void setup_script_exports() {
   scAdd_External_Symbol("CyclePalette",(void *)CyclePalette);
   scAdd_External_Symbol("Debug",(void *)script_debug);
   scAdd_External_Symbol("DisableCursorMode",(void *)disable_cursor_mode);
+  scAdd_External_Symbol("DisableInterface",(void *)DisableInterface);
   scAdd_External_Symbol("Display",(void *)Display);
   scAdd_External_Symbol("DisplayAt",(void *)DisplayAt);
   scAdd_External_Symbol("DisplayMessage",(void *)DisplayMessage);
   scAdd_External_Symbol("DisplaySpeech",(void *)__sc_displayspeech);
   scAdd_External_Symbol("EnableCursorMode",(void *)enable_cursor_mode);
+  scAdd_External_Symbol("EnableInterface",(void *)EnableInterface);
   scAdd_External_Symbol("EndCapture",(void *)EndCapture);
   scAdd_External_Symbol("FaceCharacter",(void *)FaceCharacter);
   scAdd_External_Symbol("FaceLocation",(void *)FaceLocation);
@@ -3720,6 +3825,7 @@ void setup_script_exports() {
   scAdd_External_Symbol("FileRead",(void *)FileRead);
   scAdd_External_Symbol("FileWrite",(void *)FileWrite);
   scAdd_External_Symbol("GetCursorMode",(void *)GetCursorMode);
+  scAdd_External_Symbol("GetGlobalInt",(void *)GetGlobalInt);
   scAdd_External_Symbol("GetInvName",(void *)GetInvName);
   scAdd_External_Symbol("GetLanguageString",(void *)GetLanguageString);
   scAdd_External_Symbol("GetLocationName",(void *)GetLocationName);
@@ -3751,11 +3857,13 @@ void setup_script_exports() {
   scAdd_External_Symbol("RunDialog",(void *)RunDialog);
   scAdd_External_Symbol("SaveScreenShot",(void *)SaveScreenShot);
   scAdd_External_Symbol("SaveGameDialog",(void *)save_game_dialog);
+  scAdd_External_Symbol("SetBackgroundFrame",(void *)SetBackgroundFrame);
   scAdd_External_Symbol("SetCharacterView",(void *)SetCharacterView);
   scAdd_External_Symbol("SetCursorMode",(void *)set_cursor_mode);
   scAdd_External_Symbol("SetDefaultCursor",(void *)set_default_cursor);
   scAdd_External_Symbol("SetDialogOption",(void *)SetDialogOption);
   scAdd_External_Symbol("SetGameSpeed",(void *)SetGameSpeed);
+  scAdd_External_Symbol("SetGlobalInt",(void *)SetGlobalInt);
   scAdd_External_Symbol("SetMouseCursor",(void *)set_mouse_cursor);
   scAdd_External_Symbol("SetObjectFrame",(void *)SetObjectFrame);
   scAdd_External_Symbol("SetObjectGraphic",(void *)SetObjectGraphic);
@@ -3768,6 +3876,7 @@ void setup_script_exports() {
   scAdd_External_Symbol("StrComp",(void *)strcmp);
   scAdd_External_Symbol("StrCopy",(void *)strcpy);
   scAdd_External_Symbol("StrLen",(void *)strlen);
+  scAdd_External_Symbol("Wait",(void *)Wait);
   scAdd_External_Symbol("interface",&game.iface[0]-1);
   scAdd_External_Symbol("game",&play);
   scAdd_External_Symbol("gs_globals",&play.globalvars[0]);
@@ -3810,6 +3919,8 @@ void mainloop() {
     setevent(EV_FADEIN,0,0,0);
     if (in_new_room==2)  // first time enters screen
       setevent(EV_RUNEVBLOCK,EVB_ROOM,0,4);
+    if (in_new_room!=3)  // enters screen after fade-in
+      setevent(EV_RUNEVBLOCK,EVB_ROOM,0,7);
   }
   in_new_room=0;
   processallevents(numevents,event);
@@ -3817,13 +3928,14 @@ void mainloop() {
   our_eip=7;
   poll_mp3();
   if (play.bg_anim_delay>0) play.bg_anim_delay--;
-  else {
+  else if (play.bg_frame_locked==0) {
     play.bg_anim_delay=thisroom.bscene_anim_speed;
     play.bg_frame++;
     if (play.bg_frame>=thisroom.num_bscenes)
       play.bg_frame=0;
   }
   loopcounter++;
+  if (play.wait_counter>0) play.wait_counter--;
 #ifndef WINDOWS_VERSION
   gettime(&t2);
   if (wtimer(t1,t2)>100) {
@@ -4156,6 +4268,19 @@ int main(int argc,char*argv[]) {
       DisplayAlert("Script link failed [error %d]\n-- %s --)\n",scErrorNo,scErrorMsg);
     return 6;
   }
+  our_eip=-91;
+  if (game.options[OPT_LETTERBOX]!=0) {
+    if (scrnhit==200) initasy=240;
+    if (scrnhit==400) initasy=480;
+    if (set_gfx_mode(GFX_AUTODETECT,initasx,initasy,0,0)!=0) {
+      set_gfx_mode(GFX_AUTODETECT,scrnwid,scrnhit,0,0);
+    }
+    else {
+      _old_screen=screen;
+      clear(_old_screen);
+      screen=create_sub_bitmap(_old_screen,0,(initasy/2)-(scrnhit/2),scrnwid,scrnhit);
+    }
+  }
   our_eip=-7;
   for (ee=0;ee<MAX_SPRITES;ee++) {
     if (images[ee]==NULL) {
@@ -4229,7 +4354,9 @@ int main(int argc,char*argv[]) {
   play.inv_numorder=-1;
   play.text_speed=15;
   play.bg_frame=0;
+  play.bg_frame_locked=0;
   play.bg_anim_delay=0;
+  play.wait_counter=0;
   scsystem.width=scrnwid;
   scsystem.height=scrnhit;
   scsystem.coldepth=8;

@@ -1,6 +1,6 @@
 // Version and build numbers
-#define AC_VERSION_TEXT "2.05 "
-#define ACI_VERSION_TEXT "2.05.046"
+#define AC_VERSION_TEXT "2.20 "
+#define ACI_VERSION_TEXT "2.20.154"
 #define THIS_IS_THE_ENGINE
 
 #include <dos.h>
@@ -107,8 +107,23 @@ RoomStatus *roomstats;
 RoomStatus troom;    // used for non-saveable rooms, eg. intro
 GameState play;
 GameSetup usetup;
-int game_paused=0;
+// 2.20: the pause counter is the global 0xbff58 (PauseGame/UnPauseGame/
+// IsGamePaused); the 2.06 name game_paused is kept for it.
+int pause_count=0;
+#define game_paused pause_count
 int ifacepopped=-1;  // currently displayed pop-up GUI (-1 if none)
+// 2.20: the live GUI array is a heap block (malloc(0x1e50) = 20 * 0x184) at
+// 0xbff78 and its count is numguis (0xbd414). The 2.06 guis[] array is
+// gone; game.iface is a stale pointer at game+0x200 (DELTA 5.3 #4).
+InterfaceElement *guis=NULL;
+int numguis=0;
+// 2.20: GameState::music_master_volume is stored with a +60 bias and
+// update_music_volume adds the music volume (global 0xafb51, 1..5) * 30.
+char music_volume=5;
+// 2.20: the inventory item record (stride 0x14) has no inline name; where the
+// item names live is NOT derived (DELTA 5.3 #6). Placeholder storage for the
+// 2.06 name lookups that still exist in this reconstruction.
+char inv_item_names[MAX_INV][25];
 color palette[256];
 block images[MAX_SPRITES];
 struct time t1,t2;
@@ -157,7 +172,8 @@ int numevents=0;
 #define TS_MCLICK   3
 #define EVB_HOTSPOT 1
 #define EVB_ROOM    2
-int cur_music_number=0;
+// 2.20: cur_music_number moved into GameState (play.cur_music_number, +0x2A4)
+// and music_repeat was added next to it (+0x2A8).
 
 #define REP_EXEC_NAME "repeatedly_execute"
 
@@ -656,7 +672,17 @@ block fix_bitmap_size(block todubl) {
 #define hdrStackSize 12
 void save_room_data_segment () {
   int ff;
-  FadeOut(5);
+  if (play.next_screen_transition==0)
+    FadeOut(5);
+  else if (play.next_screen_transition==1) {
+    clear(screen);
+    set_pallete_range(black_pallete,0,255,0);
+  }
+  else {
+    /* 2.20 transition 2 = dissolve; routine not reconstructed */
+    clear(screen);
+    set_pallete_range(black_pallete,0,255,0);
+  }
   for (ff=0;ff<croom->numobj;ff++)
     objs[ff].moving=0;
   if (croom==NULL) return;
@@ -675,6 +701,11 @@ void save_room_data_segment () {
 void load_new_room(int newnum,CharacterInfo*forchar) {
   char rmfile[20];
   int cc,ee;
+  // 2.20: before every room change game.options[OPT_FADETYPE] is copied into
+  // play.next_screen_transition (measured at 0xa390 and 0x10601).
+  play.next_screen_transition=game.options[OPT_FADETYPE];
+  play.bg_frame=0;
+  play.bg_frame_locked=0;
   displayed_room=newnum;
   sprintf(rmfile,"room%d.crm",newnum);
   if (newnum==0) {
@@ -854,28 +885,31 @@ void main_loop_until(int untilwhat,int udata,int mousestuff) {
 //         5: place at
 void run_animation_stage(AnimationStruct*stage) {
   if (stage->action==0) quit("!undefined animation command");
-  if (stage->object==MANOBJNUM) ;
+  if ((stage->object>=MANOBJNUM) & (stage->object<game.numcharacters+100)) ;
   else if (stage->object>=10)
-    quit("!invalid object number specified for animation. must be 0-9 or 99.");
+    quit("!invalid object number specified for animation. must be 0-9 or CHAR+100.");
+  CharacterInfo*chin=NULL;
+  if (stage->object==MANOBJNUM) chin=playerchar;
+  else if (stage->object>=100) chin=&game.chars[stage->object-100];
   if (stage->action==1) { // set object view
     if (stage->data==0) stage->data=playerchar->defview;
-    if (stage->object==MANOBJNUM) {
-      playerchar->view=stage->data-1;
-      playerchar->loop=0;
-      playerchar->frame=0;
+    if (chin!=NULL) {
+      chin->view=stage->data-1;
+      chin->loop=0;
+      chin->frame=0;
     }
     else SetObjectView(stage->object,stage->data);
   }
   else if (stage->action==2) { // animate
-    if (stage->object==MANOBJNUM) {
-      playerchar->animating=1;
-      if ((stage->y & 1)!=0) playerchar->animating|=CHANIM_REPEAT;
-      playerchar->animating|=stage->speed<<8;
-      playerchar->loop=stage->data;
-      playerchar->frame=0;
-      playerchar->wait=views[playerchar->view].frames[playerchar->loop][0].speed+playerchar->animspeed;
+    if (chin!=NULL) {
+      chin->animating=1;
+      if ((stage->y & 1)!=0) chin->animating|=CHANIM_REPEAT;
+      chin->animating|=stage->speed<<8;
+      chin->loop=stage->data;
+      chin->frame=0;
+      chin->wait=views[chin->view].frames[chin->loop][0].speed+chin->animspeed;
       if (stage->wait)
-        do_main_cycle(UNTIL_CHARIS0,(int)&playerchar->animating);
+        do_main_cycle(UNTIL_CHARIS0,(int)&chin->animating);
     }
     else {
       AnimateObject(stage->object,stage->data,stage->speed,stage->y & 1);
@@ -886,18 +920,20 @@ void run_animation_stage(AnimationStruct*stage) {
   else if ((stage->action==3) | (stage->action==4)) { // move to
     int ignwal=0;
     if (stage->action==4) ignwal=1;
-    if (stage->object!=MANOBJNUM) {
+    if (chin==NULL) {
       move_object(stage->object,stage->x,stage->y,stage->speed,ignwal);
       if (stage->wait) do_main_cycle(UNTIL_MOVEEND,(int)&objs[stage->object].moving);
     } else {
-      walk_character(game.playercharacter,stage->x,stage->y,ignwal,false);
-      if (stage->wait) do_main_cycle(UNTIL_MOVEEND,(int)&playerchar->walking);
+      int chnum=game.playercharacter;
+      if (stage->object>MANOBJNUM) chnum=stage->object-100;
+      walk_character(chnum,stage->x,stage->y,ignwal,false);
+      if (stage->wait) do_main_cycle(UNTIL_MOVEEND,(int)&chin->walking);
     }
   }
   else if (stage->action==5) { // place at
-    if (stage->object==MANOBJNUM) {
-      playerchar->x=stage->x;
-      playerchar->y=stage->y;
+    if (chin!=NULL) {
+      chin->x=stage->x;
+      chin->y=stage->y;
     }
     else {
       objs[stage->object].x=stage->x;
@@ -959,8 +995,20 @@ void process_event(EventHappened*evp) {
       quit("process_event: RunEvBlock: unknown evb type");
     run_event_block(evpt,evp->data3,-1);
   }
-  else if (evp->type==EV_FADEIN)
-    my_fade_in(palette,5);
+  else if (evp->type==EV_FADEIN) {
+    // 2.20: the transition type is play.next_screen_transition (0 fade,
+    // 1 instant, >=2 dissolve). It is NOT reset here any more: the room-change
+    // code copies game.options[OPT_FADETYPE] into it (see load_new_room).
+    if (play.next_screen_transition==0)
+      my_fade_in(palette,5);
+    else if (play.next_screen_transition==1)
+      set_pallete_range(palette,0,255,0);
+    else {
+      /* 2.20 transition 2 ("Dissolve", new in 2.20): the dissolve routine
+         is not reconstructed; the instant path is used as a stand-in. */
+      set_pallete_range(palette,0,255,0);
+    }
+  }
   else if (evp->type==EV_IFACECLICK)
     process_interface_click(evp->data1,evp->data2);
   else quit("process_event: unknown event to process");
@@ -1020,10 +1068,10 @@ void enable_cursor_mode(int modd) {
   // now search the interfaces for related buttons to re-enable
   int uu,ww;
   int mod=modd | (IBACT_SETMODE << 16);
-  for (uu=0;uu<game.numiface;uu++) {
-    for (ww=0;ww<game.iface[uu].numbuttons;ww++) {
-      if ((game.iface[uu].button[ww].leftclick)!=mod) continue;
-      game.iface[uu].button[ww].flags|=IBFLG_ENABLED;
+  for (uu=0;uu<numguis;uu++) {
+    for (ww=0;ww<guis[uu].numcontrols;ww++) {
+      if ((guis[uu].controls[ww]->leftclick)!=mod) continue;
+      guis[uu].controls[ww]->flags|=IBFLG_ENABLED;
       }
     }
   }
@@ -1033,10 +1081,10 @@ void disable_cursor_mode(int modd) {
   // now search the interfaces for related buttons to kill
   int uu,ww;
   int mod=modd | (IBACT_SETMODE << 16);
-  for (uu=0;uu<game.numiface;uu++) {
-    for (ww=0;ww<game.iface[uu].numbuttons;ww++) {
-      if ((game.iface[uu].button[ww].leftclick)!=mod) continue;
-      game.iface[uu].button[ww].flags&=~IBFLG_ENABLED;
+  for (uu=0;uu<numguis;uu++) {
+    for (ww=0;ww<guis[uu].numcontrols;ww++) {
+      if ((guis[uu].controls[ww]->leftclick)!=mod) continue;
+      guis[uu].controls[ww]->flags&=~IBFLG_ENABLED;
       }
     }
   if (cur_mode==modd) find_next_enabled_cursor(modd);
@@ -1046,15 +1094,15 @@ void remove_popup_interface(int ifacenum) {
   ifacepopped=-1;
   set_default_cursor();
   game_paused--;
-  if (mousey<=game.iface[ifacenum].popupyp)
-    msetgraphpos(mousex,game.iface[ifacenum].popupyp+2);
+  if (mousey<=guis[ifacenum].popupyp)
+    msetgraphpos(mousex,guis[ifacenum].popupyp+2);
   if (play.disabled_user_interface!=0)
     set_mouse_cursor(CURS_WAIT);
   if (ifacenum==mouse_on_iface) mouse_on_iface=-1;
   }
 
 void process_interface_click(int ifce,int btn) {
-  int mod=game.iface[ifce].button[btn].leftclick;
+  int mod=guis[ifce].controls[btn]->leftclick;
   int rtype=(mod>>16) & 0x000ffff;
   int rdata=mod & 0x000ffff;
   if (rtype==0) ;
@@ -1089,12 +1137,12 @@ void run_event_block_inv(EventBlock*evpt,int evnt,int invn=-1,int updd=1) {
 // check_controls: checks mouse & keyboard interface
 void check_controls() {
   int ll;
-  for (ll=0;ll<game.numiface;ll++) {
-    if (game.iface[ll].popup!=POPUP_MOUSEY) continue;
+  for (ll=0;ll<numguis;ll++) {
+    if (guis[ll].popup!=POPUP_MOUSEY) continue;
     if (is_complete_overlay>0) break;  // interfaces disabled
-    if (game.iface[ll].on==0) continue;
+    if (guis[ll].on==0) continue;
     if (ifacepopped==ll) continue;
-    if (mousey < game.iface[ll].popupyp) {
+    if (mousey < guis[ll].popupyp) {
       set_mouse_cursor(CURS_ARROW);
       ifacepopped=ll; game_paused++;
       break;
@@ -1106,9 +1154,9 @@ void check_controls() {
     if (misbuttondown(LEFT)==0) {
       int wasonie=mouse_on_iface, wasbutdown=mouse_pushed_iface;
       mouse_pushed_iface=-1;
-      if ((game.iface[wasonie].popup==POPUP_MOUSEY) && (ifacepopped==wasonie))
+      if ((guis[wasonie].popup==POPUP_MOUSEY) && (ifacepopped==wasonie))
         remove_popup_interface(wasonie);
-      if ((game.iface[wasonie].button[wasbutdown].flags & IBFLG_INVBOX)!=0) {
+      if ((guis[wasonie].controls[wasbutdown]->flags & IBFLG_INVBOX)!=0) {
         int iit=offset_over_inv();
         if (iit>=0) {
           if (cur_mode==MODE_LOOK) run_event_block_inv(&game.invcond[iit],0,-1,0);
@@ -1123,21 +1171,21 @@ void check_controls() {
   ll=mgetbutton();
   if (ll>NONE) {
     if (mouse_on_iface>=0) {
-      InterfaceElement*iep=&game.iface[mouse_on_iface];
+      InterfaceElement*iep=&guis[mouse_on_iface];
       int pushedie=-1;
-      for (ll=0;ll<iep->numbuttons;ll++) {
-        if ((iep->button[ll].flags & IBFLG_ENABLED)==0) continue;
-        int xoffs=iep->x+iep->button[ll].x;
-        int yoffs=iep->y+iep->button[ll].y;
-        if ((iep->button[ll].flags & IBFLG_INVBOX)!=0) {
-          if (ismouseinbox(xoffs,yoffs,xoffs+iep->button[ll].leftclick,
-                yoffs+iep->button[ll].rightclick)==-1) {
+      for (ll=0;ll<iep->numcontrols;ll++) {
+        if ((iep->controls[ll]->flags & IBFLG_ENABLED)==0) continue;
+        int xoffs=iep->x+iep->controls[ll]->x;
+        int yoffs=iep->y+iep->controls[ll]->y;
+        if ((iep->controls[ll]->flags & IBFLG_INVBOX)!=0) {
+          if (ismouseinbox(xoffs,yoffs,xoffs+iep->controls[ll]->leftclick,
+                yoffs+iep->controls[ll]->rightclick)==-1) {
             pushedie=ll;
             break;
           }
         } else {
-          if (ismouseinbox(xoffs,yoffs,xoffs+spritewidth[iep->button[ll].pic],
-                yoffs+spriteheight[iep->button[ll].pic])==-1) {
+          if (ismouseinbox(xoffs,yoffs,xoffs+spritewidth[iep->controls[ll]->pic],
+                yoffs+spriteheight[iep->controls[ll]->pic])==-1) {
             pushedie=ll;
             break;
           }
@@ -1390,40 +1438,40 @@ void draw_interface(InterfaceElement*iep,int ienum) {
   int ee,pic;
   int tdxp,tdyp,offsx,offsy;
   char err[150];
-  for (ee=0;ee<iep->numbuttons;ee++) {
-    pic=iep->button[ee].pic;
-    tdxp=iep->button[ee].x+iep->x;
-    tdyp=iep->button[ee].y+iep->y;
-    if ((iep->button[ee].flags & IBFLG_INVBOX)!=0) {
-      offsx=iep->button[ee].leftclick;
-      offsy=iep->button[ee].rightclick;
+  for (ee=0;ee<iep->numcontrols;ee++) {
+    pic=iep->controls[ee]->pic;
+    tdxp=iep->controls[ee]->x+iep->x;
+    tdyp=iep->controls[ee]->y+iep->y;
+    if ((iep->controls[ee]->flags & IBFLG_INVBOX)!=0) {
+      offsx=iep->controls[ee]->leftclick;
+      offsy=iep->controls[ee]->rightclick;
     } else {
       if ((pic<0) || (pic>=MAX_SPRITES) || (images[pic]==NULL)) {
-        sprintf(err,"interface draw error: unknown pic (if %d, but %d, pic=%d, numbut=%d)",ienum,ee,pic,iep->numbuttons);
+        sprintf(err,"interface draw error: unknown pic (if %d, but %d, pic=%d, numbut=%d)",ienum,ee,pic,iep->numcontrols);
         quit(err);
       } else {
-        offsx=spritewidth[iep->button[ee].pic];
-        offsy=spriteheight[iep->button[ee].pic];
+        offsx=spritewidth[iep->controls[ee]->pic];
+        offsy=spriteheight[iep->controls[ee]->pic];
       }
     }
     if (mouse_on_iface!=ienum) ;
-    else if ((iep->button[ee].flags & IBFLG_ENABLED)==0) ;
+    else if ((iep->controls[ee]->flags & IBFLG_ENABLED)==0) ;
     else if (play.disabled_user_interface!=0) ;
     else {
       if (ismouseinbox(tdxp,tdyp,tdxp+offsx-1,tdyp+offsy-1)==-1) {
         mouse_on_iface_button=ee;
         mouse_ifacebut_xoffs=mousex-tdxp;
         mouse_ifacebut_yoffs=mousey-tdyp;
-        if ((mouse_pushed_iface==ee) && (iep->button[ee].pushpic>0))
-          pic=iep->button[ee].pushpic;
-        else if (iep->button[ee].overpic>0)
-          pic=iep->button[ee].overpic;
+        if ((mouse_pushed_iface==ee) && (iep->controls[ee]->pushpic>0))
+          pic=iep->controls[ee]->pushpic;
+        else if (iep->controls[ee]->overpic>0)
+          pic=iep->controls[ee]->overpic;
       }
     }
-    if ((iep->button[ee].flags & IBFLG_INVBOX)!=0) {
+    if ((iep->controls[ee]->flags & IBFLG_INVBOX)!=0) {
       if (play.inv_numdisp==0) {
-        play.inv_numinline=iep->button[ee].leftclick/(sxmult*40);
-        play.inv_numdisp=play.inv_numinline*(iep->button[ee].rightclick/(symult*22));
+        play.inv_numinline=iep->controls[ee]->leftclick/(sxmult*40);
+        play.inv_numdisp=play.inv_numinline*(iep->controls[ee]->rightclick/(symult*22));
       }
       if (play.inv_numorder<0) update_invorder();
       // draw the items
@@ -1441,7 +1489,7 @@ void draw_interface(InterfaceElement*iep,int ienum) {
       }
     } else {
       int is_disabled=0;
-      if (((iep->button[ee].flags & IBFLG_ENABLED)==0) | (play.disabled_user_interface>0))
+      if (((iep->controls[ee]->flags & IBFLG_ENABLED)==0) | (play.disabled_user_interface>0))
         is_disabled=1;
       if ((is_disabled==1) & (game.options[OPT_DISABLEOFF]!=0)) ;
       else wputblock(tdxp,tdyp,images[pic],0);
@@ -1613,9 +1661,9 @@ void draw_screen_background() {
   // draw interfaces
   mouse_on_iface_button=-1;
   if ((debug_flags & DBG_NOIFACE)==0) {
-    for (aa=0;aa<game.numiface;aa++) {
-      if (game.iface[aa].popup==POPUP_MOUSEY) continue;
-      draw_interface(&game.iface[aa],aa);
+    for (aa=0;aa<numguis;aa++) {
+      if (guis[aa].popup==POPUP_MOUSEY) continue;
+      draw_interface(&guis[aa],aa);
     }
   }
 }
@@ -1626,9 +1674,9 @@ void draw_topbar() {
     wputblock(screenover[gg].x,screenover[gg].y,screenover[gg].pic,1);
   }
   if ((ifacepopped>=0) & (is_complete_overlay==0)) {
-    draw_interface(&game.iface[ifacepopped],ifacepopped);
+    draw_interface(&guis[ifacepopped],ifacepopped);
     int wasoniface=ifacepopped;
-    if (mousey>game.iface[ifacepopped].y2) ifacepopped=-1;
+    if (mousey>guis[ifacepopped].y2) ifacepopped=-1;
     if (ifacepopped==-1) remove_popup_interface(wasoniface);
   }
 }
@@ -1728,10 +1776,13 @@ void quit(char*quitmsg) {
 
 void setup_sierra_interface() {
   int rr; InterfaceElement*iep;
-  game.numiface=2;
-  iep=&game.iface[0];
+  // 2.20: the GUI array is allocated once (20 elements of 0x184 = 0x1e50).
+  numguis=2;
+  guis=(InterfaceElement*)malloc(sizeof(InterfaceElement)*MAX_GUIS);
+  memset(guis,0,sizeof(InterfaceElement)*MAX_GUIS);
+  iep=&guis[0];
   // top status bar
-  iep->numbuttons=0;
+  iep->numcontrols=0;
   strcpy(iep->vtext,"@SCORETEXT@$r$@GAMENAME@");
   iep->vtextxp=2; iep->vtextyp=1;
   iep->vtextalign=VTA_LEFT;
@@ -1741,16 +1792,19 @@ void setup_sierra_interface() {
   iep->bordercol=0;
   iep->fgcol=0; iep->bgcol=8;
   // top popup panel
-  iep=&game.iface[1];
+  iep=&guis[1];
   iep->popup=POPUP_MOUSEY; iep->popupyp=13;
   iep->x=0; iep->y=14;
   iep->x2=319; iep->y2=iep->y+32;
   iep->vtext[0]=0;
   iep->bordercol=8;
   iep->bgcol=8; iep->fgcol=15;
-  iep->numbuttons=10;
-  for (rr=0;rr<iep->numbuttons;rr++)
-    iep->button[rr].set(rr*32,0,rr+2043,0,0);
+  iep->numcontrols=10;
+  for (rr=0;rr<iep->numcontrols;rr++) {
+    // 2.20: control objects are heap objects reached through controls[]
+    iep->controls[rr]=(InterfaceButton*)malloc(sizeof(InterfaceButton));
+    iep->controls[rr]->set(rr*32,0,rr+2043,0,0);
+  }
   // default palette usage
   for (rr=0;rr<42;rr++) game.paluses[rr]=PAL_GAMEWIDE;
   for (rr=42;rr<256;rr++) game.paluses[rr]=PAL_BACKGROUND;
@@ -1827,9 +1881,9 @@ int load_game_file() {
     game.chars[ee].animating=0;
   }
 
-  for (ee=0;ee<game.numiface;ee++) {
-    if (game.iface[ee].popup==POPUP_SCRIPT) game.iface[ee].on=0;
-    else game.iface[ee].on=1;
+  for (ee=0;ee<numguis;ee++) {
+    if (guis[ee].popup==POPUP_SCRIPT) guis[ee].on=0;
+    else guis[ee].on=1;
   }
 
   our_eip=-21;
@@ -1879,18 +1933,18 @@ void draw_button_background(int xx1,int yy1,int xx2,int yy2,InterfaceElement*iep
     if (iep->bgcol<0)
       wputblock(xx1,yy1,images[-iep->bgcol],0);
     int uu;
-    for (uu=yy1;uu<=yy2;uu+=spriteheight[iep->button[4].pic]) {
-      do_corner(iep->button[4].pic,xx1,uu,-1,0);   // left side
-      do_corner(iep->button[5].pic,xx2+1,uu,0,0);  // right side
+    for (uu=yy1;uu<=yy2;uu+=spriteheight[iep->controls[4]->pic]) {
+      do_corner(iep->controls[4]->pic,xx1,uu,-1,0);   // left side
+      do_corner(iep->controls[5]->pic,xx2+1,uu,0,0);  // right side
       }
-    for (uu=xx1;uu<=xx2;uu+=spritewidth[iep->button[6].pic]) {
-      do_corner(iep->button[6].pic,uu,yy1,0,-1);  // top side
-      do_corner(iep->button[7].pic,uu,yy2+1,0,0); // bottom side
+    for (uu=xx1;uu<=xx2;uu+=spritewidth[iep->controls[6]->pic]) {
+      do_corner(iep->controls[6]->pic,uu,yy1,0,-1);  // top side
+      do_corner(iep->controls[7]->pic,uu,yy2+1,0,0); // bottom side
       }
-    do_corner(iep->button[0].pic,xx1,yy1,-1,-1);  // top left
-    do_corner(iep->button[1].pic,xx1,yy2+1,-1,0);  // bottom left
-    do_corner(iep->button[2].pic,xx2+1,yy1,0,-1);  //  top right
-    do_corner(iep->button[3].pic,xx2+1,yy2+1,0,0);  // bottom right
+    do_corner(iep->controls[0]->pic,xx1,yy1,-1,-1);  // top left
+    do_corner(iep->controls[1]->pic,xx1,yy2+1,-1,0);  // bottom left
+    do_corner(iep->controls[2]->pic,xx2+1,yy1,0,-1);  //  top right
+    do_corner(iep->controls[3]->pic,xx2+1,yy2+1,0,0);  // bottom right
     }
   }
 
@@ -1996,7 +2050,7 @@ void _display_at(int xx,int yy,int wii,char*todis,int blocking,int asspch) {
     }
     else {
       int ifnum=game.options[OPT_TWCUSTOM]-1;
-      int tbnum=game.iface[ifnum].button[0].pic;
+      int tbnum=guis[ifnum].controls[0]->pic;
       wii+=spritewidth[tbnum]*2;
       xx-=spritewidth[tbnum];
       yy-=spriteheight[tbnum];
@@ -2005,8 +2059,8 @@ void _display_at(int xx,int yy,int wii,char*todis,int blocking,int asspch) {
       clear(screenop); wsetscreen(screenop);
       int xoffs=spritewidth[tbnum];
       int yoffs=spriteheight[tbnum];
-      draw_button_background(xoffs,yoffs,(abuf->w-xoffs)-1,(abuf->h-yoffs)-1,&game.iface[ifnum]);
-      wtextcolor(game.iface[ifnum].fgcol);
+      draw_button_background(xoffs,yoffs,(abuf->w-xoffs)-1,(abuf->h-yoffs)-1,&guis[ifnum]);
+      wtextcolor(guis[ifnum].fgcol);
       for (ee=0;ee<numlines;ee++)
         wgtprintf(xoffs+3,yoffs+3+ee*texthit,fonts[usingfont],lines[ee]);
     }
@@ -2264,6 +2318,31 @@ void SetObjectGraphic(int obn,int slott) {
   objs[obn].cycling=0;
   }
 
+int AreCharObjColliding(int charid,int objid) {
+  if (!is_valid_object(objid))
+    quit("!AreCharObjColliding: invalid object number");
+  if ((charid<0) | (charid>=game.numcharacters))
+    quit("!AreCharObjColliding: invalid character");
+
+  CharacterInfo *chin=&game.chars[charid];
+  if (chin->room!=displayed_room) return 0;
+
+  int sppic=views[chin->view].frames[chin->loop][chin->frame].pic;
+  int w1=spritewidth[sppic]/sxmult;
+  int h1=spriteheight[sppic]/symult;
+  int o1x=objs[objid].x;
+  int o1y=objs[objid].y-spriteheight[objs[objid].num]/symult;
+  int o2x=chin->x-w1/2;
+  int o2y=chin->y-5;
+
+  if ((o2x>=o1x-w1) &&
+      (o2x<=o1x+spritewidth[objs[objid].num]/sxmult) &&
+      (o2y>=o1y-h1) &&
+      (o2y<=o1y+spriteheight[objs[objid].num]/symult))
+    return 1;
+  return 0;
+}
+
 int AreObjectsColliding(int obj1,int obj2) {
   if ((!is_valid_object(obj1)) | (!is_valid_object(obj2)))
     quit("!AreObjectsColliding: invalid object specified");
@@ -2323,6 +2402,9 @@ void play_flc_file(int numb,int playflags) {
 // FLIC player end
 
 SAMPLE*soundfx=NULL;
+// 2.06: WAV background music sample (BSS 0xc2438). The spelling "wavptr" is
+// descriptive/provisional - the 2.06 binary has no symbol for this global.
+SAMPLE*wavptr=NULL;
 void play_sound(char*val1) {
   if (soundfx!=NULL) destroy_sample(soundfx);
   soundfx=load_sample(val1);
@@ -2374,7 +2456,9 @@ void run_event_block(EventBlock*evpt,int evnt,int invnum) {
       quit("!ProcessEvent: An inventory event was used, but the Data column\n"
         "was not set. See section 6.1 in the documentation for information.");
     else if ((invnum>=0) && (evpt->data[ee]!=invnum)) continue;
+    if (game.options[OPT_NOLOSEINV]==0)
     if ((evpt->data[ee]>=0) & (evpt->data[ee]<MAX_INV-1) & (invnum>=0)) {
+      // 2.20: game.options[OPT_NOLOSEINV] skips this block (measured 0x15707)
       playerchar->inv[invnum]--;
       if (playerchar->inv[invnum]==0) {
         playerchar->activeinv=-1;
@@ -2663,9 +2747,14 @@ int do_movelist_move(short*mlnum,int*xx,int*yy) {
   }
 
 void stopmusic() {
+  play.cur_music_number=-1;      /* 2.20: stopmusic sets it to -1 */
   if (libamp_loaded!=0) {
     libamp_loaded=0;
     unload_amp();
+  }
+  if (wavptr!=NULL) {
+    destroy_sample(wavptr);
+    wavptr=NULL;
   }
   if (opts.mod_player!=0) {
     if (is_mod_playing()!=0) {
@@ -2682,11 +2771,17 @@ void stopmusic() {
 }
 
 void update_music_volume() {
-  int newvol=160+((int)thisroom.options[ST_VOLUME])*30;
+  // 2.20: play.music_master_volume (already biased by +60) + music_volume*30,
+  // clamped to 0..255 (measured in update_music_volume 0x177ae).
+  int newvol=play.music_master_volume + ((int)music_volume)*30;
+  if (newvol<0) newvol=0;
+  if (newvol>255) newvol=255;
   if (libamp_loaded)
     amp_setvolume(newvol);
   else if ((opts.mod_player!=0) && (is_mod_playing()!=0))
     set_mod_volume(newvol);
+  else if (wavptr!=NULL)
+    adjust_sample(wavptr,newvol,128,1000,1);
   else set_volume(-1,newvol);
 }
 
@@ -2699,6 +2794,10 @@ void newmusic(int mnum) {
   char fname[20];
   sprintf(fname,"music%d.mid",mnum);
 
+  if (wavptr!=NULL) {
+    destroy_sample(wavptr);
+    wavptr=NULL;
+  }
   if (libamp_loaded!=0) unload_amp();
   libamp_loaded=0;
   if (opts.mod_player!=0) {
@@ -2713,7 +2812,7 @@ void newmusic(int mnum) {
   // now that all the previous music is unloaded, load in the new one
   midiptr=load_midi(fname);
   if(midiptr!=NULL) {
-    cur_music_number=mnum;
+    play.cur_music_number=mnum;
     if (play_midi(midiptr,-1)!=0) quit("!Couldn't play MIDI file");
   }
   else {
@@ -2727,16 +2826,22 @@ void newmusic(int mnum) {
   if (libamp_loaded!=0) ;
   else if (midiptr!=NULL) ;
   else {
-    if (opts.mod_player==0) cur_music_number=0;
+    sprintf(fname,"music%d.wav",mnum);
+    wavptr=load_sample(fname);
+    if (wavptr!=NULL)
+      play_sample(wavptr,150,128,1000,1);
     else {
-      cur_music_number=0;
-      sprintf(fname,"music%d.mod",mnum);
-      modptr=load_mod(fname);
-      if(modptr==NULL) {
-        sprintf(fname,"music%d.xm",mnum);
+      if (opts.mod_player==0) play.cur_music_number=0;
+      else {
+        play.cur_music_number=0;
+        sprintf(fname,"music%d.mod",mnum);
         modptr=load_mod(fname);
+        if(modptr==NULL) {
+          sprintf(fname,"music%d.xm",mnum);
+          modptr=load_mod(fname);
+        }
+        if (modptr!=NULL) play_mod(modptr,-1);
       }
-      if (modptr!=NULL) play_mod(modptr,-1);
     }
   }
 
@@ -2783,18 +2888,18 @@ void InterfaceOn(int ifn) {
   if (ifn<1)
     quit("!InterfaceOn: invalid interface specified");
   ifn--;
-  game.iface[ifn].on=1;
+  guis[ifn].on=1;
   // modal interface
-  if (game.iface[ifn].popup==POPUP_SCRIPT) game_paused++;
+  if (guis[ifn].popup==POPUP_SCRIPT) game_paused++;
 }
 
 void InterfaceOff(int ifn) {
   if (ifn<1)
     quit("!InterfaceOff: invalid interface specified");
   ifn--;
-  game.iface[ifn].on=0;
+  guis[ifn].on=0;
   // modal interface
-  if (game.iface[ifn].popup==POPUP_SCRIPT) game_paused--;
+  if (guis[ifn].popup==POPUP_SCRIPT) game_paused--;
 }
 
 int IsGamePaused() {
@@ -2849,12 +2954,9 @@ void SetPalRGB(int inndx,int rr,int gg,int bb) {
   wsetrgb(inndx,rr,gg,bb,palette);
   wsetpalette(inndx,inndx,palette);
 }
-void scSetPal(color*pptr) {
-  wsetpalette(0,255,pptr);
-  }
-void scGetPal(color*pptr) {
-  get_palette(pptr);
-  }
+// 2.20 removed the GetPalette / SetPalette script functions (both were
+// registered in 2.05-2.07 and are absent from the 2.20 export table); the
+// palette is now the script data export palette[] + UpdatePalette().
 void FadeIn(int sppd) {
   my_fade_in(palette,sppd);
 }
@@ -2882,10 +2984,10 @@ void GiveScore(int amnt) {
 void GetLocationName(int xxx,int yyy,char*tempo) {
   if (mouse_on_iface>=0) {
     tempo[0]=0;
-    if ((mouse_on_iface_button>=0) && (game.iface[mouse_on_iface].button[mouse_on_iface_button].flags & IBFLG_INVBOX)!=0) {
+    if ((mouse_on_iface_button>=0) && (guis[mouse_on_iface].controls[mouse_on_iface_button]->flags & IBFLG_INVBOX)!=0) {
       int mover=offset_over_inv();
       if (mover<0) return;
-      strcpy(tempo,game.invinfo[mover].name);
+      strcpy(tempo,inv_item_names[mover]);
     }
     return;
   }
@@ -2919,7 +3021,7 @@ void GetLocationName(int xxx,int yyy,char*tempo) {
 
 void GetInvName(int indx,char*buff) {
   if ((indx<0) | (indx>=game.numinvitems)) quit("!GetInvName: invalid inventory item specified");
-  strcpy(buff,game.invinfo[indx].name);
+  strcpy(buff,inv_item_names[indx]);
 }
 
 void MoveCharacter(int cc,int xx,int yy) {
@@ -3074,7 +3176,7 @@ int cd_player_control(int cmdd,int datt) {
 
 void _sc_strcat(char*s1,char*s2) {
   int MAXSTRLEN=MAX_MAXSTRLEN;
-  if (((long)&s1[0]>(long)&game.iface[0]) && ((long)&s1[0]<(long)&game.iface[10+1]))
+  if (((long)&s1[0]>(long)&guis[0]) && ((long)&s1[0]<(long)&guis[10+1]))
     MAXSTRLEN=40;
   int mosttocopy=(MAXSTRLEN-strlen(s1))-1;
   strncpy(&s1[strlen(s1)],s2,mosttocopy);
@@ -3082,12 +3184,14 @@ void _sc_strcat(char*s1,char*s2) {
 }
 
 int get_graph_variable(int indx) {
-  if (indx>=100) return play.globalvars[indx-100];
+  // 2.20 reads play.globalscriptvars (GameState+0x114), not play.globalvars
+  // (measured at 0x12b63: guard 0x63, [eax+edx+0x114]).
+  if (indx>=100) return play.globalscriptvars[indx-100];
   return croom->flagstates[indx];
 }
 
 void set_graph_variable(int indx,int val) {
-  if (indx>=100) play.globalvars[indx-100]=val;
+  if (indx>=100) play.globalscriptvars[indx-100]=val;
   else croom->flagstates[indx]=val;
 }
 
@@ -3315,7 +3419,7 @@ void do_conversation(int dlgnum) {
     if (numdisp>1) {
       currentcolor=0;
       if (game.options[OPT_DIALOGIFACE]>0) {
-        InterfaceElement*iep=&game.iface[game.options[OPT_DIALOGIFACE]-1];
+        InterfaceElement*iep=&guis[game.options[OPT_DIALOGIFACE]-1];
         dlgxp=iep->x; dlgyp=iep->y;
         rectfill(abuf,dlgxp,dlgyp,iep->x2,iep->y2,currentcolor);
         areawid=iep->x2-dlgxp-5;
@@ -3563,7 +3667,7 @@ start_actinv:
   DisplayInvItem dii[MAX_INV];
   int numitems=0,ww,widest=0,highest=0;
   for (ww=0;ww<game.numinvitems;ww++) {
-    if ((playerchar->inv[ww]>0) && (game.invinfo[ww].name[0]!=0)) {
+    if ((playerchar->inv[ww]>0) && (inv_item_names[ww][0]!=0)) {
       dii[numitems].num=ww;
       dii[numitems].sprnum=game.invinfo[ww].pic;
       int snn=dii[numitems].sprnum;
@@ -3695,21 +3799,1006 @@ void sc_invscreen() {
   request_invscreen=1;
   }
 
+void Wait(int n) {
+  play.wait_counter=n;
+  do_main_cycle(UNTIL_MOVEEND,(long)&play.wait_counter);
+}
+
+void DisableInterface() {
+  play.disabled_user_interface++;
+  set_mouse_cursor(CURS_WAIT);
+}
+
+void EnableInterface() {
+  play.disabled_user_interface--;
+  if (play.disabled_user_interface<1) {
+    play.disabled_user_interface=0;
+    set_default_cursor();
+  }
+}
+
+void SetBackgroundFrame(int frnum) {
+  if ((frnum<-1) | (frnum>=thisroom.num_bscenes))
+    quit("!SetBackgrondFrame: invalid frame number specified");
+  if (frnum<0) {
+    play.bg_frame_locked=0;
+    return;
+  }
+  play.bg_frame_locked=1;
+  play.bg_frame=frnum;
+}
+
+void SetGlobalInt(int index,int valu) {
+  if ((index<0) | (index>=MAXGSVALUES))
+    quit("!SetGlobalInt: invalid index");
+  play.globalscriptvars[index]=valu;
+}
+
+int GetGlobalInt(int index) {
+  if ((index<0) | (index>=MAXGSVALUES))
+    quit("!GetGlobalInt: invalid index");
+  return play.globalscriptvars[index];
+}
+
+// ===========================================================================
+// 2.20 script functions.
+//
+// Bodies follow the annotated disassembly of the 2.20 image in
+// work/ags220/DELTA.md 3.4 (60 functions added in 2.20) and
+// work/ags207/DELTA.md 3.4 (the 16 functions added in 2.07 and kept in 2.20;
+// where the 2.20 body differs it is the 2.20 one that is written here).
+// quit() strings are verbatim, including the original copy/paste bugs.
+//
+// NOT derived yet (so this file does not build as-is: nothing is instruction-
+// matched and the 2.20 script engine rewrite, SCOM3/AGSScript, is not
+// reconstructed):
+//   * several callees changed signature in 2.20:
+//       is_pos_in_sprite(x,y,ox,oy_top,pic,0,0,0)      (8 args; 2.06 has 5)
+//       _display_at(xx,yy,wii,text,saved,fontid,-clr)  (7 args; 2.06 has 6)
+//       the varargs formatter 0x94c04 (behaves like vsprintf, see 5.2)
+//   * helpers known only by address are named helper_0xXXXX.
+// ===========================================================================
+extern void  delay(int ms);
+extern block wnewblock(int x1, int y1, int x2, int y2);
+extern int   get_region_at(int x, int y);
+extern int   get_hotspot_at(int x, int y);
+extern int   can_see_from(int x1, int y1, int x2, int y2);
+extern void  mod_seek_pattern(int patnum);
+extern int   audio_clip_is_playing(int slot);
+extern int   read_save_slot_description(int slot, char *desc);
+extern void  do_input_box(char *prompt, char *buf);
+extern void  restore_game(int mode, int slot);
+extern int   get_control_type(InterfaceElement *g, int objn);
+extern int   find_overlay_of_type(int id);
+extern void  helper_0xdc48(int object);       /* 2.20 0xdc48: per-object pre-step (5.2) */
+extern void  blit_0xd92c(int x, int y, block bmp);  /* 2.20 0xd92c: blit sprite into abuf */
+extern void  volume_all_channels(int vol, int chan); /* 2.20 0x54768 */
+extern void  update_inv_cursor(int item);     /* 2.20 0xa464 */
+extern void  save_guis(FILE *f);              /* 2.20 0x683c */
+extern void  wdestroy_bitmap(block bmp);      /* 2.20 0x482cc */
+extern int   walking_speed;                   /* 2.20 0xaf210 */
+extern int   move_speed_global;               /* 2.20 0xf8c14 */
+extern char  music_volume;                    /* 2.20 0xafb51 (1..5) */
+extern int   pause_count;                     /* 2.20 0xbff58 */
+extern int   crover_id;                       /* 2.20 0xc0390 */
+extern scInstance *curscript;                 /* 2.20 0xc0240 */
+
+// 2.20 helper 0x94c04: the varargs formatter used by CreateTextOverlay,
+// SetTextOverlay and StrFormat.  Its exact identity is unresolved (5.2).
+#define helper_0x94c04 vsprintf
+
+// 2.20 helper 0x248c0: type code of control objn of GUI g (1 button,
+// 2 label, 4 slider).  The 2.20 type field was not located; InterfaceButton's
+// reserved_for_future is used as the placeholder slot.
+int get_control_type(InterfaceElement *g, int objn) {
+  return g->controls[objn]->reserved_for_future;
+}
+
+// 2.20 helper 0x7828: index of the overlay of the given (type) id, -1 if none.
+int find_overlay_of_type(int id) {
+  int cc;
+  for (cc = 0; cc < numscreenover; cc++) {
+    if (screenover[cc].type == id) return cc;
+  }
+  return -1;
+}
+
+// 2.20 helper 0x8060: called after every walkable-area change; the 2.06
+// reconstruction rebuilds the walkable mask from play.walkable_areas_on.
+// The 2.20 body is not reconstructed (5.2).
+void helper_0x8060() {
+  int cc;
+  if (croom == NULL) return;
+  for (cc = 1; cc <= MAX_WALK_AREAS; cc++) {
+    if (play.walkable_areas_on[cc] == 0) ;   /* mask rebuild not derived */
+  }
+}
+
+// ---------------------------------------------------------------------------
+// AreCharactersColliding - 0x149f0 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int AreCharactersColliding(int cchar1, int cchar2) {
+  if (!is_valid_character(cchar1)) quit("!AreCharactersColliding: invalid char1");
+  if (!is_valid_character(cchar2)) quit("!AreCharactersColliding: invalid char2");
+
+  CharacterInfo *chi1 = &game.chars[cchar1];
+  CharacterInfo *chi2 = &game.chars[cchar2];
+
+  if (chi1->room != chi2->room) return 0;
+  if (chi1->y <= chi2->y - 5) return 0;
+  if (chi1->y >= chi2->y + 5) return 0;
+
+  int w1;
+  if (play.char_sprwidth[cchar1] == 0) {
+    int pic = views[chi1->view].frames[chi1->loop][chi1->frame].pic;
+    w1 = spritewidth[pic];
+  }
+  else
+    w1 = play.char_sprwidth[cchar1];
+
+  int w2;
+  if (play.char_sprwidth[cchar2] == 0) {
+    int pic = views[chi2->view].frames[chi2->loop][chi2->frame].pic;
+    w2 = spritewidth[pic];
+  }
+  else
+    w2 = play.char_sprwidth[cchar2];
+
+  w1 /= sxmult;
+  w2 /= sxmult;
+
+  int cx1 = chi1->x - w1 / 2;
+  int cx2 = chi2->x - w2 / 2;
+  return (cx1 >= cx2 - w1) && (cx1 <= cx2 + w2);
+}
+
+// ---------------------------------------------------------------------------
+// CallGlobalScript - 0x18e6c (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void CallGlobalScript(char *scriptname) {
+  if (inside_script) {
+    // inside a script: queue the request, executed after the current script
+    sprintf(curscript->scriptname, "!%s", "gscript_request");
+    *(char **)((char *)curscript + 0x34) = scriptname;
+  }
+  else
+    run_text_script_2iparam(gameinst, "gscript_request", scriptname);
+}
+
+// ---------------------------------------------------------------------------
+// ChangeCharacterView - 0x1a014 (added in 2.07, 2.20 body)
+// ---------------------------------------------------------------------------
+void ChangeCharacterView(int charid, int viewnum) {
+  if (!is_valid_character(charid))
+    quit("!ChangeCharacterView: invalid character specified");
+  viewnum--;
+  CharacterInfo *chi = &game.chars[charid];
+  chi->defview = viewnum;
+  chi->view = viewnum;
+  chi->animating = 0;
+  chi->frame = 0;
+  chi->wait = 0;
+  // 2.20 extra vs 2.07: reset the loop if the new view has fewer loops
+  if (views[viewnum].numframes[0] <= chi->loop)   /* 2.20: numloops at views+0 */
+    chi->loop = 0;
+}
+
+// ---------------------------------------------------------------------------
+// CreateGraphicOverlay - 0x11660 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int CreateGraphicOverlay(int xx, int yy, int slot, int trans) {
+  int bmp = (int)create_bitmap(spritewidth[slot], spriteheight[slot]);
+  wsetscreen((block)bmp);
+  clear_to_color((block)bmp, bitmap_mask_color((block)bmp));
+  wputblock(0, 0, images[slot], trans);
+  int id = add_screen_overlay(xx, yy, 100 /*OVER_CUSTOM*/, (block)bmp);
+  wsetscreen((block)abuf);
+  return screenover[id].type;
+}
+
+// ---------------------------------------------------------------------------
+// CreateTextOverlay - 0x11734 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int CreateTextOverlay(int xx, int yy, int wii, int fontid, int clr, char *texx, ...) {
+  char buf[0x1fc];
+  va_list ap; va_start(ap, texx);
+  helper_0x94c04(buf, texx, ap);
+  va_end(ap);
+  if (xx != 0x7530 /*OVR_AUTOPLACE*/) {
+    xx  *= sxmult;
+    yy  *= symult;
+    wii *= sxmult;
+  }
+  if (wii <= 7) wii = scrnwid / 2;
+  if (xx < 0)   xx = scrnwid / 2 - wii / 2;
+  if (clr == 0) clr = 0x10;
+  int saved = crover_id;
+  crover_id = 2;
+  return _display_at(xx, yy, wii, texx, saved, fontid, -clr);
+}
+
+// ---------------------------------------------------------------------------
+// DisableHotspot - 0x174b4 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void DisableHotspot(int hotspot) {
+  if ((hotspot <= 0) || (hotspot > 19))
+    quit("!DisableHotspot: invalid hotspot specified");
+  *(char *)((char *)croom + 0x135c + hotspot) = 0;
+}
+
+// ---------------------------------------------------------------------------
+// DisplaySpeechBackground - 0x119a0 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int DisplaySpeechBackground(int charid, char *text) {
+  int talkcolour = (game.chars[charid].flags & 0xff000000) >> 24;
+  int ovrl = CreateTextOverlay(0x7530, charid, scrnwid / 2, 1, -talkcolour, text);
+  int idx = find_overlay_of_type(ovrl);
+  screenover[idx].timeout =
+      (strlen(text) / play.text_speed + 1) * frames_per_second;
+  return ovrl;
+}
+
+// ---------------------------------------------------------------------------
+// EnableHotspot - 0x1751c (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void EnableHotspot(int hotspot) {
+  if ((hotspot <= 0) || (hotspot > 19))
+    quit("!EnableHotspot: invalid hotspot specified");
+  *(char *)((char *)croom + 0x135c + hotspot) = 1;
+}
+
+// ---------------------------------------------------------------------------
+// FileReadInt / FileReadRawChar / FileReadRawInt / FileWriteInt
+// (FileReadInt and FileWriteInt added in 2.07; the two Raw ones in 2.20)
+// ---------------------------------------------------------------------------
+int FileReadInt(FILE *f) {
+  int ch = fgetc(f);
+  if (ch != 'I') quit("!FileReadInt: File read back in wrong order");
+  return getw(f);                    /* 2.20: get_int (0x94f38) */
+}
+
+int FileReadRawChar(FILE *f) { return fgetc(f); }
+
+int FileReadRawInt(FILE *f) { return getw(f); }
+
+void FileWriteInt(FILE *f, int valuetoWrite) {
+  fputc('I', f);
+  putw(valuetoWrite, f);             /* 2.20: putw (0x94edc) */
+}
+
+// ---------------------------------------------------------------------------
+// FlipScreen - 0x175fc (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void FlipScreen(int way) {
+  if ((way < 0) || (way > 3)) quit("!FlipScreen: invalid argument (0-3)");
+  play.screen_flipped = (short)way;
+}
+
+// ---------------------------------------------------------------------------
+// FollowCharacter / FollowCharacterEx - 0x17e50 / 0x17dbc (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void FollowCharacterEx(int cchar, int follow, int dist, int info) {
+  if ((cchar < 0) || (cchar >= game.numcharacters) ||
+      (follow < -1) || (follow >= game.numcharacters))
+    quit("!FollowCharacter: Invalid character specified");
+  *(short *)((char *)&game.chars[cchar] + 0x24) = (short)follow;
+  *(short *)((char *)&game.chars[cchar] + 0x26) = (short)((dist << 8) | info);
+}
+
+void FollowCharacter(int cchar, int follow) {
+  FollowCharacterEx(cchar, follow, 0x0a, 0x61);
+}
+
+// ---------------------------------------------------------------------------
+// GetBackgroundFrame - 0x1a73c (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int GetBackgroundFrame(void) { return play.bg_frame; }
+
+// ---------------------------------------------------------------------------
+// GetCurrentMusic - 0x179a8 (added in 2.07, 2.20 body)
+// ---------------------------------------------------------------------------
+int GetCurrentMusic(void) { return play.cur_music_number; }
+
+// ---------------------------------------------------------------------------
+// GetGameSpeed - 0x18ee8 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int GetGameSpeed(void) { return frames_per_second; }
+
+// ---------------------------------------------------------------------------
+// GetHotspotAt - 0x193bc (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int GetHotspotAt(int x, int y) {
+  x += offsetx / sxmult;
+  y += offsety / symult;
+  if ((x >= thisroom.width) || (x < 0) || (y < 0) || (y >= thisroom.height))
+    return 0;
+  return get_hotspot_at(x, y);
+}
+
+// ---------------------------------------------------------------------------
+// GetLocationType - 0x1943c (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int GetLocationType(int x, int y) {
+  if (*(int *)0xc0298 >= 0) return 0;   /* 2.20 global at 0xc0298 (unresolved) */
+  x += offsetx / sxmult;
+  y += offsety / symult;
+  if ((x >= thisroom.width) || (x < 0) || (y < 0) || (y >= thisroom.height)) return 0;
+  if (get_region_at(x, y) >= 0) return 2;
+  if (GetObjectAt(x - offsetx / sxmult, y - offsety / symult) >= 0) return 3;
+  if (get_hotspot_at(x, y) > 0) return 1;
+  return 0;
+}
+
+// ---------------------------------------------------------------------------
+// GetObjectAt - 0x16108 (NEW in 2.20; 2.20 rewrote it to pick the top object)
+// ---------------------------------------------------------------------------
+int GetObjectAt(int x, int y) {
+  int best = -1, bestbase = -1;
+  x += offsetx / sxmult;
+  y += offsety / symult;
+  for (int i = 0; i < croom->numobj; i++) {
+    if (objs[i].on != 1) continue;
+    int ox = objs[i].x;
+    int oy = objs[i].y;
+    int pic = objs[i].num;
+    if (!is_pos_in_sprite(x, y, ox, oy - spriteheight[pic] / symult,
+                          pic, 0, 0, 0))
+      continue;
+    int base = objs[i].baseline;
+    if (base <= 0) base = objs[i].y;
+    if (bestbase > base) continue;
+    best = i; bestbase = base;
+  }
+  return best;
+}
+
+// ---------------------------------------------------------------------------
+// GetObjectX / GetObjectY - 0x168e8 / 0x1694c (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int GetObjectX(int object) {
+  if (!is_valid_object(object)) quit("!GetObjectX: invalid object number");
+  return objs[object].x;
+}
+
+int GetObjectY(int object) {
+  if (!is_valid_object(object)) quit("!GetObjectY: invalid object number");
+  return objs[object].y;
+}
+
+// ---------------------------------------------------------------------------
+// GetSaveSlotDescription - 0x6eb8 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int GetSaveSlotDescription(int slnum, char *description) {
+  if (!read_save_slot_description(slnum, description)) {
+    strcpy(description, "INVALID SLOT");
+    return 0;
+  }
+  return 1;
+}
+
+// ---------------------------------------------------------------------------
+// GetSliderValue - 0x18844 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int GetSliderValue(int guin, int objn) {
+  if ((guin < 0) || (guin >= numguis)) quit("!GetSliderValue: invalid GUI number");
+  if (get_control_type(&guis[guin], objn) != 4 /*kButtonSlider*/)
+    quit("!GetSliderValue: specified control is not a slider");
+  return *(int *)((char *)guis[guin].controls[objn] + 0x28);   /* value */
+}
+
+// ---------------------------------------------------------------------------
+// GetTime - 0x14d34 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int GetTime(int what) {
+  struct time t;
+  struct date d;
+  gettime(&t);
+  getdate(&d);
+  switch (what) {
+    case 1: return (unsigned char)t.ti_hour;
+    case 2: return (unsigned char)t.ti_min;
+    case 3: return (unsigned char)t.ti_sec;
+    case 4: return (signed char)d.da_day;
+    case 5: return (signed char)d.da_mon;
+    default: quit("!GetTime: invalid parameter passed");
+  }
+  return 0;
+}
+
+// ---------------------------------------------------------------------------
+// GetViewportX / GetViewportY - 0x1a668 / 0x1a68c (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int GetViewportX(void) { return offsetx / sxmult; }
+int GetViewportY(void) { return offsety / symult; }
+
+// ---------------------------------------------------------------------------
+// InputBox - 0x17f60 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void InputBox(char *prompt, char *buffer) {
+  setup_for_dialog();
+  do_input_box(prompt, buffer);
+  restore_after_dialog();
+}
+
+// ---------------------------------------------------------------------------
+// IsMusicPlaying - 0x176e4 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int IsMusicPlaying(void) {
+  if (*(int *)0xc0348) return 1;                                   /* CD audio */
+  if (*(int *)0xc0310 && *(int *)0xfadc0 >= 0) return 1;           /* MOD/stream */
+  if (*(int *)0xbff48 && poll_mp3()) return 1;
+  if (*(int *)0xc03a8 && *(int *)0xc03ac >= 0 &&
+      audio_clip_is_playing(*(int *)0xc03a4) >= 0) return 1;
+  return 0;
+}
+
+// ---------------------------------------------------------------------------
+// IsObjectAnimating - 0x169b4 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int IsObjectAnimating(int object) {
+  if (!is_valid_object(object)) quit("!IsObjectAnimating: invalid object number");
+  return objs[object].cycling != 0;
+}
+
+// ---------------------------------------------------------------------------
+// IsSoundPlaying - 0x15230 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int IsSoundPlaying(void) {
+  if (*(int *)0xc03a4 < 0) return 0;
+  return audio_clip_is_playing(*(int *)0xc03a4) >= 0;
+}
+
+// ---------------------------------------------------------------------------
+// LoseInventory - 0x153f4 (added in 2.07; 2.20 body)
+// ---------------------------------------------------------------------------
+void LoseInventory(int item) {
+  if ((item < 0) || (item > 99)) quit("!LoseInventory: invalid inventory number");
+  if (playerchar->inv[item] > 0)
+    playerchar->inv[item]--;
+  if ((item == playerchar->activeinv) && (playerchar->inv[item] <= 0)) {
+    playerchar->activeinv = -1;
+    if (GetCursorMode() == MODE_USE)
+      set_cursor_mode(MODE_WALK);
+  }
+  update_invorder();
+}
+
+// ---------------------------------------------------------------------------
+// MergeObject - 0x13fc0 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void MergeObject(int object) {
+  if (!is_valid_object(object)) quit("!MergeObject: invalid object specified");
+  helper_0xdc48(object);                 /* per-object pre-step, 2.20 0xdc48 (5.2) */
+  int oldabuf = (int)abuf;
+  abuf = thisroom.ebscene[play.bg_frame];
+  if (bitmap_color_depth(abuf) != bitmap_color_depth(images[object]))
+    quit("!MergeObject: unable to merge object due to color depth differences");
+  blit_0xd92c(objs[object].x * sxmult,
+              objs[object].y * symult - spriteheight[objs[object].num],
+              images[object]);
+  abuf = (block)oldabuf;
+  objs[object].on = 2;                   /* merged into the background */
+}
+
+// ---------------------------------------------------------------------------
+// MoveCharacterBlocking - 0x1a528 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void MoveCharacterBlocking(int cchar, int x, int y, int direct) {
+  if (direct) MoveCharacterDirect(cchar, x, y);
+  else        MoveCharacter(cchar, x, y);
+  do_main_cycle(2, &game.chars[cchar].walking);
+}
+
+// ---------------------------------------------------------------------------
+// MoveCharacterDirect - 0x19990 (added in 2.07, 2.20 body)
+// ---------------------------------------------------------------------------
+void MoveCharacterDirect(int cchar, int x, int y) {
+  walk_character(cchar, x, y, 1, 0);
+}
+
+// ---------------------------------------------------------------------------
+// MoveCharacterStraight - 0x19a24 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void MoveCharacterStraight(int cchar, int x, int y) {
+  if (!is_valid_character(cchar)) quit("!MoveCharacterStraight: invalid character specified");
+  if (game.chars[cchar].room != displayed_room)
+    quit("!MoveCharacterStraight: specified character not in current room");
+  int x1 = x, y1 = y;
+  move_speed_global = walking_speed;             /* 2.20 globals 0xf8c14 / 0xaf210 */
+  if (!can_see_from(game.chars[cchar].x, game.chars[cchar].y, x, y)) {
+    x1 = *(int *)0xf8c18;
+    y1 = *(int *)0xf8c1c;
+  }
+  walk_character(cchar, x1, y1, 1, 0);
+}
+
+// ---------------------------------------------------------------------------
+// MoveObjectDirect - 0x19b20 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void MoveObjectDirect(int object, int x, int y, int blocking) {
+  move_object(object, x, y, blocking, 1);
+}
+
+// ---------------------------------------------------------------------------
+// MoveOverlay - 0x11920 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void MoveOverlay(int id, int x, int y) {
+  x *= sxmult;
+  y *= symult;
+  int idx = find_overlay_of_type(id);
+  if (idx < 0) quit("!MoveOverlay: invalid overlay ID specified");
+  screenover[idx].x = x;
+  screenover[idx].y = y;
+}
+
+// ---------------------------------------------------------------------------
+// PauseGame / UnPauseGame / IsGamePaused - 0x184ec / 0x184f8 / 0x184d0
+// ---------------------------------------------------------------------------
+void PauseGame(void) { pause_count++; }
+
+void UnPauseGame(void) { pause_count--; }    /* unconditional in 2.20/2.07 */
+
+// ---------------------------------------------------------------------------
+// ReleaseViewport / SetViewport - 0x1a658 / 0x1a62c (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void ReleaseViewport(void) { play.offsets_locked = 0; }
+
+void SetViewport(int x, int y) {
+  offsetx = x * sxmult;
+  offsety = y * symult;
+  play.offsets_locked = 1;
+}
+
+// ---------------------------------------------------------------------------
+// RemoveOverlay - 0x11630 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void RemoveOverlay(int id) {
+  if (find_overlay_of_type(id) < 0) quit("!RemoveOverlay: invalid overlay id passed");
+  remove_screen_overlay(id);
+}
+
+// ---------------------------------------------------------------------------
+// RemoveWalkableArea / RestoreWalkableArea - 0x173c8 / 0x17448
+// (added in 2.07; 2.20 body uses play.walkable_areas_on at +0x440)
+// ---------------------------------------------------------------------------
+void RemoveWalkableArea(int area) {
+  if ((area <= 0) || (area > MAX_WALK_AREAS))
+    quit("!RemoveWalkableArea: invalid area number specified (1-15).");
+  play.walkable_areas_on[area] = 0;
+  helper_0x8060();
+}
+
+void RestoreWalkableArea(int area) {
+  if ((area <= 0) || (area > MAX_WALK_AREAS))
+    quit("!RestoreWalkableArea: invalid area number specified (1-15).");
+  play.walkable_areas_on[area] = 1;
+  helper_0x8060();
+}
+
+// ---------------------------------------------------------------------------
+// ResetRoom - 0x18d00 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void ResetRoom(int roomnum) {
+  if (roomnum == displayed_room) quit("!ResetRoom: cannot reset current room");
+  if ((roomnum < 0) || (roomnum > MAX_ROOMS - 1)) quit("!ResetRoom: invalid room number");
+  RoomStatus *rs = &roomstats[roomnum];
+  if (rs->beenhere != 0) {
+    if (rs->tsdata != NULL) free(rs->tsdata);
+    rs->tsdata = NULL;
+    rs->tsdatasize = 0;
+  }
+  rs->beenhere = 0;
+}
+
+// ---------------------------------------------------------------------------
+// RestoreGameSlot - 0x6e7c (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void RestoreGameSlot(int slot) {
+  if (inside_script)
+    *(int *)((char *)curscript + 0x0c) = slot;
+  else
+    restore_game(0, slot);
+}
+
+// ---------------------------------------------------------------------------
+// SaveGameSlot - 0x1c454 (NEW in 2.20; 459 instructions)
+// The 2.20 save header: signal, description, version 7, "2.20.154", screen
+// height, fps, the two cursor-state ints, viewport x/y, loopcounter, global
+// script data, rooms, GameState (0x468), MoveLists (60 * 0x110), GameStruct
+// (0xBF84), characters, displayed room, palette (256 ints), dialog option
+// flags, ... The steps marked ??? could not be transcribed (see 3.4.47).
+// ---------------------------------------------------------------------------
+void SaveGameSlot(int slot, char *descript) {
+  char nametouse[20];
+  sprintf(nametouse, "agssave.%03d", slot);
+  FILE *f = fopen(nametouse, "wb");
+  fwrite(sgsig, sgsiglen, 1, f);
+  fputstring(descript, f);
+  putw(7, f);                                  /* SGVERSION */
+  fwrite("2.20.154", 8, 1, f);
+  putw(scrnheight, f);
+  putw(frames_per_second, f);
+  putw(cur_cursor, f);                         /* 0xc5b1c (unresolved which) */
+  putw(cur_mode, f);                           /* 0xc5b20, provably cur_mode */
+  putw(offsetx, f);
+  putw(offsety, f);
+  putw(loopcounter, f);
+  int gdatasize = ToCodeINT(gameinst)[hdrDataSize];
+  putw(gdatasize, f);
+  fwrite(&scVar(gameinst, 0, void*), gdatasize, 1, f);
+  if (roominst != NULL) {
+    croom->tsdatasize = ToCodeINT(roominst)[hdrDataSize];
+    if (croom->tsdata != NULL) free(croom->tsdata);
+    croom->tsdata = (char*)malloc(croom->tsdatasize + 10);
+    memcpy(croom->tsdata, &scVar(roominst, 0, void*), croom->tsdatasize);
+  }
+  int roomnum = find_highest_room_entered() + 1;
+  putw(roomnum, f);
+  fwrite(roomstats, sizeof(RoomStatus), roomnum, f);
+  for (int i = 0; i < roomnum; i++)
+    if (roomstats[i].tsdatasize > 0)
+      fwrite(roomstats[i].tsdata, roomstats[i].tsdatasize, 1, f);
+
+  fwrite(&play, sizeof(GameState), 1, f);      /* 0x468 bytes */
+  fwrite(&mls[0], sizeof(MoveList), 60, f);
+  fwrite(&game, sizeof(GameStruct), 1, f);     /* 0xBF84 bytes */
+  fwrite(&game.chars[0], sizeof(CharacterInfo), game.numcharacters, f);
+  putw(displayed_room, f);
+  fwrite(&palette[0], sizeof(int), 0x100, f);
+  for (int i = 0; i < game.numdialog; i++)
+    fwrite(&dialog[i].optionflags[0], sizeof(int), MAXTOPICOPTIONS, f);
+  putw(*(int *)0xc0298, f); putw(*(int *)0xc029c, f); putw(*(int *)0xc02a0, f);
+  putw(pause_count, f);
+  putw(0x131158, f);                         /* ??? (see 3.4.47) */
+  save_guis(f);                              /* 2.20: save_guis (0x683c) */
+  putw(numscreenover, f);
+  fwrite(screenover, 0x14, numscreenover, f);
+  for (int i = 0; i < numscreenover; i++) {
+    if (screenover[i].pic) {
+      putw(screenover[i].pic->w, f);
+      putw(screenover[i].pic->h, f);
+      putw(bitmap_color_depth(screenover[i].pic), f);
+      int bytes_per_pixel = (bitmap_color_depth(screenover[i].pic) + 7) / 8;
+      for (int y = 0; y < screenover[i].pic->h; y++)
+        fwrite(screenover[i].pic->line[y], 1, screenover[i].pic->w * bytes_per_pixel, f);
+    }
+  }
+  fclose(f);
+}
+
+// ---------------------------------------------------------------------------
+// SeekMODPattern - 0x17768 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void SeekMODPattern(int patnum) {
+  if (*(int *)0xbff48 && poll_mp3())
+    mod_seek_pattern(patnum);
+}
+
+// ---------------------------------------------------------------------------
+// SetActiveInventory - 0xae30 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void SetActiveInventory(int ninv) {
+  if (ninv == -1) {
+    playerchar->activeinv = -1;
+    if (GetCursorMode() == MODE_USE) set_cursor_mode(MODE_WALK);
+  }
+  else {
+    if ((ninv <= 0) || (ninv > 100)) quit("!SetActiveInventory: invalid inventory number");
+    if (playerchar->inv[ninv] <= 0)
+      quit("!SetActiveInventory: player doesn't have any of that inventory");
+    update_inv_cursor(ninv);
+    playerchar->activeinv = ninv;
+    set_cursor_mode(MODE_USE);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// SetButtonPic - 0x18994 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void SetButtonPic(int guin, int objn, int pictype, int newpic) {
+  if ((guin < 0) || (guin >= numguis)) quit("!SetButtonPic: invalid GUI number");
+  if ((objn < 0) || (objn >= guis[guin].numcontrols))
+    quit("!SetButtonPic: invalid object number");
+  if (get_control_type(&guis[guin], objn) != 1 /*kButton*/)
+    quit("!SetButtonPic: specified control is not a button");
+  if ((pictype <= 0) || (pictype > 3)) quit("!SetButtonPic: invalid pic type");
+  char *but = (char *)guis[guin].controls[objn];
+  if (pictype == 1) {
+    if (*(int *)(but + 0x68) == 0 && *(int *)(but + 0x64) == 0)
+      *(int *)(but + 0x60) = newpic;          /* default pic, if none set */
+    *(int *)(but + 0x54) = newpic;
+  }
+  else if (pictype == 2) {
+    if (*(int *)(but + 0x68) != 0 && *(int *)(but + 0x64) == 0)
+      *(int *)(but + 0x60) = newpic;
+    *(int *)(but + 0x58) = newpic;
+  }
+  else {
+    if (*(int *)(but + 0x64) != 0)
+      *(int *)(but + 0x60) = newpic;
+    *(int *)(but + 0x5c) = newpic;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// SetCharacterClickable - 0x1a104 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void SetCharacterClickable(int charid, int clickable) {
+  if (!is_valid_character(charid)) quit("!SetCharacterClickable: Invalid character specified");
+  CharacterInfo *chi = &game.chars[charid];
+  chi->flags &= ~CHF_NOINTERACT;
+  if (!clickable) chi->flags |= CHF_NOINTERACT;
+}
+
+// ---------------------------------------------------------------------------
+// SetCharacterIdle - 0x17e98 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void SetCharacterIdle(int charid, int idleview, int timeout) {
+  if (!is_valid_character(charid)) quit("!SetCharacterIdle: Invalid character specified");
+  CharacterInfo *chi = &game.chars[charid];
+  chi->reserved[0] = idleview - 1;                 /* +0x28 idleview (2.06: reserved[0]) */
+  *(short *)((char *)chi + 0x2c) = (short)timeout; /* idletime */
+  *(short *)((char *)chi + 0x2e) = (short)timeout; /* idleleft */
+}
+
+// ---------------------------------------------------------------------------
+// SetCharacterSpeed - 0x19bd8 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void SetCharacterSpeed(int charid, int speed) {
+  if (!is_valid_character(charid)) quit("!SetCharacterSpeed: invalid character");
+  if ((speed <= 0) || (speed > 50)) quit("!SetCharacterSpeed: invalid speed value");
+  CharacterInfo *chi = &game.chars[charid];
+  if (chi->walking != 0)
+    quit("!SetCharacterSpeed: cannot change speed while walking");
+  chi->walkspeed = (short)speed;
+}
+
+// ---------------------------------------------------------------------------
+// SetCharacterTransparency - 0x13a10 (NEW in 2.20; quit strings say "object")
+// ---------------------------------------------------------------------------
+void SetCharacterTransparency(int charid, int trans) {
+  if (!is_valid_character(charid)) quit("!SetCharTransparent: invalid object number specified");
+  if ((trans < 0) || (trans > 100))
+    quit("!SetCharTransparent: transparency value must be between 0 and 100");
+  CharacterInfo *chi = &game.chars[charid];
+  if (trans == 0)
+    *(short *)((char *)chi + 0x30) = 0;
+  else
+    *(short *)((char *)chi + 0x30) = (short)((100 - trans) * 25 / 10);
+}
+
+// ---------------------------------------------------------------------------
+// SetGUIPosition - 0x18410 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void SetGUIPosition(int guin, int x, int y) {
+  if ((guin < 0) || (guin >= numguis)) quit("!SetGUIPosition: invalid GUI number");
+  if ((x < 0) || (y < 0) || (x > 319) || (y > 199))
+    quit("!SetGUIPosition: co-ordinates must lie in range (0,0) - (319,199)");
+  guis[guin].x = x * sxmult;
+  guis[guin].y = y * symult;
+}
+
+// ---------------------------------------------------------------------------
+// SetInvItemPic - 0xa71c (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void SetInvItemPic(int item, int newpic) {
+  if ((item <= 1) || (item > game.numinvitems))
+    quit("!SetInvItemPic: invalid inventory item specified");
+  game.invinfo[item].pic = newpic;          /* stride 0x14, field 0 */
+  if (cur_mode == MODE_USE && playerchar->activeinv == item) {
+    update_inv_cursor(item);
+    set_mouse_cursor(cur_mode);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// SetLabelText - 0x18598 (added in 2.07, 2.20 body; typo "SetLabelTexT")
+// ---------------------------------------------------------------------------
+void SetLabelText(int guin, int objn, char *text) {
+  if (strlen(text) > 190) quit("!SetLabelText: text too long");
+  if ((guin < 0) || (guin >= numguis)) quit("!SetLabelText: invalid GUI number");
+  if ((objn < 0) || (objn >= guis[guin].numcontrols))
+    quit("!SetLabelTexT: invalid object number");     /* capital T verbatim */
+  if (get_control_type(&guis[guin], objn) != 2 /*kLabel*/)
+    quit("!SetLabelText: specified control is not a label");
+  strcpy((char *)guis[guin].controls[objn] + 0x20, text);
+}
+
+// ---------------------------------------------------------------------------
+// SetMusicMasterVolume - 0x178f8 (added in 2.07; quit string says
+// "SetSoundVolume" in 2.07 and in 2.20 - verbatim)
+// ---------------------------------------------------------------------------
+void SetMusicMasterVolume(int vol) {
+  if ((vol < 0) || (vol > 100))
+    quit("!SetSoundVolume: invalid volume - must be from 0-100");
+  play.music_master_volume = vol + 60;
+  update_music_volume();
+}
+
+// ---------------------------------------------------------------------------
+// SetMusicRepeat - 0x179bc (added in 2.07)
+// ---------------------------------------------------------------------------
+void SetMusicRepeat(int repeat) { play.music_repeat = repeat; }
+
+// ---------------------------------------------------------------------------
+// SetMusicVolume - 0x17890 (added in 2.07; 2.20 writes the music_volume global)
+// ---------------------------------------------------------------------------
+void SetMusicVolume(int vol) {
+  if ((vol <= 0) || (vol > 5))
+    quit("!SetMusicVolume: invalid volume number. Must be from 1 to 5.");
+  music_volume = (char)vol;
+  update_music_volume();
+}
+
+// ---------------------------------------------------------------------------
+// SetObjectTransparency - 0x138a0 (NEW in 2.20; quit string says "object" too)
+// ---------------------------------------------------------------------------
+void SetObjectTransparency(int object, int trans) {
+  if (!is_valid_object(object)) quit("!SetObjectTransparent: invalid object number specified");
+  if ((trans < 0) || (trans > 100))
+    quit("!SetObjectTransparent: transparency value must be between 0 and 100");
+  if (trans == 0)
+    objs[object].transparency = 0;             /* 2.20 ObjectInfo +0x08 */
+  else
+    objs[object].transparency = (100 - trans) * 25 / 10;
+}
+
+// ---------------------------------------------------------------------------
+// SetScreenTransition - 0x12ba0 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void SetScreenTransition(int newtrans) {
+  if ((newtrans < 0) || (newtrans > 2)) quit("!SetScreenTransition: invalid transition type");
+  play.next_screen_transition = newtrans;
+}
+
+// ---------------------------------------------------------------------------
+// SetSkipSpeech - 0x12c00 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void SetSkipSpeech(int newmode) {
+  if ((newmode < 0) || (newmode > 2))
+    quit("!SetSkipSpeech: invalid skip mode specified (0,1,2)");
+  play.skip_display = newmode;
+}
+
+// ---------------------------------------------------------------------------
+// SetSliderValue - 0x18710 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void SetSliderValue(int guin, int objn, int value) {
+  if ((guin < 0) || (guin >= numguis)) quit("!SetSliderValue: invalid GUI number");
+  if (get_control_type(&guis[guin], objn) != 4 /*kButtonSlider*/)
+    quit("!SetSliderValue: specified control is not a slider");
+  char *sl = (char *)guis[guin].controls[objn];
+  if (value > *(int *)(sl + 0x24)) value = *(int *)(sl + 0x24);   /* max */
+  if (value < *(int *)(sl + 0x20)) value = *(int *)(sl + 0x20);   /* min */
+  *(int *)(sl + 0x28) = value;                                     /* value */
+}
+
+// ---------------------------------------------------------------------------
+// SetSoundVolume - 0x1796c (added in 2.07; 2.20 calls one volume helper)
+// ---------------------------------------------------------------------------
+void SetSoundVolume(int vol) {
+  if ((vol < 0) || (vol > 255)) quit("!SetSoundVolume: invalid volume - must be from 0-255");
+  volume_all_channels(vol, -1);
+}
+
+// ---------------------------------------------------------------------------
+// SetTalkingColor - 0x19cb8 (NEW in 2.20; typo "SetTAlkingColor" verbatim)
+// ---------------------------------------------------------------------------
+void SetTalkingColor(int charid, int color) {
+  if (!is_valid_character(charid)) quit("!SetTalkingColor: invalid character");
+  if ((color < 0) || (color > 255)) quit("!SetTAlkingColor: invalid colour specified");
+  game.chars[charid].flags = (game.chars[charid].flags & 0x00ffffff) | (color << 24);
+}
+
+// ---------------------------------------------------------------------------
+// SetTextOverlay - 0x1187c (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void SetTextOverlay(int ovrid, int xx, int yy, int wii, int fontid, int clr, char *texx, ...) {
+  char buf[0x1fc];
+  va_list ap; va_start(ap, texx);
+  helper_0x94c04(buf, texx, ap);
+  va_end(ap);
+  RemoveOverlay(ovrid);
+  crover_id = ovrid;
+  if (CreateTextOverlay(xx, yy, wii, fontid, clr, buf) != ovrid)
+    quit("SetTextOverlay internal error: inconsistent type ids");
+}
+
+// ---------------------------------------------------------------------------
+// SetVoiceMode - 0x11cf8 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void SetVoiceMode(int newmod) {
+  if ((newmod < 0) || (newmod > 2))
+    quit("!SetVoiceMode: invalid mode number (must be 0,1,2)");
+  if (play.want_speech >= 0)
+    play.want_speech = newmod;
+}
+
+// ---------------------------------------------------------------------------
+// SetWalkBehindBase - 0x17590 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void SetWalkBehindBase(int area, int baseline) {
+  if ((area <= 0) || (area > 14)) quit("!SetWalkBehindBase: invalid walk-behind area specified");
+  *(short *)((char *)croom + 0x1370 + area * 2) = (short)baseline;
+}
+
+// ---------------------------------------------------------------------------
+// ShakeScreen - 0x191d0 (added in 2.07; 2.20 body rewritten)
+// ---------------------------------------------------------------------------
+void ShakeScreen(int amount) {
+  int oldabuf = (int)abuf;
+  amount *= symult;
+  abuf = _old_screen;                          /* 2.20 0xf9f9c screen block */
+  block tmp = wnewblock(0, 0, scrnwid - 1, scrnheight - 1);
+  for (int i = 0; i <= 39; i++) {
+    delay(50);
+    if ((i & 1) == 0) wputblock(0, 0, tmp, 0);
+    else              wputblock(0, amount, tmp, 0);
+  }
+  wputblock(0, 0, tmp, 0);
+  destroy_bitmap(tmp);
+  abuf = (block)oldabuf;
+}
+
+// ---------------------------------------------------------------------------
+// StopDialog - 0x18f20 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void StopDialog(void) {
+  if (play.stop_dialog_at_end == 0)
+    quit("!StopDialog: not in a dialog script");
+  play.stop_dialog_at_end = DIALOG_STOP;
+}
+
+// ---------------------------------------------------------------------------
+// StrFormat - 0x1ac58 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+void StrFormat(char *dest, char *fmt, ...) {
+  char buf[0x190];
+  va_list ap; va_start(ap, fmt);
+  helper_0x94c04(buf, fmt, ap);
+  va_end(ap);
+  strncpy(dest, buf, 200);
+  dest[199] = 0;
+}
+
+// ---------------------------------------------------------------------------
+// StringToInt - 0x14cf4 (NEW in 2.20)
+// ---------------------------------------------------------------------------
+int StringToInt(char *s) { return atoi(s); }
+
+// ---------------------------------------------------------------------------
+// UpdatePalette - 0x6bcc (NEW in 2.20; registered as setpal in 2.20)
+// ---------------------------------------------------------------------------
+void UpdatePalette(void) {
+  set_pallete_range(palette, 0, 255, 0);
+}
+
 void setup_script_exports() {
   scAdd_External_Symbol("AddInventory",(void *)add_inventory);
   scAdd_External_Symbol("AnimateObject",(void *)AnimateObject);
+  scAdd_External_Symbol("AreCharactersColliding",(void *)AreCharactersColliding);
+  scAdd_External_Symbol("AreCharObjColliding",(void *)AreCharObjColliding);
   scAdd_External_Symbol("AreObjectsColliding",(void *)AreObjectsColliding);
+  scAdd_External_Symbol("CallGlobalScript",(void *)CallGlobalScript);
   scAdd_External_Symbol("CapturedPrint",(void *)CapturedPrint);
   scAdd_External_Symbol("CaptureScreen",(void *)CaptureScreen);
   scAdd_External_Symbol("CDAudio",(void *)cd_player_control);
+  scAdd_External_Symbol("ChangeCharacterView",(void *)ChangeCharacterView);
+  scAdd_External_Symbol("CreateGraphicOverlay",(void *)CreateGraphicOverlay);
+  scAdd_External_Symbol("CreateTextOverlay",(void *)CreateTextOverlay);
   scAdd_External_Symbol("CyclePalette",(void *)CyclePalette);
   scAdd_External_Symbol("Debug",(void *)script_debug);
   scAdd_External_Symbol("DisableCursorMode",(void *)disable_cursor_mode);
+  scAdd_External_Symbol("DisableHotspot",(void *)DisableHotspot);
+  scAdd_External_Symbol("DisableInterface",(void *)DisableInterface);
   scAdd_External_Symbol("Display",(void *)Display);
   scAdd_External_Symbol("DisplayAt",(void *)DisplayAt);
   scAdd_External_Symbol("DisplayMessage",(void *)DisplayMessage);
   scAdd_External_Symbol("DisplaySpeech",(void *)__sc_displayspeech);
+  scAdd_External_Symbol("DisplaySpeechBackground",(void *)DisplaySpeechBackground);
   scAdd_External_Symbol("EnableCursorMode",(void *)enable_cursor_mode);
+  scAdd_External_Symbol("EnableHotspot",(void *)EnableHotspot);
+  scAdd_External_Symbol("EnableInterface",(void *)EnableInterface);
   scAdd_External_Symbol("EndCapture",(void *)EndCapture);
   scAdd_External_Symbol("FaceCharacter",(void *)FaceCharacter);
   scAdd_External_Symbol("FaceLocation",(void *)FaceLocation);
@@ -3718,26 +4807,58 @@ void setup_script_exports() {
   scAdd_External_Symbol("FileClose",(void *)FileClose);
   scAdd_External_Symbol("FileOpen",(void *)FileOpen);
   scAdd_External_Symbol("FileRead",(void *)FileRead);
+  scAdd_External_Symbol("FileReadInt",(void *)FileReadInt);
+  scAdd_External_Symbol("FileReadRawChar",(void *)FileReadRawChar);
+  scAdd_External_Symbol("FileReadRawInt",(void *)FileReadRawInt);
   scAdd_External_Symbol("FileWrite",(void *)FileWrite);
+  scAdd_External_Symbol("FileWriteInt",(void *)FileWriteInt);
+  scAdd_External_Symbol("FlipScreen",(void *)FlipScreen);
+  scAdd_External_Symbol("FollowCharacter",(void *)FollowCharacter);
+  scAdd_External_Symbol("FollowCharacterEx",(void *)FollowCharacterEx);
+  scAdd_External_Symbol("GetBackgroundFrame",(void *)GetBackgroundFrame);
+  scAdd_External_Symbol("GetCurrentMusic",(void *)GetCurrentMusic);
   scAdd_External_Symbol("GetCursorMode",(void *)GetCursorMode);
+  scAdd_External_Symbol("GetGameSpeed",(void *)GetGameSpeed);
+  scAdd_External_Symbol("GetGlobalInt",(void *)GetGlobalInt);
+  scAdd_External_Symbol("GetHotspotAt",(void *)GetHotspotAt);
   scAdd_External_Symbol("GetInvName",(void *)GetInvName);
   scAdd_External_Symbol("GetLanguageString",(void *)GetLanguageString);
   scAdd_External_Symbol("GetLocationName",(void *)GetLocationName);
-  scAdd_External_Symbol("GetPalette",(void *)scGetPal);
+  scAdd_External_Symbol("GetLocationType",(void *)GetLocationType);
+  scAdd_External_Symbol("GetObjectAt",(void *)GetObjectAt);
+  scAdd_External_Symbol("GetObjectX",(void *)GetObjectX);
+  scAdd_External_Symbol("GetObjectY",(void *)GetObjectY);
   scAdd_External_Symbol("GetPlayerCharacter",(void *)GetPlayerCharacter);
+  scAdd_External_Symbol("GetSaveSlotDescription",(void *)GetSaveSlotDescription);
+  scAdd_External_Symbol("GetSliderValue",(void *)GetSliderValue);
+  scAdd_External_Symbol("GetTime",(void *)GetTime);
+  scAdd_External_Symbol("GetViewportX",(void *)GetViewportX);
+  scAdd_External_Symbol("GetViewportY",(void *)GetViewportY);
   scAdd_External_Symbol("GiveScore",(void *)GiveScore);
+  scAdd_External_Symbol("InputBox",(void *)InputBox);
   scAdd_External_Symbol("InterfaceOff",(void *)InterfaceOff);
   scAdd_External_Symbol("InterfaceOn",(void *)InterfaceOn);
   scAdd_External_Symbol("InventoryScreen",(void *)sc_invscreen);
   scAdd_External_Symbol("IsGamePaused",(void *)IsGamePaused);
+  scAdd_External_Symbol("IsMusicPlaying",(void *)IsMusicPlaying);
+  scAdd_External_Symbol("IsObjectAnimating",(void *)IsObjectAnimating);
+  scAdd_External_Symbol("IsSoundPlaying",(void *)IsSoundPlaying);
+  scAdd_External_Symbol("LoseInventory",(void *)LoseInventory);
+  scAdd_External_Symbol("MergeObject",(void *)MergeObject);
   scAdd_External_Symbol("MoveCharacter",(void *)MoveCharacter);
+  scAdd_External_Symbol("MoveCharacterBlocking",(void *)MoveCharacterBlocking);
+  scAdd_External_Symbol("MoveCharacterDirect",(void *)MoveCharacterDirect);
+  scAdd_External_Symbol("MoveCharacterStraight",(void *)MoveCharacterStraight);
   scAdd_External_Symbol("MoveCharacterToHotspot",(void *)MoveCharacterToHotspot);
   scAdd_External_Symbol("MoveCharacterToObject",(void *)MoveCharacterToObject);
   scAdd_External_Symbol("MoveObject",(void *)MoveObject);
+  scAdd_External_Symbol("MoveObjectDirect",(void *)MoveObjectDirect);
+  scAdd_External_Symbol("MoveOverlay",(void *)MoveOverlay);
   scAdd_External_Symbol("NewRoom",(void *)NewRoom);
   scAdd_External_Symbol("NewRoomEx",(void *)NewRoomEx);
   scAdd_External_Symbol("ObjectOff",(void *)ObjectOff);
   scAdd_External_Symbol("ObjectOn",(void *)ObjectOn);
+  scAdd_External_Symbol("PauseGame",(void *)PauseGame);
   scAdd_External_Symbol("PlayFlic",(void *)play_flc_file);
   scAdd_External_Symbol("PlayMusic",(void *)newmusic);
   scAdd_External_Symbol("PlaySound",(void *)play_audio_clip_by_index);
@@ -3746,35 +4867,73 @@ void setup_script_exports() {
   scAdd_External_Symbol("Random",(void *)__Rand);
   scAdd_External_Symbol("RefreshMouse",(void *)RefreshMouse);
   scAdd_External_Symbol("ReleaseCharacterView",(void *)ReleaseCharacterView);
+  scAdd_External_Symbol("ReleaseViewport",(void *)ReleaseViewport);
+  scAdd_External_Symbol("RemoveOverlay",(void *)RemoveOverlay);
+  scAdd_External_Symbol("RemoveWalkableArea",(void *)RemoveWalkableArea);
+  scAdd_External_Symbol("ResetRoom",(void *)ResetRoom);
   scAdd_External_Symbol("RestartGame",(void *)restart_game);
   scAdd_External_Symbol("RestoreGameDialog",(void *)restore_game_dialog);
+  scAdd_External_Symbol("RestoreGameSlot",(void *)RestoreGameSlot);
+  scAdd_External_Symbol("RestoreWalkableArea",(void *)RestoreWalkableArea);
   scAdd_External_Symbol("RunDialog",(void *)RunDialog);
-  scAdd_External_Symbol("SaveScreenShot",(void *)SaveScreenShot);
   scAdd_External_Symbol("SaveGameDialog",(void *)save_game_dialog);
+  scAdd_External_Symbol("SaveGameSlot",(void *)SaveGameSlot);
+  scAdd_External_Symbol("SaveScreenShot",(void *)SaveScreenShot);
+  scAdd_External_Symbol("SeekMODPattern",(void *)SeekMODPattern);
+  scAdd_External_Symbol("SetActiveInventory",(void *)SetActiveInventory);
+  scAdd_External_Symbol("SetBackgroundFrame",(void *)SetBackgroundFrame);
+  scAdd_External_Symbol("SetButtonPic",(void *)SetButtonPic);
+  scAdd_External_Symbol("SetCharacterClickable",(void *)SetCharacterClickable);
+  scAdd_External_Symbol("SetCharacterIdle",(void *)SetCharacterIdle);
+  scAdd_External_Symbol("SetCharacterSpeed",(void *)SetCharacterSpeed);
+  scAdd_External_Symbol("SetCharacterTransparency",(void *)SetCharacterTransparency);
   scAdd_External_Symbol("SetCharacterView",(void *)SetCharacterView);
   scAdd_External_Symbol("SetCursorMode",(void *)set_cursor_mode);
   scAdd_External_Symbol("SetDefaultCursor",(void *)set_default_cursor);
   scAdd_External_Symbol("SetDialogOption",(void *)SetDialogOption);
   scAdd_External_Symbol("SetGameSpeed",(void *)SetGameSpeed);
+  scAdd_External_Symbol("SetGlobalInt",(void *)SetGlobalInt);
+  scAdd_External_Symbol("SetGUIPosition",(void *)SetGUIPosition);
+  scAdd_External_Symbol("SetInvItemPic",(void *)SetInvItemPic);
+  scAdd_External_Symbol("SetLabelText",(void *)SetLabelText);
   scAdd_External_Symbol("SetMouseCursor",(void *)set_mouse_cursor);
+  scAdd_External_Symbol("SetMusicMasterVolume",(void *)SetMusicMasterVolume);
+  scAdd_External_Symbol("SetMusicRepeat",(void *)SetMusicRepeat);
+  scAdd_External_Symbol("SetMusicVolume",(void *)SetMusicVolume);
   scAdd_External_Symbol("SetObjectFrame",(void *)SetObjectFrame);
   scAdd_External_Symbol("SetObjectGraphic",(void *)SetObjectGraphic);
+  scAdd_External_Symbol("SetObjectTransparency",(void *)SetObjectTransparency);
   scAdd_External_Symbol("SetObjectView",(void *)SetObjectView);
-  scAdd_External_Symbol("SetPalette",(void *)scSetPal);
   scAdd_External_Symbol("SetPalRGB",(void *)SetPalRGB);
   scAdd_External_Symbol("SetPlayerCharacter",(void *)SetPlayerCharacter);
+  scAdd_External_Symbol("SetScreenTransition",(void *)SetScreenTransition);
+  scAdd_External_Symbol("SetSkipSpeech",(void *)SetSkipSpeech);
+  scAdd_External_Symbol("SetSliderValue",(void *)SetSliderValue);
+  scAdd_External_Symbol("SetSoundVolume",(void *)SetSoundVolume);
+  scAdd_External_Symbol("SetTalkingColor",(void *)SetTalkingColor);
+  scAdd_External_Symbol("SetTextOverlay",(void *)SetTextOverlay);
+  scAdd_External_Symbol("SetViewport",(void *)SetViewport);
+  scAdd_External_Symbol("SetVoiceMode",(void *)SetVoiceMode);
+  scAdd_External_Symbol("SetWalkBehindBase",(void *)SetWalkBehindBase);
+  scAdd_External_Symbol("ShakeScreen",(void *)ShakeScreen);
+  scAdd_External_Symbol("StopDialog",(void *)StopDialog);
   scAdd_External_Symbol("StopMoving",(void *)StopMoving);
   scAdd_External_Symbol("StrCat",(void *)_sc_strcat);
   scAdd_External_Symbol("StrComp",(void *)strcmp);
   scAdd_External_Symbol("StrCopy",(void *)strcpy);
+  scAdd_External_Symbol("StrFormat",(void *)StrFormat);
+  scAdd_External_Symbol("StringToInt",(void *)StringToInt);
   scAdd_External_Symbol("StrLen",(void *)strlen);
-  scAdd_External_Symbol("interface",&game.iface[0]-1);
+  scAdd_External_Symbol("UnPauseGame",(void *)UnPauseGame);
+  scAdd_External_Symbol("UpdatePalette",(void *)UpdatePalette);
+  scAdd_External_Symbol("Wait",(void *)Wait);
+  scAdd_External_Symbol("interface",&game.iface);
   scAdd_External_Symbol("game",&play);
   scAdd_External_Symbol("gs_globals",&play.globalvars[0]);
   scAdd_External_Symbol("mouse",&scmouse);
+  scAdd_External_Symbol("palette",&palette[0]);
   scAdd_External_Symbol("system",&scsystem);
 }
-
 void mainloop() {
   our_eip=1;
   timerloop=0;
@@ -3810,6 +4969,8 @@ void mainloop() {
     setevent(EV_FADEIN,0,0,0);
     if (in_new_room==2)  // first time enters screen
       setevent(EV_RUNEVBLOCK,EVB_ROOM,0,4);
+    if (in_new_room!=3)  // enters screen after fade-in
+      setevent(EV_RUNEVBLOCK,EVB_ROOM,0,7);
   }
   in_new_room=0;
   processallevents(numevents,event);
@@ -3817,13 +4978,14 @@ void mainloop() {
   our_eip=7;
   poll_mp3();
   if (play.bg_anim_delay>0) play.bg_anim_delay--;
-  else {
+  else if (play.bg_frame_locked==0) {
     play.bg_anim_delay=thisroom.bscene_anim_speed;
     play.bg_frame++;
     if (play.bg_frame>=thisroom.num_bscenes)
       play.bg_frame=0;
   }
   loopcounter++;
+  if (play.wait_counter>0) play.wait_counter--;
 #ifndef WINDOWS_VERSION
   gettime(&t2);
   if (wtimer(t1,t2)>100) {
@@ -4156,6 +5318,19 @@ int main(int argc,char*argv[]) {
       DisplayAlert("Script link failed [error %d]\n-- %s --)\n",scErrorNo,scErrorMsg);
     return 6;
   }
+  our_eip=-91;
+  if (game.options[OPT_LETTERBOX]!=0) {
+    if (scrnhit==200) initasy=240;
+    if (scrnhit==400) initasy=480;
+    if (set_gfx_mode(GFX_AUTODETECT,initasx,initasy,0,0)!=0) {
+      set_gfx_mode(GFX_AUTODETECT,scrnwid,scrnhit,0,0);
+    }
+    else {
+      _old_screen=screen;
+      clear(_old_screen);
+      screen=create_sub_bitmap(_old_screen,0,(initasy/2)-(scrnhit/2),scrnwid,scrnhit);
+    }
+  }
   our_eip=-7;
   for (ee=0;ee<MAX_SPRITES;ee++) {
     if (images[ee]==NULL) {
@@ -4192,8 +5367,8 @@ int main(int argc,char*argv[]) {
   for (ee=0;ee<game.numcharacters;ee++) {
     memset(&game.chars[ee].inv[0],0,MAX_INV*sizeof(short));
   }
-  for (ee=0;ee<game.numiface;ee++) {
-    InterfaceElement*iep=&game.iface[ee];
+  for (ee=0;ee<numguis;ee++) {
+    InterfaceElement*iep=&guis[ee];
     iep->x*=sxmult;
     iep->y*=symult;
     iep->x2=iep->x2*sxmult+(sxmult-1);
@@ -4201,12 +5376,12 @@ int main(int argc,char*argv[]) {
     iep->vtextxp*=sxmult;
     iep->vtextyp*=symult;
     iep->popupyp*=symult;
-    for (bb=0;bb<iep->numbuttons;bb++) {
-      iep->button[bb].x*=sxmult;
-      iep->button[bb].y*=symult;
-      if ((iep->button[bb].flags & IBFLG_INVBOX)!=0) {
-        iep->button[bb].leftclick*=sxmult;
-        iep->button[bb].rightclick*=symult;
+    for (bb=0;bb<iep->numcontrols;bb++) {
+      iep->controls[bb]->x*=sxmult;
+      iep->controls[bb]->y*=symult;
+      if ((iep->controls[bb]->flags & IBFLG_INVBOX)!=0) {
+        iep->controls[bb]->leftclick*=sxmult;
+        iep->controls[bb]->rightclick*=symult;
       }
     }
   }
@@ -4228,8 +5403,23 @@ int main(int argc,char*argv[]) {
   play.inv_numdisp=0;
   play.inv_numorder=-1;
   play.text_speed=15;
+  play.sierra_inv_color=7;       /* 2.20 reset (inferred name; see GameState) */
+  play.talkanim_speed=5;
   play.bg_frame=0;
+  play.bg_frame_locked=0;
   play.bg_anim_delay=0;
+  play.wait_counter=0;
+  play.next_screen_transition=0; /* 2.20: BSS 0, never written -1 */
+  play.cur_music_number=-1;
+  play.music_repeat=1;
+  play.music_master_volume=160;  /* 3.2.1: play.music_master_volume=160 */
+  memset(play.walkable_areas_on,1,MAX_WALK_AREAS+1);
+  play.screen_flipped=0;
+  play.offsets_locked=0;
+  play.entered_at_x=0; play.entered_at_y=0;
+  play.want_speech=-1;           /* 2.20 reset writes -1 (0x21c48) */
+  play.skip_display=game.options[OPT_NOSKIPTEXT];
+  play.stop_dialog_at_end=0;
   scsystem.width=scrnwid;
   scsystem.height=scrnhit;
   scsystem.coldepth=8;

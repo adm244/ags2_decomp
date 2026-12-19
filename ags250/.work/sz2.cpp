@@ -1,0 +1,15 @@
+#define CROOM_NOFUNCTIONS
+#define WGT2ALLEGRO_NOFUNCTIONS
+#include "wgt2allg.h"
+#include "acroom.h"
+#include "acruntim.h"
+char _sz_eventblock[sizeof(EventBlock)];
+char _sz_iface[sizeof(InterfaceElement)];
+char _sz_invinfo[sizeof(InventoryItemInfo)];
+char _sz_mcursor[sizeof(MouseCursor)];
+char _sz_charinfo[sizeof(CharacterInfo)];
+char _sz_gamestate[sizeof(GameState)];
+char _sz_gamestruct[sizeof(GameStruct)];
+char _sz_roomstatus[sizeof(RoomStatus)];
+char _off_x[__builtin_offsetof(CharacterInfo,x)];
+char _off_flags[__builtin_offsetof(CharacterInfo,flags)];

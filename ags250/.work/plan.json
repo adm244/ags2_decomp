@@ -1,0 +1,1294 @@
+{
+ "plan": [
+  {
+   "name": "AnimateCharacter",
+   "kind": "function",
+   "addr": "0x00023bd0",
+   "transcript": "none",
+   "defined": true
+  },
+  {
+   "name": "AreCharactersColliding",
+   "kind": "function",
+   "addr": "0x00024eb8",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "CallRoomScript",
+   "kind": "function",
+   "addr": "0x0002b584",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "ChangeCharacterView",
+   "kind": "function",
+   "addr": "0x0002cc90",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "ChangeCursorGraphic",
+   "kind": "function",
+   "addr": "0x00014084",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "ChangeCursorHotspot",
+   "kind": "function",
+   "addr": "0x0001411c",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "CreateGraphicOverlay",
+   "kind": "function",
+   "addr": "0x00020314",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "CreateTextOverlay",
+   "kind": "function",
+   "addr": "0x00020408",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "DisableHotspot",
+   "kind": "function",
+   "addr": "0x00027d60",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "DisplayAtY",
+   "kind": "function",
+   "addr": "0x000224d4",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "DisplayMessageAtY",
+   "kind": "function",
+   "addr": "0x00022b84",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "DisplaySpeechAt",
+   "kind": "function",
+   "addr": "0x00022270",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "DisplaySpeechBackground",
+   "kind": "function",
+   "addr": "0x0002068c",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "EnableHotspot",
+   "kind": "function",
+   "addr": "0x00027dc8",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "EndCutscene",
+   "kind": "function",
+   "addr": "0x00034198",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "FileIsEOF",
+   "kind": "function",
+   "addr": "0x00029628",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "FileReadInt",
+   "kind": "function",
+   "addr": "0x00029730",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "FileReadRawChar",
+   "kind": "function",
+   "addr": "0x000297a8",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "FileReadRawInt",
+   "kind": "function",
+   "addr": "0x00029800",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "FileWriteInt",
+   "kind": "function",
+   "addr": "0x000296c4",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "FileWriteRawLine",
+   "kind": "function",
+   "addr": "0x000294f4",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "FlipScreen",
+   "kind": "function",
+   "addr": "0x00027ea8",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "FollowCharacter",
+   "kind": "function",
+   "addr": "0x00028a10",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "FollowCharacterEx",
+   "kind": "function",
+   "addr": "0x0002896c",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "GetBackgroundFrame",
+   "kind": "function",
+   "addr": "0x0002d8d4",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "GetCharacterAt",
+   "kind": "function",
+   "addr": "0x00026ea4",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "GetCurrentMusic",
+   "kind": "function",
+   "addr": "0x000283c4",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "GetGameSpeed",
+   "kind": "function",
+   "addr": "0x0002b5f0",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "GetGUIAt",
+   "kind": "function",
+   "addr": "0x000261d8",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "GetGUIObjectAt",
+   "kind": "function",
+   "addr": "0x00026394",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "GetHotspotAt",
+   "kind": "function",
+   "addr": "0x0002bb2c",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "GetLocationType",
+   "kind": "function",
+   "addr": "0x0002bc44",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "GetMessageText",
+   "kind": "function",
+   "addr": "0x00022acc",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "GetMIDIPosition",
+   "kind": "function",
+   "addr": "0x0002811c",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "GetMP3PosMillis",
+   "kind": "function",
+   "addr": "0x000280a8",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "GetObjectAt",
+   "kind": "function",
+   "addr": "0x0002668c",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "GetObjectGraphic",
+   "kind": "function",
+   "addr": "0x0002445c",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "GetObjectX",
+   "kind": "function",
+   "addr": "0x000270a0",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "GetObjectY",
+   "kind": "function",
+   "addr": "0x00027104",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "GetSaveSlotDescription",
+   "kind": "function",
+   "addr": "0x0000d9b0",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "GetSliderValue",
+   "kind": "function",
+   "addr": "0x0002ade8",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "GetTextBoxText",
+   "kind": "function",
+   "addr": "0x00029db8",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "GetTime",
+   "kind": "function",
+   "addr": "0x000252c0",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "GetTranslation",
+   "kind": "function",
+   "addr": "0x0000d1ec",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "GetTranslationName",
+   "kind": "function",
+   "addr": "0x0000d2fc",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "GetViewportX",
+   "kind": "function",
+   "addr": "0x0002d7b8",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "GetViewportY",
+   "kind": "function",
+   "addr": "0x0002d7dc",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "GetWalkableAreaAt",
+   "kind": "function",
+   "addr": "0x0002bbac",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "InputBox",
+   "kind": "function",
+   "addr": "0x00028ca8",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "IsButtonDown",
+   "kind": "function",
+   "addr": "0x00014b98",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "IsGUIOn",
+   "kind": "function",
+   "addr": "0x000264b8",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "IsInterfaceEnabled",
+   "kind": "function",
+   "addr": "0x0002b1ac",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "IsKeyPressed",
+   "kind": "function",
+   "addr": "0x00014de0",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "IsMusicPlaying",
+   "kind": "function",
+   "addr": "0x00027fa0",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "IsMusicVoxAvailable",
+   "kind": "function",
+   "addr": "0x00020d64",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "IsObjectAnimating",
+   "kind": "function",
+   "addr": "0x0002716c",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "IsObjectMoving",
+   "kind": "function",
+   "addr": "0x000271dc",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "IsSoundPlaying",
+   "kind": "function",
+   "addr": "0x00016a40",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "IsTimerExpired",
+   "kind": "function",
+   "addr": "0x0002e580",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "IsTranslationAvailable",
+   "kind": "function",
+   "addr": "0x0000d28c",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "IsVoxAvailable",
+   "kind": "function",
+   "addr": "0x00020d48",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "ListBoxAdd",
+   "kind": "function",
+   "addr": "0x0002a258",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "ListBoxClear",
+   "kind": "function",
+   "addr": "0x0002a1fc",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "ListBoxDirList",
+   "kind": "function",
+   "addr": "0x0002a824",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "ListBoxGetItemText",
+   "kind": "function",
+   "addr": "0x0002a34c",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "ListBoxGetNumItems",
+   "kind": "function",
+   "addr": "0x0002a2f4",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "ListBoxGetSelected",
+   "kind": "function",
+   "addr": "0x0002a298",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "ListBoxSaveGameList",
+   "kind": "function",
+   "addr": "0x0002a4b0",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "ListBoxSetSelected",
+   "kind": "function",
+   "addr": "0x0002a3c4",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "ListBoxSetTopItem",
+   "kind": "function",
+   "addr": "0x0002a434",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "LoseInventory",
+   "kind": "function",
+   "addr": "0x00025f78",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "MergeObject",
+   "kind": "function",
+   "addr": "0x0002418c",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "MoveCharacterBlocking",
+   "kind": "function",
+   "addr": "0x0002d6a4",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "MoveCharacterDirect",
+   "kind": "function",
+   "addr": "0x0002c2a4",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "MoveCharacterPath",
+   "kind": "function",
+   "addr": "0x0002c4e8",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "MoveCharacterStraight",
+   "kind": "function",
+   "addr": "0x0002c338",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "MoveObjectDirect",
+   "kind": "function",
+   "addr": "0x0002c680",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "MoveOverlay",
+   "kind": "function",
+   "addr": "0x0002060c",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "MoveToWalkableArea",
+   "kind": "function",
+   "addr": "0x0000fac8",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "ParseText",
+   "kind": "function",
+   "addr": "0x00029168",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "PauseGame",
+   "kind": "function",
+   "addr": "0x00029d18",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "PlayAmbientSound",
+   "kind": "function",
+   "addr": "0x0000c710",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "PlayMP3File",
+   "kind": "function",
+   "addr": "0x00028438",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "PlaySpeech",
+   "kind": "function",
+   "addr": "0x00020cb0",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "PlayVideo",
+   "kind": "function",
+   "addr": "0x00025b18",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "RawClearScreen",
+   "kind": "function",
+   "addr": "0x00022e4c",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "RawDrawImage",
+   "kind": "function",
+   "addr": "0x00023124",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "RawDrawLine",
+   "kind": "function",
+   "addr": "0x000231d0",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "RawDrawTriangle",
+   "kind": "function",
+   "addr": "0x0002329c",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "RawPrint",
+   "kind": "function",
+   "addr": "0x00022eac",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "RawPrintMessageWrapped",
+   "kind": "function",
+   "addr": "0x00022f94",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "RawRestoreScreen",
+   "kind": "function",
+   "addr": "0x00022de4",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "RawSaveScreen",
+   "kind": "function",
+   "addr": "0x00022d10",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "RawSetColor",
+   "kind": "function",
+   "addr": "0x00022e94",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "ReleaseViewport",
+   "kind": "function",
+   "addr": "0x0002d7a8",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "RemoveOverlay",
+   "kind": "function",
+   "addr": "0x000202e4",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "RemoveWalkableArea",
+   "kind": "function",
+   "addr": "0x00027c74",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "ResetRoom",
+   "kind": "function",
+   "addr": "0x0002b37c",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "RestoreGameSlot",
+   "kind": "function",
+   "addr": "0x0000d974",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "RestoreWalkableArea",
+   "kind": "function",
+   "addr": "0x00027cf4",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "RunCharacterInteraction",
+   "kind": "function",
+   "addr": "0x00026f20",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "RunHotspotInteraction",
+   "kind": "function",
+   "addr": "0x00027548",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "RunInventoryInteraction",
+   "kind": "function",
+   "addr": "0x00015108",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "RunObjectInteraction",
+   "kind": "function",
+   "addr": "0x0002685c",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "Said",
+   "kind": "function",
+   "addr": "0x00029188",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "SaidUnknownWord",
+   "kind": "function",
+   "addr": "0x00028d80",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "SaveGameSlot",
+   "kind": "function",
+   "addr": "0x00030ea4",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "SeekMIDIPosition",
+   "kind": "function",
+   "addr": "0x00028100",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "SeekMODPattern",
+   "kind": "function",
+   "addr": "0x00028040",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "SeekMP3PosMillis",
+   "kind": "function",
+   "addr": "0x00028068",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "SetActiveInventory",
+   "kind": "function",
+   "addr": "0x00014aa0",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "SetAreaLightLevel",
+   "kind": "function",
+   "addr": "0x0000f8b4",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "SetButtonPic",
+   "kind": "function",
+   "addr": "0x0002afbc",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "SetCharacterBaseline",
+   "kind": "function",
+   "addr": "0x00023998",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "SetCharacterClickable",
+   "kind": "function",
+   "addr": "0x0002cdb0",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "SetCharacterIdle",
+   "kind": "function",
+   "addr": "0x00014ca4",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "SetCharacterIgnoreLight",
+   "kind": "function",
+   "addr": "0x00028a60",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "SetCharacterIgnoreWalkbehinds",
+   "kind": "function",
+   "addr": "0x0002cea8",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "SetCharacterProperty",
+   "kind": "function",
+   "addr": "0x00028b80",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "SetCharacterSpeed",
+   "kind": "function",
+   "addr": "0x0002c738",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "SetCharacterTransparency",
+   "kind": "function",
+   "addr": "0x00023a58",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "SetFrameSound",
+   "kind": "function",
+   "addr": "0x00016ad4",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "SetGUIBackgroundPic",
+   "kind": "function",
+   "addr": "0x0002aec8",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "SetGUIPosition",
+   "kind": "function",
+   "addr": "0x00029c48",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "SetInvItemPic",
+   "kind": "function",
+   "addr": "0x00014334",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "SetInvDimensions",
+   "kind": "function",
+   "addr": "0x000340c0",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "SetLabelFont",
+   "kind": "function",
+   "addr": "0x0002ab30",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "SetLabelText",
+   "kind": "function",
+   "addr": "0x0002a940",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "SetMouseBounds",
+   "kind": "function",
+   "addr": "0x0000fbe4",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "SetMusicMasterVolume",
+   "kind": "function",
+   "addr": "0x000282e0",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "SetMusicRepeat",
+   "kind": "function",
+   "addr": "0x000283d8",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "SetMusicVolume",
+   "kind": "function",
+   "addr": "0x00028274",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "SetNextCursorMode",
+   "kind": "function",
+   "addr": "0x00014260",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "SetNormalFont",
+   "kind": "function",
+   "addr": "0x00020bf8",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "SetObjectBaseline",
+   "kind": "function",
+   "addr": "0x00023924",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "SetObjectClickable",
+   "kind": "function",
+   "addr": "0x0002cf98",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "SetObjectIgnoreWalkbehinds",
+   "kind": "function",
+   "addr": "0x0002d068",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "SetObjectTransparency",
+   "kind": "function",
+   "addr": "0x000237bc",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "SetRestartPoint",
+   "kind": "function",
+   "addr": "0x0002b53c",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "SetScreenTransition",
+   "kind": "function",
+   "addr": "0x000223e8",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "SetSkipSpeech",
+   "kind": "function",
+   "addr": "0x0002244c",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "SetSliderValue",
+   "kind": "function",
+   "addr": "0x0002acac",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "SetSoundVolume",
+   "kind": "function",
+   "addr": "0x00028354",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "SetSpeechFont",
+   "kind": "function",
+   "addr": "0x00020ba4",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "SetSpeechStyle",
+   "kind": "function",
+   "addr": "0x00020c64",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "SetSpeechVolume",
+   "kind": "function",
+   "addr": "0x00020b18",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "SetTalkingColor",
+   "kind": "function",
+   "addr": "0x0002c7fc",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "SetTextBoxText",
+   "kind": "function",
+   "addr": "0x00029f6c",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "SetTextOverlay",
+   "kind": "function",
+   "addr": "0x0002055c",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "SetTimer",
+   "kind": "function",
+   "addr": "0x0002e51c",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "SetViewport",
+   "kind": "function",
+   "addr": "0x0002d774",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "SetVoiceMode",
+   "kind": "function",
+   "addr": "0x00020cf8",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "SetWalkBehindBase",
+   "kind": "function",
+   "addr": "0x00027e3c",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "ShakeScreen",
+   "kind": "function",
+   "addr": "0x0002b918",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "StartCutscene",
+   "kind": "function",
+   "addr": "0x00034138",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "StopAmbientSound",
+   "kind": "function",
+   "addr": "0x0000c61c",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "StopDialog",
+   "kind": "function",
+   "addr": "0x0002b628",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "StopMusic",
+   "kind": "function",
+   "addr": "0x00027edc",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "StrCaseComp",
+   "kind": "function",
+   "addr": "0x00129070",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "StrFormat",
+   "kind": "function",
+   "addr": "0x0002e744",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "StrGetCharAt",
+   "kind": "function",
+   "addr": "0x00025264",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "StringToInt",
+   "kind": "function",
+   "addr": "0x00025248",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "StrToLowerCase",
+   "kind": "function",
+   "addr": "0x0002e6dc",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "StrToUpperCase",
+   "kind": "function",
+   "addr": "0x0002e710",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "TintScreen",
+   "kind": "function",
+   "addr": "0x0000d714",
+   "transcript": "250",
+   "defined": false
+  },
+  {
+   "name": "UnPauseGame",
+   "kind": "function",
+   "addr": "0x00029d24",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "UpdateInventory",
+   "kind": "function",
+   "addr": "0x000199e0",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "UpdatePalette",
+   "kind": "function",
+   "addr": "0x0000cb50",
+   "transcript": "220",
+   "defined": false
+  },
+  {
+   "name": "WaitKey",
+   "kind": "function",
+   "addr": "0x000251d0",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "WaitMouseKey",
+   "kind": "function",
+   "addr": "0x0002520c",
+   "transcript": "none",
+   "defined": false
+  },
+  {
+   "name": "palette",
+   "kind": "object",
+   "addr": "0x0018e5a4",
+   "transcript": "-",
+   "defined": false
+  },
+  {
+   "name": "savegameindex",
+   "kind": "object",
+   "addr": "0x0018e55c",
+   "transcript": "-",
+   "defined": false
+  }
+ ],
+ "cur": {
+  "AddInventory": "(void *)add_inventory",
+  "AnimateObject": "(void *)AnimateObject",
+  "AreCharObjColliding": "(void *)AreCharObjColliding",
+  "AreObjectsColliding": "(void *)AreObjectsColliding",
+  "CapturedPrint": "(void *)CapturedPrint",
+  "CaptureScreen": "(void *)CaptureScreen",
+  "CDAudio": "(void *)cd_player_control",
+  "CyclePalette": "(void *)CyclePalette",
+  "Debug": "(void *)script_debug",
+  "DisableCursorMode": "(void *)disable_cursor_mode",
+  "DisableInterface": "(void *)DisableInterface",
+  "Display": "(void *)Display",
+  "DisplayAt": "(void *)DisplayAt",
+  "DisplayMessage": "(void *)DisplayMessage",
+  "DisplaySpeech": "(void *)__sc_displayspeech",
+  "EnableCursorMode": "(void *)enable_cursor_mode",
+  "EnableInterface": "(void *)EnableInterface",
+  "EndCapture": "(void *)EndCapture",
+  "FaceCharacter": "(void *)FaceCharacter",
+  "FaceLocation": "(void *)FaceLocation",
+  "FadeIn": "(void *)FadeIn",
+  "FadeOut": "(void *)FadeOut",
+  "FileClose": "(void *)FileClose",
+  "FileOpen": "(void *)FileOpen",
+  "FileRead": "(void *)FileRead",
+  "FileWrite": "(void *)FileWrite",
+  "GetCursorMode": "(void *)GetCursorMode",
+  "GetGlobalInt": "(void *)GetGlobalInt",
+  "GetInvName": "(void *)GetInvName",
+  "GetLanguageString": "(void *)GetLanguageString",
+  "GetLocationName": "(void *)GetLocationName",
+  "GetPalette": "(void *)scGetPal",
+  "GetPlayerCharacter": "(void *)GetPlayerCharacter",
+  "GiveScore": "(void *)GiveScore",
+  "InterfaceOff": "(void *)InterfaceOff",
+  "InterfaceOn": "(void *)InterfaceOn",
+  "InventoryScreen": "(void *)sc_invscreen",
+  "IsGamePaused": "(void *)IsGamePaused",
+  "MoveCharacter": "(void *)MoveCharacter",
+  "MoveCharacterToHotspot": "(void *)MoveCharacterToHotspot",
+  "MoveCharacterToObject": "(void *)MoveCharacterToObject",
+  "MoveObject": "(void *)MoveObject",
+  "NewRoom": "(void *)NewRoom",
+  "NewRoomEx": "(void *)NewRoomEx",
+  "ObjectOff": "(void *)ObjectOff",
+  "ObjectOn": "(void *)ObjectOn",
+  "PlayFlic": "(void *)play_flc_file",
+  "PlayMusic": "(void *)newmusic",
+  "PlaySound": "(void *)play_audio_clip_by_index",
+  "ProcessClick": "(void *)ProcessClick",
+  "QuitGame": "(void *)QuitGame",
+  "Random": "(void *)__Rand",
+  "RefreshMouse": "(void *)RefreshMouse",
+  "ReleaseCharacterView": "(void *)ReleaseCharacterView",
+  "RestartGame": "(void *)restart_game",
+  "RestoreGameDialog": "(void *)restore_game_dialog",
+  "RunDialog": "(void *)RunDialog",
+  "SaveScreenShot": "(void *)SaveScreenShot",
+  "SaveGameDialog": "(void *)save_game_dialog",
+  "SetBackgroundFrame": "(void *)SetBackgroundFrame",
+  "SetCharacterView": "(void *)SetCharacterView",
+  "SetCursorMode": "(void *)set_cursor_mode",
+  "SetDefaultCursor": "(void *)set_default_cursor",
+  "SetDialogOption": "(void *)SetDialogOption",
+  "SetGameSpeed": "(void *)SetGameSpeed",
+  "SetGlobalInt": "(void *)SetGlobalInt",
+  "SetMouseCursor": "(void *)set_mouse_cursor",
+  "SetObjectFrame": "(void *)SetObjectFrame",
+  "SetObjectGraphic": "(void *)SetObjectGraphic",
+  "SetObjectView": "(void *)SetObjectView",
+  "SetPalette": "(void *)scSetPal",
+  "SetPalRGB": "(void *)SetPalRGB",
+  "SetPlayerCharacter": "(void *)SetPlayerCharacter",
+  "StopMoving": "(void *)StopMoving",
+  "StrCat": "(void *)_sc_strcat",
+  "StrComp": "(void *)strcmp",
+  "StrCopy": "(void *)strcpy",
+  "StrLen": "(void *)strlen",
+  "Wait": "(void *)Wait",
+  "interface": "&game.iface[0]-1",
+  "game": "&play",
+  "gs_globals": "&play.globalvars[0]",
+  "mouse": "&scmouse",
+  "system": "&scsystem"
+ }
+}

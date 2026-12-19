@@ -6,6 +6,7 @@
 
 #define MAX_MAXSTRLEN 200
 #define MAXGLOBALVARS 50
+#define MAXGSVALUES 100
 
 // This struct is only used in save games and by plugins
 struct RoomObject {
@@ -92,7 +93,17 @@ struct GameState {
   int  inv_top,inv_numdisp,inv_numorder,inv_numinline;
   int  text_speed;       // how quickly text is removed
   int  bg_frame,bg_anim_delay;  // for animating backgrounds
+  int  wait_counter;     // countdown used by the Wait() script function
+  int  no_fade;          // >0: change rooms instantly instead of fading
+  int  bg_frame_locked;  // background frame pinned by SetBackgroundFrame
+  int  globalscriptvars[MAXGSVALUES];  // SetGlobalInt/GetGlobalInt storage
+  int  cur_music_number;         // 2.07: track being played, -1 when stopped
+  int  music_repeat;             // 2.07: 1 = loop the music
   short inv_order[100];
+  short char_scaled_width[MAX_CHARACTERS];   // 2.07: scaled sprite width per
+  short char_scaled_height[MAX_CHARACTERS];  // 2.07: character; names provisional
+  int  music_master_volume;      // 2.07: 160 + head-room (0..100 script range)
+  char walkable_areas_on[MAX_WALK_AREAS+1];  // 2.07: [1..15] enabled flags
 };
 
 #define NUM_DIGI_VOICES     16
