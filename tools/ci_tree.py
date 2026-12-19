@@ -129,31 +129,29 @@ def main():
     else:
         print('[tree] NOTE: libstdcxx.a not found under ' + a.toolchain)
 
-    # the run2 helper (tools/run2.c): it captures stdout+stderr of the build
-    # in ONE log, so the diagnostics of gcc are not lost. The judge uses it
-    # when it is in the DOS tree. It is compiled HERE with the toolchain,
-    # inside DOSBox, because it is a DOS program.
-    run2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'run2.c')
-    if os.path.exists(run2):
-        shutil.copy(run2, os.path.join(a.doswork, 'run2.c'))
-        try:
-            out = dos_compile(a.doswork, a.toolchain, a.dosbox)
-            # the console of DOSBox opens with a banner: the interesting part
-            # is at the END (the output of the batch)
-            tail = out.strip()[-1200:]
-            open(os.path.join(a.doswork, 'run2_console.txt'), 'w',
-                 errors='replace').write(out)
-            print('[tree] the console of the compile of run2.exe said: ' +
-                  (tail.replace(chr(10), ' | ') or '(nothing)'))
-        except Exception as exc:
-            print('[tree] NOTE: run2.exe was not compiled (%r): the build will use'
-                  ' the DOS redirect and the diagnostics of gcc will be lost' % (exc,))
-        if os.path.exists(os.path.join(a.doswork, 'run2.exe')):
-            print('[tree] run2.exe compiled: the build will keep stdout+stderr')
-        else:
-            print('[tree] NOTE: run2.exe is still not there')
+    # THE RUN2 HELPER: it captures stdout+stderr of the build in ONE log, so
+    # the diagnostics of gcc are not lost. The judge uses it when it is in
+    # the DOS tree (tools/judge.py). It is a DOS program, so it travels with
+    # the TOOLCHAIN ASSET: the prebuilt run2.exe of the release asset is
+    # copied here. MEASURED 2026-12-19: compiling it inside the runner does
+    # not produce the executable (the console of DOSBox is discarded by the
+    # runner of the judge), so the asset is the way.
+    for cand in (os.path.join(os.path.dirname(os.path.abspath(a.toolchain)), 'run2.exe'),
+                 os.path.join(os.path.abspath(a.toolchain), 'run2.exe'),
+                 os.path.join(os.path.abspath(a.toolchain), 'bin', 'run2.exe'),
+                 os.path.join(repo, 'toolchain', 'run2.exe')):
+        if os.path.exists(cand):
+            shutil.copy(cand, os.path.join(a.doswork, 'run2.exe'))
+            print('[tree] run2.exe copied from ' + cand)
+            break
     else:
-        print('[tree] NOTE: tools/run2.c not found')
+        print('[tree] NOTE: no prebuilt run2.exe was found: the build will use the'
+              ' DOS redirect and the diagnostics of gcc will be lost (the judge'
+              ' still works)')
+    # the source is kept for the record
+    run2c = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'run2.c')
+    if os.path.exists(run2c):
+        shutil.copy(run2c, os.path.join(a.doswork, 'run2.c'))
     return 0
 
 
