@@ -67,3 +67,5 @@ dkms.conf
 
 # debug information files
 *.dwo
+__pycache__/
+*.pyc
