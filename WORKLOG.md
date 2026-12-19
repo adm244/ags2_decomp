@@ -146,3 +146,12 @@ NOT VERIFIED
   mismatches. FINDING for the peer: targets_207.json has 39 entries but 38
   distinct names (DisplaySpeech twice, with two ranges) and targets_220.json
   has 462 entries and 461 names (GameStruct twice).
+
+- 2026-12-19 13:30Z: the peer classified the nine honest stubs of 2.20/2.50
+  on the ORIGINAL binary (31c74b7, TRAPS 43): ALL NINE ARE DECIDED, zero are
+  unknown, so no target is UNRESOLVED and the drafter skips nothing. Three of
+  them (_display_at, is_pos_in_sprite, save_room_data_segment) are UNANCHORED
+  and are not targets at all (verified against both lists).
+- 2026-12-19 13:28Z: the DOS tree now compiles run2.exe with the toolchain
+  inside DOSBox (tools/ci_tree.py), so the build keeps stdout+stderr and the
+  judge uses run2 when it is in the tree.

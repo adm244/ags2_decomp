@@ -5,22 +5,22 @@ TRAPS.md (30 measured failures) BEFORE acting. This file is the live board:
 what is running right now, what is next, and what is measured.
 
 ## WHAT IS RUNNING RIGHT NOW
-- The CI sweep run 50489181243 (the OLD drafter, 12 runners) is DONE: 154
-  drafts, harvested with tools/harvest_ci.py and merged (work/parasite/2.20/
-  ci_*, work/parasite/2.50/ci_*). The 55 drafts it made for 2.07 are DROPPED
-  by policy 2: that run looked for research/targets_2.07.json while the file
-  on disk is targets_207.json, so it drafted EVERY function instead of the 24
-  mismatches. The workflow tries both names now.
-- The CORRECTED matrix is dispatched (the drafter with the lane cooldowns,
-  --lane-share 3, --max-wait 180): it starts when the old one leaves the
-  concurrency group. Its artefacts are ags-sweep-<version>-<shard>.
-- A sub-agent (Coder) is building THE GATE IN CI: the DJGPP 2.8.1 toolchain
-  downloaded, the version built in DOSBox and the judge run over EVERY
-  function, publishing research/targets_<version>.json as an artefact. That is
-  the only way to make the gate parallel: the QUOTAS bind the drafting, not
-  the gate.
-- The re-draft of the 5 targets of 2.07 that died on a 429 (the first attempt
-  was lost by a bad merge) is running with the fixed drafter.
+- THE GATE IS ON THE RUNNERS (measured): ags-gate.yml (boolforge/megadaemon)
+  downloads the toolchain release assets, verifies the sha256, prepares the
+  DOS tree (tools/ci_tree.py, which also compiles run2.exe with the toolchain
+  so the build keeps stdout+stderr), builds the engine with the ORIGINAL
+  compiler inside DOSBox and runs tools/sweep.py. The runners reproduced the
+  local numbers exactly (2.07 283/39, 2.20 198/136, 2.50 160/214) and the
+  lists are in research/targets_gate_*.json.
+- The peer is applying the NINE measured corrections of the stubs and
+  re-running the gate of 2.20 and 2.50 (pre250 31c74b7, TRAPS 43).
+- The drafting matrix (12 runners, 3 versions x 4 shards) is the other half:
+  it drafts the residue of the mismatch lists. Its artefacts are merged with
+  tools/merge_ci.py into work/parasite/<version>/<shard>/ (106 kept, 254
+  dropped by policy 2).
+- The drafter survives the quotas (lane cooldowns, a global limiter, the
+  measured RPM per lane, --lane-share/--lane-offset): the 5 targets of 2.07
+  that died on 429s came back and the anchored set of 2.07 is 39/39.
 
 ## THE STATE (measured)
 - 2.06: 281 of 297 engine functions bit-matched (94.6%); 16 differ
@@ -251,3 +251,31 @@ TWO FINDINGS FOR THE PEER (they are in their lists):
 2. The counts of the gate and of the lists agree with the runner: 2.07
    283 matched + 39 mismatches + 338 not in objects = 377 targets;
    2.20 198 + 136 + 326 = 462; 2.50 160 + 214 + 320 = 534.
+
+## 2026-12-19 13:30 - the stubs are DECIDED (all nine) and the drafter skips nothing
+
+The peer classified the nine honest stubs of 2.20/2.50 MEASURED on
+orig/ac.coff (pre250 31c74b7, TRAPS 43): ALL NINE ARE DECIDED BY THE BINARY.
+ZERO are real unknowns, so ZERO targets are marked UNRESOLVED and the drafter
+does NOT have to skip anything. The measurements: CreateTextOverlay @0x2050d
+(7 pushes, arg4=&buf, it RETURNS the callee's eax), _display_at @0x1fba4 (reads
+[ebp+0x20] -> 7 args, arg6=fontid), is_pos_in_sprite @0x26560 (8 args),
+save_room_data_segment @0xf4fc (the callers push NOTHING -> 0 args, the tree
+was already right), ShakeScreen @0x2b95d (wnewblock with the WIDTH and the
+HEIGHT, so the x2/y2 guess was wrong), CallGlobalScript @0x18e8b (sprintf
+(curscript+0x14,"!%s","gscript_request"), the else-branch is a 3-arg call at
+0x7604), SetObjectTransparency (dword store at +0x08, stride 0x20),
+scrnheight->scrnhit (0x1c4d8 reads 0xc529c, set to 200/400/600 = scrnhit) and
+scriptrt.cpp (the anchored load/save_script_configuration and fget_long
+already MATCH; the stub was not the blocker it looked like).
+
+THREE OF THEM ARE UNANCHORED (_display_at, is_pos_in_sprite,
+save_room_data_segment): they are not targets at all. VERIFIED against the
+lists: they are in neither research/targets_220.json nor
+research/targets_250.json, and there is no merged draft of any of them.
+
+ALSO FIXED FOR THE CI: tools/ci_tree.py emitted 13 objects while the real
+build.mk has 10 (it was adding compress.o, libamp.o and mousew32.o, which
+exist in src/ but are compiled in NO version) - the peer fixed it. And
+tools/run2.c is in the repository, so the DOS tree compiles run2.exe with the
+toolchain and the build keeps stdout+stderr instead of losing it.

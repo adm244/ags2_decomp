@@ -35,6 +35,7 @@ def main():
     ap.add_argument('--repo-root', default=os.getcwd())
     ap.add_argument('--doswork', default='/tmp/doswork')
     ap.add_argument('--toolchain', default='/opt/djgpp')
+    ap.add_argument('--dosbox', default='/opt/dosbox-staging-linux-x86_64-0.83.1-8888e/dosbox')
     a = ap.parse_args()
 
     ver = norm(a.version)
@@ -85,6 +86,29 @@ def main():
         print('[tree] libstdcx.a copied')
     else:
         print('[tree] NOTE: libstdcxx.a not found under ' + a.toolchain)
+
+    # the run2 helper (tools/run2.c): it captures stdout+stderr of the build
+    # in ONE log, so the diagnostics of gcc are not lost. The judge uses it
+    # when it is in the DOS tree. It is compiled HERE with the toolchain,
+    # inside DOSBox, because it is a DOS program.
+    run2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'run2.c')
+    if os.path.exists(run2):
+        shutil.copy(run2, os.path.join(a.doswork, 'run2.c'))
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import judge as J
+            J.configure(repo_root=repo, version=a.version, doswork=a.doswork,
+                        toolchain=a.toolchain, dosbox=a.dosbox)
+            J._run_dosbox(['d:', 'gcc -o run2.exe run2.c'], timeout=300.0)
+        except Exception as exc:
+            print('[tree] NOTE: run2.exe was not compiled (%r): the build will use'
+                  ' the DOS redirect and the diagnostics of gcc will be lost' % (exc,))
+        if os.path.exists(os.path.join(a.doswork, 'run2.exe')):
+            print('[tree] run2.exe compiled: the build will keep stdout+stderr')
+        else:
+            print('[tree] NOTE: run2.exe is still not there')
+    else:
+        print('[tree] NOTE: tools/run2.c not found')
     return 0
 
 
