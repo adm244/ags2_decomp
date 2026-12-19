@@ -356,3 +356,32 @@ and the number of the instructions folded on each side is REPORTED in the
 notes and in res['shift1'], so the difference is never hidden. It is a
 CLASS of difference (the peer asks whether it affects more than one
 function), so the rule is in the gate and not in one source file.
+
+## 2026-12-19 14:20 - the ADDITIVE ENTRIES ARE IN: 1,137 targets for the matrix
+
+The peer landed the hidden bodies as ADDITIVE entries of the anchored tables
+(pre250 0421261 + aaaee7d, TRAPS 47): 2.20 +64 (the table goes from 660 to 723
+lines) and 2.50 +80 (694 to 773), each with its provenance in
+ac_symbols_report.json (kind hidden-body, the method, the wrapper, the
+wrapper ranges, the callee address, the instruction count and the evidence).
+The naming follows the 2.07 convention (the wrapper keeps __sc_displayspeech
+and the body takes the plain engine name), the other bodies are
+<wrapper>_body, and 30 base collisions were disambiguated with _<hexstart>.
+Zero duplicate name+start and zero overlapping ranges.
+
+THE TARGETS GREW: 2.20 461 -> 524 and 2.50 534 -> 613. DisplaySpeech is a
+MISMATCH and the other hidden bodies are not_in_objects (their file does not
+compile into the object set: they are UNMEASURED, not matched). The numbers
+did not regress: 2.20 = 334 functions, 199 matched, 135 mismatched, 6,866 of
+18,065 instructions; 2.50 = 374, 160, 214, 4,707 of 20,812.
+
+THE WORKLOAD OF THE DRAFTER IS NOW 1,137 targets (2.20 + 2.50) plus the 39 of
+2.07 (already drafted 39/39). The matrix is dispatched with the new lists.
+
+TWO DRAFTER FIXES THAT THE ADDITIVE ENTRIES NEEDED:
+- the name of a function is allowed in its vocabulary (an additive name is
+  not in the symbol table);
+- two entries with the SAME NAME and different ranges get a unique file
+  (MEASURED: GameStruct appears twice in the list of 2.20: the two drafts
+  were overwriting each other silently). The file is GameStruct@146880.c and
+  GameStruct@147016.c.

@@ -180,3 +180,11 @@ NOT VERIFIED
 - 2026-12-19 14:05Z: the judge normalizes the ONE-BIT SHIFT encoding (d1 f8 vs
   c1 f8 01: the same operation) and reports it, like the padding encodings.
   Found by the peer on 2.50 CreateTextOverlay (1b4e164).
+
+- 2026-12-19 14:20Z: the ADDITIVE ENTRIES of the hidden bodies are in
+  (0421261, aaaee7d): 2.20 +64 and 2.50 +80 with their provenance. The
+  targets grew to 524 and 613 (1,137 for the matrix) and the numbers did not
+  regress (2.20 199/135, 2.50 160/214). The drafter got two fixes for them:
+  the name of the function is allowed, and two entries with the same name get
+  a unique file (GameStruct appears twice in the list of 2.20 and the drafts
+  were overwriting each other).
