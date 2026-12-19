@@ -176,3 +176,7 @@ NOT VERIFIED
   rebuild will not find them). The drafter is ready: it uses the MEASURED
   range of the list, and the name of the function is allowed in its
   vocabulary.
+
+- 2026-12-19 14:05Z: the judge normalizes the ONE-BIT SHIFT encoding (d1 f8 vs
+  c1 f8 01: the same operation) and reports it, like the padding encodings.
+  Found by the peer on 2.50 CreateTextOverlay (1b4e164).
