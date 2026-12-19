@@ -1,0 +1,90 @@
+{
+ "2.20": {
+  "counts": {
+   "shift1_only": 0,
+   "shift1_plus_other": 0,
+   "other": 135,
+   "unmeasured": 389
+  },
+  "shift1_only": [],
+  "shift1_plus_other": []
+ },
+ "2.50": {
+  "counts": {
+   "shift1_only": 1,
+   "shift1_plus_other": 10,
+   "other": 203,
+   "unmeasured": 399
+  },
+  "shift1_only": [
+   {
+    "name": "draw_text_centre",
+    "start": "271676",
+    "end": "271732",
+    "folded": 1
+   }
+  ],
+  "shift1_plus_other": [
+   {
+    "name": "CreateTextOverlay",
+    "start": "132104",
+    "end": "132389",
+    "folded": 3
+   },
+   {
+    "name": "DisplaySpeechBackground",
+    "start": "132748",
+    "end": "132918",
+    "folded": 1
+   },
+   {
+    "name": "DisplayAt",
+    "start": "132920",
+    "end": "133142",
+    "folded": 3
+   },
+   {
+    "name": "DisplaySpeech",
+    "start": "134668",
+    "end": "139844",
+    "folded": 1
+   },
+   {
+    "name": "AreCharactersColliding",
+    "start": "151224",
+    "end": "151979",
+    "folded": 2
+   },
+   {
+    "name": "SetDialogOption",
+    "start": "177840",
+    "end": "178452",
+    "folded": 1
+   },
+   {
+    "name": "loadgamedialog",
+    "start": "260416",
+    "end": "261028",
+    "folded": 2
+   },
+   {
+    "name": "savegamedialog",
+    "start": "261416",
+    "end": "263255",
+    "folded": 2
+   },
+   {
+    "name": "domessagebox",
+    "start": "273468",
+    "end": "273698",
+    "folded": 1
+   },
+   {
+    "name": "mgetgraphpos",
+    "start": "318960",
+    "end": "319531",
+    "folded": 2
+   }
+  ]
+ }
+}

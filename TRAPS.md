@@ -303,3 +303,20 @@ evidence; never delete one.
       not_in_objects because no built object carries a <wrapper>_body symbol; they are
       in research/targets_*.json with the unmeasured note. Targets: 2.20 461->524,
       2.50 534->613; all 64 / 80 hidden bodies are in the target lists.
+
+48. MEASURED 2026-12-19 (tools/sweep.py shadows the repo judge with /workspace/tools/judge.py):
+    sweep.py's path loop inserts '/workspace/tools' at sys.path[0] after its own
+    directory, so `python3 tools/sweep.py` imports the OLD /workspace/tools/judge.py
+    (0 occurrences of normalize_shift1) instead of <repo>/tools/judge.py. Evidence:
+    2.50 draw_text_centre via the CLI sweep = MISMATCH @9, object norm 'shr edx,0x1';
+    importing the repo judge directly = norm 'shr edx,1' and MATCH (22/22 insns).
+    Consequence: work/sweep_*.json and research/targets_*.json (13:47-13:49) still
+    list the one-bit-shift encoding cases as mismatches. Under the folded judge
+    2.50 goes 214 -> 213 mismatches (only draw_text_centre flips to match; 0 flip
+    in 2.20); 2.20 stays 135. 2.50 also has 10 mismatches that carry folded 1-bit
+    shift pairs alongside real diffs (CreateTextOverlay, DisplaySpeechBackground,
+    DisplayAt, DisplaySpeech, AreCharactersColliding, SetDialogOption, loadgamedialog,
+    savegamedialog, domessagebox, mgetgraphpos). 2.20 has none: its mismatches have
+    no cross-form 1-bit sar/shr pair at all. Counts in research/shift1_class.json.
+    Fix when measuring: import the repo's judge before sweep, or remove
+    '/workspace/tools' from sweep.py's sys.path loop.
