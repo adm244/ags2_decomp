@@ -218,3 +218,59 @@ evidence; never delete one.
       So 146880 is OriGameStruct's ctor and 147016 is GameStruct's wrapper (the
       name GameStruct truly belongs to 147016). 2.50 has only the 136-byte body
       (249236-249371, next symbol MouseCursor at 249372): no duplicate there.
+
+45. MEASURED 2026-12-19 (2.20/2.50 hidden bodies): objdump linear disassembly of these
+    DOS COFF images desyncs on strings/data embedded in .text (lines with no mnemonic).
+    Always re-run objdump with --start-address/--stop-address per symbol/callee. Do not
+    bound a hidden function with a raw 55 89 e5 prologue scan: frame-pointer-less
+    functions start 55 57 56 53 or 83 ec ... instead (2.20 0x4fa20 starts 55 57 56 53;
+    a 55 89 e5 scan swallowed 22k instructions). Robust end for these GCC functions:
+    disassemble from start, take the first ret that is not followed (after padding 90 /
+    89 f6 / 8d 76 00) by a branch target of the same function - early-return blocks are
+    jumped into, the true end is not. Validated 616/625 (2.20) and 646/655 (2.50) table
+    symbols <=600 bytes match end = last instruction address; misses are only special
+    asm/setjmp functions (exit/_exit/longjmp/setjmp/gppconio_init/...). Evidence in
+    research/hidden_bodies.md: 2.20 real DisplaySpeech body 0x11dcc=73164..76461 (942
+    insns, string 0x11d36 "!DisplaySpeech: invalid character") is not covered by
+    ags220/orig/ac_symbols.txt; same in 2.50 0x20e0c=134668..139844 (1489 insns).
+
+44. MEASURED 2026-12-19 (the nine corrections of entry 43 applied one at a time,
+    rebuilt and re-swept with tools/sweep.py; the numbers below are after the
+    final build of each tree):
+    - 2.50 _display_at = 7 args (arg6 fontid, arg7 clr/colour), applied at 0x1fba4's
+      call sites: CreateTextOverlay passes -clr, DisplayAt/Display clr=0, DisplaySpeech
+      fontid=FONT_SPEECH + textcol. CreateTextOverlay object went 85->88 insns there.
+    - 2.50 CreateTextOverlay: buf[0x1f4] (frame 0x1fc), vsprintf(buf,
+      GetTranslation(texx), ap) [GetTranslation = 0xd1ec, vsprintf = 0x127c20], arg4=&buf,
+      return _display_at(...) -> object 90 insns (target 92). It STILL mismatches at
+      0x2048b: the original uses the short encoding d1 f8 (`sar eax,1`) while this
+      toolchain's as emits c1 f8 01 (`sar eax,0x1`) for every shift by 1 (measured:
+      196 d1 f8 in the 2.50 original .text, 0 in our AC.O). Source-level equivalent,
+      kept because the first diff moved from insn 0 (sub esp 0x204) to the /2 sequence.
+    - 2.50 is_pos_in_sprite = 8 args (spcheck, x2, y2); callers GetObjectAt/check_click/
+      is_pos_on_character pass 0,0,0 (add $0x20). GetObjectAt object 110->113 insns
+      (target 120), still blocked at the prologue frame (target sub esp,0x18 vs object
+      0x1c: the tree keeps a `pic` local). Kept, still a target.
+    - 2.50 save_room_data_segment: verified 0 args (callers push nothing), NO CHANGE.
+    - 2.50 ShakeScreen: the wnewblock(0,0,scrnwid-1,scrnhit-1) call at 0x2b94b..0x2b962
+      ALREADY MATCHES the original; the mismatch starts later at 0x2b989 (`hh & 1`).
+      Item was a no-op in this tree.
+    - 2.20 CallGlobalScript: sprintf(curscript+0x14, "!%s", "gscript_request") then the
+      pending store at curscript+0x34; the raw `*(char**)((char*)curscript+0x34)` emits
+      `add eax,0x34` and misses the original's `mov [eax+0x34],edx`, so a helper
+      `struct ScInstanceTail { char pad[0x34]; char *pending; }` is used to get the base
+      + displacement. Else branch is the 3-arg run_text_script_iparam(gameinst,
+      "gscript_request", scriptname). Result: MATCH, 24/24 insns (was 19 insns).
+    - 2.20 SetObjectTransparency: Objs20 {x,y,transparency,pad[0x14]} = stride 0x20,
+      dword at +0x08. The bounds test must be written with a BITWISE `|`
+      ((trans<0)|(trans>100)): `||` compiles to short-circuit branches, while the
+      original is the shr/setg/or-byte sequence of `|`. Object 88->84 insns (target 82);
+      the only remaining diff is two redundant `jmp` before the epilogue (insn 76).
+      Kept, still a target.
+    - 2.20 SaveGameSlot: putw(scrnhit) already present (line 4428); scrnheight does not
+      exist. NO CHANGE. scriptrt.cpp untouched; its anchored symbols still match.
+    - NEW NUMBERS after these edits: 2.20 = 334 engine / 199 matched / 135 mismatched /
+      6,866 of 17,148 insns (was 198 / 136 / 6,842). 2.50 = 374 / 160 / 214 /
+      4,707 of 19,370 (unchanged: the three corrections are measurably closer but the
+      sar-by-1 encoding and GetObjectAt's frame keep both functions in the mismatch
+      list). research/targets_220.json = 461 targets, targets_250.json = 534 targets.

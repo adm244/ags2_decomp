@@ -3955,18 +3955,17 @@ int AreCharactersColliding(int cchar1, int cchar2) {
 // ---------------------------------------------------------------------------
 // CallGlobalScript - 0x18e6c (NEW in 2.20)
 // ---------------------------------------------------------------------------
+struct ScInstanceTail { char pad[0x34]; char *pending; };  /* measured +0x34 store */
 void CallGlobalScript(char *scriptname) {
   if (inside_script) {
-    // inside a script: queue the request, executed after the current script
-    /* UNRESOLVED (SCOM3/AGSScript rewrite): the draft wrote the request name into
-       curscript->scriptname, but scInstance (deps/seer/seer.h) has no such member in
-       this tree. Only the pending pointer store at +0x34 is kept. */
-    *(char **)((char *)curscript + 0x34) = scriptname;
+    /* 0x18e8b: sprintf(curscript+0x14, "!%s", "gscript_request"), then the
+       pending pointer store at curscript+0x34 (0x18e9b). */
+    sprintf((char *)curscript + 0x14, "!%s", "gscript_request");
+    ((ScInstanceTail *)curscript)->pending = scriptname;
   }
   else
-    /* UNRESOLVED: run_text_script_2iparam takes (scInstance*,char*,int,int); the
-       string argument is passed as an int here (pointer -> int cast). */
-    run_text_script_2iparam(gameinst, "gscript_request", (int)scriptname, 0);
+    /* 0x18eaf: 3-arg call (add $0xc) to run_text_script_iparam (0x7604), not 2iparam. */
+    run_text_script_iparam(gameinst, "gscript_request", (int)scriptname);
 }
 
 // ---------------------------------------------------------------------------
@@ -4642,16 +4641,19 @@ void SetMusicVolume(int vol) {
 // ---------------------------------------------------------------------------
 // SetObjectTransparency - 0x138a0 (NEW in 2.20; quit string says "object" too)
 // ---------------------------------------------------------------------------
+/* Measured 2.20 ObjectInfo: bases 0xcf76c, stride 0x20 (shl $5 at 0x13917),
+   int transparency at +0x08 (dword stores 0x1392c / 0x1398d).  RoomObject in
+   acruntim.h is the 2.06 28-byte layout; this mirrors the measured 2.20 one. */
+struct Objs20 { int x, y; int transparency; char pad[0x14]; };
 void SetObjectTransparency(int object, int trans) {
   if (!is_valid_object(object)) quit("!SetObjectTransparent: invalid object number specified");
-  if ((trans < 0) || (trans > 100))
+  if ((trans < 0) | (trans > 100))
     quit("!SetObjectTransparent: transparency value must be between 0 and 100");
-  /* UNRESOLVED: RoomObject (acruntim.h) has no transparency member in this tree.
-     The draft wrote objs[object].transparency at +0x08; kept as a raw byte write. */
-  if (trans == 0)
-    *(unsigned char *)((char *)&objs[object] + 0x08) = 0;
-  else
-    *(unsigned char *)((char *)&objs[object] + 0x08) = (100 - trans) * 25 / 10;
+  if (trans == 0) {
+    ((Objs20 *)objs)[object].transparency = 0;
+    return;
+  }
+  ((Objs20 *)objs)[object].transparency = (100 - trans) * 25 / 10;
 }
 
 // ---------------------------------------------------------------------------
