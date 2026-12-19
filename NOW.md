@@ -385,3 +385,27 @@ TWO DRAFTER FIXES THAT THE ADDITIVE ENTRIES NEEDED:
   (MEASURED: GameStruct appears twice in the list of 2.20: the two drafts
   were overwriting each other silently). The file is GameStruct@146880.c and
   GameStruct@147016.c.
+
+## 2026-12-19 14:30 - the shift1 class is ALMOST EMPTY, and the stale judge was shadowing five tools
+
+MEASURED (the peer, research/shift1_class.json, c251421): the one-bit shift
+explains ONE function of 2.50 (draw_text_centre, 271676-271732: one folded
+shr edx,1) and NONE of 2.20 (shift1_only 0, shift1_plus_other 0; in 2.50 the
+pure one is 1 and the mixed ones are 10). The rest are REAL code differences
+(2.20: other 135, unmeasured 389; 2.50: other 203, unmeasured 399). So the
+class does NOT deserve a counter in the sweep report: the fold stays in the
+judge (it is correct and it is reported per function) and the work moves on.
+
+THE BUG THE MEASUREMENT EXPOSED (TRAPS 48): tools/sweep.py put
+/workspace/tools LAST into sys.path AT POSITION 0, so the local sweeps
+imported the STALE /workspace/tools/judge.py instead of the judge of the
+repository - the shift1 fold was NOT applied in the local numbers. The CI
+runner was NOT affected (it has no /workspace/tools), which is why the two
+sides agreed: both were right, for different reasons. The peer fixed it
+(d78bfda).
+
+I AUDITED EVERY TOOL FOR THE SAME PATTERN AND FOUND FIVE MORE: accept_loop,
+parasite_batch, parasite_check, sweep206 and sweep207 all did
+sys.path.insert(0, '/workspace/tools'). ALL of them now put the REPO tools
+first and the workspace copy LAST (a fallback). VERIFIED: import judge
+resolves to <repo>/tools/judge.py.

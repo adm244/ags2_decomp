@@ -188,3 +188,11 @@ NOT VERIFIED
   the name of the function is allowed, and two entries with the same name get
   a unique file (GameStruct appears twice in the list of 2.20 and the drafts
   were overwriting each other).
+
+- 2026-12-19 14:30Z: the shift1 class is almost empty (the peer measured it:
+  ONE function of 2.50, NONE of 2.20), so it does not deserve a counter in
+  the sweep report. The measurement exposed a real bug (TRAPS 48): the
+  stale /workspace/tools/judge.py shadowed the judge of the repository in the
+  local sweeps. I found the SAME pattern in five more tools (accept_loop,
+  parasite_batch, parasite_check, sweep206, sweep207): all of them now put
+  the repo tools first and the workspace copy last.
