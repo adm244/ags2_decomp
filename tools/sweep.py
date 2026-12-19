@@ -269,7 +269,7 @@ def write_targets(path, sw, version_name, all_targets=False, syms=None, note=Non
             })
     out = {
         'version': version_name,
-        'generated_from': sw.get('_source', 'sweep'),
+        'generated_from': sw.get('generated_from', 'sweep'),
         'engine_functions': sw.get('engine_functions', 0),
         'matched': counts.get('match', 0),
         'mismatched': counts.get('mismatch', 0),
@@ -392,7 +392,14 @@ def main():
 
     if args.targets:
         vname = args.version_name or (J.VER[3:4] + '.' + J.VER[4:6] if len(J.VER) >= 4 else J.VER)
-        sw = {'generated_from': os.path.relpath(args.json, J.REPO) if args.json else 'sweep',
+        _gf = 'sweep'
+        if args.json:
+            try:
+                _gf = os.path.relpath(os.path.realpath(args.json),
+                                      os.path.realpath(J.REPO))
+            except Exception:
+                _gf = args.json
+        sw = {'generated_from': _gf,
               'counts': dict(cnt), 'engine_functions': n_eng, 'insn_total': insn_t,
               'insn_matched': insn_m, 'results': results}
         out = write_targets(args.targets, sw, vname, all_targets=args.all_targets,
