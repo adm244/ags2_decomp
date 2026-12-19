@@ -1,0 +1,776 @@
+{
+ "version": "2.07",
+ "target": "targets_207",
+ "lanes": [
+  "groq",
+  "nvidia",
+  "cohere",
+  "gemini"
+ ],
+ "results": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "attempts": [
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.64,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 0.64,
+   "flags": [
+    "raw_addresses:1"
+   ],
+   "unknown_identifiers": [],
+   "function": "printchar"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "attempts": [
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 3.34,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 3.34,
+   "flags": [
+    "raw_addresses:2"
+   ],
+   "unknown_identifiers": [],
+   "function": "wgettextwidth"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "attempts": [
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 5.47,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 5.47,
+   "flags": [
+    "raw_addresses:2",
+    "invented_identifiers:18"
+   ],
+   "unknown_identifiers": [
+    "as",
+    "at",
+    "build",
+    "by",
+    "code",
+    "colour",
+    "division",
+    "external",
+    "height",
+    "in",
+    "map",
+    "newcol",
+    "original",
+    "quo",
+    "src",
+    "the",
+    "unresolved",
+    "width"
+   ],
+   "function": "wremap"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 7.3,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 7.3,
+   "flags": [
+    "raw_addresses:2",
+    "invented_identifiers:34"
+   ],
+   "unknown_identifiers": [
+    "GameSetupStruct",
+    "GameState",
+    "Rest",
+    "__asm__",
+    "__volatile__",
+    "a",
+    "at",
+    "brevity",
+    "call",
+    "cc",
+    "closely",
+    "disassembly",
+    "eax",
+    "ebp",
+    "ebx",
+    "edi",
+    "esi",
+    "esp",
+    "external",
+    "follow"
+   ],
+   "function": "AreCharObjColliding"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 34.41,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 3.02,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 3.02,
+   "flags": [
+    "raw_addresses:1"
+   ],
+   "unknown_identifiers": [],
+   "function": "wgettextheight"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 35.98,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 4.01,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 4.01,
+   "flags": [],
+   "unknown_identifiers": [],
+   "function": "fix_player_sprite"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "attempts": [
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 1.91,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 1.91,
+   "flags": [
+    "raw_addresses:1",
+    "invented_identifiers:3"
+   ],
+   "unknown_identifiers": [
+    "invalid",
+    "number",
+    "specified"
+   ],
+   "function": "RestoreWalkableArea"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 53.8,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 53.8,
+   "flags": [
+    "invented_identifiers:3"
+   ],
+   "unknown_identifiers": [
+    "character",
+    "invalid",
+    "specified"
+   ],
+   "function": "DisplaySpeech"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 42.95,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 4.56,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 4.56,
+   "flags": [
+    "invented_identifiers:4"
+   ],
+   "unknown_identifiers": [
+    "inv_order",
+    "invalid",
+    "inventory",
+    "number"
+   ],
+   "function": "LoseInventory"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 30.82,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 30.82,
+   "flags": [
+    "raw_addresses:1",
+    "invented_identifiers:34"
+   ],
+   "unknown_identifiers": [
+    "However",
+    "The",
+    "This",
+    "a",
+    "actual",
+    "an",
+    "and",
+    "are",
+    "area",
+    "as",
+    "assembly",
+    "at",
+    "byte",
+    "clear",
+    "disassembly",
+    "exact",
+    "external",
+    "from",
+    "invalid",
+    "is"
+   ],
+   "function": "RemoveWalkableArea"
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "attempts": [
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.61,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 0.61,
+   "flags": [
+    "invented_identifiers:6"
+   ],
+   "unknown_identifiers": [
+    "File",
+    "back",
+    "in",
+    "order",
+    "read",
+    "wrong"
+   ],
+   "function": "FileReadInt"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "attempts": [
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 3.36,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 3.36,
+   "flags": [
+    "raw_addresses:4",
+    "invented_identifiers:20"
+   ],
+   "unknown_identifiers": [
+    "GUI",
+    "MAX",
+    "a",
+    "based",
+    "bytes",
+    "check",
+    "convert",
+    "counter",
+    "decimal",
+    "decrement",
+    "each",
+    "index",
+    "is",
+    "occupies",
+    "pause",
+    "range",
+    "script",
+    "the",
+    "to",
+    "turn"
+   ],
+   "function": "InterfaceOff"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 31.99,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 1.38,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 1.38,
+   "flags": [
+    "raw_addresses:2",
+    "invented_identifiers:8"
+   ],
+   "unknown_identifiers": [
+    "SetSoundVolume",
+    "at",
+    "be",
+    "external",
+    "from",
+    "invalid",
+    "must",
+    "unresolved"
+   ],
+   "function": "SetMusicMasterVolume"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "attempts": [
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 2.26,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 2.26,
+   "flags": [
+    "raw_addresses:2",
+    "invented_identifiers:4"
+   ],
+   "unknown_identifiers": [
+    "at",
+    "external",
+    "unresolved",
+    "was"
+   ],
+   "function": "NewRoomEx"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 33.54,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 1.93,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 1.93,
+   "flags": [
+    "raw_addresses:2",
+    "invented_identifiers:9"
+   ],
+   "unknown_identifiers": [
+    "at",
+    "be",
+    "cl",
+    "edx",
+    "external",
+    "from",
+    "invalid",
+    "must",
+    "unresolved"
+   ],
+   "function": "SetSoundVolume"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 14.23,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 14.23,
+   "flags": [
+    "raw_addresses:8",
+    "invented_identifiers:42"
+   ],
+   "unknown_identifiers": [
+    "Adjust",
+    "Calculate",
+    "Call",
+    "Check",
+    "OBJECT",
+    "Search",
+    "__asm__",
+    "are",
+    "area",
+    "background",
+    "based",
+    "behind",
+    "bounds",
+    "call",
+    "coordinates",
+    "d",
+    "eax",
+    "end",
+    "function",
+    "global"
+   ],
+   "function": "GetLocationName"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "attempts": [
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 5.1,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 5.1,
+   "flags": [
+    "raw_addresses:3",
+    "invented_identifiers:7"
+   ],
+   "unknown_identifiers": [
+    "at",
+    "bytes",
+    "call",
+    "external",
+    "layout",
+    "size",
+    "unresolved"
+   ],
+   "function": "FaceLocation"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 49.41,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 49.41,
+   "flags": [
+    "invented_identifiers:11"
+   ],
+   "unknown_identifiers": [
+    "Calculate",
+    "Check",
+    "GUI",
+    "Turn",
+    "bounds",
+    "is",
+    "numgui",
+    "of",
+    "out",
+    "the",
+    "type"
+   ],
+   "function": "InterfaceOn"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 38.29,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 5.71,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 5.71,
+   "flags": [
+    "raw_addresses:8",
+    "invented_identifiers:23"
+   ],
+   "unknown_identifiers": [
+    "Calculate",
+    "Call",
+    "Check",
+    "GUI",
+    "SetLabelTexT",
+    "Store",
+    "a",
+    "at",
+    "control",
+    "external",
+    "invalid",
+    "is",
+    "label",
+    "not",
+    "number",
+    "object",
+    "offset",
+    "pointer",
+    "specified",
+    "too"
+   ],
+   "function": "SetLabelText"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 9.53,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 9.53,
+   "flags": [
+    "invented_identifiers:18"
+   ],
+   "unknown_identifiers": [
+    "Assuming",
+    "Corrected",
+    "are",
+    "assembly",
+    "behavior",
+    "c",
+    "defined",
+    "elsewhere",
+    "following",
+    "globals",
+    "h",
+    "include",
+    "match",
+    "original",
+    "stdio",
+    "stdlib",
+    "the",
+    "to"
+   ],
+   "function": "draw_box"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 23.02,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 23.02,
+   "flags": [
+    "raw_addresses:42",
+    "invented_identifiers:56"
+   ],
+   "unknown_identifiers": [
+    "AGS",
+    "Call",
+    "Display",
+    "Function",
+    "GameSetupStruct",
+    "Get",
+    "Handle",
+    "Initialize",
+    "Main",
+    "OR",
+    "Open",
+    "Reset",
+    "Save",
+    "Show",
+    "Validate",
+    "a",
+    "and",
+    "as",
+    "bitwise",
+    "choices"
+   ],
+   "function": "setupmain"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6592, Req"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 44.42,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 36.01,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 36.01,
+   "flags": [
+    "raw_addresses:13",
+    "invented_identifiers:11"
+   ],
+   "unknown_identifiers": [
+    "__asm__",
+    "__volatile__",
+    "at",
+    "call",
+    "esp",
+    "external",
+    "n",
+    "push",
+    "r",
+    "t",
+    "unresolved"
+   ],
+   "function": "ShakeScreen"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 37.41,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 6.86,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 6.86,
+   "flags": [
+    "raw_addresses:2",
+    "invented_identifiers:55"
+   ],
+   "unknown_identifiers": [
+    "Assuming",
+    "Break",
+    "Check",
+    "Copy",
+    "Get",
+    "Initialize",
+    "Loop",
+    "Return",
+    "Update",
+    "a",
+    "address",
+    "an",
+    "and",
+    "array",
+    "as",
+    "assuming",
+    "calculated",
+    "complete",
+    "completed",
+    "condition"
+   ],
+   "function": "cliboffset"
+  }
+ ]
+}
