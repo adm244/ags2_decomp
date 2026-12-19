@@ -6,6 +6,7 @@
 
 #define MAX_MAXSTRLEN 200
 #define MAXGLOBALVARS 50
+#define MAXGSVALUES 100
 
 // This struct is only used in save games and by plugins
 struct RoomObject {
@@ -92,6 +93,10 @@ struct GameState {
   int  inv_top,inv_numdisp,inv_numorder,inv_numinline;
   int  text_speed;       // how quickly text is removed
   int  bg_frame,bg_anim_delay;  // for animating backgrounds
+  int  wait_counter;     // countdown used by the Wait() script function
+  int  no_fade;          // >0: change rooms instantly instead of fading
+  int  bg_frame_locked;  // background frame pinned by SetBackgroundFrame
+  int  globalscriptvars[MAXGSVALUES];  // SetGlobalInt/GetGlobalInt storage
   short inv_order[100];
 };
 
