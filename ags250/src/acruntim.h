@@ -248,6 +248,20 @@ typedef char game_state_offset_must_match[
 extern GameStruct game;
 extern RoomStatus *croom;
 
+// ---- 2.20 globals: script-driven GUIs, viewports and coordinate scaling -----
+// 2.20 replaced the fixed icon-bar `iface[10]` (2.06 GameStruct member) with
+// script-driven GUIs held in a heap array (guis = malloc(0x1e50) = 20 objects
+// of 0x184, InterfaceGUI) and added the viewport + scaling globals that the
+// 2.20/2.50 exports use.  Addresses are the 2.20 measurements (DELTA 220 3.4
+// preamble and 4.4); the 2.50 DELTA does NOT map these globals, so their 2.50
+// addresses are UNRESOLVED (see docs/source_delta_250.md).
+extern InterfaceGUI *guis;        // 2.20: 0xbff78  (20 GUIs * 0x184)
+extern int           numguis;     // 2.20: 0xbd414
+extern int           scalex;      // 2.20: 0xaf204  multiply-up factor X
+extern int           scaley;      // 2.20: 0xaf208
+extern int           viewport_x;  // 2.20: 0xbff60
+extern int           viewport_y;  // 2.20: 0xbff64
+
 #define NONE -1
 #define LEFT  0
 #define RIGHT 1
