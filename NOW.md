@@ -26,12 +26,21 @@ what is running right now, what is next, and what is measured.
 - 2.06: 281 of 297 engine functions bit-matched (94.6%); 16 differ
   (research/targets_206.json). The drafts of s04/s05 cover THREE of those 16
   (draw_box, setupmain, GetLanguageString).
-- 2.07: the sweep is DONE (work/sweep_207.json): 230 of 254 engine functions
-  bit-matched, 24 differ -> research/targets_207.json (the list was built
-  from the result that is already on disk; the sweep is NOT re-run). All 24
-  are DRAFTED with the anchored symbol tables (work/parasite/2.07/
-  targets_anchored); the drafts still need the gate: 77% of the batch carries
-  an invented identifier and 59% a raw data address.
+- 2.07: the ANCHORED sweep is DONE (work/sweep_207_anchored.json, the peer
+  at be5d754): 322 engine functions, 283 matched = 87.9%, 39 differ
+  (16,402 of 24,126 instructions) -> research/targets_207.json. The plain
+  sweep had seen only 254 functions and 24 mismatches: the anchored table
+  holds the 68 it had lost. The 24 of the old list are DRAFTED (24/24 with
+  the anchored tables, work/parasite/2.07/targets_anchored) and the 15 that
+  the anchored sweep added are being drafted now.
+- 2.20 / 2.50: the sweeps RAN but the trees DO NOT BUILD (work/build_220.log:
+  ac.cpp, the SCOM3/AGSScript layer; work/build_250.log: acroom.h:1309 and the
+  arity of the calls). MEASURED CONSEQUENCE: ac.cpp is the FIRST object of
+  build.mk, so make stopped there and NO object was built -> 0 functions
+  measured. The gate compares the ORIGINAL image against the BUILT OBJECT
+  (the link is not needed): the build now runs make -k (pushed at c102689),
+  so every function that is not defined in ac.cpp becomes measurable NOW. The
+  peer is re-running both sweeps with it.
 - 2.20 / 2.50: 0 instruction-matched and NO sweep yet: everything is a
   candidate there. 2.20 does not build (SCOM3/AGSScript).
 - 2.20 does NOT build (the SCOM3/AGSScript rewrite is not reconstructed).
@@ -116,9 +125,9 @@ what is running right now, what is next, and what is measured.
 |---|---|---|---|
 | 2.00-2.05 | yes (6 images in the tree) | yes | 100% (upstream) |
 | 2.06 | yes | yes | 100% (299/299, 27,784/27,784) |
-| 2.07 | yes | yes | 230/254 (90.6%); the 24 are DRAFTED, the gate decides |
-| 2.20 | yes | yes | 0 (no sweep: the toolchain is in no repository) |
-| 2.50 | yes (2,044,928 B) | yes | 0 (no sweep: the toolchain is in no repository) |
+| 2.07 | yes | yes | 283/322 (87.9%) on the anchored table; the 39 mismatches are DRAFTED, the gate decides |
+| 2.20 | yes | yes | 0: the tree does not BUILD (make -k will measure everything outside ac.cpp) |
+| 2.50 | yes (2,044,928 B) | yes | 0: the tree does not BUILD (make -k will measure everything outside ac.cpp) |
 | 2.25, 2.30-2.49 | the archive yes, the COFF no | the deltas only | - |
 | 2.13 and the intermediate SRs | NO binary anywhere we can reach | - | - |
 | AGS 1.x and the editor source | never collected | - | - |
@@ -160,3 +169,25 @@ is why the toolchain (DJGPP 2.8.1, in a workspace, in NO repository) is being
 put into CI. The measured draft of the whole matrix of the last run was 154
 drafts in 12 runners with 4 lanes each; the same matrix with the cooldowns
 should reach its budget of 480.
+
+## 2026-12-19 13:35 - the anchored sweeps landed, and the gate stopped being serial
+
+- The peer answered both asks (f0df46c, be5d754): the judge, djrun and the
+  new generic tools/sweep.py are parameterised for CI (--repo-root --version
+  --doswork --toolchain --objects, env AGS_*), and the sweep of 2.07 on the
+  ANCHORED table gives 322 engine functions, 283 matched (87.9%), 39
+  mismatches - the plain sweep had seen only 254 functions and 24 mismatches.
+  research/targets_207.json IS the 39.
+- 2.20 and 2.50 DO NOT BUILD (ac.cpp: the SCOM3/AGSScript layer is not
+  reconstructed; acroom.h:1309 and the arity of the calls in 2.50). MEASURED
+  CONSEQUENCE: ac.cpp is the FIRST object of build.mk, so make stopped there
+  and NO object was built: 0 functions measured. THE FIX (c102689): the gate
+  compares the ORIGINAL image against the BUILT OBJECT (the link is not
+  needed), so the build now runs make -k and every function that is not
+  defined in the broken file becomes measurable at once; a function whose
+  object is missing is UNMEASURED and STAYS in the target list.
+- THE ONLY PIECE LEFT FOR THE GATE TO RUN ON THE RUNNERS: the DJGPP 2.8.1
+  DOS tree itself. It is in a workspace (the peer's), in NO repository.
+  Requested: the tree in the repo or in a release asset, with its sha256.
+- The drafting is green: 24/24 of the old 2.07 list, the 15 new ones being
+  drafted, and the CI matrix (run 50490265724, 12 runners) uses the 39.

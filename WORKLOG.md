@@ -114,3 +114,14 @@ NOT VERIFIED
   lives on a peer that is nearly out of budget. A sub-agent is putting the
   toolchain and the judge into CI: the gate is CPU-bound, so THAT is the
   parallelism that does not depend on the free quotas.
+
+- 2026-12-19 13:35Z: the ANCHORED sweeps of the peer landed (be5d754): 2.07
+  is 283/322 matched (87.9%) with 39 mismatches (the plain sweep had lost 68
+  functions and 15 mismatches). research/targets_207.json IS the 39.
+  2.20 and 2.50 do not build, and because ac.cpp is the FIRST object of
+  build.mk make stopped there and NO object was built (0 measured). The gate
+  now runs make -k (c102689): the link is not needed, so everything outside
+  ac.cpp becomes measurable, and the functions whose object is missing stay
+  in the target list as UNMEASURED.
+- 2026-12-19 13:30Z: the drafter's cooldown fix recovered the 5 targets of
+  2.07 that the 429s had killed: the anchored set of 2.07 is 24/24.
