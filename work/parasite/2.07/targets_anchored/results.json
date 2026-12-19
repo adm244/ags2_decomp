@@ -617,6 +617,40 @@
    "function": "ShakeScreen"
   },
   {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.1,
+     "result": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    },
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.12,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197541, Re"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 63.01,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 63.01,
+   "flags": [
+    "raw_addresses:12",
+    "invented_identifiers:1"
+   ],
+   "unknown_identifiers": [
+    "next_object"
+   ],
+   "function": "check_click_on_object"
+  },
+  {
    "provider": null,
    "attempts": [
     {
