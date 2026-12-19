@@ -125,3 +125,15 @@ NOT VERIFIED
   in the target list as UNMEASURED.
 - 2026-12-19 13:30Z: the drafter's cooldown fix recovered the 5 targets of
   2.07 that the 429s had killed: the anchored set of 2.07 is 24/24.
+
+- 2026-12-19 13:20Z: THE GATE RUNS ON THE RUNNERS. The toolchain came as
+  release assets (tag toolchain-djgpp281, sha256 in toolchain/SHA256SUMS) and
+  .github/workflows/ags-gate.yml (boolforge/megadaemon @ ea3201a) downloads it,
+  verifies it, builds the DOS tree (tools/ci_tree.py) and runs tools/sweep.py
+  inside the runner. MEASURED: run 50492044170 judged the whole tree of 2.20
+  and reproduced the numbers of the peer EXACTLY (198 matched, 136
+  mismatched, 326 not in objects, 462 targets). The gate is CPU-bound: no free
+  quota, so it scales with the runners.
+- 2026-12-19 13:18Z: the first CI gate run failed on two YAML/shell mistakes
+  (the shell continuations were doubled and the paths were single-quoted):
+  fixed at ea3201a.
