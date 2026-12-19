@@ -161,3 +161,8 @@ NOT VERIFIED
   uses the MEASURED range of the list and REPORTS the disagreement with the
   symbol table (the signal of a mislabeled symbol: a wrapper named like the
   body hides the real body). The anchored set of 2.07 is 39/39.
+
+- 2026-12-19 13:45Z: run2.exe is a release asset now (the peer, fc16d01) and
+  the CI job downloads it with its sha256: the build keeps stdout+stderr.
+  MEASURED: compiling run2.exe inside the runner does NOT work (the console of
+  DOSBox is discarded by the runner of the judge), so the asset is the way.

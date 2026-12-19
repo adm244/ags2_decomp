@@ -299,3 +299,18 @@ body hides the real body from a name-based drafter (the 2.20 DisplaySpeech at
 77040 that the peer found).
 
 THE ANCHORED SET OF 2.07 IS 39/39 (the last one was __sc_displayspeech).
+
+## 2026-12-19 13:45 - the run2 helper travels with the toolchain asset
+
+MEASURED: compiling run2.exe inside the runner does NOT work (the console of
+DOSBox is discarded by the runner of the judge, so the compile fails
+silently: three attempts, all measured). THE CLEAN PATH IS THE ASSET: the
+peer put the PREBUILT DOS binary in the release tag toolchain-dgjpp281
+(run2.exe, 136,526 B, sha256 0bc91564b4503076623216882b1a357c1dbb469b06833d4
+28de9f49b36fa57ef, recorded in toolchain/SHA256SUMS). The CI job downloads it
+with its sha256 and the DOS tree copies it next to the toolchain; the judge
+picks it up automatically and the build keeps stdout+stderr.
+
+The gate works WITHOUT it (the judge falls back to the redirect of the DOS
+shell and only the diagnostics of gcc are lost), so this is a diagnostics
+improvement and not a blocker.
