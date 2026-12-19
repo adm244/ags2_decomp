@@ -2941,10 +2941,10 @@
    "note": "unmeasured: the object is missing ()"
   },
   {
-   "name": "GameStruct",
+   "name": "OriGameStruct",
    "start": "146880",
    "end": "147015",
-   "note": "unmeasured: the object is missing ()"
+   "note": "base OriGameStruct constructor (50 insns, 9x 0x334 / 9x 0x18 element-ctor loops, returns this; stream identical to 2.07 117616). Renamed from GameStruct to disambiguate it from the derived wrapper at 147016."
   },
   {
    "name": "GameStruct",
