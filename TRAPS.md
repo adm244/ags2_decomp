@@ -234,7 +234,7 @@ evidence; never delete one.
     insns, string 0x11d36 "!DisplaySpeech: invalid character") is not covered by
     ags220/orig/ac_symbols.txt; same in 2.50 0x20e0c=134668..139844 (1489 insns).
 
-44. MEASURED 2026-12-19 (the nine corrections of entry 43 applied one at a time,
+46. MEASURED 2026-12-19 (the nine corrections of entry 43 applied one at a time,
     rebuilt and re-swept with tools/sweep.py; the numbers below are after the
     final build of each tree):
     - 2.50 _display_at = 7 args (arg6 fontid, arg7 clr/colour), applied at 0x1fba4's
