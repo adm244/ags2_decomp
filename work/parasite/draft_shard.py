@@ -43,8 +43,8 @@ VERSIONS = {
     '2.06': {'image': 'ags206/orig/ac.coff', 'symbols': 'ags206/orig/ac_symbols_resolved.txt',
              'externals': 'ags206/orig/externals_report.json', 'prev_src': 'ags205/src',
              'play': 0xc24e8, 'game': 0xb67d0},
-    '2.07': {'image': 'ags207/orig/ac.coff', 'symbols': 'ags207/orig/ac_symbols.txt',
-             'externals': 'ags207/orig/externals_report.json', 'prev_src': 'ags206/src',
+    '2.07': {'image': 'ags207/orig/ac.coff', 'symbols': 'work/parasite/2.07/ac_symbols_resolved.txt',
+             'externals': 'work/parasite/2.07/externals_report.json', 'prev_src': 'ags206/src',
              'play': 0xcbc7c, 'game': None},
     '2.20': {'image': 'ags220/orig/ac.coff', 'symbols': 'ags220/orig/ac_symbols.txt',
              'externals': 'ags220/orig/externals_report.json', 'prev_src': 'ags207/src',
@@ -471,6 +471,7 @@ def main():
     ap.add_argument('--version', default='2.06')
     ap.add_argument('--shard', default='')
     ap.add_argument('--targets', default='')
+    ap.add_argument('--all', action='store_true', help='draft the functions of the symbol list of the version (no target list yet)')
     ap.add_argument('--lanes', default='groq,nvidia,cohere,gemini')
     ap.add_argument('--out', default='')
     ap.add_argument('--limit', type=int, default=0)
@@ -485,6 +486,9 @@ def main():
         items = [{'name': t['name'], 'start': int(t['start']), 'end': int(t['end'])}
                  for t in data['targets']]
         label = os.path.basename(a.targets).replace('.json', '')
+    elif a.all:
+        items = [{'name': n, 'start': st, 'end': en} for st, (n, en) in sorted(SYMS.items())]
+        label = 'all'
     else:
         shards = json.load(open(os.path.join(REPO, 'research', 'shards.json')))
         shard = None
