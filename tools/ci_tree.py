@@ -29,6 +29,48 @@ def norm(v):
     return 'ags' + d
 
 
+
+def dos_compile(doswork, toolchain, dosbox, timeout=300.0):
+    """compile run2.exe with the toolchain inside DOSBox, and RETURN what the
+    console said (the runner of the judge throws the console away)."""
+    import subprocess
+    import time
+    crlf = chr(13) + chr(10)
+    bs = chr(92)
+    bat = crlf.join([
+        '@echo off',
+        'set PATH=d:' + bs + ';c:' + bs + 'djgpp' + bs + 'bin;%PATH%',
+        'set DJGPP=c:' + bs + 'djgpp' + bs + 'djgpp.env',
+        'set TMPDIR=d:' + bs + 'tmp',
+        'd:',
+        'gcc -o run2.exe run2.c',
+        'exit',
+        '',
+    ])
+    open(os.path.join(doswork, 'run2.bat'), 'w', newline='').write(bat)
+    c_root = os.path.dirname(os.path.abspath(toolchain))
+    conf = crlf.join(['', '[autoexec]',
+                      'mount c ' + c_root,
+                      'mount d ' + os.path.abspath(doswork),
+                      'mount e ' + os.path.dirname(os.path.abspath(os.getcwd())),
+                      'd:', 'run2.bat', ''])
+    open(os.path.join(doswork, 'run2.conf'), 'w', newline='').write(conf)
+    env = dict(os.environ, SDL_VIDEODRIVER='dummy', SDL_AUDIODRIVER='dummy')
+    p = subprocess.Popen([dosbox, '-conf', os.path.join(doswork, 'run2.conf')],
+                         env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        if p.poll() is not None:
+            break
+        time.sleep(0.3)
+    if p.poll() is None:
+        p.kill()
+    try:
+        out = p.communicate(timeout=10)[0]
+    except Exception:
+        out = b''
+    return out.decode('latin-1', 'replace')
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--version', required=True)
@@ -95,20 +137,9 @@ def main():
     if os.path.exists(run2):
         shutil.copy(run2, os.path.join(a.doswork, 'run2.c'))
         try:
-            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-            import judge as J
-            J.configure(repo_root=repo, version=a.version, doswork=a.doswork,
-                        toolchain=a.toolchain, dosbox=a.dosbox)
-            # the output of the compile goes to a file in the DOS tree: the
-            # console of DOSBox is discarded, so without it a failure would
-            # be silent
-            J._run_dosbox(['d:', 'gcc -o run2.exe run2.c > d:\gcc_run2.log'],
-                           timeout=300.0)
-            logp = os.path.join(a.doswork, 'gcc_run2.log')
-            if os.path.exists(logp):
-                txt = open(logp, errors='replace').read()
-                print('[tree] the compile of run2.exe said: ' +
-                      (txt.strip().replace(chr(10), ' | ')[:400] or '(nothing)'))
+            out = dos_compile(a.doswork, a.toolchain, a.dosbox)
+            print('[tree] the console of the compile of run2.exe said: ' +
+                  (out.strip().replace(chr(10), ' | ')[:400] or '(nothing)'))
         except Exception as exc:
             print('[tree] NOTE: run2.exe was not compiled (%r): the build will use'
                   ' the DOS redirect and the diagnostics of gcc will be lost' % (exc,))
