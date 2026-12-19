@@ -45,7 +45,7 @@ INIreaditem	mismatch	354	348	2	sub    esp,0x6c	sub    esp,0x1c
 INIreadint	match	31	31				
 INIgetdirec	match	48	48				
 RestartGame	not_in_objects						
-UpdatePalette	mismatch	10	12	8	leave	jmp    19518 <_UpdatePalette__Fv+0x20>	
+UpdatePalette	mismatch	10	12	8	leave	jmp    19510 <_UpdatePalette__Fv+0x20>	
 setpal	match	10	10				
 dj_timer_handler	match	7	7				
 set_game_speed	match	25	25				
@@ -54,16 +54,16 @@ cremovemenu	match	15	15
 setup_for_dialog	match	13	13				
 restore_after_dialog	match	12	12				
 RestoreGameSlot	mismatch	15	18	5	mov    edx,DWORD PTR [ebp+0x8]	add    eax,0xc	
-GetSaveSlotDescription	mismatch	21	21	10	mov    eax,0x1	push   0x16f26	
+GetSaveSlotDescription	mismatch	21	21	10	mov    eax,0x1	push   0x16f3e	
 RestoreGameDialog	not_in_objects						
-restore_game_dialog	mismatch	33	27	5	mov    eax,ds:0xc0240	inc    DWORD PTR ds:0x2f04c	
+restore_game_dialog	mismatch	33	27	5	mov    eax,ds:0xc0240	inc    DWORD PTR ds:0x2f044	
 SaveGameDialog	not_in_objects						
 save_game_dialog	match	16	16				
 remove_screen_overlay	match	106	106				
 my_fade_from_range	match	77	77				
 my_fade_out	match	20	20				
 FadeOut	mismatch	161	10	2	sub    esp,0x20	push   0xff	
-fix_bitmap_size	mismatch	86	92	5	mov    DWORD PTR [ebp-0x4],edx	cmp    DWORD PTR ds:0x2f1a0,edx	
+fix_bitmap_size	mismatch	86	92	5	mov    DWORD PTR [ebp-0x4],edx	cmp    DWORD PTR ds:0x2f198,edx	
 new_room	mismatch	14	11	2	push   0x8	call   61d0 <_save_room_data_segment__Fv>	
 main_loop_until	match	13	13				
 run_animation	match	39	39				
@@ -83,7 +83,7 @@ DisableCursorMode	not_in_objects
 disable_cursor_mode	mismatch	107	119	3	push   esi	push   edi	
 offset_over_inv	match	67	67				
 run_event_block_inv	match	34	34				
-SetActiveInventory	mismatch	46	44	14	setle  dl	jle    181fc <_SetActiveInventory__Fi+0x40>	
+SetActiveInventory	mismatch	46	44	14	setle  dl	jle    18214 <_SetActiveInventory__Fi+0x40>	
 update_invorder	match	26	26				
 clear_sprite_list	match	5	5				
 atexit_handler	match	15	15				
@@ -91,18 +91,18 @@ FileClose	match	8	8
 poll_mp3	match	11	11				
 do_corner	match	39	39				
 ensure_text_valid	match	16	16				
-RemoveOverlay	mismatch	17	19	15	leave	jmp    1791c <_RemoveOverlay__Fi+0x34>	
+RemoveOverlay	mismatch	17	19	15	leave	jmp    17934 <_RemoveOverlay__Fi+0x34>	
 CreateGraphicOverlay	match	68	68				
 CreateTextOverlay	mismatch	89	85	2	sub    esp,0x1fc	sub    esp,0x204	
 SetTextOverlay	mismatch	40	42	2	sub    esp,0x1f8	sub    esp,0x200	
-MoveOverlay	mismatch	37	39	35	leave	jmp    17848 <_MoveOverlay__Fiii+0x84>	
+MoveOverlay	mismatch	37	39	35	leave	jmp    17860 <_MoveOverlay__Fiii+0x84>	
 DisplaySpeechBackground	mismatch	68	71	2	sub    esp,0x4	sub    esp,0xc	
 DisplayAt	mismatch	73	73	2	sub    esp,0x1f8	sub    esp,0x130	
 SetVoiceMode	mismatch	20	18	2	mov    eax,DWORD PTR [ebp+0x8]	cmp    DWORD PTR [ebp+0x8],0x0	
 SetGlobalInt	match	21	21				
 GetGlobalInt	match	22	22				
-SetScreenTransition	mismatch	14	16	12	leave	jmp    18eb0 <_SetScreenTransition__Fi+0x30>	
-SetSkipSpeech	mismatch	14	16	12	leave	jmp    18f18 <_SetSkipSpeech__Fi+0x30>	
+SetScreenTransition	mismatch	14	16	12	leave	jmp    18ea8 <_SetScreenTransition__Fi+0x30>	
+SetSkipSpeech	mismatch	14	16	12	leave	jmp    18f10 <_SetSkipSpeech__Fi+0x30>	
 Display	mismatch	49	49	2	sub    esp,0x1f8	sub    esp,0x158	
 DisplaySpeech	mismatch	20	427	2	cmp    DWORD PTR [ebp+0x8],0x0	sub    esp,0x34	
 __sc_displayspeech	match	20	20				
@@ -113,7 +113,7 @@ CapturedPrint	match	72	72
 SaveScreenShot	match	17	17				
 SetObjectView	mismatch	87	73	21	mov    edx,eax	mov    ecx,eax	
 SetObjectFrame	mismatch	115	120	40	mov    edx,eax	mov    ecx,eax	
-SetObjectTransparency	mismatch	82	88	3	push   edi	push   ebx	
+SetObjectTransparency	mismatch	82	84	76	lea    esp,[ebp-0x14]	jmp    18e40 <_SetObjectTransparency__Fii+0xf8>	
 SetCharacterTransparency	mismatch	87	75	2	sub    esp,0x8	sub    esp,0xc	
 AnimateObject	mismatch	116	125	7	mov    edx,eax	mov    ecx,eax	
 MergeObject	mismatch	89	95	23	mov    eax,DWORD PTR [eax+edx*1+0x3a08]	mov    eax,DWORD PTR [eax+edx*1+0x387c]	
@@ -124,13 +124,13 @@ AreObjectsColliding	mismatch	232	262	2	sub    esp,0x1c	sub    esp,0x24
 AreCharObjColliding	mismatch	291	306	2	sub    esp,0x24	sub    esp,0x2c	
 AreCharactersColliding	mismatch	221	220	32	mov    DWORD PTR [ebp-0xc],edi	mov    DWORD PTR [ebp-0x4],edi	
 Wait	match	10	10				
-StringToInt	mismatch	11	13	9	leave	jmp    194f4 <_StringToInt__FPc+0x20>	
-GetTime	mismatch	43	52	11	cmp    DWORD PTR [ebp+0x8],0x1	mov    eax,DWORD PTR [ebp+0x8]	
+StringToInt	mismatch	11	13	9	leave	jmp    194ec <_StringToInt__FPc+0x20>	
+GetTime	mismatch	43	51	11	cmp    DWORD PTR [ebp+0x8],0x1	mov    eax,DWORD PTR [ebp+0x8]	
 make_ts_func_name	match	21	21				
 PlayFlic	not_in_objects						
 play_flc_file	mismatch	143	108	68	cmp    DWORD PTR ds:0xbcc00,0x1	push   0x190	
 play_sound	mismatch	38	37	35	mov    ds:0xc03a4,eax	leave	
-IsSoundPlaying	mismatch	18	20	3	jl     0x1525c	jge    172b4 <_IsSoundPlaying__Fv+0x10>	
+IsSoundPlaying	mismatch	18	20	3	jl     0x1525c	jge    172cc <_IsSoundPlaying__Fv+0x10>	
 PlaySound	not_in_objects						
 play_audio_clip_by_index	mismatch	66	56	16	cmp    DWORD PTR [ebp+0x8],0x0	mov    eax,DWORD PTR [ebp+0x8]	
 AddInventory	not_in_objects						
@@ -140,32 +140,32 @@ RunDialog	mismatch	26	25	16	mov    eax,ds:0xc0240	mov    eax,DWORD PTR [ebp+0x8]
 run_event_block	mismatch	652	492	2	sub    esp,0xc	sub    esp,0x8	
 isposinbox	match	30	30				
 GetObjectAt	mismatch	110	111	2	sub    esp,0x18	sub    esp,0x1c	
-check_click_on_character	mismatch	77	77	53	add    eax,0xb5268	add    eax,DWORD PTR ds:0x22ce8	
+check_click_on_character	mismatch	77	77	53	add    eax,0xb5268	add    eax,DWORD PTR ds:0x22ce0	
 GetObjectX	mismatch	21	22	12	mov    edx,eax	mov    ecx,eax	
 GetObjectY	mismatch	21	22	12	mov    edx,eax	mov    ecx,eax	
 IsObjectAnimating	mismatch	23	26	12	mov    edx,eax	mov    ecx,eax	
-ProcessClick	mismatch	175	175	21	call   0xf370	mov    eax,ds:0x1e430	
-RemoveWalkableArea	mismatch	20	18	3	setle  dl	jle    17970 <_RemoveWalkableArea__Fi+0x14>	
-RestoreWalkableArea	mismatch	20	18	3	setle  dl	jle    179ec <_RestoreWalkableArea__Fi+0x14>	
-DisableHotspot	mismatch	19	17	3	setle  dl	jle    167dc <_DisableHotspot__Fi+0x14>	
-EnableHotspot	mismatch	19	17	3	setle  dl	jle    16908 <_EnableHotspot__Fi+0x14>	
-SetWalkBehindBase	mismatch	22	21	3	setle  dl	jle    19328 <_SetWalkBehindBase__Fii+0x14>	
+ProcessClick	mismatch	175	175	21	call   0xf370	mov    eax,ds:0x1e428	
+RemoveWalkableArea	mismatch	20	18	3	setle  dl	jle    17988 <_RemoveWalkableArea__Fi+0x14>	
+RestoreWalkableArea	mismatch	20	18	3	setle  dl	jle    17a04 <_RestoreWalkableArea__Fi+0x14>	
+DisableHotspot	mismatch	19	17	3	setle  dl	jle    167f4 <_DisableHotspot__Fi+0x14>	
+EnableHotspot	mismatch	19	17	3	setle  dl	jle    16920 <_EnableHotspot__Fi+0x14>	
+SetWalkBehindBase	mismatch	22	21	3	setle  dl	jle    19320 <_SetWalkBehindBase__Fii+0x14>	
 FlipScreen	mismatch	17	14	2	mov    eax,DWORD PTR [ebp+0x8]	cmp    DWORD PTR [ebp+0x8],0x0	
-stopmusic	mismatch	38	37	14	mov    DWORD PTR ds:0xc03ac,0xffffffff	cmp    DWORD PTR ds:0x2ef78,0x0	
+stopmusic	mismatch	38	37	14	mov    DWORD PTR ds:0xc03ac,0xffffffff	cmp    DWORD PTR ds:0x2ef70,0x0	
 IsMusicPlaying	mismatch	36	35	8	mov    eax,ds:0xfadc0	cmp    DWORD PTR ds:0xfadc0,0x0	
 SeekMODPattern	mismatch	13	13	5	test   eax,eax	mov    eax,DWORD PTR [ebp+0x8]	
-SetMusicVolume	mismatch	15	17	13	leave	jmp    18cb0 <_SetMusicVolume__Fi+0x38>	
+SetMusicVolume	mismatch	15	17	13	leave	jmp    18cc8 <_SetMusicVolume__Fi+0x38>	
 SetMusicMasterVolume	mismatch	21	18	2	push   ebx	cmp    DWORD PTR [ebp+0x8],0x0	
 SetSoundVolume	mismatch	20	19	2	mov    eax,DWORD PTR [ebp+0x8]	cmp    DWORD PTR [ebp+0x8],0x0	
 GetCurrentMusic	match	7	7				
-SetMusicRepeat	mismatch	6	8	4	leave	jmp    18c38 <_SetMusicRepeat__Fi+0x14>	
+SetMusicRepeat	mismatch	6	8	4	leave	jmp    18c50 <_SetMusicRepeat__Fi+0x14>	
 PlayMusic	not_in_objects						
 SetPlayerCharacter	mismatch	30	35	2	mov    eax,DWORD PTR [ebp+0x8]	push   ebx	
 FollowCharacterEx	mismatch	51	43	2	push   esi	cmp    DWORD PTR [ebp+0x8],0x0	
 FollowCharacter	match	12	12				
 SetCharacterIdle	mismatch	43	37	2	push   ebx	sub    esp,0x4	
 QuitGame	match	17	17				
-InputBox	mismatch	12	14	10	leave	jmp    17198 <_InputBox__FPcT0+0x24>	
+InputBox	mismatch	12	14	10	leave	jmp    171b0 <_InputBox__FPcT0+0x24>	
 FileOpen	match	13	13				
 FileClose	match	8	8				
 FileWrite	match	27	27				
@@ -178,21 +178,21 @@ InterfaceOn	mismatch	72	32	2	mov    eax,DWORD PTR [ebp+0x8]	cmp    DWORD PTR [eb
 InterfaceOff	mismatch	83	32	2	mov    eax,DWORD PTR [ebp+0x8]	cmp    DWORD PTR [ebp+0x8],0x0	
 SetGUIPosition	mismatch	58	51	2	mov    eax,DWORD PTR [ebp+0x8]	cmp    DWORD PTR [ebp+0x8],0x0	
 IsGamePaused	match	10	10				
-PauseGame	mismatch	5	7	3	leave	jmp    1785c <_PauseGame__Fv+0x10>	
-UnPauseGame	mismatch	5	7	3	leave	jmp    17870 <_UnPauseGame__Fv+0x10>	
+PauseGame	mismatch	5	7	3	leave	jmp    17874 <_PauseGame__Fv+0x10>	
+UnPauseGame	mismatch	5	7	3	leave	jmp    17888 <_UnPauseGame__Fv+0x10>	
 SetLabelText	mismatch	91	84	2	sub    esp,0x4	push   ebx	
 SetSliderValue	mismatch	71	75	4	mov    eax,DWORD PTR [ebp+0x8]	cmp    DWORD PTR [ebp+0x8],0x0	
 GetSliderValue	mismatch	58	53	2	sub    esp,0x4	push   ebx	
 SetButtonPic	mismatch	126	129	4	mov    eax,DWORD PTR [ebp+0x8]	cmp    DWORD PTR [ebp+0x8],0x0	
 DisableInterface	match	8	8				
 EnableInterface	match	9	9				
-NewRoom	mismatch	51	27	2	cmp    BYTE PTR ds:0xc5710,0x0	cmp    DWORD PTR ds:0x2f050,0x0	
+NewRoom	mismatch	51	27	2	cmp    BYTE PTR ds:0xc5710,0x0	cmp    DWORD PTR ds:0x2f048,0x0	
 NewRoomEx	mismatch	15	33	2	mov    DWORD PTR ds:0xc0324,0x0	mov    eax,DWORD PTR [ebp+0xc]	
 ResetRoom	mismatch	98	55	2	mov    eax,DWORD PTR [ebp+0x8]	sub    esp,0x4	
-CallGlobalScript	mismatch	24	19	4	push   0x18e56	mov    eax,ds:0x0	
+CallGlobalScript	match	24	24				
 SetGameSpeed	match	14	14				
 GetGameSpeed	match	7	7				
-StopDialog	mismatch	10	12	8	leave	jmp    19474 <_StopDialog__Fv+0x28>	
+StopDialog	mismatch	10	12	8	leave	jmp    1946c <_StopDialog__Fv+0x28>	
 SetDialogOption	match	165	165				
 ShakeScreen	mismatch	66	67	29	mov    edx,eax	and    eax,0x1	
 CyclePalette	match	20	20				
@@ -203,15 +203,15 @@ __Rand	mismatch	14	13	3	inc    DWORD PTR [ebp+0x8]	call   0 <.text>
 RefreshMouse	match	15	15				
 GetCursorMode	match	7	7				
 GiveScore	match	14	14				
-GetHotspotAt	mismatch	42	36	14	setge  dl	jge    16b9c <_GetHotspotAt__Fii+0x50>	
-GetLocationType	mismatch	79	73	18	setge  dl	jge    16c1c <_GetLocationType__Fii+0x60>	
+GetHotspotAt	mismatch	42	36	14	setge  dl	jge    16bb4 <_GetHotspotAt__Fii+0x50>	
+GetLocationType	mismatch	79	73	18	setge  dl	jge    16c34 <_GetLocationType__Fii+0x60>	
 GetLocationName	mismatch	276	239	2	sub    esp,0x8	sub    esp,0x10	
 GetInvName	mismatch	29	29	14	mov    eax,DWORD PTR [ebp+0x8]	mov    edx,DWORD PTR [ebp+0x8]	
 MoveCharacter	match	14	14				
-MoveCharacterDirect	mismatch	14	16	12	leave	jmp    17614 <_MoveCharacterDirect__Fiii+0x24>	
-MoveCharacterStraight	mismatch	73	75	71	leave	jmp    1776c <_MoveCharacterStraight__Fiii+0xe0>	
+MoveCharacterDirect	mismatch	14	16	12	leave	jmp    1762c <_MoveCharacterDirect__Fiii+0x24>	
+MoveCharacterStraight	mismatch	73	75	71	leave	jmp    17784 <_MoveCharacterStraight__Fiii+0xe0>	
 MoveObject	match	15	15				
-MoveObjectDirect	mismatch	15	17	13	leave	jmp    17794 <_MoveObjectDirect__Fiiii+0x24>	
+MoveObjectDirect	mismatch	15	17	13	leave	jmp    177ac <_MoveObjectDirect__Fiiii+0x24>	
 GetPlayerCharacter	match	7	7				
 SetCharacterSpeed	mismatch	46	42	2	mov    eax,DWORD PTR [ebp+0x8]	sub    esp,0x4	
 SetTalkingColor	mismatch	71	49	2	sub    esp,0x4	push   esi	
@@ -223,13 +223,13 @@ FaceLocation	mismatch	79	77	69	jmp    0x1a2bb	mov    eax,DWORD PTR [ebp-0x4]
 FaceCharacter	match	63	63				
 MoveCharacterToObject	mismatch	39	41	5	mov    edx,eax	mov    ecx,eax	
 MoveCharacterToHotspot	mismatch	50	50	14	cmp    WORD PTR [eax+edx*1+0x23c4],0x0	cmp    WORD PTR [eax+edx*1+0x225c],0x0	
-MoveCharacterBlocking	mismatch	36	38	34	leave	jmp    175ec <_MoveCharacterBlocking__Fiiii+0x60>	
+MoveCharacterBlocking	mismatch	36	38	34	leave	jmp    17604 <_MoveCharacterBlocking__Fiiii+0x60>	
 StopMoving	match	20	20				
 GetLanguageString	match	28	28				
-SetViewport	mismatch	11	13	9	leave	jmp    178bc <_SetViewport__Fii+0x30>	
-ReleaseViewport	mismatch	5	7	3	leave	jmp    17888 <_ReleaseViewport__Fv+0x14>	
-GetViewportX	mismatch	13	15	11	leave	jmp    17144 <_GetViewportX__Fv+0x28>	
-GetViewportY	mismatch	13	15	11	leave	jmp    17170 <_GetViewportY__Fv+0x28>	
+SetViewport	mismatch	11	13	9	leave	jmp    178d4 <_SetViewport__Fii+0x30>	
+ReleaseViewport	mismatch	5	7	3	leave	jmp    178a0 <_ReleaseViewport__Fv+0x14>	
+GetViewportX	mismatch	13	15	11	leave	jmp    1715c <_GetViewportX__Fv+0x28>	
+GetViewportY	mismatch	13	15	11	leave	jmp    17188 <_GetViewportY__Fv+0x28>	
 SetBackgroundFrame	match	24	24				
 GetBackgroundFrame	match	7	7				
 Debug	not_in_objects						
@@ -238,7 +238,7 @@ StrCat	not_in_objects
 _sc_strcat	mismatch	29	40	2	sub    esp,0x4	sub    esp,0x8	
 StrCopy	not_in_objects						
 strcpy	not_in_objects						
-StrFormat	mismatch	25	27	23	leave	jmp    194d0 <_StrFormat__FPcT0e+0x58>	
+StrFormat	mismatch	25	27	23	leave	jmp    194c8 <_StrFormat__FPcT0e+0x58>	
 get_graph_variable	mismatch	22	22	9	mov    edx,DWORD PTR [edx+eax*1+0x14]	mov    edx,DWORD PTR [edx+eax*1+0x114]	
 set_graph_variable	mismatch	19	19	9	mov    DWORD PTR [eax+edx*1+0x14],ecx	mov    DWORD PTR [eax+edx*1+0x114],ecx	
 fget_long	match	16	16				
@@ -246,10 +246,10 @@ run_graph_script	mismatch	99	95	2	sub    esp,0xa0	sub    esp,0x3c
 SaveGameSlot	mismatch	449	458	2	sub    esp,0x28	sub    esp,0x30	
 invscreen	match	20	20				
 InventoryScreen	not_in_objects						
-sc_invscreen	mismatch	6	5	2	mov    eax,ds:0xc0240	mov    DWORD PTR ds:0x2f048,0x1	
-check_write_access	mismatch	52	54	50	leave	jmp    1ac6c <_check_write_access__Fv+0xb0>	
-do_main_cycle	mismatch	17	19	15	leave	jmp    1ae38 <_do_main_cycle__Fii+0x38>	
-init_cd_player	mismatch	24	26	22	leave	jmp    1aeb0 <_init_cd_player__Fv+0x74>	
+sc_invscreen	mismatch	6	5	2	mov    eax,ds:0xc0240	mov    DWORD PTR ds:0x2f040,0x1	
+check_write_access	mismatch	52	54	50	leave	jmp    1ac64 <_check_write_access__Fv+0xb0>	
+do_main_cycle	mismatch	17	19	15	leave	jmp    1ae30 <_do_main_cycle__Fii+0x38>	
+init_cd_player	mismatch	24	26	22	leave	jmp    1aea8 <_init_cd_player__Fv+0x74>	
 GameStruct	not_in_objects						
 GameStruct	not_in_objects						
 is_valid_object	match	20	20				
@@ -417,7 +417,7 @@ getche	not_in_objects
 getch	not_in_objects						
 ungetch	not_in_objects						
 _conio_kbhit	not_in_objects						
-run_setup	mismatch	5	7	3	leave	jmp    1ac80 <_run_setup__Fv+0x10>	
+run_setup	mismatch	5	7	3	leave	jmp    1ac78 <_run_setup__Fv+0x10>	
 delline	not_in_objects						
 cputs	not_in_objects						
 cprintf	not_in_objects						

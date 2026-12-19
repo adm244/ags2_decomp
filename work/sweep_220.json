@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-19 13:11:54",
+ "generated": "2026-12-19 13:40:58",
  "total": 660,
  "counts": {
-  "match": 198,
-  "mismatch": 136,
+  "match": 199,
+  "mismatch": 135,
   "not_in_objects": 326
  },
  "engine_functions": 334,
- "functions_matched": 198,
+ "functions_matched": 199,
  "insn_total": 17148,
- "insn_matched": 6842,
+ "insn_matched": 6866,
  "results": [
   {
    "name": "vga256",
@@ -1547,7 +1547,7 @@
    "end": 27622,
    "object": "AC.O",
    "object_symbol": "_UpdatePalette__Fv",
-   "object_offset": 103672,
+   "object_offset": 103664,
    "obj_notes": [
     "986 trailing non-code instructions ignored"
    ],
@@ -1577,8 +1577,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 103697,
-     "text": "jmp    19518 <_UpdatePalette__Fv+0x20>",
+     "addr": 103689,
+     "text": "jmp    19510 <_UpdatePalette__Fv+0x20>",
      "norm": "jmp T"
     }
    }
@@ -1776,7 +1776,7 @@
    "end": 28327,
    "object": "AC.O",
    "object_symbol": "_RestoreGameSlot__Fi",
-   "object_offset": 97052,
+   "object_offset": 97076,
    "obj_notes": [
     "1 trailing non-code instructions ignored",
     "unresolved relocation symbol '_curscript' -> guessed G"
@@ -1809,7 +1809,7 @@
      "norm": "mov edx,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 97069,
+     "addr": 97093,
      "text": "add    eax,0xc",
      "norm": "add eax,0xc"
     }
@@ -1821,7 +1821,7 @@
    "end": 28401,
    "object": "AC.O",
    "object_symbol": "_GetSaveSlotDescription__FiPc",
-   "object_offset": 94004,
+   "object_offset": 94028,
    "obj_notes": [
     "29 trailing non-code instructions ignored"
    ],
@@ -1855,8 +1855,8 @@
      "norm": "mov eax,0x1"
     },
     "object": {
-     "addr": 94029,
-     "text": "push   0x16f26",
+     "addr": 94053,
+     "text": "push   0x16f3e",
      "norm": "push T"
     }
    }
@@ -1904,7 +1904,7 @@
     },
     "object": {
      "addr": 22859,
-     "text": "inc    DWORD PTR ds:0x2f04c",
+     "text": "inc    DWORD PTR ds:0x2f044",
      "norm": "inc DWORD PTR ds:G"
     }
    }
@@ -2126,7 +2126,7 @@
     },
     "object": {
      "addr": 24799,
-     "text": "cmp    DWORD PTR ds:0x2f1a0,edx",
+     "text": "cmp    DWORD PTR ds:0x2f198,edx",
      "norm": "cmp DWORD PTR ds:G,edx"
     }
    }
@@ -2468,7 +2468,7 @@
    "end": 42900,
    "object": "AC.O",
    "object_symbol": "_SetInvItemPic__Fii",
-   "object_offset": 100744,
+   "object_offset": 100768,
    "obj_notes": [
     "61 trailing non-code instructions ignored"
    ],
@@ -2500,7 +2500,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 100781,
+     "addr": 100805,
      "text": "mov    edx,DWORD PTR [ebp+0x8]",
      "norm": "mov edx,DWORD PTR [ebp+0x8]"
     }
@@ -2671,7 +2671,7 @@
    "end": 44751,
    "object": "AC.O",
    "object_symbol": "_SetActiveInventory__Fi",
-   "object_offset": 98748,
+   "object_offset": 98772,
    "obj_notes": [
     "63 trailing non-code instructions ignored"
    ],
@@ -2705,8 +2705,8 @@
      "norm": "setle dl"
     },
     "object": {
-     "addr": 98800,
-     "text": "jle    181fc <_SetActiveInventory__Fi+0x40>",
+     "addr": 98824,
+     "text": "jle    18214 <_SetActiveInventory__Fi+0x40>",
      "norm": "jle T"
     }
    }
@@ -2923,7 +2923,7 @@
    "end": 71263,
    "object": "AC.O",
    "object_symbol": "_RemoveOverlay__Fi",
-   "object_offset": 96488,
+   "object_offset": 96512,
    "obj_notes": [
     "23 trailing non-code instructions ignored"
    ],
@@ -2955,8 +2955,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 96534,
-     "text": "jmp    1791c <_RemoveOverlay__Fi+0x34>",
+     "addr": 96558,
+     "text": "jmp    17934 <_RemoveOverlay__Fi+0x34>",
      "norm": "jmp T"
     }
    }
@@ -2967,7 +2967,7 @@
    "end": 71473,
    "object": "AC.O",
    "object_symbol": "_CreateGraphicOverlay__Fiiii",
-   "object_offset": 91580,
+   "object_offset": 91604,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -2999,7 +2999,7 @@
    "end": 71749,
    "object": "AC.O",
    "object_symbol": "_CreateTextOverlay__FiiiiiPce",
-   "object_offset": 91792,
+   "object_offset": 91816,
    "obj_notes": [
     "16 trailing non-code instructions ignored",
     "unresolved relocation symbol '_crover_id' -> guessed G",
@@ -3028,7 +3028,7 @@
      "norm": "sub esp,0x1fc"
     },
     "object": {
-     "addr": 91795,
+     "addr": 91819,
      "text": "sub    esp,0x204",
      "norm": "sub esp,0x204"
     }
@@ -3040,7 +3040,7 @@
    "end": 71924,
    "object": "AC.O",
    "object_symbol": "_SetTextOverlay__FiiiiiiPce",
-   "object_offset": 102888,
+   "object_offset": 102880,
    "obj_notes": [
     "19 trailing non-code instructions ignored",
     "unresolved relocation symbol '_crover_id' -> guessed G"
@@ -3074,7 +3074,7 @@
      "norm": "sub esp,0x1f8"
     },
     "object": {
-     "addr": 102891,
+     "addr": 102883,
      "text": "sub    esp,0x200",
      "norm": "sub esp,0x200"
     }
@@ -3086,7 +3086,7 @@
    "end": 72095,
    "object": "AC.O",
    "object_symbol": "_MoveOverlay__Fiii",
-   "object_offset": 96196,
+   "object_offset": 96220,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -3118,8 +3118,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 96322,
-     "text": "jmp    17848 <_MoveOverlay__Fiii+0x84>",
+     "addr": 96346,
+     "text": "jmp    17860 <_MoveOverlay__Fiii+0x84>",
      "norm": "jmp T"
     }
    }
@@ -3130,7 +3130,7 @@
    "end": 72284,
    "object": "AC.O",
    "object_symbol": "_DisplaySpeechBackground__FiPc",
-   "object_offset": 92160,
+   "object_offset": 92184,
    "obj_notes": [
     "20 trailing non-code instructions ignored"
    ],
@@ -3162,7 +3162,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 92163,
+     "addr": 92187,
      "text": "sub    esp,0xc",
      "norm": "sub esp,0xc"
     }
@@ -3213,7 +3213,7 @@
    "end": 73013,
    "object": "AC.O",
    "object_symbol": "_SetVoiceMode__Fi",
-   "object_offset": 103072,
+   "object_offset": 103064,
    "obj_notes": [
     "16 trailing non-code instructions ignored"
    ],
@@ -3245,7 +3245,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 103075,
+     "addr": 103067,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -3315,7 +3315,7 @@
    "end": 76746,
    "object": "AC.O",
    "object_symbol": "_SetScreenTransition__Fi",
-   "object_offset": 102016,
+   "object_offset": 102008,
    "obj_notes": [
     "17 trailing non-code instructions ignored"
    ],
@@ -3348,8 +3348,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 102057,
-     "text": "jmp    18eb0 <_SetScreenTransition__Fi+0x30>",
+     "addr": 102049,
+     "text": "jmp    18ea8 <_SetScreenTransition__Fi+0x30>",
      "norm": "jmp T"
     }
    }
@@ -3360,7 +3360,7 @@
    "end": 76842,
    "object": "AC.O",
    "object_symbol": "_SetSkipSpeech__Fi",
-   "object_offset": 102120,
+   "object_offset": 102112,
    "obj_notes": [
     "29 trailing non-code instructions ignored"
    ],
@@ -3393,8 +3393,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 102161,
-     "text": "jmp    18f18 <_SetSkipSpeech__Fi+0x30>",
+     "addr": 102153,
+     "text": "jmp    18f10 <_SetSkipSpeech__Fi+0x30>",
      "norm": "jmp T"
     }
    }
@@ -3777,21 +3777,20 @@
    "end": 80280,
    "object": "AC.O",
    "object_symbol": "_SetObjectTransparency__Fii",
-   "object_offset": 101680,
+   "object_offset": 101704,
    "obj_notes": [
     "23 trailing non-code instructions ignored"
    ],
    "target_insns": 82,
-   "object_insns": 88,
+   "object_insns": 84,
    "target_bytes": 249,
-   "object_bytes": 289,
+   "object_bytes": 256,
    "padding": {
     "target_infn": {
      "mov esi,esi [2B]": 1
     },
     "object_infn": {
-     "lea esi,[esi+0x0] [3B]": 1,
-     "lea esi,[esi] [2B]": 1,
+     "lea esi,[esi] [2B]": 2,
      "nop [1B]": 1
     },
     "target_leading": 0,
@@ -3802,17 +3801,17 @@
     "gap_layout_same": false
    },
    "status": "mismatch",
-   "first_diff_index": 3,
+   "first_diff_index": 76,
    "first_diff": {
     "target": {
-     "addr": 80038,
-     "text": "push   edi",
-     "norm": "push edi"
+     "addr": 80273,
+     "text": "lea    esp,[ebp-0x14]",
+     "norm": "lea esp,[ebp-0x14]"
     },
     "object": {
-     "addr": 101686,
-     "text": "push   ebx",
-     "norm": "push ebx"
+     "addr": 101945,
+     "text": "jmp    18e40 <_SetObjectTransparency__Fii+0xf8>",
+     "norm": "jmp T"
     }
    }
   },
@@ -3822,7 +3821,7 @@
    "end": 80668,
    "object": "AC.O",
    "object_symbol": "_SetCharacterTransparency__Fii",
-   "object_offset": 100168,
+   "object_offset": 100192,
    "obj_notes": [
     "48 trailing non-code instructions ignored"
    ],
@@ -3854,7 +3853,7 @@
      "norm": "sub esp,0x8"
     },
     "object": {
-     "addr": 100171,
+     "addr": 100195,
      "text": "sub    esp,0xc",
      "norm": "sub esp,0xc"
     }
@@ -3910,7 +3909,7 @@
    "end": 82167,
    "object": "AC.O",
    "object_symbol": "_MergeObject__Fi",
-   "object_offset": 95260,
+   "object_offset": 95284,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -3943,7 +3942,7 @@
      "norm": "mov eax,DWORD PTR [eax+edx*1+0x3a08]"
     },
     "object": {
-     "addr": 95337,
+     "addr": 95361,
      "text": "mov    eax,DWORD PTR [eax+edx*1+0x387c]",
      "norm": "mov eax,DWORD PTR [eax+edx*1+0x387c]"
     }
@@ -4174,7 +4173,7 @@
    "object_symbol": "_AreCharactersColliding__Fii",
    "object_offset": 90532,
    "obj_notes": [
-    "7 trailing non-code instructions ignored"
+    "10 trailing non-code instructions ignored"
    ],
    "target_insns": 221,
    "object_insns": 220,
@@ -4243,7 +4242,7 @@
    "end": 85261,
    "object": "AC.O",
    "object_symbol": "_StringToInt__FPc",
-   "object_offset": 103636,
+   "object_offset": 103628,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -4275,8 +4274,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 103660,
-     "text": "jmp    194f4 <_StringToInt__FPc+0x20>",
+     "addr": 103652,
+     "text": "jmp    194ec <_StringToInt__FPc+0x20>",
      "norm": "jmp T"
     }
    }
@@ -4287,17 +4286,17 @@
    "end": 85429,
    "object": "AC.O",
    "object_symbol": "_GetTime__Fi",
-   "object_offset": 94352,
+   "object_offset": 94376,
    "obj_notes": [
     "1 trailing non-code instructions ignored",
-    "reloc .text (dir32): no immediate token to replace in 'aam 0x70'",
-    "reloc .text (dir32): no immediate token to replace in 'fdiv QWORD PTR [eax+0x1]'",
-    "reloc .text (dir32): no immediate token to replace in 'add ah,ah'",
-    "reloc .text (dir32): no immediate token to replace in 'add ah,ch'",
-    "reloc .text (dir32): no immediate token to replace in 'add ah,dh'"
+    "reloc .text (dir32): no immediate token to replace in 'in al,dx'",
+    "reloc .text (dir32): no immediate token to replace in 'add ah,dh'",
+    "reloc .text (dir32): no immediate token to replace in 'add ah,bh'",
+    "reloc .text (dir32): no immediate token to replace in 'add BYTE PTR [ecx+esi*2],al'",
+    "reloc .text (dir32): no immediate token to replace in 'or al,0x71'"
    ],
    "target_insns": 43,
-   "object_insns": 52,
+   "object_insns": 51,
    "target_bytes": 130,
    "object_bytes": 138,
    "padding": {
@@ -4325,7 +4324,7 @@
      "norm": "cmp DWORD PTR [ebp+0x8],0x1"
     },
     "object": {
-     "addr": 94382,
+     "addr": 94406,
      "text": "mov    eax,DWORD PTR [ebp+0x8]",
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     }
@@ -4461,7 +4460,7 @@
    "end": 86625,
    "object": "AC.O",
    "object_symbol": "_IsSoundPlaying__Fv",
-   "object_offset": 94884,
+   "object_offset": 94908,
    "obj_notes": [
     "19 trailing non-code instructions ignored"
    ],
@@ -4495,8 +4494,8 @@
      "norm": "jl T"
     },
     "object": {
-     "addr": 94894,
-     "text": "jge    172b4 <_IsSoundPlaying__Fv+0x10>",
+     "addr": 94918,
+     "text": "jge    172cc <_IsSoundPlaying__Fv+0x10>",
      "norm": "jge T"
     }
    }
@@ -4592,7 +4591,7 @@
    "end": 87210,
    "object": "AC.O",
    "object_symbol": "_LoseInventory__Fi",
-   "object_offset": 94984,
+   "object_offset": 95008,
    "obj_notes": [
     "37 trailing non-code instructions ignored"
    ],
@@ -4626,7 +4625,7 @@
      "norm": "push ebx"
     },
     "object": {
-     "addr": 94987,
+     "addr": 95011,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -4761,7 +4760,7 @@
    "end": 90733,
    "object": "AC.O",
    "object_symbol": "_GetObjectAt__Fii",
-   "object_offset": 93356,
+   "object_offset": 93380,
    "obj_notes": [
     "14 trailing non-code instructions ignored"
    ],
@@ -4796,7 +4795,7 @@
      "norm": "sub esp,0x18"
     },
     "object": {
-     "addr": 93359,
+     "addr": 93383,
      "text": "sub    esp,0x1c",
      "norm": "sub esp,0x1c"
     }
@@ -4843,7 +4842,7 @@
     },
     "object": {
      "addr": 66604,
-     "text": "add    eax,DWORD PTR ds:0x22ce8",
+     "text": "add    eax,DWORD PTR ds:0x22ce0",
      "norm": "add eax,DWORD PTR ds:G"
     }
    }
@@ -4854,7 +4853,7 @@
    "end": 92453,
    "object": "AC.O",
    "object_symbol": "_GetObjectX__Fi",
-   "object_offset": 93808,
+   "object_offset": 93832,
    "obj_notes": [
     "14 trailing non-code instructions ignored"
    ],
@@ -4886,7 +4885,7 @@
      "norm": "mov edx,eax"
     },
     "object": {
-     "addr": 93845,
+     "addr": 93869,
      "text": "mov    ecx,eax",
      "norm": "mov ecx,eax"
     }
@@ -4898,7 +4897,7 @@
    "end": 92553,
    "object": "AC.O",
    "object_symbol": "_GetObjectY__Fi",
-   "object_offset": 93916,
+   "object_offset": 93940,
    "obj_notes": [
     "12 trailing non-code instructions ignored"
    ],
@@ -4931,7 +4930,7 @@
      "norm": "mov edx,eax"
     },
     "object": {
-     "addr": 93953,
+     "addr": 93977,
      "text": "mov    ecx,eax",
      "norm": "mov ecx,eax"
     }
@@ -4943,7 +4942,7 @@
    "end": 92665,
    "object": "AC.O",
    "object_symbol": "_IsObjectAnimating__Fi",
-   "object_offset": 94796,
+   "object_offset": 94820,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -4976,7 +4975,7 @@
      "norm": "mov edx,eax"
     },
     "object": {
-     "addr": 94833,
+     "addr": 94857,
      "text": "mov    ecx,eax",
      "norm": "mov ecx,eax"
     }
@@ -5024,7 +5023,7 @@
     },
     "object": {
      "addr": 67401,
-     "text": "mov    eax,ds:0x1e430",
+     "text": "mov    eax,ds:0x1e428",
      "norm": "mov eax,ds:G"
     }
    }
@@ -5035,7 +5034,7 @@
    "end": 95240,
    "object": "AC.O",
    "object_symbol": "_RemoveWalkableArea__Fi",
-   "object_offset": 96604,
+   "object_offset": 96628,
    "obj_notes": [
     "23 trailing non-code instructions ignored"
    ],
@@ -5065,8 +5064,8 @@
      "norm": "setle dl"
     },
     "object": {
-     "addr": 96611,
-     "text": "jle    17970 <_RemoveWalkableArea__Fi+0x14>",
+     "addr": 96635,
+     "text": "jle    17988 <_RemoveWalkableArea__Fi+0x14>",
      "norm": "jle T"
     }
    }
@@ -5077,7 +5076,7 @@
    "end": 95368,
    "object": "AC.O",
    "object_symbol": "_RestoreWalkableArea__Fi",
-   "object_offset": 96728,
+   "object_offset": 96752,
    "obj_notes": [
     "36 trailing non-code instructions ignored"
    ],
@@ -5107,8 +5106,8 @@
      "norm": "setle dl"
     },
     "object": {
-     "addr": 96735,
-     "text": "jle    179ec <_RestoreWalkableArea__Fi+0x14>",
+     "addr": 96759,
+     "text": "jle    17a04 <_RestoreWalkableArea__Fi+0x14>",
      "norm": "jle T"
     }
    }
@@ -5119,7 +5118,7 @@
    "end": 95471,
    "object": "AC.O",
    "object_symbol": "_DisableHotspot__Fi",
-   "object_offset": 92104,
+   "object_offset": 92128,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -5148,8 +5147,8 @@
      "norm": "setle dl"
     },
     "object": {
-     "addr": 92111,
-     "text": "jle    167dc <_DisableHotspot__Fi+0x14>",
+     "addr": 92135,
+     "text": "jle    167f4 <_DisableHotspot__Fi+0x14>",
      "norm": "jle T"
     }
    }
@@ -5160,7 +5159,7 @@
    "end": 95575,
    "object": "AC.O",
    "object_symbol": "_EnableHotspot__Fi",
-   "object_offset": 92404,
+   "object_offset": 92428,
    "obj_notes": [
     "17 trailing non-code instructions ignored"
    ],
@@ -5189,8 +5188,8 @@
      "norm": "setle dl"
     },
     "object": {
-     "addr": 92411,
-     "text": "jle    16908 <_EnableHotspot__Fi+0x14>",
+     "addr": 92435,
+     "text": "jle    16920 <_EnableHotspot__Fi+0x14>",
      "norm": "jle T"
     }
    }
@@ -5201,7 +5200,7 @@
    "end": 95703,
    "object": "AC.O",
    "object_symbol": "_SetWalkBehindBase__Fii",
-   "object_offset": 103188,
+   "object_offset": 103180,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -5231,8 +5230,8 @@
      "norm": "setle dl"
     },
     "object": {
-     "addr": 103195,
-     "text": "jle    19328 <_SetWalkBehindBase__Fii+0x14>",
+     "addr": 103187,
+     "text": "jle    19320 <_SetWalkBehindBase__Fii+0x14>",
      "norm": "jle T"
     }
    }
@@ -5243,7 +5242,7 @@
    "end": 95788,
    "object": "AC.O",
    "object_symbol": "_FlipScreen__Fi",
-   "object_offset": 92696,
+   "object_offset": 92720,
    "obj_notes": [
     "20 trailing non-code instructions ignored"
    ],
@@ -5272,7 +5271,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 92699,
+     "addr": 92723,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -5313,7 +5312,7 @@
     },
     "object": {
      "addr": 69222,
-     "text": "cmp    DWORD PTR ds:0x2ef78,0x0",
+     "text": "cmp    DWORD PTR ds:0x2ef70,0x0",
      "norm": "cmp DWORD PTR ds:G,0x0"
     }
    }
@@ -5324,7 +5323,7 @@
    "end": 96101,
    "object": "AC.O",
    "object_symbol": "_IsMusicPlaying__Fv",
-   "object_offset": 94620,
+   "object_offset": 94644,
    "obj_notes": [
     "12 trailing non-code instructions ignored"
    ],
@@ -5360,7 +5359,7 @@
      "norm": "mov eax,ds:G"
     },
     "object": {
-     "addr": 94649,
+     "addr": 94673,
      "text": "cmp    DWORD PTR ds:0xfadc0,0x0",
      "norm": "cmp DWORD PTR ds:G,0x0"
     }
@@ -5372,7 +5371,7 @@
    "end": 96140,
    "object": "AC.O",
    "object_symbol": "_SeekMODPattern__Fi",
-   "object_offset": 98600,
+   "object_offset": 98624,
    "obj_notes": [
     "49 trailing non-code instructions ignored"
    ],
@@ -5404,7 +5403,7 @@
      "norm": "test eax,eax"
     },
     "object": {
-     "addr": 98617,
+     "addr": 98641,
      "text": "mov    eax,DWORD PTR [ebp+0x8]",
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     }
@@ -5416,7 +5415,7 @@
    "end": 96448,
    "object": "AC.O",
    "object_symbol": "_SetMusicVolume__Fi",
-   "object_offset": 101496,
+   "object_offset": 101520,
    "obj_notes": [
     "54 trailing non-code instructions ignored"
    ],
@@ -5448,8 +5447,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 101543,
-     "text": "jmp    18cb0 <_SetMusicVolume__Fi+0x38>",
+     "addr": 101567,
+     "text": "jmp    18cc8 <_SetMusicVolume__Fi+0x38>",
      "norm": "jmp T"
     }
    }
@@ -5460,7 +5459,7 @@
    "end": 96564,
    "object": "AC.O",
    "object_symbol": "_SetMusicMasterVolume__Fi",
-   "object_offset": 101352,
+   "object_offset": 101376,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -5491,7 +5490,7 @@
      "norm": "push ebx"
     },
     "object": {
-     "addr": 101355,
+     "addr": 101379,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -5503,7 +5502,7 @@
    "end": 96676,
    "object": "AC.O",
    "object_symbol": "_SetSoundVolume__Fi",
-   "object_offset": 102544,
+   "object_offset": 102536,
    "obj_notes": [
     "34 trailing non-code instructions ignored"
    ],
@@ -5533,7 +5532,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 102547,
+     "addr": 102539,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -5545,7 +5544,7 @@
    "end": 96697,
    "object": "AC.O",
    "object_symbol": "_GetCurrentMusic__Fv",
-   "object_offset": 92964,
+   "object_offset": 92988,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -5576,7 +5575,7 @@
    "end": 96712,
    "object": "AC.O",
    "object_symbol": "_SetMusicRepeat__Fi",
-   "object_offset": 101412,
+   "object_offset": 101436,
    "obj_notes": [
     "24 trailing non-code instructions ignored"
    ],
@@ -5606,8 +5605,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 101423,
-     "text": "jmp    18c38 <_SetMusicRepeat__Fi+0x14>",
+     "addr": 101447,
+     "text": "jmp    18c50 <_SetMusicRepeat__Fi+0x14>",
      "norm": "jmp T"
     }
    }
@@ -5665,7 +5664,7 @@
    "end": 97869,
    "object": "AC.O",
    "object_symbol": "_FollowCharacterEx__Fiiii",
-   "object_offset": 92788,
+   "object_offset": 92812,
    "target_insns": 51,
    "object_insns": 43,
    "target_bytes": 146,
@@ -5691,7 +5690,7 @@
      "norm": "push esi"
     },
     "object": {
-     "addr": 92791,
+     "addr": 92815,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -5703,7 +5702,7 @@
    "end": 97896,
    "object": "AC.O",
    "object_symbol": "_FollowCharacter__Fii",
-   "object_offset": 92916,
+   "object_offset": 92940,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -5730,7 +5729,7 @@
    "end": 98067,
    "object": "AC.O",
    "object_symbol": "_SetCharacterIdle__Fiii",
-   "object_offset": 99672,
+   "object_offset": 99696,
    "obj_notes": [
     "47 trailing non-code instructions ignored"
    ],
@@ -5763,7 +5762,7 @@
      "norm": "push ebx"
     },
     "object": {
-     "addr": 99675,
+     "addr": 99699,
      "text": "sub    esp,0x4",
      "norm": "sub esp,0x4"
     }
@@ -5806,7 +5805,7 @@
    "end": 98174,
    "object": "AC.O",
    "object_symbol": "_InputBox__FPcT0",
-   "object_offset": 94580,
+   "object_offset": 94604,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -5836,8 +5835,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 94609,
-     "text": "jmp    17198 <_InputBox__FPcT0+0x24>",
+     "addr": 94633,
+     "text": "jmp    171b0 <_InputBox__FPcT0+0x24>",
      "norm": "jmp T"
     }
    }
@@ -5968,7 +5967,7 @@
    "end": 98470,
    "object": "AC.O",
    "object_symbol": "_FileWriteInt__FP4FILEi",
-   "object_offset": 92624,
+   "object_offset": 92648,
    "obj_notes": [
     "11 trailing non-code instructions ignored"
    ],
@@ -5995,7 +5994,7 @@
    "end": 98573,
    "object": "AC.O",
    "object_symbol": "_FileReadInt__FP4FILE",
-   "object_offset": 92504,
+   "object_offset": 92528,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -6027,7 +6026,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 92507,
+     "addr": 92531,
      "text": "sub    esp,0x4",
      "norm": "sub esp,0x4"
     }
@@ -6039,7 +6038,7 @@
    "end": 98601,
    "object": "AC.O",
    "object_symbol": "_FileReadRawChar__FP4FILE",
-   "object_offset": 92568,
+   "object_offset": 92592,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -6070,7 +6069,7 @@
    "end": 98629,
    "object": "AC.O",
    "object_symbol": "_FileReadRawInt__FP4FILE",
-   "object_offset": 92596,
+   "object_offset": 92620,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -6183,7 +6182,7 @@
    "end": 99535,
    "object": "AC.O",
    "object_symbol": "_SetGUIPosition__Fiii",
-   "object_offset": 100512,
+   "object_offset": 100536,
    "obj_notes": [
     "22 trailing non-code instructions ignored"
    ],
@@ -6213,7 +6212,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 100515,
+     "addr": 100539,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -6256,7 +6255,7 @@
    "end": 99574,
    "object": "AC.O",
    "object_symbol": "_PauseGame__Fv",
-   "object_offset": 96332,
+   "object_offset": 96356,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -6286,8 +6285,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 96341,
-     "text": "jmp    1785c <_PauseGame__Fv+0x10>",
+     "addr": 96365,
+     "text": "jmp    17874 <_PauseGame__Fv+0x10>",
      "norm": "jmp T"
     }
    }
@@ -6298,7 +6297,7 @@
    "end": 99586,
    "object": "AC.O",
    "object_symbol": "_UnPauseGame__Fv",
-   "object_offset": 96352,
+   "object_offset": 96376,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -6328,8 +6327,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 96361,
-     "text": "jmp    17870 <_UnPauseGame__Fv+0x10>",
+     "addr": 96385,
+     "text": "jmp    17888 <_UnPauseGame__Fv+0x10>",
      "norm": "jmp T"
     }
    }
@@ -6340,7 +6339,7 @@
    "end": 100024,
    "object": "AC.O",
    "object_symbol": "_SetLabelText__FiiPc",
-   "object_offset": 101020,
+   "object_offset": 101044,
    "obj_notes": [
     "21 trailing non-code instructions ignored"
    ],
@@ -6374,7 +6373,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 101023,
+     "addr": 101047,
      "text": "push   ebx",
      "norm": "push ebx"
     }
@@ -6386,7 +6385,7 @@
    "end": 100329,
    "object": "AC.O",
    "object_symbol": "_SetSliderValue__Fiii",
-   "object_offset": 102260,
+   "object_offset": 102252,
    "obj_notes": [
     "21 trailing non-code instructions ignored"
    ],
@@ -6419,7 +6418,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 102267,
+     "addr": 102259,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -6431,7 +6430,7 @@
    "end": 100600,
    "object": "AC.O",
    "object_symbol": "_GetSliderValue__Fii",
-   "object_offset": 94152,
+   "object_offset": 94176,
    "obj_notes": [
     "12 trailing non-code instructions ignored"
    ],
@@ -6464,7 +6463,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 94155,
+     "addr": 94179,
      "text": "push   ebx",
      "norm": "push ebx"
     }
@@ -6476,7 +6475,7 @@
    "end": 101147,
    "object": "AC.O",
    "object_symbol": "_SetButtonPic__Fiiii",
-   "object_offset": 99060,
+   "object_offset": 99084,
    "obj_notes": [
     "17 trailing non-code instructions ignored"
    ],
@@ -6510,7 +6509,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 99067,
+     "addr": 99091,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -6609,7 +6608,7 @@
     },
     "object": {
      "addr": 71075,
-     "text": "cmp    DWORD PTR ds:0x2f050,0x0",
+     "text": "cmp    DWORD PTR ds:0x2f048,0x0",
      "norm": "cmp DWORD PTR ds:G,0x0"
     }
    }
@@ -6659,7 +6658,7 @@
    "end": 101973,
    "object": "AC.O",
    "object_symbol": "_ResetRoom__Fi",
-   "object_offset": 96860,
+   "object_offset": 96884,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -6688,7 +6687,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 96863,
+     "addr": 96887,
      "text": "sub    esp,0x4",
      "norm": "sub esp,0x4"
     }
@@ -6700,41 +6699,28 @@
    "end": 102072,
    "object": "AC.O",
    "object_symbol": "_CallGlobalScript__FPc",
-   "object_offset": 91288,
+   "object_offset": 91292,
    "obj_notes": [
-    "15 trailing non-code instructions ignored",
+    "19 trailing non-code instructions ignored",
+    "unresolved relocation symbol '_curscript' -> guessed G",
     "unresolved relocation symbol '_curscript' -> guessed G"
    ],
    "target_insns": 24,
-   "object_insns": 19,
+   "object_insns": 24,
    "target_bytes": 77,
-   "object_bytes": 55,
+   "object_bytes": 77,
    "padding": {
     "target_infn": {},
-    "object_infn": {
-     "nop [1B]": 1
-    },
+    "object_infn": {},
     "target_leading": 0,
     "object_leading": 0,
     "target_trailing": 0,
     "object_trailing": 0,
-    "encoding_differs": true,
-    "gap_layout_same": false
+    "encoding_differs": false,
+    "gap_layout_same": true
    },
-   "status": "mismatch",
-   "first_diff_index": 4,
-   "first_diff": {
-    "target": {
-     "addr": 102008,
-     "text": "push   0x18e56",
-     "norm": "push T"
-    },
-    "object": {
-     "addr": 91300,
-     "text": "mov    eax,ds:0x0",
-     "norm": "mov eax,ds:G"
-    }
-   }
+   "status": "match",
+   "padding_diff": false
   },
   {
    "name": "SetGameSpeed",
@@ -6769,7 +6755,7 @@
    "end": 102137,
    "object": "AC.O",
    "object_symbol": "_GetGameSpeed__Fv",
-   "object_offset": 92984,
+   "object_offset": 93008,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -6800,7 +6786,7 @@
    "end": 102209,
    "object": "AC.O",
    "object_symbol": "_StopDialog__Fv",
-   "object_offset": 103500,
+   "object_offset": 103492,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -6829,8 +6815,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 103532,
-     "text": "jmp    19474 <_StopDialog__Fv+0x28>",
+     "addr": 103524,
+     "text": "jmp    1946c <_StopDialog__Fv+0x28>",
      "norm": "jmp T"
     }
    }
@@ -6872,7 +6858,7 @@
    "end": 103059,
    "object": "AC.O",
    "object_symbol": "_ShakeScreen__Fi",
-   "object_offset": 103264,
+   "object_offset": 103256,
    "obj_notes": [
     "16 trailing non-code instructions ignored"
    ],
@@ -6909,7 +6895,7 @@
      "norm": "mov edx,eax"
     },
     "object": {
-     "addr": 103361,
+     "addr": 103353,
      "text": "and    eax,0x1",
      "norm": "and eax,0x1"
     }
@@ -7136,7 +7122,7 @@
    "end": 103481,
    "object": "AC.O",
    "object_symbol": "_GetHotspotAt__Fii",
-   "object_offset": 93004,
+   "object_offset": 93028,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -7169,8 +7155,8 @@
      "norm": "setge dl"
     },
     "object": {
-     "addr": 93053,
-     "text": "jge    16b9c <_GetHotspotAt__Fii+0x50>",
+     "addr": 93077,
+     "text": "jge    16bb4 <_GetHotspotAt__Fii+0x50>",
      "norm": "jge T"
     }
    }
@@ -7181,7 +7167,7 @@
    "end": 103737,
    "object": "AC.O",
    "object_symbol": "_GetLocationType__Fii",
-   "object_offset": 93116,
+   "object_offset": 93140,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -7217,8 +7203,8 @@
      "norm": "setge dl"
     },
     "object": {
-     "addr": 93182,
-     "text": "jge    16c1c <_GetLocationType__Fii+0x60>",
+     "addr": 93206,
+     "text": "jge    16c34 <_GetLocationType__Fii+0x60>",
      "norm": "jge T"
     }
    }
@@ -7344,7 +7330,7 @@
    "end": 104876,
    "object": "AC.O",
    "object_symbol": "_MoveCharacterDirect__Fiii",
-   "object_offset": 95728,
+   "object_offset": 95752,
    "obj_notes": [
     "40 trailing non-code instructions ignored"
    ],
@@ -7374,8 +7360,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 95755,
-     "text": "jmp    17614 <_MoveCharacterDirect__Fiii+0x24>",
+     "addr": 95779,
+     "text": "jmp    1762c <_MoveCharacterDirect__Fiii+0x24>",
      "norm": "jmp T"
     }
    }
@@ -7386,7 +7372,7 @@
    "end": 105213,
    "object": "AC.O",
    "object_symbol": "_MoveCharacterStraight__Fiii",
-   "object_offset": 95884,
+   "object_offset": 95908,
    "obj_notes": [
     "1 trailing non-code instructions ignored",
     "unresolved relocation symbol '_walking_speed' -> guessed G",
@@ -7420,8 +7406,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 96100,
-     "text": "jmp    1776c <_MoveCharacterStraight__Fiii+0xe0>",
+     "addr": 96124,
+     "text": "jmp    17784 <_MoveCharacterStraight__Fiii+0xe0>",
      "norm": "jmp T"
     }
    }
@@ -7459,7 +7445,7 @@
    "end": 105278,
    "object": "AC.O",
    "object_symbol": "_MoveObjectDirect__Fiiii",
-   "object_offset": 96112,
+   "object_offset": 96136,
    "obj_notes": [
     "18 trailing non-code instructions ignored"
    ],
@@ -7489,8 +7475,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 96141,
-     "text": "jmp    17794 <_MoveObjectDirect__Fiiii+0x24>",
+     "addr": 96165,
+     "text": "jmp    177ac <_MoveObjectDirect__Fiiii+0x24>",
      "norm": "jmp T"
     }
    }
@@ -7532,7 +7518,7 @@
    "end": 105575,
    "object": "AC.O",
    "object_symbol": "_SetCharacterSpeed__Fii",
-   "object_offset": 99912,
+   "object_offset": 99936,
    "obj_notes": [
     "52 trailing non-code instructions ignored"
    ],
@@ -7565,7 +7551,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 99915,
+     "addr": 99939,
      "text": "sub    esp,0x4",
      "norm": "sub esp,0x4"
     }
@@ -7577,7 +7563,7 @@
    "end": 105867,
    "object": "AC.O",
    "object_symbol": "_SetTalkingColor__Fii",
-   "object_offset": 102684,
+   "object_offset": 102676,
    "obj_notes": [
     "23 trailing non-code instructions ignored"
    ],
@@ -7610,7 +7596,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 102687,
+     "addr": 102679,
      "text": "push   esi",
      "norm": "push esi"
     }
@@ -7708,7 +7694,7 @@
    "end": 106700,
    "object": "AC.O",
    "object_symbol": "_ChangeCharacterView__Fii",
-   "object_offset": 91396,
+   "object_offset": 91420,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -7739,7 +7725,7 @@
      "norm": "push esi"
     },
     "object": {
-     "addr": 91402,
+     "addr": 91426,
      "text": "push   ebx",
      "norm": "push ebx"
     }
@@ -7751,7 +7737,7 @@
    "end": 106910,
    "object": "AC.O",
    "object_symbol": "_SetCharacterClickable__Fii",
-   "object_offset": 99512,
+   "object_offset": 99536,
    "obj_notes": [
     "16 trailing non-code instructions ignored"
    ],
@@ -7784,7 +7770,7 @@
      "norm": "push esi"
     },
     "object": {
-     "addr": 99515,
+     "addr": 99539,
      "text": "sub    esp,0x4",
      "norm": "sub esp,0x4"
     }
@@ -7960,7 +7946,7 @@
    "end": 107906,
    "object": "AC.O",
    "object_symbol": "_MoveCharacterBlocking__Fiiii",
-   "object_offset": 95628,
+   "object_offset": 95652,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -7992,8 +7978,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 95717,
-     "text": "jmp    175ec <_MoveCharacterBlocking__Fiiii+0x60>",
+     "addr": 95741,
+     "text": "jmp    17604 <_MoveCharacterBlocking__Fiiii+0x60>",
      "norm": "jmp T"
     }
    }
@@ -8062,7 +8048,7 @@
    "end": 108119,
    "object": "AC.O",
    "object_symbol": "_SetViewport__Fii",
-   "object_offset": 96396,
+   "object_offset": 96420,
    "obj_notes": [
     "17 trailing non-code instructions ignored"
    ],
@@ -8091,8 +8077,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 96438,
-     "text": "jmp    178bc <_SetViewport__Fii+0x30>",
+     "addr": 96462,
+     "text": "jmp    178d4 <_SetViewport__Fii+0x30>",
      "norm": "jmp T"
     }
    }
@@ -8103,7 +8089,7 @@
    "end": 108133,
    "object": "AC.O",
    "object_symbol": "_ReleaseViewport__Fv",
-   "object_offset": 96372,
+   "object_offset": 96396,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -8132,8 +8118,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 96384,
-     "text": "jmp    17888 <_ReleaseViewport__Fv+0x14>",
+     "addr": 96408,
+     "text": "jmp    178a0 <_ReleaseViewport__Fv+0x14>",
      "norm": "jmp T"
     }
    }
@@ -8144,7 +8130,7 @@
    "end": 108169,
    "object": "AC.O",
    "object_symbol": "_GetViewportX__Fv",
-   "object_offset": 94492,
+   "object_offset": 94516,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -8175,8 +8161,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 94524,
-     "text": "jmp    17144 <_GetViewportX__Fv+0x28>",
+     "addr": 94548,
+     "text": "jmp    1715c <_GetViewportX__Fv+0x28>",
      "norm": "jmp T"
     }
    }
@@ -8187,7 +8173,7 @@
    "end": 108205,
    "object": "AC.O",
    "object_symbol": "_GetViewportY__Fv",
-   "object_offset": 94536,
+   "object_offset": 94560,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -8218,8 +8204,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 94568,
-     "text": "jmp    17170 <_GetViewportY__Fv+0x28>",
+     "addr": 94592,
+     "text": "jmp    17188 <_GetViewportY__Fv+0x28>",
      "norm": "jmp T"
     }
    }
@@ -8261,7 +8247,7 @@
    "end": 108365,
    "object": "AC.O",
    "object_symbol": "_GetBackgroundFrame__Fv",
-   "object_offset": 92944,
+   "object_offset": 92968,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -8365,7 +8351,7 @@
    "end": 109736,
    "object": "AC.O",
    "object_symbol": "_StrFormat__FPcT0e",
-   "object_offset": 103544,
+   "object_offset": 103536,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -8395,8 +8381,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 103623,
-     "text": "jmp    194d0 <_StrFormat__FPcT0e+0x58>",
+     "addr": 103615,
+     "text": "jmp    194c8 <_StrFormat__FPcT0e+0x58>",
      "norm": "jmp T"
     }
    }
@@ -8568,7 +8554,7 @@
    "end": 117272,
    "object": "AC.O",
    "object_symbol": "_SaveGameSlot__FiPc",
-   "object_offset": 97104,
+   "object_offset": 97128,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -8605,7 +8591,7 @@
      "norm": "sub esp,0x28"
     },
     "object": {
-     "addr": 97107,
+     "addr": 97131,
      "text": "sub    esp,0x30",
      "norm": "sub esp,0x30"
     }
@@ -8684,7 +8670,7 @@
     },
     "object": {
      "addr": 89827,
-     "text": "mov    DWORD PTR ds:0x2f048,0x1",
+     "text": "mov    DWORD PTR ds:0x2f040,0x1",
      "norm": "mov DWORD PTR ds:G,0x1"
     }
    }
@@ -8695,7 +8681,7 @@
    "end": 131773,
    "object": "AC.O",
    "object_symbol": "_check_write_access__Fv",
-   "object_offset": 109500,
+   "object_offset": 109492,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -8731,8 +8717,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 109668,
-     "text": "jmp    1ac6c <_check_write_access__Fv+0xb0>",
+     "addr": 109660,
+     "text": "jmp    1ac64 <_check_write_access__Fv+0xb0>",
      "norm": "jmp T"
     }
    }
@@ -8743,7 +8729,7 @@
    "end": 132273,
    "object": "AC.O",
    "object_symbol": "_do_main_cycle__Fii",
-   "object_offset": 110080,
+   "object_offset": 110072,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -8776,8 +8762,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 110128,
-     "text": "jmp    1ae38 <_do_main_cycle__Fii+0x38>",
+     "addr": 110120,
+     "text": "jmp    1ae30 <_do_main_cycle__Fii+0x38>",
      "norm": "jmp T"
     }
    }
@@ -8788,7 +8774,7 @@
    "end": 132385,
    "object": "AC.O",
    "object_symbol": "_init_cd_player__Fv",
-   "object_offset": 110140,
+   "object_offset": 110132,
    "obj_notes": [
     "764 trailing non-code instructions ignored"
    ],
@@ -8824,8 +8810,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 110248,
-     "text": "jmp    1aeb0 <_init_cd_player__Fv+0x74>",
+     "addr": 110240,
+     "text": "jmp    1aea8 <_init_cd_player__Fv+0x74>",
      "norm": "jmp T"
     }
    }
@@ -8848,7 +8834,7 @@
    "end": 147512,
    "object": "AC.O",
    "object_symbol": "_is_valid_object__Fi",
-   "object_offset": 122192,
+   "object_offset": 122184,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -8881,7 +8867,7 @@
    "end": 147564,
    "object": "AC.O",
    "object_symbol": "_is_valid_character__Fi",
-   "object_offset": 122248,
+   "object_offset": 122240,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -8968,7 +8954,7 @@
    "end": 151565,
    "object": "AC.O",
    "object_symbol": "_fixtof",
-   "object_offset": 123148,
+   "object_offset": 123140,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -8999,7 +8985,7 @@
    "end": 151604,
    "object": "AC.O",
    "object_symbol": "_fixtoi",
-   "object_offset": 123184,
+   "object_offset": 123176,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -9036,7 +9022,7 @@
    "end": 151667,
    "object": "AC.O",
    "object_symbol": "__getpixel",
-   "object_offset": 123224,
+   "object_offset": 123216,
    "target_insns": 25,
    "object_insns": 25,
    "target_bytes": 60,
@@ -9080,7 +9066,7 @@
    "end": 151722,
    "object": "AC.O",
    "object_symbol": "__putpixel",
-   "object_offset": 123284,
+   "object_offset": 123276,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -9121,7 +9107,7 @@
    "end": 151762,
    "object": "AC.O",
    "object_symbol": "_bmp_read_line",
-   "object_offset": 123340,
+   "object_offset": 123332,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -9158,7 +9144,7 @@
    "end": 151802,
    "object": "AC.O",
    "object_symbol": "_bmp_write_line",
-   "object_offset": 123380,
+   "object_offset": 123372,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -9195,7 +9181,7 @@
    "end": 151836,
    "object": "AC.O",
    "object_symbol": "_clear_to_color",
-   "object_offset": 123420,
+   "object_offset": 123412,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -9222,7 +9208,7 @@
    "end": 152193,
    "object": "AC.O",
    "object_symbol": "_draw_sprite",
-   "object_offset": 123456,
+   "object_offset": 123448,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -9253,7 +9239,7 @@
    "end": 152253,
    "object": "AC.O",
    "object_symbol": "_rectfill",
-   "object_offset": 123548,
+   "object_offset": 123540,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -9286,7 +9272,7 @@
    "end": 152313,
    "object": "AC.O",
    "object_symbol": "_line",
-   "object_offset": 123608,
+   "object_offset": 123600,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -9319,7 +9305,7 @@
    "end": 152370,
    "object": "AC.O",
    "object_symbol": "_hline",
-   "object_offset": 123668,
+   "object_offset": 123660,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -9346,7 +9332,7 @@
    "end": 152423,
    "object": "AC.O",
    "object_symbol": "_putpixel",
-   "object_offset": 123724,
+   "object_offset": 123716,
    "target_insns": 26,
    "object_insns": 26,
    "target_bytes": 52,
@@ -9370,7 +9356,7 @@
    "end": 152475,
    "object": "AC.O",
    "object_symbol": "_getpixel",
-   "object_offset": 123776,
+   "object_offset": 123768,
    "target_insns": 27,
    "object_insns": 27,
    "target_bytes": 52,
@@ -9945,7 +9931,7 @@
    "end": 165689,
    "object": "AC.O",
    "object_symbol": "_rectfill",
-   "object_offset": 123548,
+   "object_offset": 123540,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -10324,7 +10310,7 @@
    "end": 169885,
    "object": "AC.O",
    "object_symbol": "_line",
-   "object_offset": 123608,
+   "object_offset": 123600,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -12075,7 +12061,7 @@
    "end": 264748,
    "object": "AC.O",
    "object_symbol": "_fixtoi",
-   "object_offset": 123184,
+   "object_offset": 123176,
    "obj_notes": [
     "1 trailing non-code instructions ignored"
    ],
@@ -12112,7 +12098,7 @@
    "end": 264875,
    "object": "AC.O",
    "object_symbol": "_getpixel",
-   "object_offset": 123776,
+   "object_offset": 123768,
    "target_insns": 27,
    "object_insns": 27,
    "target_bytes": 52,
@@ -12521,7 +12507,7 @@
    "end": 612349,
    "object": "AC.O",
    "object_symbol": "_run_setup__Fv",
-   "object_offset": 109680,
+   "object_offset": 109672,
    "obj_notes": [
     "27 trailing non-code instructions ignored"
    ],
@@ -12550,8 +12536,8 @@
      "norm": "leave"
     },
     "object": {
-     "addr": 109688,
-     "text": "jmp    1ac80 <_run_setup__Fv+0x10>",
+     "addr": 109680,
+     "text": "jmp    1ac78 <_run_setup__Fv+0x10>",
      "norm": "jmp T"
     }
    }

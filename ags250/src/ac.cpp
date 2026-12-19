@@ -1982,9 +1982,8 @@ void ensure_text_valid(char*text) {
   }
 }
 
-void _display_at(int xx,int yy,int wii,char*todis,int blocking,int asspch) {
-  int usingfont=FONT_NORMAL;
-  if (asspch) usingfont=FONT_SPEECHBACK;
+void _display_at(int xx,int yy,int wii,char*todis,int blocking,int fontid,int clr) {
+  int usingfont=fontid;
   ensure_text_valid(todis);
   break_up_text_into_lines(wii-6,usingfont,todis);
   int texthit = wgettextheight("ZHwypqhkilIK",fonts[usingfont]);
@@ -2002,7 +2001,7 @@ void _display_at(int xx,int yy,int wii,char*todis,int blocking,int asspch) {
   block screenop=create_bitmap(wii,numlines*texthit+6);
   wsetscreen(screenop); clear(screenop);
   clear_to_color(abuf,0);
-  if (asspch) {
+  if (clr) {
     for (ee=0;ee<numlines;ee++) {
       int ttxp=wii/2 - wgettextwidth(lines[ee],fonts[usingfont])/2;
       int ttyp=ee*texthit+3;
@@ -2010,7 +2009,7 @@ void _display_at(int xx,int yy,int wii,char*todis,int blocking,int asspch) {
         wtextcolor(16);
         wgtprintf(ttxp,ttyp,fonts[game.fontoutline[usingfont]],lines[ee]);
       }
-      wtextcolor(asspch);
+      wtextcolor(clr < 0 ? -clr : clr);
       wgtprintf(ttxp,ttyp,fonts[usingfont],lines[ee]);
     }
   }
@@ -2074,7 +2073,7 @@ void DisplayAt(int xxp,int yyp,int widd,char*texx, ...) {
   widd*=sxmult;
   if (widd<1) widd=scrnwid/2;
   if (xxp<0) xxp=scrnwid/2-widd/2;
-  _display_at(xxp,yyp,widd,displbuf,1,0);
+  _display_at(xxp,yyp,widd,displbuf,1,0,0);
   }
 
 #define CHANIM_SPEED 5
@@ -2124,7 +2123,7 @@ void DisplaySpeech(char*texx,int askip,int aschar) {
       game.chars[aschar].flags|=CHF_FIXVIEW;
     }
   }
-  _display_at(tdxp,tdyp,widd,texx,0,textcol);
+  _display_at(tdxp,tdyp,widd,texx,0,FONT_SPEECH,textcol);
   if (closeupface!=NULL)
     remove_screen_overlay(OVER_PICTURE);
   face_talking=-1;
@@ -2145,7 +2144,7 @@ void Display(char*texx, ...) {
   if (game.options[OPT_ALWAYSSPCH])
     DisplaySpeech(displbuf,1,game.playercharacter);
   else
-    _display_at(-1,-1,scrnwid/2+scrnwid/4,displbuf,1,0);
+    _display_at(-1,-1,scrnwid/2+scrnwid/4,displbuf,1,0,0);
 }
 
 void __sc_displayspeech(int chid,char *texx)
@@ -2513,14 +2512,16 @@ int isposinbox(int mmx,int mmy,int lf,int tp,int rt,int bt) {
 
 // xx,yy is the position in room co-ordinates that we are checking
 // arx,ary is the sprite x/y co-ordinates
-int is_pos_in_sprite(int xx,int yy,int arx,int ary,int pic) {
-  if (isposinbox(xx,yy,arx,ary,arx+(spritewidth[pic]/sxmult-1),ary+(spriteheight[pic]/symult-1))==FALSE)
+int is_pos_in_sprite(int xx,int yy,int arx,int ary,int pic,int spcheck,int x2,int y2) {
+  if (x2==0) x2 = spritewidth[pic]/sxmult-1;    /* 0x2656d: [ebp+0x20]==0 -> width-1 */
+  if (y2==0) y2 = spriteheight[pic]/symult-1;   /* 0x26596: [ebp+0x24]==0 -> height-1 */
+  if (isposinbox(xx,yy,arx,ary,arx+x2,ary+y2)==FALSE)
     return FALSE;
-
-  if (game.options[OPT_PIXPERFECT]==0) ;
-  else if (getpixel(images[pic],(xx-arx)*sxmult,(yy-ary)*symult)==FALSE)
+  if (spcheck!=0) return -1;                    /* 0x265f0: [ebp+0x1c]!=0 -> -1 */
+  if (game.options[OPT_PIXPERFECT]==0) return -1;
+  if (getpixel(images[pic],(xx-arx)*sxmult,(yy-ary)*symult)==FALSE)
     return FALSE;
-  return TRUE;
+  return -1;                                    /* 0x2667c: inside the sprite */
 }
 
 // X and Y co-ordinates must be in 320x200 format
@@ -2531,7 +2532,7 @@ int check_click_on_object(int xx,int yy,int mood) {
     if (objs[aa].on==0) continue;
     int xxx=objs[aa].x,yyy=objs[aa].y;
     if (is_pos_in_sprite(xx,yy,xxx,yyy-spriteheight[objs[aa].num]/symult,
-      objs[aa].num)==FALSE) ;
+      objs[aa].num,0,0,0)==FALSE) ;
     else {
       int passon=-1,cdata=-1;
       if (mood==MODE_LOOK) passon=0;
@@ -2558,7 +2559,7 @@ int is_pos_on_character(int xx,int yy) {
     sppic=views[chin->view].frames[chin->loop][chin->frame].pic;
     int xxx=chin->x-spritewidth[sppic]/sxmult/2;
     int yyy=chin->y-spriteheight[sppic]/symult;
-    if (is_pos_in_sprite(xx,yy,xxx,yyy,sppic)==FALSE) continue;
+    if (is_pos_in_sprite(xx,yy,xxx,yyy,sppic,0,0,0)==FALSE) continue;
     if (chin->y<lowestyp) continue;
     lowestyp=chin->y;
     lowestwas=cc;
@@ -3911,6 +3912,7 @@ extern void  blit_sprite(...);               // 2.50: 0xd92c
 extern void  move_character_to_xy(...);      // 2.50: 0xf914
 extern int   find_overlay_of_type(...);      // 2.50: 0x7828
 extern void  helper_0x94c04(...);            // 2.50: 0x94c04 varargs formatter
+const char *GetTranslation(const char *s);   // 2.50: 0x0d1ec
 extern void  helper_0xdc48(...);             // 2.20: 0xdc48 (per-object pre-step)
 extern void  helper_0x8060(...);             // 2.20: 0x8060 (recalculation hook)
 extern char *treemap_find(...);              // 2.50: 0x3c1b0
@@ -4030,10 +4032,9 @@ int CreateGraphicOverlay(int xx, int yy, int slot, int trans) {
  */
 /* 0x11734 */
 int CreateTextOverlay(int xx, int yy, int wii, int fontid, int clr, char *texx, ...) {
-  char buf[0x1fc];              /* the local frame was 0x1fc bytes ([ebp-0x1f4]) */
+  char buf[0x1f4];              /* the local frame is 0x1fc: buf[0x1f4]+ap+saved */
   va_list ap; va_start(ap, texx);
-  helper_0x94c04(buf, texx, ap);   /* varargs formatting helper -- body computes a length via
-                                      0x9c8e0 and writes buf[0]=0; see UNRESOLVED */
+  vsprintf(buf, GetTranslation(texx), ap);   /* 0x20427 GetTranslation(0xd1ec), 0x20439 vsprintf(0x127c20) */
   va_end(ap);
   if (xx != 0x7530 /*OVR_AUTOPLACE*/) {
     xx  *= scalex;                 /* 0xaf204 */
@@ -4045,11 +4046,7 @@ int CreateTextOverlay(int xx, int yy, int wii, int fontid, int clr, char *texx, 
   if (clr == 0) clr = 0x10;
   int saved = crover_id /*0xc0390*/;
   crover_id = 2;
-  _display_at(xx, yy, wii, texx, saved, fontid);   /* 0x11070
-     UNRESOLVED: the draft had a 7-arg tail call (_display_at(...,fontid,-clr)); the
-     2.50 _display_at in this tree takes 6 args and is void. The return value of
-     CreateTextOverlay is not recovered -> 0. */
-  return 0;
+  return _display_at(xx, yy, wii, buf, saved, fontid, -clr);   /* 0x1fba4: 7 args (add $0x1c), arg4=&buf, returns its eax */
 }
 
 /* ---- DisableHotspot
@@ -4295,7 +4292,7 @@ int GetObjectAt(int x, int y) {
     int oy = objects[i].y;                        /* +0x04 */
     int pic = *(short *)((char *)&objects[i] + 0x0c);
     if (!is_pos_in_sprite(x, y, ox, oy - spriteheight[pic] /*0xca94c*/ / scaley,
-                          pic) /* 0x15fe4; UNRESOLVED: draft passed 3 extra 0 args */)
+                          pic, 0, 0, 0) /* 0x267a4: push 0,0,0,pic,oy-h/s,ox,y,x; add $0x20 */)
       continue;
     int base = *(short *)((char *)&objects[i] + 0x0e);
     if (base <= 0) base = objects[i].y;

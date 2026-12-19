@@ -185,7 +185,7 @@
      "norm": "push esi"
     },
     "object": {
-     "addr": 109811,
+     "addr": 109799,
      "text": "push   0xc61c",
      "norm": "push T"
     }
@@ -205,7 +205,7 @@
      "norm": "sub esp,0x20"
     },
     "object": {
-     "addr": 97999,
+     "addr": 97987,
      "text": "sub    esp,0x40",
      "norm": "sub esp,0x40"
     }
@@ -225,7 +225,7 @@
      "norm": "je T"
     },
     "object": {
-     "addr": 96250,
+     "addr": 96238,
      "text": "setne  al",
      "norm": "setne al"
     }
@@ -245,8 +245,8 @@
      "norm": "mov eax,DWORD PTR [ebp+0xc]"
     },
     "object": {
-     "addr": 106778,
-     "text": "mov    DWORD PTR ds:0x35cbc,0x0",
+     "addr": 106766,
+     "text": "mov    DWORD PTR ds:0x35cb0,0x0",
      "norm": "mov DWORD PTR ds:G,0x0"
     }
    },
@@ -265,7 +265,7 @@
      "norm": "mov edx,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 98921,
+     "addr": 98909,
      "text": "add    eax,0xc",
      "norm": "add eax,0xc"
     }
@@ -285,8 +285,8 @@
      "norm": "jne T"
     },
     "object": {
-     "addr": 94685,
-     "text": "je     171e4 <_GetSaveSlotDescription__FiPc+0x34>",
+     "addr": 94673,
+     "text": "je     171d8 <_GetSaveSlotDescription__FiPc+0x34>",
      "norm": "je T"
     }
    },
@@ -306,7 +306,7 @@
     },
     "object": {
      "addr": 22870,
-     "text": "cmp    DWORD PTR ds:0x34eb0,0x0",
+     "text": "cmp    DWORD PTR ds:0x34ea4,0x0",
      "norm": "cmp DWORD PTR ds:G,0x0"
     }
    },
@@ -366,7 +366,7 @@
     },
     "object": {
      "addr": 24819,
-     "text": "cmp    DWORD PTR ds:0x35000,edx",
+     "text": "cmp    DWORD PTR ds:0x34ff4,edx",
      "norm": "cmp DWORD PTR ds:G,edx"
     }
    },
@@ -385,7 +385,7 @@
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     },
     "object": {
-     "addr": 109103,
+     "addr": 109091,
      "text": "push   0xf8b4",
      "norm": "push T"
     }
@@ -405,7 +405,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 97751,
+     "addr": 97739,
      "text": "sub    esp,0x4",
      "norm": "sub esp,0x4"
     }
@@ -425,7 +425,7 @@
      "norm": "push ebx"
     },
     "object": {
-     "addr": 109459,
+     "addr": 109447,
      "text": "push   0xfbe4",
      "norm": "push T"
     }
@@ -485,7 +485,7 @@
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     },
     "object": {
-     "addr": 106903,
+     "addr": 106891,
      "text": "push   0x14084",
      "norm": "push T"
     }
@@ -505,7 +505,7 @@
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     },
     "object": {
-     "addr": 106955,
+     "addr": 106943,
      "text": "push   0x1411c",
      "norm": "push T"
     }
@@ -525,7 +525,7 @@
      "norm": "mov eax,ds:G"
     },
     "object": {
-     "addr": 109507,
+     "addr": 109495,
      "text": "push   0x14260",
      "norm": "push T"
     }
@@ -625,7 +625,7 @@
      "norm": "mov DWORD PTR ds:G,0x1"
     },
     "object": {
-     "addr": 100667,
+     "addr": 100655,
      "text": "cmp    DWORD PTR [ebp+0x8],0xffffffff",
      "norm": "cmp DWORD PTR [ebp+0x8],0xffffffff"
     }
@@ -645,7 +645,7 @@
      "norm": "je T"
     },
     "object": {
-     "addr": 95794,
+     "addr": 95782,
      "text": "setne  al",
      "norm": "setne al"
     }
@@ -665,7 +665,7 @@
      "norm": "push ebx"
     },
     "object": {
-     "addr": 101571,
+     "addr": 101559,
      "text": "sub    esp,0x4",
      "norm": "sub esp,0x4"
     }
@@ -685,7 +685,7 @@
      "norm": "call T"
     },
     "object": {
-     "addr": 107647,
+     "addr": 107635,
      "text": "push   0x14de0",
      "norm": "push T"
     }
@@ -705,7 +705,7 @@
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     },
     "object": {
-     "addr": 108907,
+     "addr": 108895,
      "text": "push   0x15108",
      "norm": "push T"
     }
@@ -725,7 +725,7 @@
      "norm": "cmp DWORD PTR ds:G,0x0"
     },
     "object": {
-     "addr": 96051,
+     "addr": 96039,
      "text": "cmp    DWORD PTR ds:0xc03a4,0x0",
      "norm": "cmp DWORD PTR ds:T,0x0"
     }
@@ -745,7 +745,7 @@
      "norm": "push edi"
     },
     "object": {
-     "addr": 109315,
+     "addr": 109303,
      "text": "push   0x16ad4",
      "norm": "push T"
     }
@@ -765,7 +765,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 110083,
+     "addr": 110071,
      "text": "push   0x199e0",
      "norm": "push T"
     }
@@ -825,7 +825,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 92054,
+     "addr": 92014,
      "text": "mov    eax,DWORD PTR [ebp+0x10]",
      "norm": "mov eax,DWORD PTR [ebp+0x10]"
     }
@@ -837,17 +837,17 @@
    "start": "132104",
    "end": "132389",
    "target_insns": 92,
-   "object_insns": 85,
+   "object_insns": 90,
    "first_diff": {
     "target": {
-     "addr": 132107,
-     "text": "sub    esp,0x1fc",
-     "norm": "sub esp,0x1fc"
+     "addr": 132235,
+     "text": "sar    eax,1",
+     "norm": "sar eax,1"
     },
     "object": {
-     "addr": 92263,
-     "text": "sub    esp,0x204",
-     "norm": "sub esp,0x204"
+     "addr": 92351,
+     "text": "sar    eax,0x1",
+     "norm": "sar eax,0x1"
     }
    },
    "note": ""
@@ -865,7 +865,7 @@
      "norm": "call T"
     },
     "object": {
-     "addr": 105437,
+     "addr": 105425,
      "text": "lea    eax,[ebp-0x1f4]",
      "norm": "lea eax,[ebp-0x1f4]"
     }
@@ -885,7 +885,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 92631,
+     "addr": 92611,
      "text": "sub    esp,0xc",
      "norm": "sub esp,0xc"
     }
@@ -897,7 +897,7 @@
    "start": "132920",
    "end": "133142",
    "target_insns": 76,
-   "object_insns": 73,
+   "object_insns": 74,
    "first_diff": {
     "target": {
      "addr": 132923,
@@ -905,7 +905,7 @@
      "norm": "sub esp,0x1f8"
     },
     "object": {
-     "addr": 54423,
+     "addr": 54415,
      "text": "sub    esp,0x130",
      "norm": "sub esp,0x130"
     }
@@ -925,7 +925,7 @@
      "norm": "push esi"
     },
     "object": {
-     "addr": 105051,
+     "addr": 105039,
      "text": "sub    esp,0x4",
      "norm": "sub esp,0x4"
     }
@@ -945,8 +945,8 @@
      "norm": "call T"
     },
     "object": {
-     "addr": 108292,
-     "text": "push   0x1a6ee",
+     "addr": 108280,
+     "text": "push   0x1a6e2",
      "norm": "push T"
     }
    },
@@ -965,7 +965,7 @@
      "norm": "cmp DWORD PTR ds:G,0x0"
     },
     "object": {
-     "addr": 107795,
+     "addr": 107783,
      "text": "push   0x20d48",
      "norm": "push T"
     }
@@ -985,7 +985,7 @@
      "norm": "mov edx,DWORD PTR ds:G"
     },
     "object": {
-     "addr": 107699,
+     "addr": 107687,
      "text": "push   0x20d64",
      "norm": "push T"
     }
@@ -1005,7 +1005,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 107095,
+     "addr": 107083,
      "text": "push   0x22270",
      "norm": "push T"
     }
@@ -1025,7 +1025,7 @@
      "norm": "cmp DWORD PTR [ebp+0x8],0xffffffff"
     },
     "object": {
-     "addr": 106999,
+     "addr": 106987,
      "text": "push   0x224d4",
      "norm": "push T"
     }
@@ -1037,7 +1037,7 @@
    "start": "140676",
    "end": "140749",
    "target_insns": 23,
-   "object_insns": 49,
+   "object_insns": 50,
    "first_diff": {
     "target": {
      "addr": 140679,
@@ -1057,7 +1057,7 @@
    "start": "140796",
    "end": "140905",
    "target_insns": 34,
-   "object_insns": 473,
+   "object_insns": 474,
    "first_diff": {
     "target": {
      "addr": 140799,
@@ -1065,7 +1065,7 @@
      "norm": "sub esp,0x1f8"
     },
     "object": {
-     "addr": 54639,
+     "addr": 54635,
      "text": "sub    esp,0x34",
      "norm": "sub esp,0x34"
     }
@@ -1105,7 +1105,7 @@
      "norm": "sub esp,0x3ec"
     },
     "object": {
-     "addr": 107047,
+     "addr": 107035,
      "text": "push   0x22b84",
      "norm": "push T"
     }
@@ -1145,7 +1145,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 108699,
+     "addr": 108687,
      "text": "push   0x22d10",
      "norm": "push T"
     }
@@ -1165,7 +1165,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 108655,
+     "addr": 108643,
      "text": "push   0x22de4",
      "norm": "push T"
     }
@@ -1185,7 +1185,7 @@
      "norm": "mov DWORD PTR ds:G,0x1"
     },
     "object": {
-     "addr": 108375,
+     "addr": 108363,
      "text": "push   0x22e4c",
      "norm": "push T"
     }
@@ -1205,7 +1205,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 108743,
+     "addr": 108731,
      "text": "push   0x22e94",
      "norm": "push T"
     }
@@ -1225,7 +1225,7 @@
      "norm": "sub esp,0x1fc"
     },
     "object": {
-     "addr": 108551,
+     "addr": 108539,
      "text": "push   0x22eac",
      "norm": "push T"
     }
@@ -1245,7 +1245,7 @@
      "norm": "sub esp,0xbc4"
     },
     "object": {
-     "addr": 108607,
+     "addr": 108595,
      "text": "push   0x22f94",
      "norm": "push T"
     }
@@ -1265,7 +1265,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 108419,
+     "addr": 108407,
      "text": "push   0x23124",
      "norm": "push T"
     }
@@ -1285,7 +1285,7 @@
      "norm": "sub esp,0x8"
     },
     "object": {
-     "addr": 108463,
+     "addr": 108451,
      "text": "push   0x231d0",
      "norm": "push T"
     }
@@ -1305,7 +1305,7 @@
      "norm": "mov DWORD PTR ds:G,0x1"
     },
     "object": {
-     "addr": 108511,
+     "addr": 108499,
      "text": "push   0x2329c",
      "norm": "push T"
     }
@@ -1326,7 +1326,7 @@
     },
     "object": {
      "addr": 57499,
-     "text": "push   0x35d98",
+     "text": "push   0x35d8c",
      "norm": "push G"
     }
    },
@@ -1385,7 +1385,7 @@
      "norm": "mov edx,DWORD PTR [ebp+0xc]"
     },
     "object": {
-     "addr": 103972,
+     "addr": 103960,
      "text": "cmp    DWORD PTR [ebp+0xc],0x0",
      "norm": "cmp DWORD PTR [ebp+0xc],0x0"
     }
@@ -1405,7 +1405,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 109555,
+     "addr": 109543,
      "text": "push   0x23924",
      "norm": "push T"
     }
@@ -1425,7 +1425,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 109155,
+     "addr": 109143,
      "text": "push   0x23998",
      "norm": "push T"
     }
@@ -1445,7 +1445,7 @@
      "norm": "sub esp,0x8"
     },
     "object": {
-     "addr": 102315,
+     "addr": 102303,
      "text": "sub    esp,0xc",
      "norm": "sub esp,0xc"
     }
@@ -1505,7 +1505,7 @@
      "norm": "mov eax,DWORD PTR [eax+edx*1+0x2898]"
     },
     "object": {
-     "addr": 96765,
+     "addr": 96753,
      "text": "mov    eax,DWORD PTR [eax+edx*1+0x387c]",
      "norm": "mov eax,DWORD PTR [eax+edx*1+0x387c]"
     }
@@ -1585,7 +1585,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 107463,
+     "addr": 107451,
      "text": "push   0x2445c",
      "norm": "push T"
     }
@@ -1645,7 +1645,7 @@
      "norm": "mov DWORD PTR [ebp-0xc],edi"
     },
     "object": {
-     "addr": 91150,
+     "addr": 91110,
      "text": "mov    DWORD PTR [ebp-0x4],edi",
      "norm": "mov DWORD PTR [ebp-0x4],edi"
     }
@@ -1665,8 +1665,8 @@
      "norm": "mov BYTE PTR ds:G,0x0"
     },
     "object": {
-     "addr": 90428,
-     "text": "push   0x3516c",
+     "addr": 90388,
+     "text": "push   0x35160",
      "norm": "push G"
     }
    },
@@ -1685,7 +1685,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 110123,
+     "addr": 110111,
      "text": "push   0x251d0",
      "norm": "push T"
     }
@@ -1705,7 +1705,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 110167,
+     "addr": 110155,
      "text": "push   0x2520c",
      "norm": "push T"
     }
@@ -1725,7 +1725,7 @@
      "norm": "cmp DWORD PTR [ebp+0xc],0x0"
     },
     "object": {
-     "addr": 109939,
+     "addr": 109927,
      "text": "push   0x25264",
      "norm": "push T"
     }
@@ -1745,7 +1745,7 @@
      "norm": "cmp DWORD PTR [ebp+0x8],0x1"
     },
     "object": {
-     "addr": 95042,
+     "addr": 95030,
      "text": "mov    eax,DWORD PTR [ebp+0x8]",
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     }
@@ -1785,7 +1785,7 @@
      "norm": "cmp DWORD PTR ds:G,0x0"
     },
     "object": {
-     "addr": 108327,
+     "addr": 108315,
      "text": "push   0x25b18",
      "norm": "push T"
     }
@@ -1845,7 +1845,7 @@
      "norm": "sub esp,0x8"
     },
     "object": {
-     "addr": 96423,
+     "addr": 96411,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -1885,7 +1885,7 @@
      "norm": "sub esp,0x8"
     },
     "object": {
-     "addr": 107271,
+     "addr": 107259,
      "text": "push   0x261d8",
      "norm": "push T"
     }
@@ -1905,7 +1905,7 @@
      "norm": "sub esp,0x10"
     },
     "object": {
-     "addr": 107319,
+     "addr": 107307,
      "text": "push   0x26394",
      "norm": "push T"
     }
@@ -1925,7 +1925,7 @@
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     },
     "object": {
-     "addr": 107551,
+     "addr": 107539,
      "text": "push   0x264b8",
      "norm": "push T"
     }
@@ -1937,7 +1937,7 @@
    "start": "157324",
    "end": "157713",
    "target_insns": 120,
-   "object_insns": 110,
+   "object_insns": 113,
    "first_diff": {
     "target": {
      "addr": 157327,
@@ -1945,7 +1945,7 @@
      "norm": "sub esp,0x18"
     },
     "object": {
-     "addr": 94075,
+     "addr": 94055,
      "text": "sub    esp,0x1c",
      "norm": "sub esp,0x1c"
     }
@@ -1965,7 +1965,7 @@
      "norm": "sub esp,0x8"
     },
     "object": {
-     "addr": 108959,
+     "addr": 108947,
      "text": "push   0x2685c",
      "norm": "push T"
     }
@@ -1985,7 +1985,7 @@
      "norm": "mov ecx,DWORD PTR ds:G"
     },
     "object": {
-     "addr": 107231,
+     "addr": 107219,
      "text": "push   0x26ea4",
      "norm": "push T"
     }
@@ -2005,7 +2005,7 @@
      "norm": "sub esp,0x8"
     },
     "object": {
-     "addr": 108799,
+     "addr": 108787,
      "text": "push   0x26f20",
      "norm": "push T"
     }
@@ -2025,7 +2025,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 107747,
+     "addr": 107735,
      "text": "push   0x271dc",
      "norm": "push T"
     }
@@ -2045,7 +2045,7 @@
      "norm": "sub esp,0x8"
     },
     "object": {
-     "addr": 108851,
+     "addr": 108839,
      "text": "push   0x27548",
      "norm": "push T"
     }
@@ -2065,7 +2065,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 67731,
+     "addr": 67691,
      "text": "sub    esp,0xc",
      "norm": "sub esp,0xc"
     }
@@ -2085,8 +2085,8 @@
      "norm": "setle dl"
     },
     "object": {
-     "addr": 98599,
-     "text": "jle    18134 <_RemoveWalkableArea__Fi+0x14>",
+     "addr": 98587,
+     "text": "jle    18128 <_RemoveWalkableArea__Fi+0x14>",
      "norm": "jle T"
     }
    },
@@ -2105,8 +2105,8 @@
      "norm": "setle dl"
     },
     "object": {
-     "addr": 99015,
-     "text": "jle    182d4 <_RestoreWalkableArea__Fi+0x14>",
+     "addr": 99003,
+     "text": "jle    182c8 <_RestoreWalkableArea__Fi+0x14>",
      "norm": "jle T"
     }
    },
@@ -2125,8 +2125,8 @@
      "norm": "setle dl"
     },
     "object": {
-     "addr": 92579,
-     "text": "jle    169b0 <_DisableHotspot__Fi+0x14>",
+     "addr": 92559,
+     "text": "jle    1699c <_DisableHotspot__Fi+0x14>",
      "norm": "jle T"
     }
    },
@@ -2145,8 +2145,8 @@
      "norm": "setle dl"
     },
     "object": {
-     "addr": 92887,
-     "text": "jle    16ae4 <_EnableHotspot__Fi+0x14>",
+     "addr": 92867,
+     "text": "jle    16ad0 <_EnableHotspot__Fi+0x14>",
      "norm": "jle T"
     }
    },
@@ -2165,8 +2165,8 @@
      "norm": "setle dl"
     },
     "object": {
-     "addr": 105863,
-     "text": "jle    19d94 <_SetWalkBehindBase__Fii+0x14>",
+     "addr": 105851,
+     "text": "jle    19d88 <_SetWalkBehindBase__Fii+0x14>",
      "norm": "jle T"
     }
    },
@@ -2185,7 +2185,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 93279,
+     "addr": 93259,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -2205,7 +2205,7 @@
      "norm": "mov DWORD PTR ds:G,0xffffffff"
     },
     "object": {
-     "addr": 109851,
+     "addr": 109839,
      "text": "push   0x27edc",
      "norm": "push T"
     }
@@ -2225,7 +2225,7 @@
      "norm": "cmp DWORD PTR ds:G,0x0"
     },
     "object": {
-     "addr": 95811,
+     "addr": 95799,
      "text": "cmp    DWORD PTR ds:0xc0348,0x0",
      "norm": "cmp DWORD PTR ds:T,0x0"
     }
@@ -2245,7 +2245,7 @@
      "norm": "cmp DWORD PTR ds:G,0x0"
     },
     "object": {
-     "addr": 100527,
+     "addr": 100515,
      "text": "cmp    DWORD PTR ds:0xbff48,0x0",
      "norm": "cmp DWORD PTR ds:T,0x0"
     }
@@ -2265,7 +2265,7 @@
      "norm": "cmp DWORD PTR ds:G,0x5"
     },
     "object": {
-     "addr": 109055,
+     "addr": 109043,
      "text": "push   0x28068",
      "norm": "push T"
     }
@@ -2285,7 +2285,7 @@
      "norm": "cmp DWORD PTR ds:G,0x5"
     },
     "object": {
-     "addr": 107415,
+     "addr": 107403,
      "text": "push   0x280a8",
      "norm": "push T"
     }
@@ -2305,7 +2305,7 @@
      "norm": "cmp DWORD PTR ds:G,0x0"
     },
     "object": {
-     "addr": 109007,
+     "addr": 108995,
      "text": "push   0x28100",
      "norm": "push T"
     }
@@ -2325,7 +2325,7 @@
      "norm": "cmp DWORD PTR ds:G,0x0"
     },
     "object": {
-     "addr": 107367,
+     "addr": 107355,
      "text": "push   0x2811c",
      "norm": "push T"
     }
@@ -2345,8 +2345,8 @@
      "norm": "mov ds:G,al"
     },
     "object": {
-     "addr": 103700,
-     "text": "mov    BYTE PTR ds:0x20d7d,al",
+     "addr": 103688,
+     "text": "mov    BYTE PTR ds:0x20d71,al",
      "norm": "mov BYTE PTR ds:G,al"
     }
    },
@@ -2365,7 +2365,7 @@
      "norm": "push esi"
     },
     "object": {
-     "addr": 104711,
+     "addr": 104699,
      "text": "sub    esp,0x4",
      "norm": "sub esp,0x4"
     }
@@ -2385,7 +2385,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 70619,
+     "addr": 70579,
      "text": "push   ebx",
      "norm": "push ebx"
     }
@@ -2405,7 +2405,7 @@
      "norm": "push esi"
     },
     "object": {
-     "addr": 93395,
+     "addr": 93375,
      "text": "push   ebx",
      "norm": "push ebx"
     }
@@ -2425,7 +2425,7 @@
      "norm": "push esi"
     },
     "object": {
-     "addr": 109211,
+     "addr": 109199,
      "text": "push   0x28a60",
      "norm": "push T"
     }
@@ -2445,7 +2445,7 @@
      "norm": "push edi"
     },
     "object": {
-     "addr": 101779,
+     "addr": 101767,
      "text": "sub    esp,0x4",
      "norm": "sub esp,0x4"
     }
@@ -2465,7 +2465,7 @@
      "norm": "mov DWORD PTR [ebp-0x4],0x0"
     },
     "object": {
-     "addr": 99070,
+     "addr": 99058,
      "text": "mov    DWORD PTR [ebp-0x24],0x0",
      "norm": "mov DWORD PTR [ebp-0x24],0x0"
     }
@@ -2485,7 +2485,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 70811,
+     "addr": 70771,
      "text": "mov    eax,DWORD PTR [ebp+0xc]",
      "norm": "mov eax,DWORD PTR [ebp+0xc]"
     }
@@ -2505,7 +2505,7 @@
      "norm": "push ebx"
     },
     "object": {
-     "addr": 70843,
+     "addr": 70803,
      "text": "mov    eax,DWORD PTR [ebp+0x8]",
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     }
@@ -2525,7 +2525,7 @@
      "norm": "push T"
     },
     "object": {
-     "addr": 70863,
+     "addr": 70823,
      "text": "mov    eax,DWORD PTR [ebp+0x8]",
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     }
@@ -2545,8 +2545,8 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 107188,
-     "text": "push   0x1a29a",
+     "addr": 107176,
+     "text": "push   0x1a28e",
      "norm": "push T"
     }
    },
@@ -2565,7 +2565,7 @@
      "norm": "cmp DWORD PTR [ebp+0xc],0x1000"
     },
     "object": {
-     "addr": 70982,
+     "addr": 70942,
      "text": "mov    eax,DWORD PTR [ebp+0x8]",
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     }
@@ -2585,7 +2585,7 @@
      "norm": "push ebx"
     },
     "object": {
-     "addr": 107135,
+     "addr": 107123,
      "text": "push   0x29628",
      "norm": "push T"
     }
@@ -2605,7 +2605,7 @@
      "norm": "push T"
     },
     "object": {
-     "addr": 93207,
+     "addr": 93187,
      "text": "mov    eax,DWORD PTR [ebp+0x8]",
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     }
@@ -2625,7 +2625,7 @@
      "norm": "push T"
     },
     "object": {
-     "addr": 93087,
+     "addr": 93067,
      "text": "sub    esp,0x4",
      "norm": "sub esp,0x4"
     }
@@ -2645,7 +2645,7 @@
      "norm": "push T"
     },
     "object": {
-     "addr": 93151,
+     "addr": 93131,
      "text": "mov    eax,DWORD PTR [ebp+0x8]",
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     }
@@ -2665,7 +2665,7 @@
      "norm": "push T"
     },
     "object": {
-     "addr": 93179,
+     "addr": 93159,
      "text": "mov    eax,DWORD PTR [ebp+0x8]",
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     }
@@ -2685,7 +2685,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 71111,
+     "addr": 71071,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -2705,7 +2705,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 71279,
+     "addr": 71239,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -2725,7 +2725,7 @@
      "norm": "push ebx"
     },
     "object": {
-     "addr": 102663,
+     "addr": 102651,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -2745,7 +2745,7 @@
      "norm": "cmp DWORD PTR ds:G,0x0"
     },
     "object": {
-     "addr": 106795,
+     "addr": 106783,
      "text": "dec    DWORD PTR ds:0x0",
      "norm": "dec DWORD PTR ds:G"
     }
@@ -2765,7 +2765,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 107511,
+     "addr": 107499,
      "text": "push   0x29db8",
      "norm": "push T"
     }
@@ -2785,7 +2785,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 109763,
+     "addr": 109751,
      "text": "push   0x29f6c",
      "norm": "push T"
     }
@@ -2805,7 +2805,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 107839,
+     "addr": 107827,
      "text": "push   0x2a1fc",
      "norm": "push T"
     }
@@ -2825,7 +2825,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 108043,
+     "addr": 108031,
      "text": "push   0x2a298",
      "norm": "push T"
     }
@@ -2845,7 +2845,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 107991,
+     "addr": 107979,
      "text": "push   0x2a2f4",
      "norm": "push T"
     }
@@ -2865,7 +2865,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 107939,
+     "addr": 107927,
      "text": "push   0x2a34c",
      "norm": "push T"
     }
@@ -2885,7 +2885,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 108147,
+     "addr": 108135,
      "text": "push   0x2a3c4",
      "norm": "push T"
     }
@@ -2905,7 +2905,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 108195,
+     "addr": 108183,
      "text": "push   0x2a434",
      "norm": "push T"
     }
@@ -2925,7 +2925,7 @@
      "norm": "sub esp,0x1fc"
     },
     "object": {
-     "addr": 108095,
+     "addr": 108083,
      "text": "push   0x2a4b0",
      "norm": "push T"
     }
@@ -2945,7 +2945,7 @@
      "norm": "sub esp,0x12c"
     },
     "object": {
-     "addr": 107887,
+     "addr": 107875,
      "text": "push   0x2a824",
      "norm": "push T"
     }
@@ -2965,7 +2965,7 @@
      "norm": "mov DWORD PTR [ebp+0x10],eax"
     },
     "object": {
-     "addr": 103209,
+     "addr": 103197,
      "text": "cmp    eax,0xbe",
      "norm": "cmp eax,0xbe"
     }
@@ -2985,7 +2985,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 109411,
+     "addr": 109399,
      "text": "push   0x2ab30",
      "norm": "push T"
     }
@@ -3005,7 +3005,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 104439,
+     "addr": 104427,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -3025,7 +3025,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 94811,
+     "addr": 94799,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -3045,7 +3045,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 109367,
+     "addr": 109355,
      "text": "push   0x2aec8",
      "norm": "push T"
     }
@@ -3065,7 +3065,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 100975,
+     "addr": 100963,
      "text": "cmp    DWORD PTR [ebp+0x8],0x0",
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
@@ -3085,7 +3085,7 @@
      "norm": "mov DWORD PTR ds:G,0x1"
     },
     "object": {
-     "addr": 90457,
+     "addr": 90417,
      "text": "push   0x7",
      "norm": "push 0x7"
     }
@@ -3105,8 +3105,8 @@
      "norm": "mov DWORD PTR ds:G,0x1"
     },
     "object": {
-     "addr": 90475,
-     "text": "dec    DWORD PTR ds:0x3501c",
+     "addr": 90435,
+     "text": "dec    DWORD PTR ds:0x35010",
      "norm": "dec DWORD PTR ds:G"
     }
    },
@@ -3125,7 +3125,7 @@
      "norm": "cmp DWORD PTR ds:G,0x0"
     },
     "object": {
-     "addr": 107603,
+     "addr": 107591,
      "text": "push   0x2b1ac",
      "norm": "push T"
     }
@@ -3145,8 +3145,8 @@
      "norm": "push ebx"
     },
     "object": {
-     "addr": 71483,
-     "text": "cmp    DWORD PTR ds:0x34eb0,0x0",
+     "addr": 71443,
+     "text": "cmp    DWORD PTR ds:0x34ea4,0x0",
      "norm": "cmp DWORD PTR ds:G,0x0"
     }
    },
@@ -3165,7 +3165,7 @@
      "norm": "mov DWORD PTR ds:G,0x0"
     },
     "object": {
-     "addr": 71615,
+     "addr": 71575,
      "text": "mov    eax,DWORD PTR [ebp+0xc]",
      "norm": "mov eax,DWORD PTR [ebp+0xc]"
     }
@@ -3185,7 +3185,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 98723,
+     "addr": 98711,
      "text": "sub    esp,0x4",
      "norm": "sub esp,0x4"
     }
@@ -3205,8 +3205,8 @@
      "norm": "push 0x3e7"
     },
     "object": {
-     "addr": 109720,
-     "text": "push   0x1ac7e",
+     "addr": 109708,
+     "text": "push   0x1ac72",
      "norm": "push T"
     }
    },
@@ -3225,7 +3225,7 @@
      "norm": "cmp DWORD PTR ds:G,0x0"
     },
     "object": {
-     "addr": 106851,
+     "addr": 106839,
      "text": "push   0x2b584",
      "norm": "push T"
     }
@@ -3245,7 +3245,7 @@
      "norm": "mov ecx,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 71927,
+     "addr": 71887,
      "text": "mov    edx,DWORD PTR [ebp+0x8]",
      "norm": "mov edx,DWORD PTR [ebp+0x8]"
     }
@@ -3265,7 +3265,7 @@
      "norm": "mov edx,eax"
     },
     "object": {
-     "addr": 106037,
+     "addr": 106025,
      "text": "and    eax,0x1",
      "norm": "and eax,0x1"
     }
@@ -3285,7 +3285,7 @@
      "norm": "inc DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 72614,
+     "addr": 72574,
      "text": "call   0 <.text>",
      "norm": "call T"
     }
@@ -3305,7 +3305,7 @@
      "norm": "mov DWORD PTR ds:G,0x1"
     },
     "object": {
-     "addr": 72715,
+     "addr": 72675,
      "text": "mov    eax,DWORD PTR [ebp+0x8]",
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     }
@@ -3325,7 +3325,7 @@
      "norm": "movsx eax,WORD PTR ds:G"
     },
     "object": {
-     "addr": 93631,
+     "addr": 93611,
      "text": "movsx  eax,WORD PTR ds:0xb2a8c",
      "norm": "movsx eax,WORD PTR ds:T"
     }
@@ -3345,8 +3345,8 @@
      "norm": "setge dl"
     },
     "object": {
-     "addr": 95548,
-     "text": "jge    17558 <_GetWalkableAreaAt__Fii+0x50>",
+     "addr": 95536,
+     "text": "jge    1754c <_GetWalkableAreaAt__Fii+0x50>",
      "norm": "jge T"
     }
    },
@@ -3365,7 +3365,7 @@
      "norm": "cmp DWORD PTR ds:G,0x0"
     },
     "object": {
-     "addr": 93707,
+     "addr": 93687,
      "text": "cmp    DWORD PTR ds:0xc0298,0x0",
      "norm": "cmp DWORD PTR ds:T,0x0"
     }
@@ -3385,7 +3385,7 @@
      "norm": "sub esp,0x8"
     },
     "object": {
-     "addr": 72771,
+     "addr": 72731,
      "text": "sub    esp,0x10",
      "norm": "sub esp,0x10"
     }
@@ -3405,7 +3405,7 @@
      "norm": "cmp DWORD PTR [ebp+0xc],0x1000"
     },
     "object": {
-     "addr": 73671,
+     "addr": 73631,
      "text": "mov    eax,DWORD PTR [ebp+0x8]",
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     }
@@ -3425,7 +3425,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 97338,
+     "addr": 97326,
      "text": "mov    eax,DWORD PTR [ebp+0xc]",
      "norm": "mov eax,DWORD PTR [ebp+0xc]"
     }
@@ -3445,7 +3445,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 108243,
+     "addr": 108231,
      "text": "push   0x2c4e8",
      "norm": "push T"
     }
@@ -3465,7 +3465,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 102059,
+     "addr": 102047,
      "text": "sub    esp,0x4",
      "norm": "sub esp,0x4"
     }
@@ -3485,7 +3485,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 105215,
+     "addr": 105203,
      "text": "sub    esp,0x4",
      "norm": "sub esp,0x4"
     }
@@ -3505,7 +3505,7 @@
      "norm": "push esi"
     },
     "object": {
-     "addr": 73894,
+     "addr": 73854,
      "text": "mov    eax,DWORD PTR [ebp+0x8]",
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     }
@@ -3525,7 +3525,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 74087,
+     "addr": 74047,
      "text": "push   esi",
      "norm": "push esi"
     }
@@ -3545,7 +3545,7 @@
      "norm": "push esi"
     },
     "object": {
-     "addr": 91862,
+     "addr": 91822,
      "text": "push   ebx",
      "norm": "push ebx"
     }
@@ -3565,7 +3565,7 @@
      "norm": "push esi"
     },
     "object": {
-     "addr": 101415,
+     "addr": 101403,
      "text": "sub    esp,0x4",
      "norm": "sub esp,0x4"
     }
@@ -3585,7 +3585,7 @@
      "norm": "push esi"
     },
     "object": {
-     "addr": 109271,
+     "addr": 109259,
      "text": "push   0x2cea8",
      "norm": "push T"
     }
@@ -3605,7 +3605,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 109607,
+     "addr": 109595,
      "text": "push   0x2cf98",
      "norm": "push T"
     }
@@ -3625,7 +3625,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 109667,
+     "addr": 109655,
      "text": "push   0x2d068",
      "norm": "push T"
     }
@@ -3645,7 +3645,7 @@
      "norm": "sub esp,0x18"
     },
     "object": {
-     "addr": 74243,
+     "addr": 74203,
      "text": "sub    esp,0x14",
      "norm": "sub esp,0x14"
     }
@@ -3665,7 +3665,7 @@
      "norm": "mov edx,eax"
     },
     "object": {
-     "addr": 74802,
+     "addr": 74762,
      "text": "mov    ecx,eax",
      "norm": "mov ecx,eax"
     }
@@ -3685,7 +3685,7 @@
      "norm": "cmp WORD PTR [eax+edx*1+0x23c0],0x0"
     },
     "object": {
-     "addr": 75018,
+     "addr": 74978,
      "text": "cmp    WORD PTR [eax+edx*1+0x225c],0x0",
      "norm": "cmp WORD PTR [eax+edx*1+0x225c],0x0"
     }
@@ -3705,7 +3705,7 @@
      "norm": "mov eax,DWORD PTR [ebp+0x8]"
     },
     "object": {
-     "addr": 97003,
+     "addr": 96991,
      "text": "cmp    DWORD PTR [ebp+0x14],0x0",
      "norm": "cmp DWORD PTR [ebp+0x14],0x0"
     }
@@ -3725,7 +3725,7 @@
      "norm": "mov WORD PTR [eax+edx*1+0x68],0x0"
     },
     "object": {
-     "addr": 75179,
+     "addr": 75139,
      "text": "mov    WORD PTR [eax+edx*1+0x3c],0x0",
      "norm": "mov WORD PTR [eax+edx*1+0x3c],0x0"
     }
@@ -3745,8 +3745,8 @@
      "norm": "call T"
     },
     "object": {
-     "addr": 105661,
-     "text": "mov    WORD PTR ds:0x35c2e,0x1",
+     "addr": 105649,
+     "text": "mov    WORD PTR ds:0x35c22,0x1",
      "norm": "mov WORD PTR ds:G,0x1"
     }
    },
@@ -3765,7 +3765,7 @@
      "norm": "call T"
     },
     "object": {
-     "addr": 90646,
+     "addr": 90606,
      "text": "leave",
      "norm": "leave"
     }
@@ -3785,7 +3785,7 @@
      "norm": "sub esp,0x4"
     },
     "object": {
-     "addr": 76479,
+     "addr": 76439,
      "text": "sub    esp,0x8",
      "norm": "sub esp,0x8"
     }
@@ -3805,7 +3805,7 @@
      "norm": "cmp DWORD PTR [ebp+0x8],0x1000"
     },
     "object": {
-     "addr": 109987,
+     "addr": 109975,
      "text": "push   0x2e6dc",
      "norm": "push T"
     }
@@ -3825,7 +3825,7 @@
      "norm": "cmp DWORD PTR [ebp+0x8],0x1000"
     },
     "object": {
-     "addr": 110035,
+     "addr": 110023,
      "text": "push   0x2e710",
      "norm": "push T"
     }
@@ -3845,7 +3845,7 @@
      "norm": "cmp DWORD PTR [ebp+0x8],0x1000"
     },
     "object": {
-     "addr": 106373,
+     "addr": 106361,
      "text": "lea    eax,[ebp+0x10]",
      "norm": "lea eax,[ebp+0x10]"
     }
@@ -3865,7 +3865,7 @@
      "norm": "sub esp,0x24"
     },
     "object": {
-     "addr": 99199,
+     "addr": 99187,
      "text": "sub    esp,0x30",
      "norm": "sub esp,0x30"
     }
@@ -3885,7 +3885,7 @@
      "norm": "mov DWORD PTR ds:G,0x1"
     },
     "object": {
-     "addr": 90379,
+     "addr": 90339,
      "text": "push   0x4",
      "norm": "push 0x4"
     }
@@ -3905,8 +3905,8 @@
      "norm": "mov eax,ds:G"
     },
     "object": {
-     "addr": 90403,
-     "text": "mov    DWORD PTR ds:0x34ea8,0x1",
+     "addr": 90363,
+     "text": "mov    DWORD PTR ds:0x34e9c,0x1",
      "norm": "mov DWORD PTR ds:G,0x1"
     }
    },
@@ -3925,8 +3925,8 @@
      "norm": "mov al,ds:G"
     },
     "object": {
-     "addr": 118577,
-     "text": "mov    al,BYTE PTR ds:0x48fd0",
+     "addr": 118565,
+     "text": "mov    al,BYTE PTR ds:0x48fc4",
      "norm": "mov al,BYTE PTR ds:G"
     }
    },
@@ -4065,7 +4065,7 @@
      "norm": "mov edx,DWORD PTR [eax+0x38]"
     },
     "object": {
-     "addr": 131796,
+     "addr": 131784,
      "text": "mov    edx,DWORD PTR [eax+0x28]",
      "norm": "mov edx,DWORD PTR [eax+0x28]"
     }
@@ -4085,7 +4085,7 @@
      "norm": "mov edx,DWORD PTR [eax+0x34]"
     },
     "object": {
-     "addr": 131856,
+     "addr": 131844,
      "text": "mov    edx,DWORD PTR [eax+0x24]",
      "norm": "mov edx,DWORD PTR [eax+0x24]"
     }
@@ -4265,7 +4265,7 @@
      "norm": "mov ecx,DWORD PTR [eax+0x20]"
     },
     "object": {
-     "addr": 132012,
+     "addr": 132000,
      "text": "mov    ecx,DWORD PTR [eax+0x14]",
      "norm": "mov ecx,DWORD PTR [eax+0x14]"
     }
@@ -4285,7 +4285,7 @@
      "norm": "jmp T"
     },
     "object": {
-     "addr": 109892,
+     "addr": 109880,
      "text": "push   ebp",
      "norm": "push ebp"
     }
