@@ -524,11 +524,16 @@ def resolve_window(W, db, min_ratio=0.80):
     for i in range(len(Wt) - 2):
         for cid in db.shingle.get((Wt[i], Wt[i + 1], Wt[i + 2]), ()):
             votes[cid] += 1
-    # short candidates (<=2 tokens) via 2-token prefix
+    # short candidates (<=2 tokens) via 2-token prefix, and candidates whose
+    # first 4 instructions are identical (a strong opening even when a later
+    # switch jump table decodes differently on the two sides)
     if len(Wt) >= 2:
         for cid in db.prefix.get(tuple(Wt[:2]), ()):
             if len(db.cands[cid]["tokens"]) <= 2:
                 votes[cid] = max(votes[cid], 1)
+    if len(Wt) >= 4:
+        for cid in db.prefix.get(tuple(Wt[:4]), ())[:20]:
+            votes[cid] = max(votes[cid], 3)
     top = [cid for cid, _v in votes.most_common(10)]
     scored = []
     best_q = -1.0

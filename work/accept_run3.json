@@ -1,0 +1,293 @@
+{
+ "stats": {
+  "builds": 6,
+  "build_time": 191.19972681999207
+ },
+ "results": [
+  {
+   "draft": "/workspace/work/parasite/ci37/INIreaditem.c",
+   "name": "INIreaditem",
+   "file": "ac.cpp",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/cpackbitl.c",
+   "name": "cpackbitl",
+   "file": "compress.cpp",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/csavecompressed.c",
+   "name": "csavecompressed",
+   "file": "compress.cpp",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/cunpackbitl.c",
+   "name": "cunpackbitl",
+   "file": "compress.cpp",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/decrypt_text.c",
+   "name": "decrypt_text",
+   "file": "acroom.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/fgetstring.c",
+   "name": "fgetstring",
+   "file": "acroom.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/freadmissout.c",
+   "name": "freadmissout",
+   "file": "acroom.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/freeall.c",
+   "name": "freeall",
+   "file": "acroom.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/INIeof.c",
+   "name": "INIeof",
+   "file": "ac.cpp",
+   "baseline": "match",
+   "result": "mismatch",
+   "target_insns": 11,
+   "object_insns": 11,
+   "first_diff_index": 0,
+   "first_diff": {
+    "target": "push   ebp",
+    "object": "xchg   esp,eax"
+   },
+   "status": "rejected"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/add_to_eventblock.c",
+   "name": "add_to_eventblock",
+   "file": "acroom.h",
+   "baseline": "match",
+   "result": "mismatch",
+   "target_insns": 44,
+   "object_insns": 53,
+   "first_diff_index": 6,
+   "first_diff": {
+    "target": "mov    edx,DWORD PTR [ebp+0x8]",
+    "object": "sub    eax,0xffffff80"
+   },
+   "status": "rejected"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/encrypt_text.c",
+   "name": "encrypt_text",
+   "file": "acroom.h",
+   "baseline": "match",
+   "result": "mismatch",
+   "target_insns": 33,
+   "object_insns": 4,
+   "first_diff_index": 0,
+   "first_diff": {
+    "target": "push   ebp",
+    "object": "pop    esi"
+   },
+   "status": "rejected"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/freemessage.c",
+   "name": "freemessage",
+   "file": "acroom.h",
+   "baseline": "match",
+   "result": "mismatch",
+   "target_insns": 27,
+   "object_insns": 28,
+   "first_diff_index": 3,
+   "first_diff": {
+    "target": "push   ebx",
+    "object": "mov    DWORD PTR [ebp-0x4],0x0"
+   },
+   "status": "rejected"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/getshort.c",
+   "name": "getshort",
+   "file": "wgt2allg.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/load_lzw.c",
+   "name": "load_lzw",
+   "file": "acroom.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/loadcompressed_allegro.c",
+   "name": "loadcompressed_allegro",
+   "file": "acroom.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/printchar.c",
+   "name": "printchar",
+   "file": "wgt2allg.h",
+   "baseline": "mismatch",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/save_lzw.c",
+   "name": "save_lzw",
+   "file": "acroom.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/savecompressed_allegro.c",
+   "name": "savecompressed_allegro",
+   "file": "acroom.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/vga256.c",
+   "name": "vga256",
+   "file": "wgt2allg.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wbutt.c",
+   "name": "wbutt",
+   "file": "wgt2allg.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wcopyscreen.c",
+   "name": "wcopyscreen",
+   "file": "wgt2allg.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wfreesprites.c",
+   "name": "wfreesprites",
+   "file": "wgt2allg.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wgetmode.c",
+   "name": "wgetmode",
+   "file": "wgt2allg.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wcolrotate.c",
+   "name": "wcolrotate",
+   "file": "wgt2allg.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wgettextheight.c",
+   "name": "wgettextheight",
+   "file": "wgt2allg.h",
+   "baseline": "mismatch",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wgettextwidth.c",
+   "name": "wgettextwidth",
+   "file": "wgt2allg.h",
+   "baseline": "mismatch",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wloadblock.c",
+   "name": "wloadblock",
+   "file": "wgt2allg.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wloadfont.c",
+   "name": "wloadfont",
+   "file": "wgt2allg.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wloadsprites.c",
+   "name": "wloadsprites",
+   "file": "wgt2allg.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wnewblock.c",
+   "name": "wnewblock",
+   "file": "wgt2allg.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wputblock.c",
+   "name": "wputblock",
+   "file": "wgt2allg.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wremap.c",
+   "name": "wremap",
+   "file": "wgt2allg.h",
+   "baseline": "mismatch",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wsavesprites.c",
+   "name": "wsavesprites",
+   "file": "wgt2allg.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wsetmode.c",
+   "name": "wsetmode",
+   "file": "wgt2allg.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wsetscreen.c",
+   "name": "wsetscreen",
+   "file": "wgt2allg.h",
+   "baseline": "match",
+   "status": "compile_error"
+  },
+  {
+   "draft": "/workspace/work/parasite/ci37/wsetrgb.c",
+   "name": "wsetrgb",
+   "file": "wgt2allg.h",
+   "baseline": "match",
+   "status": "compile_error"
+  }
+ ],
+ "landed": []
+}

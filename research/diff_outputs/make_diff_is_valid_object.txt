@@ -1,0 +1,31 @@
+
+orig/ac.coff:     file format pe-i386			      |	obj/AC.O:     file format pe-i386
+
+
+Disassembly of section .text:					Disassembly of section .text:
+
+<.text+0x19980>:					      |	<_is_valid_object__Fi>:
+	push   ebp							push   ebp
+	mov    ebp,esp							mov    ebp,esp
+	push   ebx							push   ebx
+	mov    edx,DWORD PTR [ebp+0x8]					mov    edx,DWORD PTR [ebp+0x8]
+	mov    eax,edx							mov    eax,edx
+	shr    eax,0x1f							shr    eax,0x1f
+	mov    ecx,DWORD PTR ds:0xc1148			      |		mov    ecx,DWORD PTR ds:0x28eec
+	cmp    DWORD PTR [ecx+0x4],edx					cmp    DWORD PTR [ecx+0x4],edx
+	setle  bl							setle  bl
+	movzx  ecx,bl							movzx  ecx,bl
+	or     al,cl							or     al,cl
+	test   al,al							test   al,al
+	je     						      |		je     <_is_valid_object__Fi+0x28>
+	xor    eax,eax							xor    eax,eax
+	jmp    						      |		jmp    <_is_valid_object__Fi+0x30>
+	lea    esi,[esi+0x0]						lea    esi,[esi+0x0]
+	mov    eax,0x1							mov    eax,0x1
+	jmp    						      |		jmp    <_is_valid_object__Fi+0x30>
+	nop								nop
+	mov    ebx,DWORD PTR [ebp-0x4]					mov    ebx,DWORD PTR [ebp-0x4]
+	leave								leave
+	ret								ret
+[32m							      >		lea    esi,[esi+0x0]
+[0m

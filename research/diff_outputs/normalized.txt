@@ -1,0 +1,37 @@
+=== normalized comparison (fresh obj/AC.O) ===
+update_stuff: target=709 insns, object=736 insns (obj=obj/AC.O, mangled=_update_stuff__Fv)
+MISMATCHES in first 709 insns: 6
+  [299] target='mov edx,0xb1d3c'  object='mov edx,0x19af4'
+  [358] target='mov edx,0xc7b7c'  object='mov edx,0x310b4'
+  [400] target='add edx,0xc7b7c'  object='add edx,0x310b4'
+  [660] target='mov eax,0xcc950'  object='mov eax,0x3078c'
+  [687] target='mov eax,0xc18a8'  object='mov eax,0x296d0'
+  [695] target='mov eax,0xcc950'  object='mov eax,0x3078c'
+extra object instructions after target end: 27: ['and al,0x6c', 'add BYTE PTR [ebx+0x63],dh', 'outs dx,DWORD PTR ds:[esi]', 'jb TARGET'] ...
+target last insn: ret
+
+process_event: target=115 insns, object=116 insns (obj=obj/AC.O, mangled=_process_event__FP13EventHappened)
+MISMATCHES in first 115 insns: 7
+  [18] target='mov eax,0xc11b4'  object='mov eax,0x28f4c'
+  [33] target='mov eax,0xc11b4'  object='mov eax,0x28f4c'
+  [62] target='mov DWORD PTR ds:ADDR,0x90fb'  object='mov DWORD PTR ds:ADDR,0x7b67'
+  [74] target='mov DWORD PTR ds:ADDR,0x9105'  object='mov DWORD PTR ds:ADDR,0x7b71'
+  [77] target='push 0x910a'  object='push 0x7b76'
+  [93] target='push 0xc14a8'  object='push 0x292d0'
+  [110] target='push 0x9136'  object='push 0x7ba2'
+extra object instructions after target end: 1: ['NOP'] ...
+target last insn: ret
+
+atexit_handler: target=15 insns, object=163 insns (obj=obj/AC.O, mangled=_atexit_handler__Fv)
+MISMATCHES in first 15 insns: 3
+  [6] target='push 0xd056'  object='push 0xb9f6'
+  [7] target='push 0xccece'  object='push 0x30cc3'
+  [10] target='push 0xccece'  object='push 0x30cc3'
+extra object instructions after target end: 148: ['inc ecx', 'outs dx,BYTE PTR ds:[esi]', 'and BYTE PTR [ebp+0x72],ah', 'jb TARGET'] ...
+target last insn: ret
+
+is_valid_object: target=22 insns, object=23 insns (obj=obj/AC.O, mangled=_is_valid_object__Fi)
+NORMALIZED MATCH: target instruction sequence identical to object prefix
+extra object instructions after target end: 1: ['lea esi,[esi+0x0]'] ...
+target last insn: ret
+

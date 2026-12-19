@@ -1,0 +1,743 @@
+
+orig/ac.coff:     file format pe-i386			      |	obj/AC.O:     file format pe-i386
+
+
+Disassembly of section .text:					Disassembly of section .text:
+
+<.text+0x9244>:						      |	<_update_stuff__Fv>:
+	push   ebp							push   ebp
+	mov    ebp,esp							mov    ebp,esp
+	sub    esp,0x28							sub    esp,0x28
+	push   edi							push   edi
+	push   esi							push   esi
+	push   ebx							push   ebx
+	mov    DWORD PTR [ebp-0x4],0x0					mov    DWORD PTR [ebp-0x4],0x0
+	mov    eax,ds:0xc1148				      |		mov    eax,ds:0x28eec
+	mov    edx,DWORD PTR [ebp-0x4]					mov    edx,DWORD PTR [ebp-0x4]
+	cmp    DWORD PTR [eax+0x4],edx					cmp    DWORD PTR [eax+0x4],edx
+	jg     						      |		jg     <_update_stuff__Fv+0x24>
+	jmp    						      |		jmp    <_update_stuff__Fv+0x46c>
+	mov    esi,esi					      |		lea    esi,[esi]
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	cmp    BYTE PTR [edx+eax*1+0x18],0x0				cmp    BYTE PTR [edx+eax*1+0x18],0x0
+	jne    						      |		jne    <_update_stuff__Fv+0x4c>
+	jmp    						      |		jmp    <_update_stuff__Fv+0x464>
+	nop								nop
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	cmp    WORD PTR [edx+eax*1+0x14],0x0				cmp    WORD PTR [edx+eax*1+0x14],0x0
+	jle    						      |		jle    <_update_stuff__Fv+0xd7>
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,eax							mov    edx,eax
+	add    edx,DWORD PTR ds:0xc7b5c			      |		add    edx,DWORD PTR ds:0x2f958
+	lea    eax,[edx+0x4]						lea    eax,[edx+0x4]
+	push   eax							push   eax
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,eax							mov    edx,eax
+	add    edx,DWORD PTR ds:0xc7b5c			      |		add    edx,DWORD PTR ds:0x2f958
+	push   edx							push   edx
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,eax							mov    edx,eax
+	add    edx,DWORD PTR ds:0xc7b5c			      |		add    edx,DWORD PTR ds:0x2f958
+	lea    eax,[edx+0x14]						lea    eax,[edx+0x14]
+	push   eax							push   eax
+	call   						      |		call   <_do_movelist_move__FPsPiT1>
+	add    esp,0xc							add    esp,0xc
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	cmp    BYTE PTR [edx+eax*1+0x16],0x0				cmp    BYTE PTR [edx+eax*1+0x16],0x0
+	jne    						      |		jne    <_update_stuff__Fv+0x100>
+	jmp    						      |		jmp    <_update_stuff__Fv+0x464>
+	mov    esi,esi					      |		lea    esi,[esi]
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	cmp    WORD PTR [edx+eax*1+0xc],0x0				cmp    WORD PTR [edx+eax*1+0xc],0x0
+	jge    						      |		jge    <_update_stuff__Fv+0x128>
+	jmp    						      |		jmp    <_update_stuff__Fv+0x464>
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	cmp    WORD PTR [edx+eax*1+0x12],0x0				cmp    WORD PTR [edx+eax*1+0x12],0x0
+	jle    						      |		jle    <_update_stuff__Fv+0x170>
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	dec    WORD PTR [edx+eax*1+0x12]				dec    WORD PTR [edx+eax*1+0x12]
+	jmp    						      |		jmp    <_update_stuff__Fv+0x464>
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	inc    WORD PTR [edx+eax*1+0x10]				inc    WORD PTR [edx+eax*1+0x10]
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	mov    ecx,DWORD PTR [ebp-0x4]					mov    ecx,DWORD PTR [ebp-0x4]
+	mov    esi,ecx							mov    esi,ecx
+	lea    ebx,[esi*8+0x0]						lea    ebx,[esi*8+0x0]
+	sub    ebx,ecx							sub    ebx,ecx
+	lea    ecx,[ebx*4+0x0]						lea    ecx,[ebx*4+0x0]
+	mov    ebx,DWORD PTR ds:0xc7b5c			      |		mov    ebx,DWORD PTR ds:0x2f958
+	movsx  ecx,WORD PTR [ebx+ecx*1+0xc]				movsx  ecx,WORD PTR [ebx+ecx*1+0xc]
+	mov    ebx,ecx							mov    ebx,ecx
+	lea    esi,[ebx*8+0x0]						lea    esi,[ebx*8+0x0]
+	sub    esi,ecx							sub    esi,ecx
+	mov    ebx,esi							mov    ebx,esi
+	shl    ebx,0x4							shl    ebx,0x4
+	add    ebx,ecx							add    ebx,ecx
+	lea    ecx,[ebx*4+0x0]						lea    ecx,[ebx*4+0x0]
+	add    ebx,ecx							add    ebx,ecx
+	lea    ecx,[ebx*4+0x0]						lea    ecx,[ebx*4+0x0]
+	mov    ebx,DWORD PTR ds:0xc1158			      |		mov    ebx,DWORD PTR ds:0x28f00
+	mov    esi,DWORD PTR [ebp-0x4]					mov    esi,DWORD PTR [ebp-0x4]
+	mov    DWORD PTR [ebp-0x18],esi					mov    DWORD PTR [ebp-0x18],esi
+	mov    edi,DWORD PTR [ebp-0x18]					mov    edi,DWORD PTR [ebp-0x18]
+	shl    edi,0x3							shl    edi,0x3
+	mov    DWORD PTR [ebp-0x28],edi					mov    DWORD PTR [ebp-0x28],edi
+	sub    DWORD PTR [ebp-0x28],esi					sub    DWORD PTR [ebp-0x28],esi
+	mov    edi,DWORD PTR [ebp-0x28]					mov    edi,DWORD PTR [ebp-0x28]
+	lea    esi,[edi*4+0x0]						lea    esi,[edi*4+0x0]
+	mov    edi,DWORD PTR ds:0xc7b5c			      |		mov    edi,DWORD PTR ds:0x2f958
+	mov    DWORD PTR [ebp-0x28],edi					mov    DWORD PTR [ebp-0x28],edi
+	mov    edi,DWORD PTR [ebp-0x28]					mov    edi,DWORD PTR [ebp-0x28]
+	movsx  edi,WORD PTR [edi+esi*1+0xe]				movsx  edi,WORD PTR [edi+esi*1+0xe]
+	mov    DWORD PTR [ebp-0x1c],edi					mov    DWORD PTR [ebp-0x1c],edi
+	mov    edi,DWORD PTR [ebp-0x1c]					mov    edi,DWORD PTR [ebp-0x1c]
+	lea    esi,[edi*2+0x0]						lea    esi,[edi*2+0x0]
+	add    ecx,ebx							add    ecx,ebx
+	mov    ax,WORD PTR [edx+eax*1+0x10]				mov    ax,WORD PTR [edx+eax*1+0x10]
+	cmp    WORD PTR [esi+ecx*1+0x2],ax				cmp    WORD PTR [esi+ecx*1+0x2],ax
+	jg     						      |		jg     <_update_stuff__Fv+0x332>
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	cmp    BYTE PTR [edx+eax*1+0x16],0x1				cmp    BYTE PTR [edx+eax*1+0x16],0x1
+	jne    						      |		jne    <_update_stuff__Fv+0x2a8>
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	mov    BYTE PTR [edx+eax*1+0x16],0x0				mov    BYTE PTR [edx+eax*1+0x16],0x0
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	dec    WORD PTR [edx+eax*1+0x10]				dec    WORD PTR [edx+eax*1+0x10]
+	jmp    						      |		jmp    <_update_stuff__Fv+0x332>
+	mov    esi,esi					      |		lea    esi,[esi]
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	cmp    BYTE PTR [edx+eax*1+0x16],0x3				cmp    BYTE PTR [edx+eax*1+0x16],0x3
+	jne    						      |		jne    <_update_stuff__Fv+0x310>
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	mov    BYTE PTR [edx+eax*1+0x16],0x0				mov    BYTE PTR [edx+eax*1+0x16],0x0
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	mov    WORD PTR [edx+eax*1+0x10],0x0				mov    WORD PTR [edx+eax*1+0x10],0x0
+	jmp    						      |		jmp    <_update_stuff__Fv+0x332>
+	mov    esi,esi					      |		lea    esi,[esi]
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	mov    WORD PTR [edx+eax*1+0x10],0x0				mov    WORD PTR [edx+eax*1+0x10],0x0
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	movsx  eax,WORD PTR [edx+eax*1+0xc]				movsx  eax,WORD PTR [edx+eax*1+0xc]
+	mov    edx,eax							mov    edx,eax
+	lea    ecx,[edx*8+0x0]						lea    ecx,[edx*8+0x0]
+	sub    ecx,eax							sub    ecx,eax
+	mov    edx,ecx							mov    edx,ecx
+	shl    edx,0x4							shl    edx,0x4
+	add    edx,eax							add    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	add    edx,eax							add    edx,eax
+	lea    ecx,[edx*4+0x0]						lea    ecx,[edx*4+0x0]
+	mov    eax,ecx							mov    eax,ecx
+	add    eax,DWORD PTR ds:0xc1158			      |		add    eax,DWORD PTR ds:0x28f00
+	mov    edx,DWORD PTR [ebp-0x4]					mov    edx,DWORD PTR [ebp-0x4]
+	mov    ebx,edx							mov    ebx,edx
+	lea    ecx,[ebx*8+0x0]						lea    ecx,[ebx*8+0x0]
+	sub    ecx,edx							sub    ecx,edx
+	lea    edx,[ecx*4+0x0]						lea    edx,[ecx*4+0x0]
+	mov    ecx,DWORD PTR ds:0xc7b5c			      |		mov    ecx,DWORD PTR ds:0x2f958
+	movsx  edx,WORD PTR [ecx+edx*1+0xe]				movsx  edx,WORD PTR [ecx+edx*1+0xe]
+	mov    ecx,edx							mov    ecx,edx
+	shl    ecx,0x3							shl    ecx,0x3
+	add    ecx,edx							add    ecx,edx
+	lea    ebx,[ecx*4+0x0]						lea    ebx,[ecx*4+0x0]
+	sub    ebx,edx							sub    ebx,edx
+	lea    edx,[ebx*8+0x0]						lea    edx,[ebx*8+0x0]
+	lea    ecx,[edx+0x14]						lea    ecx,[edx+0x14]
+	add    eax,ecx							add    eax,ecx
+	mov    edx,DWORD PTR [ebp-0x4]					mov    edx,DWORD PTR [ebp-0x4]
+	mov    ebx,edx							mov    ebx,edx
+	lea    ecx,[ebx*8+0x0]						lea    ecx,[ebx*8+0x0]
+	sub    ecx,edx							sub    ecx,edx
+	lea    edx,[ecx*4+0x0]						lea    edx,[ecx*4+0x0]
+	mov    ecx,DWORD PTR ds:0xc7b5c			      |		mov    ecx,DWORD PTR ds:0x2f958
+	movsx  edx,WORD PTR [ecx+edx*1+0x10]				movsx  edx,WORD PTR [ecx+edx*1+0x10]
+	mov    ebx,edx							mov    ebx,edx
+	lea    ecx,[ebx*8+0x0]						lea    ecx,[ebx*8+0x0]
+	sub    ecx,edx							sub    ecx,edx
+	lea    edx,[ecx*4+0x0]						lea    edx,[ecx*4+0x0]
+	lea    edi,[edx+eax*1]						lea    edi,[edx+eax*1]
+	mov    DWORD PTR [ebp-0x8],edi					mov    DWORD PTR [ebp-0x8],edi
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	mov    ecx,DWORD PTR [ebp-0x8]					mov    ecx,DWORD PTR [ebp-0x8]
+	mov    bx,WORD PTR [ecx]					mov    bx,WORD PTR [ecx]
+	mov    WORD PTR [edx+eax*1+0x8],bx				mov    WORD PTR [edx+eax*1+0x8],bx
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	mov    ecx,eax							mov    ecx,eax
+	lea    edx,[ecx*8+0x0]						lea    edx,[ecx*8+0x0]
+	sub    edx,eax							sub    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc7b5c			      |		mov    edx,DWORD PTR ds:0x2f958
+	mov    ecx,DWORD PTR [ebp-0x8]					mov    ecx,DWORD PTR [ebp-0x8]
+	mov    ebx,DWORD PTR [ebp-0x4]					mov    ebx,DWORD PTR [ebp-0x4]
+	mov    DWORD PTR [ebp-0x28],ebx					mov    DWORD PTR [ebp-0x28],ebx
+	mov    edi,DWORD PTR [ebp-0x28]					mov    edi,DWORD PTR [ebp-0x28]
+	lea    esi,[edi*8+0x0]						lea    esi,[edi*8+0x0]
+	sub    esi,ebx							sub    esi,ebx
+	lea    ebx,[esi*4+0x0]						lea    ebx,[esi*4+0x0]
+	mov    esi,DWORD PTR ds:0xc7b5c			      |		mov    esi,DWORD PTR ds:0x2f958
+	movsx  bx,BYTE PTR [esi+ebx*1+0x17]				movsx  bx,BYTE PTR [esi+ebx*1+0x17]
+	mov    di,WORD PTR [ecx+0x8]					mov    di,WORD PTR [ecx+0x8]
+	add    edi,ebx							add    edi,ebx
+	mov    WORD PTR [edx+eax*1+0x12],di				mov    WORD PTR [edx+eax*1+0x12],di
+	inc    DWORD PTR [ebp-0x4]					inc    DWORD PTR [ebp-0x4]
+	jmp    						      |		jmp    <_update_stuff__Fv+0x10>
+	mov    eax,ds:0xc7b60				      |		mov    eax,ds:0x2f95c
+	mov    edx,DWORD PTR [eax+0x18]					mov    edx,DWORD PTR [eax+0x18]
+	push   edx							push   edx
+	mov    eax,ds:0xc7b60				      |		mov    eax,ds:0x2f95c
+	mov    edx,DWORD PTR [eax+0x14]					mov    edx,DWORD PTR [eax+0x14]
+	push   edx							push   edx
+	mov    eax,ds:0xb1d40				      |		mov    eax,ds:0x19af8
+	push   eax							push   eax
+	call   						      |		call   <_getpixel>
+	add    esp,0xc							add    esp,0xc
+	mov    eax,eax							mov    eax,eax
+	mov    DWORD PTR [ebp-0x8],eax					mov    DWORD PTR [ebp-0x8],eax
+	cmp    DWORD PTR [ebp-0x8],0x0					cmp    DWORD PTR [ebp-0x8],0x0
+	jge    						      |		jge    <_update_stuff__Fv+0x49c>
+	jmp    						      |		jmp    <_update_stuff__Fv+0x50e>
+	lea    esi,[esi+0x0]						lea    esi,[esi+0x0]
+	mov    eax,ds:0xc7b60				      |		mov    eax,ds:0x2f95c
+	mov    edx,DWORD PTR [eax+0x20]					mov    edx,DWORD PTR [eax+0x20]
+	and    edx,0x2							and    edx,0x2
+	test   edx,edx							test   edx,edx
+	je     						      |		je     <_update_stuff__Fv+0x4b0>
+	jmp    						      |		jmp    <_update_stuff__Fv+0x50e>
+	lea    esi,[esi+0x0]						lea    esi,[esi+0x0]
+	mov    eax,DWORD PTR [ebp-0x8]					mov    eax,DWORD PTR [ebp-0x8]
+	mov    edx,eax							mov    edx,eax
+	lea    eax,[edx*2+0x0]						lea    eax,[edx*2+0x0]
+	mov    edx,0xb1d3c				      |		mov    edx,0x19af4
+	movsx  eax,WORD PTR [eax+edx*1+0x13e6]				movsx  eax,WORD PTR [eax+edx*1+0x13e6]
+	mov    DWORD PTR [ebp-0x8],eax					mov    DWORD PTR [ebp-0x8],eax
+	cmp    DWORD PTR [ebp-0x8],0x0					cmp    DWORD PTR [ebp-0x8],0x0
+	jle    						      |		jle    <_update_stuff__Fv+0x4e0>
+	mov    eax,ds:0xc7b60				      |		mov    eax,ds:0x2f95c
+	mov    edi,DWORD PTR [ebp-0x8]					mov    edi,DWORD PTR [ebp-0x8]
+	dec    edi							dec    edi
+	mov    DWORD PTR [eax+0x8],edi					mov    DWORD PTR [eax+0x8],edi
+	jmp    						      |		jmp    <_update_stuff__Fv+0x50e>
+	cmp    BYTE PTR ds:0xb2680,0x0			      |		cmp    BYTE PTR ds:0x1a438,0x0
+	jne    						      |		jne    <_update_stuff__Fv+0x4fc>
+	mov    eax,ds:0xc7b60				      |		mov    eax,ds:0x2f95c
+	mov    edx,DWORD PTR ds:0xc7b60			      |		mov    edx,DWORD PTR ds:0x2f95c
+	mov    ecx,DWORD PTR [edx]					mov    ecx,DWORD PTR [edx]
+	mov    DWORD PTR [eax+0x8],ecx					mov    DWORD PTR [eax+0x8],ecx
+	jmp    						      |		jmp    <_update_stuff__Fv+0x50e>
+	nop								nop
+	mov    eax,ds:0xc7b60				      |		mov    eax,ds:0x2f95c
+	movsx  edx,BYTE PTR ds:0xb2680			      |		movsx  edx,BYTE PTR ds:0x1a438
+	lea    edi,[edx-0x1]						lea    edi,[edx-0x1]
+	mov    DWORD PTR [eax+0x8],edi					mov    DWORD PTR [eax+0x8],edi
+	mov    DWORD PTR [ebp-0x4],0x0					mov    DWORD PTR [ebp-0x4],0x0
+	mov    eax,DWORD PTR [ebp-0x4]					mov    eax,DWORD PTR [ebp-0x4]
+	cmp    DWORD PTR ds:0xb7c04,eax			      |		cmp    DWORD PTR ds:0x1f9bc,eax
+	jg     						      |		jg     <_update_stuff__Fv+0x528>
+	jmp    						      |		jmp    <_update_stuff__Fv+0x8ec>
+	lea    esi,[esi+0x0]						lea    esi,[esi+0x0]
+	mov    edx,DWORD PTR [ebp-0x4]					mov    edx,DWORD PTR [ebp-0x4]
+	mov    eax,edx							mov    eax,edx
+	shl    eax,0x2							shl    eax,0x2
+	add    eax,edx							add    eax,edx
+	mov    edx,eax							mov    edx,eax
+	shl    edx,0x6							shl    edx,0x6
+	mov    eax,ds:0xb7c08				      |		mov    eax,ds:0x1f9c0
+	cmp    BYTE PTR [eax+edx*1+0x13e],0x0				cmp    BYTE PTR [eax+edx*1+0x13e],0x0
+	jne    						      |		jne    <_update_stuff__Fv+0x54c>
+	jmp    						      |		jmp    <_update_stuff__Fv+0x8e4>
+	nop								nop
+	mov    edx,DWORD PTR [ebp-0x4]					mov    edx,DWORD PTR [ebp-0x4]
+	mov    eax,edx							mov    eax,edx
+	shl    eax,0x2							shl    eax,0x2
+	add    eax,edx							add    eax,edx
+	mov    edx,eax							mov    edx,eax
+	shl    edx,0x6							shl    edx,0x6
+	mov    edi,DWORD PTR ds:0xb7c08			      |		mov    edi,DWORD PTR ds:0x1f9c0
+	add    edi,edx							add    edi,edx
+	mov    DWORD PTR [ebp-0xc],edi					mov    DWORD PTR [ebp-0xc],edi
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	cmp    WORD PTR [eax+0x3c],0x0					cmp    WORD PTR [eax+0x3c],0x0
+	jle    						      |		jle    <_update_stuff__Fv+0x79c>
+	mov    edx,DWORD PTR [ebp-0xc]					mov    edx,DWORD PTR [ebp-0xc]
+	movsx  eax,WORD PTR [edx+0x3c]					movsx  eax,WORD PTR [edx+0x3c]
+	mov    ecx,eax							mov    ecx,eax
+	mov    edx,ecx							mov    edx,ecx
+	shl    edx,0x4							shl    edx,0x4
+	add    edx,eax							add    edx,eax
+	mov    eax,edx							mov    eax,edx
+	shl    eax,0x4							shl    eax,0x4
+	mov    edx,0xc7b7c				      |		mov    edx,0x310b4
+	lea    edi,[eax+edx*1]						lea    edi,[eax+edx*1]
+	mov    DWORD PTR [ebp-0x10],edi					mov    DWORD PTR [ebp-0x10],edi
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	cmp    DWORD PTR [eax+0x1c],0x0					cmp    DWORD PTR [eax+0x1c],0x0
+	setg   dl							setg   dl
+	movzx  eax,dl							movzx  eax,dl
+	cmp    BYTE PTR ds:0xb55ee,0x0			      |		cmp    BYTE PTR ds:0x1d3a6,0x0
+	setg   cl							setg   cl
+	movzx  edx,cl							movzx  edx,cl
+	and    al,dl							and    al,dl
+	test   al,al							test   al,al
+	je     						      |		je     <_update_stuff__Fv+0x5b8>
+	jmp    						      |		jmp    <_update_stuff__Fv+0x61b>
+	mov    esi,esi					      |		lea    esi,[esi]
+	mov    DWORD PTR [ebp-0x14],0x0					mov    DWORD PTR [ebp-0x14],0x0
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	add    eax,0x18							add    eax,0x18
+	push   eax							push   eax
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	add    eax,0x14							add    eax,0x14
+	push   eax							push   eax
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	add    eax,0x3c							add    eax,0x3c
+	push   eax							push   eax
+	call   						      |		call   <_do_movelist_move__FPsPiT1>
+	add    esp,0xc							add    esp,0xc
+	mov    eax,eax							mov    eax,eax
+	cmp    eax,0x2							cmp    eax,0x2
+	jne    						      |		jne    <_update_stuff__Fv+0x61b>
+	inc    DWORD PTR [ebp-0x14]					inc    DWORD PTR [ebp-0x14]
+	cmp    DWORD PTR [ebp-0x14],0x0					cmp    DWORD PTR [ebp-0x14],0x0
+	jle    						      |		jle    <_update_stuff__Fv+0x61b>
+	mov    edx,DWORD PTR [ebp-0xc]					mov    edx,DWORD PTR [ebp-0xc]
+	movsx  eax,WORD PTR [edx+0x3c]					movsx  eax,WORD PTR [edx+0x3c]
+	mov    ecx,eax							mov    ecx,eax
+	mov    edx,ecx							mov    edx,ecx
+	shl    edx,0x4							shl    edx,0x4
+	add    edx,eax							add    edx,eax
+	mov    eax,edx							mov    eax,edx
+	shl    eax,0x4							shl    eax,0x4
+	mov    edx,eax							mov    edx,eax
+	add    edx,0xc7b7c				      |		add    edx,0x310b4
+	push   edx							push   edx
+	call   						      |		call   <_fix_player_sprite__FP8MoveList>
+	add    esp,0x4							add    esp,0x4
+	mov    eax,eax							mov    eax,eax
+	mov    edx,DWORD PTR [ebp-0xc]					mov    edx,DWORD PTR [ebp-0xc]
+	mov    WORD PTR [edx+0x38],ax					mov    WORD PTR [edx+0x38],ax
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	mov    ecx,DWORD PTR [ebp-0xc]					mov    ecx,DWORD PTR [ebp-0xc]
+	mov    edx,DWORD PTR [ecx+0x8]					mov    edx,DWORD PTR [ecx+0x8]
+	mov    ecx,edx							mov    ecx,edx
+	lea    ebx,[ecx*8+0x0]						lea    ebx,[ecx*8+0x0]
+	sub    ebx,edx							sub    ebx,edx
+	mov    ecx,ebx							mov    ecx,ebx
+	shl    ecx,0x4							shl    ecx,0x4
+	add    ecx,edx							add    ecx,edx
+	lea    edx,[ecx*4+0x0]						lea    edx,[ecx*4+0x0]
+	add    ecx,edx							add    ecx,edx
+	lea    edx,[ecx*4+0x0]						lea    edx,[ecx*4+0x0]
+	mov    ecx,DWORD PTR ds:0xc1158			      |		mov    ecx,DWORD PTR ds:0x28f00
+	mov    ebx,DWORD PTR [ebp-0xc]					mov    ebx,DWORD PTR [ebp-0xc]
+	movsx  esi,WORD PTR [ebx+0x38]					movsx  esi,WORD PTR [ebx+0x38]
+	lea    ebx,[esi*2+0x0]						lea    ebx,[esi*2+0x0]
+	add    edx,ecx							add    edx,ecx
+	mov    ax,WORD PTR [eax+0x3a]					mov    ax,WORD PTR [eax+0x3a]
+	cmp    WORD PTR [ebx+edx*1+0x2],ax				cmp    WORD PTR [ebx+edx*1+0x2],ax
+	jge    						      |		jge    <_update_stuff__Fv+0x670>
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	mov    WORD PTR [eax+0x3a],0x1					mov    WORD PTR [eax+0x3a],0x1
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	cmp    WORD PTR [eax+0x3c],0x0					cmp    WORD PTR [eax+0x3c],0x0
+	jg     						      |		jg     <_update_stuff__Fv+0x694>
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	mov    DWORD PTR [eax+0x1c],0x0					mov    DWORD PTR [eax+0x1c],0x0
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	mov    WORD PTR [eax+0x3a],0x0					mov    WORD PTR [eax+0x3a],0x0
+	jmp    						      |		jmp    <_update_stuff__Fv+0x795>
+	mov    esi,esi					      |		lea    esi,[esi]
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	cmp    DWORD PTR [eax+0x1c],0x0					cmp    DWORD PTR [eax+0x1c],0x0
+	jle    						      |		jle    <_update_stuff__Fv+0x6a8>
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	dec    DWORD PTR [eax+0x1c]					dec    DWORD PTR [eax+0x1c]
+	jmp    						      |		jmp    <_update_stuff__Fv+0x795>
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	inc    WORD PTR [eax+0x3a]					inc    WORD PTR [eax+0x3a]
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	mov    ecx,DWORD PTR [ebp-0xc]					mov    ecx,DWORD PTR [ebp-0xc]
+	mov    edx,DWORD PTR [ecx+0x8]					mov    edx,DWORD PTR [ecx+0x8]
+	mov    ecx,edx							mov    ecx,edx
+	lea    ebx,[ecx*8+0x0]						lea    ebx,[ecx*8+0x0]
+	sub    ebx,edx							sub    ebx,edx
+	mov    ecx,ebx							mov    ecx,ebx
+	shl    ecx,0x4							shl    ecx,0x4
+	add    ecx,edx							add    ecx,edx
+	lea    edx,[ecx*4+0x0]						lea    edx,[ecx*4+0x0]
+	add    ecx,edx							add    ecx,edx
+	lea    edx,[ecx*4+0x0]						lea    edx,[ecx*4+0x0]
+	mov    ecx,DWORD PTR ds:0xc1158			      |		mov    ecx,DWORD PTR ds:0x28f00
+	mov    ebx,DWORD PTR [ebp-0xc]					mov    ebx,DWORD PTR [ebp-0xc]
+	movsx  esi,WORD PTR [ebx+0x38]					movsx  esi,WORD PTR [ebx+0x38]
+	lea    ebx,[esi*2+0x0]						lea    ebx,[esi*2+0x0]
+	add    edx,ecx							add    edx,ecx
+	mov    ax,WORD PTR [eax+0x3a]					mov    ax,WORD PTR [eax+0x3a]
+	cmp    WORD PTR [ebx+edx*1+0x2],ax				cmp    WORD PTR [ebx+edx*1+0x2],ax
+	jg     						      |		jg     <_update_stuff__Fv+0x704>
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	mov    WORD PTR [eax+0x3a],0x1					mov    WORD PTR [eax+0x3a],0x1
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	mov    ecx,DWORD PTR [ebp-0xc]					mov    ecx,DWORD PTR [ebp-0xc]
+	mov    edx,DWORD PTR [ecx+0x8]					mov    edx,DWORD PTR [ecx+0x8]
+	mov    ecx,edx							mov    ecx,edx
+	lea    ebx,[ecx*8+0x0]						lea    ebx,[ecx*8+0x0]
+	sub    ebx,edx							sub    ebx,edx
+	mov    ecx,ebx							mov    ecx,ebx
+	shl    ecx,0x4							shl    ecx,0x4
+	add    ecx,edx							add    ecx,edx
+	lea    edx,[ecx*4+0x0]						lea    edx,[ecx*4+0x0]
+	add    ecx,edx							add    ecx,edx
+	lea    edx,[ecx*4+0x0]						lea    edx,[ecx*4+0x0]
+	mov    ecx,DWORD PTR ds:0xc1158			      |		mov    ecx,DWORD PTR ds:0x28f00
+	mov    esi,DWORD PTR [ebp-0xc]					mov    esi,DWORD PTR [ebp-0xc]
+	movsx  ebx,WORD PTR [esi+0x3a]					movsx  ebx,WORD PTR [esi+0x3a]
+	mov    DWORD PTR [ebp-0x28],ebx					mov    DWORD PTR [ebp-0x28],ebx
+	mov    edi,DWORD PTR [ebp-0x28]					mov    edi,DWORD PTR [ebp-0x28]
+	lea    esi,[edi*8+0x0]						lea    esi,[edi*8+0x0]
+	sub    esi,ebx							sub    esi,ebx
+	lea    ebx,[esi*4+0x0]						lea    ebx,[esi*4+0x0]
+	mov    edi,DWORD PTR [ebp-0xc]					mov    edi,DWORD PTR [ebp-0xc]
+	mov    DWORD PTR [ebp-0x28],edi					mov    DWORD PTR [ebp-0x28],edi
+	mov    edi,DWORD PTR [ebp-0x28]					mov    edi,DWORD PTR [ebp-0x28]
+	movsx  esi,WORD PTR [edi+0x38]					movsx  esi,WORD PTR [edi+0x38]
+	mov    DWORD PTR [ebp-0x28],esi					mov    DWORD PTR [ebp-0x28],esi
+	shl    DWORD PTR [ebp-0x28],0x3					shl    DWORD PTR [ebp-0x28],0x3
+	add    DWORD PTR [ebp-0x28],esi					add    DWORD PTR [ebp-0x28],esi
+	mov    edi,DWORD PTR [ebp-0x28]					mov    edi,DWORD PTR [ebp-0x28]
+	shl    edi,0x2							shl    edi,0x2
+	mov    DWORD PTR [ebp-0x20],edi					mov    DWORD PTR [ebp-0x20],edi
+	sub    DWORD PTR [ebp-0x20],esi					sub    DWORD PTR [ebp-0x20],esi
+	mov    edi,DWORD PTR [ebp-0x20]					mov    edi,DWORD PTR [ebp-0x20]
+	lea    esi,[edi*8+0x0]						lea    esi,[edi*8+0x0]
+	add    ebx,esi							add    ebx,esi
+	add    ecx,edx							add    ecx,edx
+	movsx  edx,WORD PTR [ebx+ecx*1+0x1c]				movsx  edx,WORD PTR [ebx+ecx*1+0x1c]
+	mov    ecx,DWORD PTR [ebp-0xc]					mov    ecx,DWORD PTR [ebp-0xc]
+	movsx  ebx,WORD PTR [ecx+0x42]					movsx  ebx,WORD PTR [ecx+0x42]
+	lea    edi,[ebx+edx*1]						lea    edi,[ebx+edx*1]
+	mov    DWORD PTR [eax+0x1c],edi					mov    DWORD PTR [eax+0x1c],edi
+	jmp    						      |		jmp    <_update_stuff__Fv+0x8e4>
+	mov    esi,esi					      |		lea    esi,[esi]
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	cmp    WORD PTR [eax+0x3e],0x0					cmp    WORD PTR [eax+0x3e],0x0
+	je     						      |		je     <_update_stuff__Fv+0x8e4>
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	cmp    DWORD PTR [eax+0x1c],0x0					cmp    DWORD PTR [eax+0x1c],0x0
+	jle    						      |		jle    <_update_stuff__Fv+0x7c0>
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	dec    DWORD PTR [eax+0x1c]					dec    DWORD PTR [eax+0x1c]
+	jmp    						      |		jmp    <_update_stuff__Fv+0x8e4>
+	mov    esi,esi					      |		lea    esi,[esi]
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	inc    WORD PTR [eax+0x3a]					inc    WORD PTR [eax+0x3a]
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	mov    ecx,DWORD PTR [ebp-0xc]					mov    ecx,DWORD PTR [ebp-0xc]
+	mov    edx,DWORD PTR [ecx+0x8]					mov    edx,DWORD PTR [ecx+0x8]
+	mov    ecx,edx							mov    ecx,edx
+	lea    ebx,[ecx*8+0x0]						lea    ebx,[ecx*8+0x0]
+	sub    ebx,edx							sub    ebx,edx
+	mov    ecx,ebx							mov    ecx,ebx
+	shl    ecx,0x4							shl    ecx,0x4
+	add    ecx,edx							add    ecx,edx
+	lea    edx,[ecx*4+0x0]						lea    edx,[ecx*4+0x0]
+	add    ecx,edx							add    ecx,edx
+	lea    edx,[ecx*4+0x0]						lea    edx,[ecx*4+0x0]
+	mov    ecx,DWORD PTR ds:0xc1158			      |		mov    ecx,DWORD PTR ds:0x28f00
+	mov    ebx,DWORD PTR [ebp-0xc]					mov    ebx,DWORD PTR [ebp-0xc]
+	movsx  esi,WORD PTR [ebx+0x38]					movsx  esi,WORD PTR [ebx+0x38]
+	lea    ebx,[esi*2+0x0]						lea    ebx,[esi*2+0x0]
+	add    edx,ecx							add    edx,ecx
+	mov    ax,WORD PTR [eax+0x3a]					mov    ax,WORD PTR [eax+0x3a]
+	cmp    WORD PTR [ebx+edx*1+0x2],ax				cmp    WORD PTR [ebx+edx*1+0x2],ax
+	jg     						      |		jg     <_update_stuff__Fv+0x83d>
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	mov    dx,WORD PTR [eax+0x3e]					mov    dx,WORD PTR [eax+0x3e]
+	and    edx,0x2							and    edx,0x2
+	test   dx,dx							test   dx,dx
+	jne    						      |		jne    <_update_stuff__Fv+0x834>
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	mov    WORD PTR [eax+0x3e],0x0					mov    WORD PTR [eax+0x3e],0x0
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	dec    WORD PTR [eax+0x3a]					dec    WORD PTR [eax+0x3a]
+	jmp    						      |		jmp    <_update_stuff__Fv+0x83d>
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	mov    WORD PTR [eax+0x3a],0x0					mov    WORD PTR [eax+0x3a],0x0
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	mov    ecx,DWORD PTR [ebp-0xc]					mov    ecx,DWORD PTR [ebp-0xc]
+	mov    edx,DWORD PTR [ecx+0x8]					mov    edx,DWORD PTR [ecx+0x8]
+	mov    ecx,edx							mov    ecx,edx
+	lea    ebx,[ecx*8+0x0]						lea    ebx,[ecx*8+0x0]
+	sub    ebx,edx							sub    ebx,edx
+	mov    ecx,ebx							mov    ecx,ebx
+	shl    ecx,0x4							shl    ecx,0x4
+	add    ecx,edx							add    ecx,edx
+	lea    edx,[ecx*4+0x0]						lea    edx,[ecx*4+0x0]
+	add    ecx,edx							add    ecx,edx
+	lea    edx,[ecx*4+0x0]						lea    edx,[ecx*4+0x0]
+	mov    ecx,DWORD PTR ds:0xc1158			      |		mov    ecx,DWORD PTR ds:0x28f00
+	mov    esi,DWORD PTR [ebp-0xc]					mov    esi,DWORD PTR [ebp-0xc]
+	movsx  ebx,WORD PTR [esi+0x3a]					movsx  ebx,WORD PTR [esi+0x3a]
+	mov    DWORD PTR [ebp-0x28],ebx					mov    DWORD PTR [ebp-0x28],ebx
+	mov    edi,DWORD PTR [ebp-0x28]					mov    edi,DWORD PTR [ebp-0x28]
+	lea    esi,[edi*8+0x0]						lea    esi,[edi*8+0x0]
+	sub    esi,ebx							sub    esi,ebx
+	lea    ebx,[esi*4+0x0]						lea    ebx,[esi*4+0x0]
+	mov    edi,DWORD PTR [ebp-0xc]					mov    edi,DWORD PTR [ebp-0xc]
+	mov    DWORD PTR [ebp-0x28],edi					mov    DWORD PTR [ebp-0x28],edi
+	mov    edi,DWORD PTR [ebp-0x28]					mov    edi,DWORD PTR [ebp-0x28]
+	movsx  esi,WORD PTR [edi+0x38]					movsx  esi,WORD PTR [edi+0x38]
+	mov    DWORD PTR [ebp-0x28],esi					mov    DWORD PTR [ebp-0x28],esi
+	shl    DWORD PTR [ebp-0x28],0x3					shl    DWORD PTR [ebp-0x28],0x3
+	add    DWORD PTR [ebp-0x28],esi					add    DWORD PTR [ebp-0x28],esi
+	mov    edi,DWORD PTR [ebp-0x28]					mov    edi,DWORD PTR [ebp-0x28]
+	shl    edi,0x2							shl    edi,0x2
+	mov    DWORD PTR [ebp-0x24],edi					mov    DWORD PTR [ebp-0x24],edi
+	sub    DWORD PTR [ebp-0x24],esi					sub    DWORD PTR [ebp-0x24],esi
+	mov    edi,DWORD PTR [ebp-0x24]					mov    edi,DWORD PTR [ebp-0x24]
+	lea    esi,[edi*8+0x0]						lea    esi,[edi*8+0x0]
+	add    ebx,esi							add    ebx,esi
+	add    edx,ecx							add    edx,ecx
+	movsx  ecx,WORD PTR [ebx+edx*1+0x1c]				movsx  ecx,WORD PTR [ebx+edx*1+0x1c]
+	mov    DWORD PTR [eax+0x1c],ecx					mov    DWORD PTR [eax+0x1c],ecx
+	mov    eax,DWORD PTR [ebp-0xc]					mov    eax,DWORD PTR [ebp-0xc]
+	mov    edx,DWORD PTR [ebp-0xc]					mov    edx,DWORD PTR [ebp-0xc]
+	mov    ecx,DWORD PTR [ebp-0xc]					mov    ecx,DWORD PTR [ebp-0xc]
+	mov    bx,WORD PTR [ecx+0x3e]					mov    bx,WORD PTR [ecx+0x3e]
+	sar    bx,0x8							sar    bx,0x8
+	mov    ecx,ebx							mov    ecx,ebx
+	mov    ch,0x0							mov    ch,0x0
+	movsx  ebx,cx							movsx  ebx,cx
+	mov    edi,DWORD PTR [edx+0x1c]					mov    edi,DWORD PTR [edx+0x1c]
+	add    edi,ebx							add    edi,ebx
+	mov    DWORD PTR [eax+0x1c],edi					mov    DWORD PTR [eax+0x1c],edi
+	inc    DWORD PTR [ebp-0x4]					inc    DWORD PTR [ebp-0x4]
+	jmp    						      |		jmp    <_update_stuff__Fv+0x515>
+	cmp    DWORD PTR ds:0xc13bc,0x0			      |		cmp    DWORD PTR ds:0x291e4,0x0
+	jl     						      |		jl     <_update_stuff__Fv+0x90e>
+	dec    DWORD PTR ds:0xc13bc			      |		dec    DWORD PTR ds:0x291e4
+	cmp    DWORD PTR ds:0xc13bc,0x0			      |		cmp    DWORD PTR ds:0x291e4,0x0
+	jg     						      |		jg     <_update_stuff__Fv+0x90e>
+	push   0x1							push   0x1
+	call   						      |		call   <_remove_screen_overlay__Fi>
+	add    esp,0x4							add    esp,0x4
+	cmp    DWORD PTR ds:0xc1178,0x0			      |		cmp    DWORD PTR ds:0x28f20,0x0
+	jl     						      |		jl     <_update_stuff__Fv+0xa7a>
+	cmp    DWORD PTR ds:0xc1180,0x0			      |		cmp    DWORD PTR ds:0x28f28,0x0
+	jle    						      |		jle    <_update_stuff__Fv+0x930>
+	dec    DWORD PTR ds:0xc1180			      |		dec    DWORD PTR ds:0x28f28
+	jmp    						      |		jmp    <_update_stuff__Fv+0xa7a>
+	nop								nop
+	inc    DWORD PTR ds:0xc1184			      |		inc    DWORD PTR ds:0x28f2c
+	mov    eax,ds:0xc117c				      |		mov    eax,ds:0x28f24
+	mov    edx,eax							mov    edx,eax
+	lea    ecx,[edx*8+0x0]						lea    ecx,[edx*8+0x0]
+	sub    ecx,eax							sub    ecx,eax
+	mov    edx,ecx							mov    edx,ecx
+	shl    edx,0x4							shl    edx,0x4
+	add    edx,eax							add    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	add    edx,eax							add    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc1158			      |		mov    edx,DWORD PTR ds:0x28f00
+	movsx  eax,WORD PTR [edx+eax*1+0x2]				movsx  eax,WORD PTR [edx+eax*1+0x2]
+	cmp    DWORD PTR ds:0xc1184,eax			      |		cmp    DWORD PTR ds:0x28f2c,eax
+	jl     						      |		jl     <_update_stuff__Fv+0x97a>
+	mov    DWORD PTR ds:0xc1184,0x0			      |		mov    DWORD PTR ds:0x28f2c,0x0
+	mov    eax,ds:0xc117c				      |		mov    eax,ds:0x28f24
+	mov    edx,eax							mov    edx,eax
+	lea    ecx,[edx*8+0x0]						lea    ecx,[edx*8+0x0]
+	sub    ecx,eax							sub    ecx,eax
+	mov    edx,ecx							mov    edx,ecx
+	shl    edx,0x4							shl    edx,0x4
+	add    edx,eax							add    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	add    edx,eax							add    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc1158			      |		mov    edx,DWORD PTR ds:0x28f00
+	mov    ecx,DWORD PTR ds:0xc1184			      |		mov    ecx,DWORD PTR ds:0x28f2c
+	mov    esi,ecx							mov    esi,ecx
+	lea    ebx,[esi*8+0x0]						lea    ebx,[esi*8+0x0]
+	sub    ebx,ecx							sub    ebx,ecx
+	lea    ecx,[ebx*4+0x0]						lea    ecx,[ebx*4+0x0]
+	add    eax,edx							add    eax,edx
+	movsx  edx,WORD PTR [ecx+eax*1+0x1c]				movsx  edx,WORD PTR [ecx+eax*1+0x1c]
+	lea    edi,[edx+0x5]						lea    edi,[edx+0x5]
+	mov    DWORD PTR ds:0xc1180,edi			      |		mov    DWORD PTR ds:0x28f28,edi
+	mov    edx,DWORD PTR ds:0xc1178			      |		mov    edx,DWORD PTR ds:0x28f20
+	mov    eax,edx							mov    eax,edx
+	shl    eax,0x2							shl    eax,0x2
+	add    eax,edx							add    eax,edx
+	lea    edx,[eax*4+0x0]						lea    edx,[eax*4+0x0]
+	mov    eax,0xcc950				      |		mov    eax,0x3078c
+	mov    edx,DWORD PTR [edx+eax*1]				mov    edx,DWORD PTR [edx+eax*1]
+	push   edx							push   edx
+	call   						      |		call   <.text>
+	add    esp,0x4							add    esp,0x4
+	push   0x0							push   0x0
+	push   0x0							push   0x0
+	mov    eax,ds:0xc117c				      |		mov    eax,ds:0x28f24
+	mov    edx,eax							mov    edx,eax
+	lea    ecx,[edx*8+0x0]						lea    ecx,[edx*8+0x0]
+	sub    ecx,eax							sub    ecx,eax
+	mov    edx,ecx							mov    edx,ecx
+	shl    edx,0x4							shl    edx,0x4
+	add    edx,eax							add    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	add    edx,eax							add    edx,eax
+	lea    eax,[edx*4+0x0]						lea    eax,[edx*4+0x0]
+	mov    edx,DWORD PTR ds:0xc1158			      |		mov    edx,DWORD PTR ds:0x28f00
+	mov    ecx,DWORD PTR ds:0xc1184			      |		mov    ecx,DWORD PTR ds:0x28f2c
+	mov    esi,ecx							mov    esi,ecx
+	lea    ebx,[esi*8+0x0]						lea    ebx,[esi*8+0x0]
+	sub    ebx,ecx							sub    ebx,ecx
+	lea    ecx,[ebx*4+0x0]						lea    ecx,[ebx*4+0x0]
+	add    eax,edx							add    eax,edx
+	mov    edx,DWORD PTR [ecx+eax*1+0x14]				mov    edx,DWORD PTR [ecx+eax*1+0x14]
+	mov    eax,edx							mov    eax,edx
+	lea    edx,[eax*4+0x0]						lea    edx,[eax*4+0x0]
+	mov    eax,0xc18a8				      |		mov    eax,0x296d0
+	mov    edx,DWORD PTR [edx+eax*1]				mov    edx,DWORD PTR [edx+eax*1]
+	push   edx							push   edx
+	mov    edx,DWORD PTR ds:0xc1178			      |		mov    edx,DWORD PTR ds:0x28f20
+	mov    eax,edx							mov    eax,edx
+	shl    eax,0x2							shl    eax,0x2
+	add    eax,edx							add    eax,edx
+	lea    edx,[eax*4+0x0]						lea    edx,[eax*4+0x0]
+	mov    eax,0xcc950				      |		mov    eax,0x3078c
+	mov    edx,DWORD PTR [edx+eax*1]				mov    edx,DWORD PTR [edx+eax*1]
+	push   edx							push   edx
+	call   						      |		call   <_draw_sprite>
+	add    esp,0x10							add    esp,0x10
+	cmp    DWORD PTR ds:0xc12ec,0x0			      |		cmp    DWORD PTR ds:0x29114,0x0
+	jle    						      |		jle    <_update_stuff__Fv+0xa89>
+	dec    DWORD PTR ds:0xc12ec			      |		dec    DWORD PTR ds:0x29114
+	lea    esp,[ebp-0x34]						lea    esp,[ebp-0x34]
+	pop    ebx							pop    ebx
+	pop    esi							pop    esi
+	pop    edi							pop    edi
+	leave								leave
+	ret								ret
+							      >		and    al,0x6c
+							      >		add    BYTE PTR [ebx+0x63],dh
+							      >		outs   dx,DWORD PTR ds:[esi]
+							      >		jb     <_printtext__FiiiPc+0x36>
+							      >		add    BYTE PTR ds:0x6f740064,ah
+							      >		je     <_printtext__FiiiPc+0x3a>
+							      >		ins    BYTE PTR es:[edi],dx
+							      >		jae    <_printtext__FiiiPc+0x3f>
+							      >		outs   dx,DWORD PTR ds:[esi]
+							      >		jb     <_printtext__FiiiPc+0x44>
+							      >		add    BYTE PTR [ebx+0x63],dh
+							      >		outs   dx,DWORD PTR ds:[esi]
+							      >		jb     <_printtext__FiiiPc+0x4a>
+							      >		je     <_printtext__FiiiPc+0x4c>
+							      >		js     <_printtext__FiiiPc+0x5d>
+							      >		add    BYTE PTR [edi+0x61],ah
+							      >		ins    DWORD PTR es:[edi],dx
+							      >		outs   dx,BYTE PTR gs:[esi]
+							      >		popa
+							      >		ins    DWORD PTR es:[edi],dx
+							      >		add    BYTE PTR gs:[edi+0x76],ch
+							      >		gs jb  <_printtext__FiiiPc+0x60>
+							      >		outs   dx,DWORD PTR ds:[esi]
+							      >		je     <_printtext__FiiiPc+0x6e>
+							      >		jo     <_printtext__FiiiPc+0x6c>
+							      >		je     <_update_stuff__Fv+0xac7>
+							      >		nop

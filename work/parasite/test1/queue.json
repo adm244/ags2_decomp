@@ -1,0 +1,110 @@
+{
+ "version": "2.06",
+ "coff": "/workspace/ags2_decomp/ags206/orig/ac.coff",
+ "symbols": "/workspace/ags2_decomp/ags206/parasite_manifest.json",
+ "resolver_report": "/workspace/ags2_decomp/ags206/orig/externals_report.json",
+ "ranges": "/workspace/ags2_decomp/ags206/orig/ac_symbols_resolved.txt",
+ "out_dir": "/workspace/work/parasite/test1",
+ "started": "2026-12-19T12:15:08Z",
+ "updated": "2026-12-19T12:15:55Z",
+ "finished": "2026-12-19T12:15:55Z",
+ "elapsed_s": 46.85,
+ "providers": [
+  {
+   "id": "pollinations-fast",
+   "model": "openai-fast",
+   "kind": "openai",
+   "key_env": null,
+   "rpm": 1.3,
+   "burst": 1,
+   "probe": null,
+   "stats": {
+    "requests": 2,
+    "ok": 0,
+    "http_errors": 2,
+    "parse_rejects": 0,
+    "rate_limits": 0
+   },
+   "disabled_reason": "HTTP 400: {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid mo",
+   "last_error": "HTTP 400: {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name or alias.\",\"code\":\"BAD_REQUEST\",\"timestamp\":\"2026-12-19T12:15"
+  }
+ ],
+ "probe_results": [],
+ "total_targets": 1,
+ "queue": [
+  {
+   "symbol": "vga256",
+   "start": "0x15c8",
+   "end": "0x1610",
+   "out_file": "vga256.c",
+   "provider": "pollinations-fast",
+   "model": "openai-fast",
+   "attempts": 2,
+   "parse_status": null,
+   "rung": 0,
+   "prompt_hash": "7eeff469775968ae597c16bbe10ae8e7676bd54ba9d0226d9a6ba057434eee83",
+   "status": "failed",
+   "error": "HTTP 400: {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name or alias.\",\"code\":\"BAD_REQUEST\",\"timestamp\":\"2026-12-19T12:15",
+   "attempt_log": [
+    {
+     "provider": "pollinations-fast",
+     "model": "openai-fast",
+     "http": 400,
+     "latency_s": 1.45,
+     "ok": false,
+     "error": "HTTP 400: {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name or alias.\",\"code\":\"BAD_REQUEST\",\"timestamp\":\"2026-12-19T12:15",
+     "retry_after": null
+    },
+    {
+     "provider": "pollinations-fast",
+     "model": "openai-fast",
+     "http": 400,
+     "latency_s": 0.38,
+     "ok": false,
+     "error": "HTTP 400: {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name or alias.\",\"code\":\"BAD_REQUEST\",\"timestamp\":\"2026-12-19T12:15",
+     "retry_after": null
+    }
+   ],
+   "prompt_bytes": 3757,
+   "call_targets": 2,
+   "data_addresses": 4,
+   "unknown_globals": 4,
+   "source_found": true,
+   "source_version": "2.06"
+  }
+ ],
+ "quality": {
+  "drafts_analyzed": 0,
+  "raw_data_address_drafts": 0,
+  "raw_address_of_known_global_drafts": 0,
+  "var_xx_drafts": 0,
+  "invented_identifier_drafts": 0,
+  "invented_call_drafts": 0,
+  "details": []
+ },
+ "summary": {
+  "targets": 1,
+  "attempted": 1,
+  "drafted": 0,
+  "failed": 1,
+  "not_attempted": 0,
+  "parsed_fenced": 0,
+  "parsed_bare": 0,
+  "parse_rejected": 0,
+  "providers": [
+   {
+    "id": "pollinations-fast",
+    "model": "openai-fast",
+    "stats": {
+     "requests": 2,
+     "ok": 0,
+     "http_errors": 2,
+     "parse_rejects": 0,
+     "rate_limits": 0
+    },
+    "disabled_reason": "HTTP 400: {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid mo",
+    "probe": null
+   }
+  ]
+ }
+}

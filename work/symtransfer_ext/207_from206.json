@@ -1,0 +1,5522 @@
+[
+ {
+  "name": "vga256",
+  "start": 5576,
+  "end": 5648,
+  "status": "exact",
+  "new_start": 5576,
+  "new_end": 5648,
+  "ninsn": 16
+ },
+ {
+  "name": "wsetmode",
+  "start": 5652,
+  "end": 5684,
+  "status": "exact",
+  "new_start": 5652,
+  "new_end": 5684,
+  "ninsn": 11
+ },
+ {
+  "name": "wgetmode",
+  "start": 5688,
+  "end": 5733,
+  "status": "exact",
+  "new_start": 5688,
+  "new_end": 5733,
+  "ninsn": 13
+ },
+ {
+  "name": "wtextcolor",
+  "start": 5736,
+  "end": 5749,
+  "status": "exact",
+  "new_start": 5736,
+  "new_end": 5749,
+  "ninsn": 6
+ },
+ {
+  "name": "wsetscreen",
+  "start": 5752,
+  "end": 5785,
+  "status": "exact",
+  "new_start": 5752,
+  "new_end": 5785,
+  "ninsn": 12
+ },
+ {
+  "name": "wsetrgb",
+  "start": 5788,
+  "end": 5851,
+  "status": "exact",
+  "new_start": 5788,
+  "new_end": 5851,
+  "ninsn": 19
+ },
+ {
+  "name": "wcolrotate",
+  "start": 5980,
+  "end": 6108,
+  "status": "exact",
+  "new_start": 5980,
+  "new_end": 6108,
+  "ninsn": 41
+ },
+ {
+  "name": "wnewblock",
+  "start": 6112,
+  "end": 6269,
+  "status": "exact",
+  "new_start": 6112,
+  "new_end": 6269,
+  "ninsn": 55
+ },
+ {
+  "name": "getshort",
+  "start": 6272,
+  "end": 6309,
+  "status": "exact",
+  "new_start": 6272,
+  "new_end": 6309,
+  "ninsn": 17
+ },
+ {
+  "name": "wloadblock",
+  "start": 6312,
+  "end": 6509,
+  "status": "exact",
+  "new_start": 6312,
+  "new_end": 6509,
+  "ninsn": 67
+ },
+ {
+  "name": "wloadsprites",
+  "start": 6512,
+  "end": 7153,
+  "status": "exact",
+  "new_start": 6512,
+  "new_end": 7153,
+  "ninsn": 208
+ },
+ {
+  "name": "wfreesprites",
+  "start": 7156,
+  "end": 7253,
+  "status": "exact",
+  "new_start": 7156,
+  "new_end": 7253,
+  "ninsn": 31
+ },
+ {
+  "name": "wsavesprites",
+  "start": 7272,
+  "end": 7773,
+  "status": "exact",
+  "new_start": 7272,
+  "new_end": 7773,
+  "ninsn": 165
+ },
+ {
+  "name": "wloadfont",
+  "start": 7792,
+  "end": 8045,
+  "status": "exact",
+  "new_start": 7792,
+  "new_end": 8045,
+  "ninsn": 87
+ },
+ {
+  "name": "wtextbackground",
+  "start": 8048,
+  "end": 8060,
+  "status": "exact-ambiguous",
+  "new_start": 8048,
+  "new_end": 8060,
+  "ninsn": 6,
+  "candidates": 3
+ },
+ {
+  "name": "printchar",
+  "start": 8064,
+  "end": 8469,
+  "status": "exact",
+  "new_start": 8064,
+  "new_end": 8469,
+  "ninsn": 140
+ },
+ {
+  "name": "wgettextwidth",
+  "start": 8628,
+  "end": 8760,
+  "status": "exact",
+  "new_start": 8628,
+  "new_end": 8760,
+  "ninsn": 44
+ },
+ {
+  "name": "wgettextheight",
+  "start": 8764,
+  "end": 8912,
+  "status": "exact",
+  "new_start": 8764,
+  "new_end": 8912,
+  "ninsn": 50
+ },
+ {
+  "name": "wouttextxy",
+  "start": 8916,
+  "end": 9013,
+  "status": "exact",
+  "new_start": 8916,
+  "new_end": 9013,
+  "ninsn": 38
+ },
+ {
+  "name": "wgtprintf",
+  "start": 9016,
+  "end": 9088,
+  "status": "exact",
+  "new_start": 9016,
+  "new_end": 9088,
+  "ninsn": 25
+ },
+ {
+  "name": "wputblock",
+  "start": 9092,
+  "end": 9176,
+  "status": "exact",
+  "new_start": 9092,
+  "new_end": 9176,
+  "ninsn": 36
+ },
+ {
+  "name": "wremap",
+  "start": 9180,
+  "end": 9731,
+  "status": "exact",
+  "new_start": 9180,
+  "new_end": 9731,
+  "ninsn": 121
+ },
+ {
+  "name": "wremapall",
+  "start": 9732,
+  "end": 9768,
+  "status": "exact",
+  "new_start": 9732,
+  "new_end": 9768,
+  "ninsn": 14
+ },
+ {
+  "name": "readheader",
+  "start": 9772,
+  "end": 9776,
+  "status": "exact-ambiguous",
+  "new_start": 9772,
+  "new_end": 9776,
+  "ninsn": 4,
+  "candidates": 17
+ },
+ {
+  "name": "checkpassword",
+  "start": 9788,
+  "end": 9797,
+  "status": "exact",
+  "new_start": 9788,
+  "new_end": 9797,
+  "ninsn": 7
+ },
+ {
+  "name": "wtimer",
+  "start": 9800,
+  "end": 10038,
+  "status": "exact",
+  "new_start": 9800,
+  "new_end": 10038,
+  "ninsn": 88
+ },
+ {
+  "name": "wcopyscreen",
+  "start": 10040,
+  "end": 10128,
+  "status": "exact",
+  "new_start": 10040,
+  "new_end": 10128,
+  "ninsn": 36
+ },
+ {
+  "name": "wbutt",
+  "start": 10132,
+  "end": 10353,
+  "status": "exact",
+  "new_start": 10132,
+  "new_end": 10353,
+  "ninsn": 87
+ },
+ {
+  "name": "cpackbitl",
+  "start": 10356,
+  "end": 10748,
+  "status": "exact",
+  "new_start": 10356,
+  "new_end": 10748,
+  "ninsn": 153
+ },
+ {
+  "name": "csavecompressed",
+  "start": 10756,
+  "end": 11231,
+  "status": "exact",
+  "new_start": 10756,
+  "new_end": 11231,
+  "ninsn": 169
+ },
+ {
+  "name": "cunpackbitl",
+  "start": 11232,
+  "end": 11510,
+  "status": "exact",
+  "new_start": 11232,
+  "new_end": 11510,
+  "ninsn": 102
+ },
+ {
+  "name": "fputstring",
+  "start": 11628,
+  "end": 11703,
+  "status": "changed",
+  "ninsn": 29,
+  "best_similarity": 0.483
+ },
+ {
+  "name": "fgetstring",
+  "start": 11704,
+  "end": 11785,
+  "status": "exact",
+  "new_start": 11704,
+  "new_end": 11785,
+  "ninsn": 33
+ },
+ {
+  "name": "allocall",
+  "start": 11876,
+  "end": 12020,
+  "status": "changed",
+  "ninsn": 42,
+  "best_similarity": 0.333
+ },
+ {
+  "name": "freemessage",
+  "start": 12024,
+  "end": 12116,
+  "status": "exact",
+  "new_start": 12024,
+  "new_end": 12116,
+  "ninsn": 29
+ },
+ {
+  "name": "freeall",
+  "start": 12120,
+  "end": 12205,
+  "status": "exact",
+  "new_start": 12120,
+  "new_end": 12205,
+  "ninsn": 32
+ },
+ {
+  "name": "save_lzw",
+  "start": 12224,
+  "end": 12641,
+  "status": "exact",
+  "new_start": 12224,
+  "new_end": 12641,
+  "ninsn": 152
+ },
+ {
+  "name": "load_lzw",
+  "start": 12644,
+  "end": 12981,
+  "status": "exact",
+  "new_start": 12644,
+  "new_end": 12981,
+  "ninsn": 116
+ },
+ {
+  "name": "savecompressed_allegro",
+  "start": 12984,
+  "end": 13137,
+  "status": "exact",
+  "new_start": 12984,
+  "new_end": 13137,
+  "ninsn": 58
+ },
+ {
+  "name": "loadcompressed_allegro",
+  "start": 13140,
+  "end": 13365,
+  "status": "modified",
+  "new_start": 13140,
+  "new_end": 13356,
+  "ninsn": 83,
+  "similarity": 0.904
+ },
+ {
+  "name": "save_room",
+  "start": 13428,
+  "end": 17467,
+  "status": "exact",
+  "new_start": 13408,
+  "new_end": 17447,
+  "ninsn": 1237
+ },
+ {
+  "name": "encrypt_text",
+  "start": 17468,
+  "end": 17572,
+  "status": "exact",
+  "new_start": 17448,
+  "new_end": 17552,
+  "ninsn": 35
+ },
+ {
+  "name": "decrypt_text",
+  "start": 17576,
+  "end": 17668,
+  "status": "exact",
+  "new_start": 17556,
+  "new_end": 17648,
+  "ninsn": 34
+ },
+ {
+  "name": "freadmissout",
+  "start": 17672,
+  "end": 17741,
+  "status": "exact",
+  "new_start": 17652,
+  "new_end": 17721,
+  "ninsn": 27
+ },
+ {
+  "name": "add_to_eventblock",
+  "start": 17744,
+  "end": 17911,
+  "status": "exact",
+  "new_start": 17724,
+  "new_end": 17891,
+  "ninsn": 44
+ },
+ {
+  "name": "load_main_block",
+  "start": 17936,
+  "end": 24046,
+  "status": "modified",
+  "new_start": 17724,
+  "new_end": 23804,
+  "ninsn": 1344,
+  "similarity": 0.951
+ },
+ {
+  "name": "load_room",
+  "start": 24328,
+  "end": 26235,
+  "status": "changed",
+  "ninsn": 556,
+  "best_similarity": 0.065
+ },
+ {
+  "name": "INIerror",
+  "start": 26456,
+  "end": 26538,
+  "status": "changed",
+  "ninsn": 31,
+  "best_similarity": 0.355
+ },
+ {
+  "name": "INIeof",
+  "start": 26540,
+  "end": 26569,
+  "status": "exact",
+  "new_start": 26588,
+  "new_end": 26617,
+  "ninsn": 12
+ },
+ {
+  "name": "INIreadchar",
+  "start": 26572,
+  "end": 26601,
+  "status": "exact",
+  "new_start": 26620,
+  "new_end": 26649,
+  "ninsn": 13
+ },
+ {
+  "name": "INIreaditem",
+  "start": 26604,
+  "end": 27744,
+  "status": "exact",
+  "new_start": 26652,
+  "new_end": 27792,
+  "ninsn": 399
+ },
+ {
+  "name": "INIreadint",
+  "start": 27748,
+  "end": 27833,
+  "status": "exact",
+  "new_start": 27796,
+  "new_end": 27881,
+  "ninsn": 34
+ },
+ {
+  "name": "INIgetdirec",
+  "start": 27836,
+  "end": 27973,
+  "status": "exact",
+  "new_start": 27884,
+  "new_end": 28021,
+  "ninsn": 54
+ },
+ {
+  "name": "setpal",
+  "start": 28100,
+  "end": 28126,
+  "status": "exact",
+  "new_start": 29588,
+  "new_end": 29614,
+  "ninsn": 10
+ },
+ {
+  "name": "pack_fopen",
+  "start": 28128,
+  "end": 28265,
+  "status": "exact",
+  "new_start": 29616,
+  "new_end": 29753,
+  "ninsn": 51
+ },
+ {
+  "name": "dj_timer_handler",
+  "start": 28268,
+  "end": 28286,
+  "status": "exact",
+  "new_start": 29756,
+  "new_end": 29774,
+  "ninsn": 7
+ },
+ {
+  "name": "set_game_speed",
+  "start": 28296,
+  "end": 28366,
+  "status": "exact",
+  "new_start": 29784,
+  "new_end": 29854,
+  "ninsn": 25
+ },
+ {
+  "name": "write_screen",
+  "start": 28368,
+  "end": 28402,
+  "status": "exact",
+  "new_start": 29856,
+  "new_end": 29890,
+  "ninsn": 13
+ },
+ {
+  "name": "cremovemenu",
+  "start": 28404,
+  "end": 28442,
+  "status": "exact",
+  "new_start": 29892,
+  "new_end": 29930,
+  "ninsn": 15
+ },
+ {
+  "name": "setup_for_dialog",
+  "start": 28444,
+  "end": 28483,
+  "status": "exact",
+  "new_start": 29932,
+  "new_end": 29971,
+  "ninsn": 13
+ },
+ {
+  "name": "restore_after_dialog",
+  "start": 28484,
+  "end": 28517,
+  "status": "exact",
+  "new_start": 29972,
+  "new_end": 30005,
+  "ninsn": 12
+ },
+ {
+  "name": "restore_game_dialog",
+  "start": 28556,
+  "end": 28647,
+  "status": "exact",
+  "new_start": 30044,
+  "new_end": 30135,
+  "ninsn": 30
+ },
+ {
+  "name": "save_game_dialog",
+  "start": 28648,
+  "end": 28698,
+  "status": "exact",
+  "new_start": 30136,
+  "new_end": 30186,
+  "ninsn": 17
+ },
+ {
+  "name": "prepare_text_script",
+  "start": 28700,
+  "end": 28897,
+  "status": "exact",
+  "new_start": 30188,
+  "new_end": 30385,
+  "ninsn": 49
+ },
+ {
+  "name": "post_script_cleanup",
+  "start": 28900,
+  "end": 29085,
+  "status": "modified",
+  "new_start": 30388,
+  "new_end": 30564,
+  "ninsn": 44,
+  "similarity": 0.705
+ },
+ {
+  "name": "run_text_script",
+  "start": 29128,
+  "end": 29285,
+  "status": "changed",
+  "ninsn": 54,
+  "best_similarity": 0.537
+ },
+ {
+  "name": "run_text_script_iparam",
+  "start": 29288,
+  "end": 29369,
+  "status": "exact",
+  "new_start": 30816,
+  "new_end": 30897,
+  "ninsn": 33
+ },
+ {
+  "name": "run_text_script_2iparam",
+  "start": 29372,
+  "end": 29457,
+  "status": "exact",
+  "new_start": 30900,
+  "new_end": 30985,
+  "ninsn": 35
+ },
+ {
+  "name": "remove_screen_overlay",
+  "start": 29460,
+  "end": 29827,
+  "status": "exact",
+  "new_start": 30988,
+  "new_end": 31355,
+  "ninsn": 111
+ },
+ {
+  "name": "add_screen_overlay",
+  "start": 29864,
+  "end": 30093,
+  "status": "changed",
+  "ninsn": 60,
+  "best_similarity": 0.45
+ },
+ {
+  "name": "my_fade_from_range",
+  "start": 30096,
+  "end": 30377,
+  "status": "exact",
+  "new_start": 31624,
+  "new_end": 31905,
+  "ninsn": 81
+ },
+ {
+  "name": "my_fade_out",
+  "start": 30380,
+  "end": 30437,
+  "status": "exact",
+  "new_start": 31908,
+  "new_end": 31965,
+  "ninsn": 20
+ },
+ {
+  "name": "FadeOut",
+  "start": 30440,
+  "end": 30463,
+  "status": "exact",
+  "new_start": 31968,
+  "new_end": 31991,
+  "ninsn": 10
+ },
+ {
+  "name": "my_fade_in",
+  "start": 30464,
+  "end": 30496,
+  "status": "exact",
+  "new_start": 31992,
+  "new_end": 32024,
+  "ninsn": 13
+ },
+ {
+  "name": "fix_bitmap_size",
+  "start": 30500,
+  "end": 30749,
+  "status": "exact",
+  "new_start": 32028,
+  "new_end": 32277,
+  "ninsn": 95
+ },
+ {
+  "name": "load_new_room",
+  "start": 30752,
+  "end": 35452,
+  "status": "modified",
+  "new_start": 32652,
+  "new_end": 37288,
+  "ninsn": 1307,
+  "similarity": 0.788
+ },
+ {
+  "name": "new_room",
+  "start": 35860,
+  "end": 35885,
+  "status": "exact",
+  "new_start": 37780,
+  "new_end": 37805,
+  "ninsn": 11
+ },
+ {
+  "name": "main_loop_until",
+  "start": 35888,
+  "end": 35929,
+  "status": "exact",
+  "new_start": 37808,
+  "new_end": 37849,
+  "ninsn": 14
+ },
+ {
+  "name": "run_animation",
+  "start": 37064,
+  "end": 37201,
+  "status": "exact",
+  "new_start": 38984,
+  "new_end": 39121,
+  "ninsn": 44
+ },
+ {
+  "name": "setevent",
+  "start": 37228,
+  "end": 37422,
+  "status": "changed",
+  "ninsn": 50,
+  "best_similarity": 0.42
+ },
+ {
+  "name": "process_event",
+  "start": 37524,
+  "end": 37935,
+  "status": "exact",
+  "new_start": 39444,
+  "new_end": 39855,
+  "ninsn": 115
+ },
+ {
+  "name": "processallevents",
+  "start": 37980,
+  "end": 38083,
+  "status": "exact",
+  "new_start": 39900,
+  "new_end": 40003,
+  "ninsn": 34
+ },
+ {
+  "name": "set_mouse_cursor",
+  "start": 38084,
+  "end": 38235,
+  "status": "exact",
+  "new_start": 40004,
+  "new_end": 40155,
+  "ninsn": 38
+ },
+ {
+  "name": "set_default_cursor",
+  "start": 38236,
+  "end": 38254,
+  "status": "exact",
+  "new_start": 40156,
+  "new_end": 40174,
+  "ninsn": 8
+ },
+ {
+  "name": "find_next_enabled_cursor",
+  "start": 38256,
+  "end": 38401,
+  "status": "exact",
+  "new_start": 40176,
+  "new_end": 40321,
+  "ninsn": 49
+ },
+ {
+  "name": "set_cursor_mode",
+  "start": 38404,
+  "end": 38470,
+  "status": "exact",
+  "new_start": 40324,
+  "new_end": 40390,
+  "ninsn": 22
+ },
+ {
+  "name": "enable_cursor_mode",
+  "start": 38472,
+  "end": 38895,
+  "status": "changed",
+  "ninsn": 118,
+  "best_similarity": 0.373
+ },
+ {
+  "name": "disable_cursor_mode",
+  "start": 38896,
+  "end": 39341,
+  "status": "changed",
+  "ninsn": 125,
+  "best_similarity": 0.408
+ },
+ {
+  "name": "remove_popup_interface",
+  "start": 39344,
+  "end": 39521,
+  "status": "changed",
+  "ninsn": 46,
+  "best_similarity": 0.413
+ },
+ {
+  "name": "process_interface_click",
+  "start": 39540,
+  "end": 39702,
+  "status": "changed",
+  "ninsn": 56,
+  "best_similarity": 0.304
+ },
+ {
+  "name": "offset_over_inv",
+  "start": 39704,
+  "end": 39914,
+  "status": "modified",
+  "new_start": 41468,
+  "new_end": 41678,
+  "ninsn": 69,
+  "similarity": 0.986
+ },
+ {
+  "name": "run_event_block_inv",
+  "start": 39928,
+  "end": 40034,
+  "status": "changed",
+  "ninsn": 34,
+  "best_similarity": 0.5
+ },
+ {
+  "name": "check_controls",
+  "start": 40084,
+  "end": 41598,
+  "status": "changed",
+  "ninsn": 443,
+  "best_similarity": 0.095
+ },
+ {
+  "name": "fix_player_sprite",
+  "start": 41804,
+  "end": 42152,
+  "status": "exact",
+  "new_start": 44144,
+  "new_end": 44492,
+  "ninsn": 104
+ },
+ {
+  "name": "update_stuff",
+  "start": 42156,
+  "end": 44860,
+  "status": "exact",
+  "new_start": 44496,
+  "new_end": 47200,
+  "ninsn": 709
+ },
+ {
+  "name": "printtext",
+  "start": 44916,
+  "end": 45750,
+  "status": "modified",
+  "new_start": 47252,
+  "new_end": 48102,
+  "ninsn": 273,
+  "similarity": 0.59
+ },
+ {
+  "name": "update_invorder",
+  "start": 45752,
+  "end": 45861,
+  "status": "modified",
+  "new_start": 47808,
+  "new_end": 47917,
+  "ninsn": 28,
+  "similarity": 0.964
+ },
+ {
+  "name": "draw_interface",
+  "start": 45932,
+  "end": 47956,
+  "status": "changed",
+  "ninsn": 597,
+  "best_similarity": 0.134
+ },
+ {
+  "name": "sort_out_walk_behinds",
+  "start": 47960,
+  "end": 48169,
+  "status": "exact",
+  "new_start": 48328,
+  "new_end": 48537,
+  "ninsn": 72
+ },
+ {
+  "name": "clear_sprite_list",
+  "start": 48172,
+  "end": 48186,
+  "status": "exact-ambiguous",
+  "new_start": 48540,
+  "new_end": 48554,
+  "ninsn": 5,
+  "candidates": 2
+ },
+ {
+  "name": "add_to_sprite_list",
+  "start": 48228,
+  "end": 48355,
+  "status": "changed",
+  "ninsn": 38,
+  "best_similarity": 0.5
+ },
+ {
+  "name": "draw_sprite_list",
+  "start": 48356,
+  "end": 48905,
+  "status": "exact",
+  "new_start": 48724,
+  "new_end": 49273,
+  "ninsn": 136
+ },
+ {
+  "name": "draw_screen_background",
+  "start": 48908,
+  "end": 52666,
+  "status": "modified",
+  "new_start": 49276,
+  "new_end": 53054,
+  "ninsn": 1027,
+  "similarity": 0.948
+ },
+ {
+  "name": "draw_topbar",
+  "start": 52676,
+  "end": 52986,
+  "status": "changed",
+  "ninsn": 89,
+  "best_similarity": 0.517
+ },
+ {
+  "name": "update_screen",
+  "start": 52988,
+  "end": 53761,
+  "status": "exact",
+  "new_start": 53444,
+  "new_end": 54217,
+  "ninsn": 204
+ },
+ {
+  "name": "atexit_handler",
+  "start": 54028,
+  "end": 54078,
+  "status": "exact",
+  "new_start": 54484,
+  "new_end": 54534,
+  "ninsn": 15
+ },
+ {
+  "name": "quit",
+  "start": 54444,
+  "end": 54633,
+  "status": "modified",
+  "new_start": 54896,
+  "new_end": 55077,
+  "ninsn": 56,
+  "similarity": 0.875
+ },
+ {
+  "name": "FileClose",
+  "start": 54648,
+  "end": 54664,
+  "status": "exact-ambiguous",
+  "new_start": 55180,
+  "new_end": 55196,
+  "ninsn": 8,
+  "candidates": 3
+ },
+ {
+  "name": "setup_sierra_interface",
+  "start": 54692,
+  "end": 55141,
+  "status": "changed",
+  "ninsn": 117,
+  "best_similarity": 0.256
+ },
+ {
+  "name": "poll_mp3",
+  "start": 56936,
+  "end": 56975,
+  "status": "exact",
+  "new_start": 57320,
+  "new_end": 57359,
+  "ninsn": 12
+ },
+ {
+  "name": "do_corner",
+  "start": 56976,
+  "end": 57094,
+  "status": "exact",
+  "new_start": 57360,
+  "new_end": 57478,
+  "ninsn": 40
+ },
+ {
+  "name": "draw_button_background",
+  "start": 57096,
+  "end": 57638,
+  "status": "modified",
+  "new_start": 57544,
+  "new_end": 58060,
+  "ninsn": 197,
+  "similarity": 0.726
+ },
+ {
+  "name": "break_up_text_into_lines",
+  "start": 57728,
+  "end": 58496,
+  "status": "changed",
+  "ninsn": 226,
+  "best_similarity": 0.168
+ },
+ {
+  "name": "ensure_text_valid",
+  "start": 58560,
+  "end": 58605,
+  "status": "exact",
+  "new_start": 59080,
+  "new_end": 59125,
+  "ninsn": 19
+ },
+ {
+  "name": "_display_at",
+  "start": 58608,
+  "end": 60312,
+  "status": "modified",
+  "new_start": 59712,
+  "new_end": 61369,
+  "ninsn": 530,
+  "similarity": 0.589
+ },
+ {
+  "name": "DisplayAt",
+  "start": 60316,
+  "end": 60530,
+  "status": "exact",
+  "new_start": 60872,
+  "new_end": 61086,
+  "ninsn": 73
+ },
+ {
+  "name": "DisplaySpeech",
+  "start": 60608,
+  "end": 62163,
+  "status": "modified",
+  "new_start": 61164,
+  "new_end": 62721,
+  "ninsn": 431,
+  "similarity": 0.933
+ },
+ {
+  "name": "Display",
+  "start": 62316,
+  "end": 62464,
+  "status": "exact",
+  "new_start": 62944,
+  "new_end": 63092,
+  "ninsn": 50
+ },
+ {
+  "name": "__sc_displayspeech",
+  "start": 62512,
+  "end": 62568,
+  "status": "exact",
+  "new_start": 63140,
+  "new_end": 63196,
+  "ninsn": 21
+ },
+ {
+  "name": "DisplayMessage",
+  "start": 62664,
+  "end": 63025,
+  "status": "exact",
+  "new_start": 63292,
+  "new_end": 63653,
+  "ninsn": 92
+ },
+ {
+  "name": "CaptureScreen",
+  "start": 63028,
+  "end": 63117,
+  "status": "exact",
+  "new_start": 63656,
+  "new_end": 63745,
+  "ninsn": 32
+ },
+ {
+  "name": "SaveScreenShot",
+  "start": 63532,
+  "end": 63577,
+  "status": "exact",
+  "new_start": 64160,
+  "new_end": 64205,
+  "ninsn": 19
+ },
+ {
+  "name": "SetObjectView",
+  "start": 63668,
+  "end": 63952,
+  "status": "changed",
+  "ninsn": 74,
+  "best_similarity": 0.378
+ },
+ {
+  "name": "AnimateCharacter",
+  "start": 64524,
+  "end": 64775,
+  "status": "exact",
+  "new_start": 65152,
+  "new_end": 65403,
+  "ninsn": 80
+ },
+ {
+  "name": "AnimateObject",
+  "start": 64876,
+  "end": 65333,
+  "status": "changed",
+  "ninsn": 126,
+  "best_similarity": 0.429
+ },
+ {
+  "name": "ObjectOff",
+  "start": 65372,
+  "end": 65439,
+  "status": "modified",
+  "new_start": 79320,
+  "new_end": 79376,
+  "ninsn": 21,
+  "similarity": 0.571
+ },
+ {
+  "name": "ObjectOn",
+  "start": 65476,
+  "end": 65543,
+  "status": "modified",
+  "new_start": 79320,
+  "new_end": 79376,
+  "ninsn": 21,
+  "similarity": 0.571
+ },
+ {
+  "name": "make_ts_func_name",
+  "start": 67792,
+  "end": 67857,
+  "status": "changed",
+  "ninsn": 22,
+  "best_similarity": 0.545
+ },
+ {
+  "name": "fli_callback",
+  "start": 67860,
+  "end": 67965,
+  "status": "exact",
+  "new_start": 68488,
+  "new_end": 68593,
+  "ninsn": 37
+ },
+ {
+  "name": "play_flc_file",
+  "start": 68080,
+  "end": 68484,
+  "status": "exact",
+  "new_start": 68708,
+  "new_end": 69112,
+  "ninsn": 112
+ },
+ {
+  "name": "play_sound",
+  "start": 68520,
+  "end": 68642,
+  "status": "changed",
+  "ninsn": 38,
+  "best_similarity": 0.474
+ },
+ {
+  "name": "play_audio_clip_by_index",
+  "start": 68668,
+  "end": 68847,
+  "status": "exact",
+  "new_start": 69296,
+  "new_end": 69475,
+  "ninsn": 60
+ },
+ {
+  "name": "add_inventory",
+  "start": 68888,
+  "end": 68954,
+  "status": "modified",
+  "new_start": 77744,
+  "new_end": 77804,
+  "ninsn": 21,
+  "similarity": 0.714
+ },
+ {
+  "name": "RunDialog",
+  "start": 69000,
+  "end": 69077,
+  "status": "modified",
+  "new_start": 77860,
+  "new_end": 77931,
+  "ninsn": 26,
+  "similarity": 0.615
+ },
+ {
+  "name": "run_event_block",
+  "start": 69340,
+  "end": 71142,
+  "status": "modified",
+  "new_start": 70196,
+  "new_end": 72012,
+  "ninsn": 515,
+  "similarity": 0.948
+ },
+ {
+  "name": "isposinbox",
+  "start": 71144,
+  "end": 71221,
+  "status": "exact",
+  "new_start": 72312,
+  "new_end": 72389,
+  "ninsn": 31
+ },
+ {
+  "name": "is_pos_in_sprite",
+  "start": 71224,
+  "end": 71532,
+  "status": "modified",
+  "new_start": 72392,
+  "new_end": 72705,
+  "ninsn": 102,
+  "similarity": 0.961
+ },
+ {
+  "name": "check_click_on_object",
+  "start": 71544,
+  "end": 72005,
+  "status": "changed",
+  "ninsn": 128,
+  "best_similarity": 0.344
+ },
+ {
+  "name": "is_pos_on_character",
+  "start": 72008,
+  "end": 72771,
+  "status": "changed",
+  "ninsn": 239,
+  "best_similarity": 0.335
+ },
+ {
+  "name": "check_click_on_character",
+  "start": 72784,
+  "end": 73045,
+  "status": "changed",
+  "ninsn": 81,
+  "best_similarity": 0.321
+ },
+ {
+  "name": "move_object",
+  "start": 73128,
+  "end": 73415,
+  "status": "changed",
+  "ninsn": 84,
+  "best_similarity": 0.369
+ },
+ {
+  "name": "walk_character",
+  "start": 73484,
+  "end": 73693,
+  "status": "modified",
+  "new_start": 74872,
+  "new_end": 75073,
+  "ninsn": 73,
+  "similarity": 0.753
+ },
+ {
+  "name": "ProcessClick",
+  "start": 73696,
+  "end": 74307,
+  "status": "exact",
+  "new_start": 75140,
+  "new_end": 75751,
+  "ninsn": 187
+ },
+ {
+  "name": "do_movelist_move",
+  "start": 74368,
+  "end": 75516,
+  "status": "exact",
+  "new_start": 75812,
+  "new_end": 76960,
+  "ninsn": 333
+ },
+ {
+  "name": "stopmusic",
+  "start": 75520,
+  "end": 75647,
+  "status": "modified",
+  "new_start": 77216,
+  "new_end": 77351,
+  "ninsn": 30,
+  "similarity": 0.967
+ },
+ {
+  "name": "update_music_volume",
+  "start": 75680,
+  "end": 75805,
+  "status": "modified",
+  "new_start": 77384,
+  "new_end": 77516,
+  "ninsn": 40,
+  "similarity": 0.775
+ },
+ {
+  "name": "FileOpen",
+  "start": 76768,
+  "end": 76797,
+  "status": "exact",
+  "new_start": 78980,
+  "new_end": 79009,
+  "ninsn": 14
+ },
+ {
+  "name": "FileWrite",
+  "start": 76820,
+  "end": 76890,
+  "status": "exact",
+  "new_start": 79032,
+  "new_end": 79102,
+  "ninsn": 29
+ },
+ {
+  "name": "IsGamePaused",
+  "start": 77360,
+  "end": 77385,
+  "status": "exact",
+  "new_start": 79956,
+  "new_end": 79981,
+  "ninsn": 11
+ },
+ {
+  "name": "NewRoom",
+  "start": 77500,
+  "end": 77587,
+  "status": "changed",
+  "ninsn": 28,
+  "best_similarity": 0.464
+ },
+ {
+  "name": "SetGameSpeed",
+  "start": 77744,
+  "end": 77786,
+  "status": "exact",
+  "new_start": 80784,
+  "new_end": 80826,
+  "ninsn": 14
+ },
+ {
+  "name": "CyclePalette",
+  "start": 78440,
+  "end": 78492,
+  "status": "exact",
+  "new_start": 81676,
+  "new_end": 81728,
+  "ninsn": 20
+ },
+ {
+  "name": "SetPalRGB",
+  "start": 78496,
+  "end": 78552,
+  "status": "exact",
+  "new_start": 81732,
+  "new_end": 81788,
+  "ninsn": 23
+ },
+ {
+  "name": "scSetPal",
+  "start": 78556,
+  "end": 78581,
+  "status": "exact",
+  "new_start": 81792,
+  "new_end": 81817,
+  "ninsn": 11
+ },
+ {
+  "name": "FadeIn",
+  "start": 78604,
+  "end": 78625,
+  "status": "exact",
+  "new_start": 81840,
+  "new_end": 81861,
+  "ninsn": 9
+ },
+ {
+  "name": "__Rand",
+  "start": 78628,
+  "end": 78657,
+  "status": "exact",
+  "new_start": 81864,
+  "new_end": 81893,
+  "ninsn": 14
+ },
+ {
+  "name": "RefreshMouse",
+  "start": 78660,
+  "end": 78709,
+  "status": "exact",
+  "new_start": 81896,
+  "new_end": 81945,
+  "ninsn": 15
+ },
+ {
+  "name": "GetCursorMode",
+  "start": 78712,
+  "end": 78729,
+  "status": "exact-ambiguous",
+  "new_start": 77920,
+  "new_end": 77937,
+  "ninsn": 8,
+  "candidates": 3
+ },
+ {
+  "name": "GiveScore",
+  "start": 78732,
+  "end": 78776,
+  "status": "exact",
+  "new_start": 81968,
+  "new_end": 82012,
+  "ninsn": 14
+ },
+ {
+  "name": "GetLocationName",
+  "start": 78788,
+  "end": 79630,
+  "status": "changed",
+  "ninsn": 250,
+  "best_similarity": 0.392
+ },
+ {
+  "name": "GetInvName",
+  "start": 79680,
+  "end": 79765,
+  "status": "modified",
+  "new_start": 77860,
+  "new_end": 77937,
+  "ninsn": 29,
+  "similarity": 0.586
+ },
+ {
+  "name": "MoveCharacter",
+  "start": 79768,
+  "end": 79796,
+  "status": "exact",
+  "new_start": 83352,
+  "new_end": 83380,
+  "ninsn": 14
+ },
+ {
+  "name": "MoveObject",
+  "start": 79800,
+  "end": 79830,
+  "status": "exact",
+  "new_start": 83416,
+  "new_end": 83446,
+  "ninsn": 15
+ },
+ {
+  "name": "SetCharacterView",
+  "start": 79900,
+  "end": 80037,
+  "status": "exact",
+  "new_start": 83516,
+  "new_end": 83653,
+  "ninsn": 43
+ },
+ {
+  "name": "FaceCharacter",
+  "start": 80588,
+  "end": 80764,
+  "status": "exact",
+  "new_start": 84368,
+  "new_end": 84544,
+  "ninsn": 66
+ },
+ {
+  "name": "MoveCharacterToObject",
+  "start": 80768,
+  "end": 80894,
+  "status": "exact",
+  "new_start": 84548,
+  "new_end": 84674,
+  "ninsn": 41
+ },
+ {
+  "name": "MoveCharacterToHotspot",
+  "start": 80936,
+  "end": 81106,
+  "status": "exact",
+  "new_start": 84716,
+  "new_end": 84886,
+  "ninsn": 52
+ },
+ {
+  "name": "StopMoving",
+  "start": 81108,
+  "end": 81166,
+  "status": "exact",
+  "new_start": 84888,
+  "new_end": 84946,
+  "ninsn": 20
+ },
+ {
+  "name": "RunDialog",
+  "start": 81524,
+  "end": 81612,
+  "status": "exact",
+  "new_start": 85304,
+  "new_end": 85392,
+  "ninsn": 26
+ },
+ {
+  "name": "_sc_strcat",
+  "start": 82760,
+  "end": 82874,
+  "status": "exact",
+  "new_start": 86540,
+  "new_end": 86654,
+  "ninsn": 39
+ },
+ {
+  "name": "get_graph_variable",
+  "start": 82876,
+  "end": 82948,
+  "status": "exact",
+  "new_start": 86656,
+  "new_end": 86728,
+  "ninsn": 23
+ },
+ {
+  "name": "set_graph_variable",
+  "start": 82952,
+  "end": 83017,
+  "status": "exact",
+  "new_start": 86732,
+  "new_end": 86797,
+  "ninsn": 19
+ },
+ {
+  "name": "fget_long",
+  "start": 85888,
+  "end": 85925,
+  "status": "exact-ambiguous",
+  "new_start": 89520,
+  "new_end": 89557,
+  "ninsn": 17,
+  "candidates": 2
+ },
+ {
+  "name": "run_graph_script",
+  "start": 86048,
+  "end": 86374,
+  "status": "exact",
+  "new_start": 89680,
+  "new_end": 90006,
+  "ninsn": 100
+ },
+ {
+  "name": "do_conversation",
+  "start": 87044,
+  "end": 88428,
+  "status": "changed",
+  "ninsn": 425,
+  "best_similarity": 0.285
+ },
+ {
+  "name": "find_highest_room_entered",
+  "start": 88512,
+  "end": 88629,
+  "status": "changed",
+  "ninsn": 40,
+  "best_similarity": 0.375
+ },
+ {
+  "name": "__actual_invscreen",
+  "start": 92296,
+  "end": 97545,
+  "status": "modified",
+  "new_start": 96136,
+  "new_end": 101395,
+  "ninsn": 1058,
+  "similarity": 0.997
+ },
+ {
+  "name": "invscreen",
+  "start": 97548,
+  "end": 97609,
+  "status": "exact",
+  "new_start": 101400,
+  "new_end": 101461,
+  "ninsn": 22
+ },
+ {
+  "name": "sc_invscreen",
+  "start": 97612,
+  "end": 97626,
+  "status": "exact-ambiguous",
+  "new_start": 101464,
+  "new_end": 101478,
+  "ninsn": 5,
+  "candidates": 2
+ },
+ {
+  "name": "mainloop",
+  "start": 100208,
+  "end": 100802,
+  "status": "modified",
+  "new_start": 104592,
+  "new_end": 105186,
+  "ninsn": 150,
+  "similarity": 0.987
+ },
+ {
+  "name": "check_write_access",
+  "start": 100888,
+  "end": 101057,
+  "status": "exact",
+  "new_start": 105272,
+  "new_end": 105441,
+  "ninsn": 58
+ },
+ {
+  "name": "do_main_cycle",
+  "start": 101500,
+  "end": 101549,
+  "status": "exact",
+  "new_start": 105884,
+  "new_end": 105933,
+  "ninsn": 19
+ },
+ {
+  "name": "init_cd_player",
+  "start": 101552,
+  "end": 101661,
+  "status": "exact",
+  "new_start": 105936,
+  "new_end": 106045,
+  "ninsn": 29
+ },
+ {
+  "name": "main",
+  "start": 103676,
+  "end": 112684,
+  "status": "modified",
+  "new_start": 108060,
+  "new_end": 117167,
+  "ninsn": 1776,
+  "similarity": 0.74
+ },
+ {
+  "name": "GameStruct",
+  "start": 113220,
+  "end": 113355,
+  "status": "exact",
+  "new_start": 117616,
+  "new_end": 117751,
+  "ninsn": 50
+ },
+ {
+  "name": "GameStruct",
+  "start": 113356,
+  "end": 113380,
+  "status": "exact",
+  "new_start": 117752,
+  "new_end": 117776,
+  "ninsn": 12
+ },
+ {
+  "name": "is_valid_object",
+  "start": 113444,
+  "end": 113496,
+  "status": "exact",
+  "new_start": 118072,
+  "new_end": 118124,
+  "ninsn": 22
+ },
+ {
+  "name": "is_valid_character",
+  "start": 113500,
+  "end": 113548,
+  "status": "exact",
+  "new_start": 118128,
+  "new_end": 118176,
+  "ninsn": 21
+ },
+ {
+  "name": "GameSetup",
+  "start": 113552,
+  "end": 113597,
+  "status": "exact",
+  "new_start": 118180,
+  "new_end": 118225,
+  "ninsn": 12
+ },
+ {
+  "name": "RoomStatus",
+  "start": 113600,
+  "end": 113645,
+  "status": "exact",
+  "new_start": 118228,
+  "new_end": 118273,
+  "ninsn": 12
+ },
+ {
+  "name": "MouseCursor",
+  "start": 113648,
+  "end": 113693,
+  "status": "exact",
+  "new_start": 120988,
+  "new_end": 121033,
+  "ninsn": 14
+ },
+ {
+  "name": "roomstruct",
+  "start": 113696,
+  "end": 114159,
+  "status": "exact",
+  "new_start": 121036,
+  "new_end": 121499,
+  "ninsn": 106
+ },
+ {
+  "name": "InterfaceElement",
+  "start": 114160,
+  "end": 114252,
+  "status": "exact",
+  "new_start": 121500,
+  "new_end": 121592,
+  "ninsn": 23
+ },
+ {
+  "name": "set",
+  "start": 114256,
+  "end": 114326,
+  "status": "changed",
+  "ninsn": 26,
+  "best_similarity": 0.423
+ },
+ {
+  "name": "PolyPoints",
+  "start": 114328,
+  "end": 114349,
+  "status": "exact",
+  "new_start": 121596,
+  "new_end": 121617,
+  "ninsn": 8
+ },
+ {
+  "name": "FullAnimation",
+  "start": 114352,
+  "end": 114431,
+  "status": "exact",
+  "new_start": 121620,
+  "new_end": 121699,
+  "ninsn": 34
+ },
+ {
+  "name": "AnimationStruct",
+  "start": 114432,
+  "end": 114465,
+  "status": "exact",
+  "new_start": 121700,
+  "new_end": 121733,
+  "ninsn": 11
+ },
+ {
+  "name": "sprstruc",
+  "start": 114468,
+  "end": 114485,
+  "status": "exact",
+  "new_start": 121736,
+  "new_end": 121753,
+  "ninsn": 8
+ },
+ {
+  "name": "fixtof",
+  "start": 114496,
+  "end": 114529,
+  "status": "exact",
+  "new_start": 121764,
+  "new_end": 121797,
+  "ninsn": 14
+ },
+ {
+  "name": "fixtoi",
+  "start": 114532,
+  "end": 114568,
+  "status": "exact-ambiguous",
+  "new_start": 121800,
+  "new_end": 121836,
+  "ninsn": 17,
+  "candidates": 2
+ },
+ {
+  "name": "_getpixel",
+  "start": 114572,
+  "end": 114631,
+  "status": "exact-ambiguous",
+  "new_start": 121840,
+  "new_end": 121899,
+  "ninsn": 27,
+  "candidates": 2
+ },
+ {
+  "name": "_putpixel",
+  "start": 114632,
+  "end": 114686,
+  "status": "exact-ambiguous",
+  "new_start": 121900,
+  "new_end": 121954,
+  "ninsn": 25,
+  "candidates": 2
+ },
+ {
+  "name": "bmp_read_line",
+  "start": 114688,
+  "end": 114726,
+  "status": "exact-ambiguous",
+  "new_start": 121956,
+  "new_end": 121994,
+  "ninsn": 20,
+  "candidates": 2
+ },
+ {
+  "name": "bmp_write_line",
+  "start": 114728,
+  "end": 114766,
+  "status": "exact-ambiguous",
+  "new_start": 121996,
+  "new_end": 122034,
+  "ninsn": 20,
+  "candidates": 2
+ },
+ {
+  "name": "clear_to_color",
+  "start": 114768,
+  "end": 114800,
+  "status": "exact",
+  "new_start": 122036,
+  "new_end": 122068,
+  "ninsn": 19
+ },
+ {
+  "name": "draw_sprite",
+  "start": 114804,
+  "end": 114893,
+  "status": "exact",
+  "new_start": 122072,
+  "new_end": 122161,
+  "ninsn": 42
+ },
+ {
+  "name": "rectfill",
+  "start": 114896,
+  "end": 114953,
+  "status": "exact-ambiguous",
+  "new_start": 122164,
+  "new_end": 122221,
+  "ninsn": 28,
+  "candidates": 2
+ },
+ {
+  "name": "line",
+  "start": 114956,
+  "end": 115013,
+  "status": "exact-ambiguous",
+  "new_start": 122224,
+  "new_end": 122281,
+  "ninsn": 28,
+  "candidates": 2
+ },
+ {
+  "name": "hline",
+  "start": 115016,
+  "end": 115070,
+  "status": "exact",
+  "new_start": 122284,
+  "new_end": 122338,
+  "ninsn": 27
+ },
+ {
+  "name": "putpixel",
+  "start": 115072,
+  "end": 115123,
+  "status": "exact",
+  "new_start": 122340,
+  "new_end": 122391,
+  "ninsn": 26
+ },
+ {
+  "name": "getpixel",
+  "start": 115124,
+  "end": 115175,
+  "status": "exact-ambiguous",
+  "new_start": 122392,
+  "new_end": 122443,
+  "ninsn": 27,
+  "candidates": 2
+ },
+ {
+  "name": "__my_wbutt",
+  "start": 115200,
+  "end": 115294,
+  "status": "exact",
+  "new_start": 124956,
+  "new_end": 125050,
+  "ninsn": 34
+ },
+ {
+  "name": "multiply_up",
+  "start": 115360,
+  "end": 115432,
+  "status": "exact",
+  "new_start": 125116,
+  "new_end": 125188,
+  "ninsn": 24
+ },
+ {
+  "name": "CSCIEraseWindow",
+  "start": 115808,
+  "end": 115980,
+  "status": "exact",
+  "new_start": 125564,
+  "new_end": 125736,
+  "ninsn": 57
+ },
+ {
+  "name": "checkcontrols",
+  "start": 115984,
+  "end": 116179,
+  "status": "exact",
+  "new_start": 125740,
+  "new_end": 125935,
+  "ninsn": 63
+ },
+ {
+  "name": "finddefaultcontrol",
+  "start": 116180,
+  "end": 116325,
+  "status": "exact",
+  "new_start": 125936,
+  "new_end": 126081,
+  "ninsn": 47
+ },
+ {
+  "name": "CSCIWaitMessage",
+  "start": 116328,
+  "end": 116983,
+  "status": "exact",
+  "new_start": 126084,
+  "new_end": 126739,
+  "ninsn": 205
+ },
+ {
+  "name": "CSCIDeleteControl",
+  "start": 117920,
+  "end": 117977,
+  "status": "exact",
+  "new_start": 127676,
+  "new_end": 127733,
+  "ninsn": 17
+ },
+ {
+  "name": "CSCISendControlMessage",
+  "start": 117980,
+  "end": 118103,
+  "status": "exact",
+  "new_start": 127736,
+  "new_end": 127859,
+  "ninsn": 47
+ },
+ {
+  "name": "loadgamedialog",
+  "start": 119064,
+  "end": 119666,
+  "status": "exact",
+  "new_start": 128820,
+  "new_end": 129422,
+  "ninsn": 206
+ },
+ {
+  "name": "savegamedialog",
+  "start": 120004,
+  "end": 121799,
+  "status": "exact",
+  "new_start": 129760,
+  "new_end": 131555,
+  "ninsn": 542
+ },
+ {
+  "name": "myscimessagebox",
+  "start": 121800,
+  "end": 122077,
+  "status": "exact",
+  "new_start": 131556,
+  "new_end": 131833,
+  "ninsn": 93
+ },
+ {
+  "name": "introdialog",
+  "start": 122080,
+  "end": 122429,
+  "status": "exact",
+  "new_start": 131836,
+  "new_end": 132185,
+  "ninsn": 118
+ },
+ {
+  "name": "quitdialog",
+  "start": 122432,
+  "end": 122525,
+  "status": "exact",
+  "new_start": 132188,
+  "new_end": 132281,
+  "ninsn": 38
+ },
+ {
+  "name": "MyTextBox",
+  "start": 122528,
+  "end": 122643,
+  "status": "exact",
+  "new_start": 132284,
+  "new_end": 132399,
+  "ninsn": 44
+ },
+ {
+  "name": "MyLabel",
+  "start": 122644,
+  "end": 122739,
+  "status": "exact",
+  "new_start": 132400,
+  "new_end": 132495,
+  "ninsn": 37
+ },
+ {
+  "name": "MyListBox",
+  "start": 122740,
+  "end": 122903,
+  "status": "exact",
+  "new_start": 132496,
+  "new_end": 132659,
+  "ninsn": 56
+ },
+ {
+  "name": "PushButton",
+  "start": 122904,
+  "end": 123007,
+  "status": "exact",
+  "new_start": 132660,
+  "new_end": 132763,
+  "ninsn": 39
+ },
+ {
+  "name": "drawifneeded",
+  "start": 123008,
+  "end": 123070,
+  "status": "exact",
+  "new_start": 132764,
+  "new_end": 132826,
+  "ninsn": 28
+ },
+ {
+  "name": "mouseisinarea",
+  "start": 123072,
+  "end": 123188,
+  "status": "exact",
+  "new_start": 132828,
+  "new_end": 132944,
+  "ninsn": 42
+ },
+ {
+  "name": "NewControl",
+  "start": 123192,
+  "end": 123221,
+  "status": "exact",
+  "new_start": 132948,
+  "new_end": 132977,
+  "ninsn": 11
+ },
+ {
+  "name": "rectfill",
+  "start": 123224,
+  "end": 123281,
+  "status": "exact-ambiguous",
+  "new_start": 122164,
+  "new_end": 122221,
+  "ninsn": 28,
+  "candidates": 2
+ },
+ {
+  "name": "pressedon",
+  "start": 123764,
+  "end": 123777,
+  "status": "exact-ambiguous",
+  "new_start": 133520,
+  "new_end": 133533,
+  "ninsn": 8,
+  "candidates": 2
+ },
+ {
+  "name": "draw",
+  "start": 123780,
+  "end": 124005,
+  "status": "exact",
+  "new_start": 133536,
+  "new_end": 133761,
+  "ninsn": 84
+ },
+ {
+  "name": "processmessage",
+  "start": 124076,
+  "end": 124106,
+  "status": "exact-ambiguous",
+  "new_start": 133832,
+  "new_end": 133862,
+  "ninsn": 15,
+  "candidates": 2
+ },
+ {
+  "name": "draw",
+  "start": 124124,
+  "end": 124439,
+  "status": "exact",
+  "new_start": 133880,
+  "new_end": 134195,
+  "ninsn": 114
+ },
+ {
+  "name": "processmessage",
+  "start": 124508,
+  "end": 125103,
+  "status": "exact",
+  "new_start": 134264,
+  "new_end": 134859,
+  "ninsn": 199
+ },
+ {
+  "name": "additem",
+  "start": 125104,
+  "end": 125214,
+  "status": "exact",
+  "new_start": 134860,
+  "new_end": 134970,
+  "ninsn": 39
+ },
+ {
+  "name": "pressedon",
+  "start": 125216,
+  "end": 125499,
+  "status": "exact",
+  "new_start": 134972,
+  "new_end": 135255,
+  "ninsn": 105
+ },
+ {
+  "name": "draw",
+  "start": 125500,
+  "end": 126393,
+  "status": "exact",
+  "new_start": 135256,
+  "new_end": 136149,
+  "ninsn": 322
+ },
+ {
+  "name": "clearlist",
+  "start": 126396,
+  "end": 126467,
+  "status": "exact",
+  "new_start": 136152,
+  "new_end": 136223,
+  "ninsn": 25
+ },
+ {
+  "name": "pressedon",
+  "start": 126568,
+  "end": 126763,
+  "status": "exact",
+  "new_start": 136324,
+  "new_end": 136519,
+  "ninsn": 75
+ },
+ {
+  "name": "draw",
+  "start": 126764,
+  "end": 127220,
+  "status": "exact",
+  "new_start": 136520,
+  "new_end": 136976,
+  "ninsn": 165
+ },
+ {
+  "name": "drawandmouse",
+  "start": 127292,
+  "end": 127349,
+  "status": "exact",
+  "new_start": 137048,
+  "new_end": 137105,
+  "ninsn": 26
+ },
+ {
+  "name": "line",
+  "start": 127408,
+  "end": 127465,
+  "status": "exact-ambiguous",
+  "new_start": 122224,
+  "new_end": 122281,
+  "ninsn": 28,
+  "candidates": 2
+ },
+ {
+  "name": "init_language_text",
+  "start": 128360,
+  "end": 128589,
+  "status": "exact",
+  "new_start": 138116,
+  "new_end": 138345,
+  "ninsn": 70
+ },
+ {
+  "name": "draw_box",
+  "start": 128620,
+  "end": 129353,
+  "status": "exact",
+  "new_start": 138376,
+  "new_end": 139109,
+  "ninsn": 211
+ },
+ {
+  "name": "restore_backup_line",
+  "start": 129356,
+  "end": 129529,
+  "status": "exact",
+  "new_start": 139112,
+  "new_end": 139285,
+  "ninsn": 52
+ },
+ {
+  "name": "set_text_color",
+  "start": 129532,
+  "end": 129578,
+  "status": "exact",
+  "new_start": 139288,
+  "new_end": 139334,
+  "ninsn": 16
+ },
+ {
+  "name": "draw_text_centre",
+  "start": 129580,
+  "end": 129637,
+  "status": "exact",
+  "new_start": 139336,
+  "new_end": 139393,
+  "ninsn": 23
+ },
+ {
+  "name": "cgetch",
+  "start": 129640,
+  "end": 129689,
+  "status": "exact",
+  "new_start": 139396,
+  "new_end": 139445,
+  "ninsn": 18
+ },
+ {
+  "name": "domessagebox",
+  "start": 131372,
+  "end": 131602,
+  "status": "exact",
+  "new_start": 141128,
+  "new_end": 141358,
+  "ninsn": 79
+ },
+ {
+  "name": "setupmain",
+  "start": 132460,
+  "end": 134186,
+  "status": "exact",
+  "new_start": 142216,
+  "new_end": 143942,
+  "ninsn": 500
+ },
+ {
+  "name": "GetLanguageString",
+  "start": 136248,
+  "end": 136328,
+  "status": "exact",
+  "new_start": 146004,
+  "new_end": 146084,
+  "ninsn": 29
+ },
+ {
+  "name": "cd_installed",
+  "start": 139220,
+  "end": 139301,
+  "status": "exact",
+  "new_start": 148976,
+  "new_end": 149057,
+  "ninsn": 24
+ },
+ {
+  "name": "cd_getversion",
+  "start": 139304,
+  "end": 139373,
+  "status": "exact",
+  "new_start": 149060,
+  "new_end": 149129,
+  "ninsn": 19
+ },
+ {
+  "name": "cd_getdriveletters",
+  "start": 139376,
+  "end": 139469,
+  "status": "exact",
+  "new_start": 149132,
+  "new_end": 149225,
+  "ninsn": 28
+ },
+ {
+  "name": "cd_sendrequest",
+  "start": 139472,
+  "end": 139606,
+  "status": "exact",
+  "new_start": 149228,
+  "new_end": 149362,
+  "ninsn": 40
+ },
+ {
+  "name": "cd_ioctl",
+  "start": 139608,
+  "end": 139758,
+  "status": "exact",
+  "new_start": 149364,
+  "new_end": 149514,
+  "ninsn": 44
+ },
+ {
+  "name": "cd_ioctloutput",
+  "start": 139760,
+  "end": 139782,
+  "status": "exact",
+  "new_start": 149516,
+  "new_end": 149538,
+  "ninsn": 11
+ },
+ {
+  "name": "cd_ioctlinput",
+  "start": 139784,
+  "end": 139806,
+  "status": "exact",
+  "new_start": 149540,
+  "new_end": 149562,
+  "ninsn": 11
+ },
+ {
+  "name": "cd_driverinit",
+  "start": 139808,
+  "end": 139836,
+  "status": "exact",
+  "new_start": 149564,
+  "new_end": 149592,
+  "ninsn": 10
+ },
+ {
+  "name": "cd_driverclose",
+  "start": 139840,
+  "end": 139868,
+  "status": "exact",
+  "new_start": 149596,
+  "new_end": 149624,
+  "ninsn": 10
+ },
+ {
+  "name": "cd_getstatus",
+  "start": 139872,
+  "end": 139936,
+  "status": "exact",
+  "new_start": 149628,
+  "new_end": 149692,
+  "ninsn": 27
+ },
+ {
+  "name": "cd_stopmusic",
+  "start": 139940,
+  "end": 139968,
+  "status": "exact",
+  "new_start": 149696,
+  "new_end": 149724,
+  "ninsn": 10
+ },
+ {
+  "name": "cd_resumemusic",
+  "start": 139972,
+  "end": 140000,
+  "status": "exact",
+  "new_start": 149728,
+  "new_end": 149756,
+  "ninsn": 10
+ },
+ {
+  "name": "cd_eject",
+  "start": 140004,
+  "end": 140042,
+  "status": "exact",
+  "new_start": 149760,
+  "new_end": 149798,
+  "ninsn": 14
+ },
+ {
+  "name": "cd_uneject",
+  "start": 140044,
+  "end": 140089,
+  "status": "exact",
+  "new_start": 149800,
+  "new_end": 149845,
+  "ninsn": 15
+ },
+ {
+  "name": "cd_getlastsector",
+  "start": 140092,
+  "end": 140157,
+  "status": "exact",
+  "new_start": 149848,
+  "new_end": 149913,
+  "ninsn": 22
+ },
+ {
+  "name": "cd_getlasttrack",
+  "start": 140160,
+  "end": 140189,
+  "status": "exact",
+  "new_start": 149916,
+  "new_end": 149945,
+  "ninsn": 12
+ },
+ {
+  "name": "cd_gettrackaddr",
+  "start": 140192,
+  "end": 140265,
+  "status": "exact",
+  "new_start": 149948,
+  "new_end": 150021,
+  "ninsn": 23
+ },
+ {
+  "name": "cd_isplayingaudio",
+  "start": 140268,
+  "end": 140309,
+  "status": "exact",
+  "new_start": 150024,
+  "new_end": 150065,
+  "ninsn": 16
+ },
+ {
+  "name": "cd_playtrack",
+  "start": 140312,
+  "end": 140433,
+  "status": "exact",
+  "new_start": 150068,
+  "new_end": 150189,
+  "ninsn": 38
+ },
+ {
+  "name": "CD_IOCTL",
+  "start": 140468,
+  "end": 140501,
+  "status": "exact",
+  "new_start": 150224,
+  "new_end": 150257,
+  "ninsn": 12
+ },
+ {
+  "name": "CD_DEVINFO",
+  "start": 140504,
+  "end": 140525,
+  "status": "exact",
+  "new_start": 150260,
+  "new_end": 150281,
+  "ninsn": 10
+ },
+ {
+  "name": "clibfilesize",
+  "start": 141336,
+  "end": 141485,
+  "status": "exact",
+  "new_start": 151092,
+  "new_end": 151241,
+  "ninsn": 48
+ },
+ {
+  "name": "cliboffset",
+  "start": 141488,
+  "end": 141657,
+  "status": "exact",
+  "new_start": 151244,
+  "new_end": 151413,
+  "ninsn": 50
+ },
+ {
+  "name": "clibfopen",
+  "start": 141660,
+  "end": 142061,
+  "status": "exact",
+  "new_start": 151416,
+  "new_end": 151817,
+  "ninsn": 130
+ },
+ {
+  "name": "insert",
+  "start": 173748,
+  "end": 174472,
+  "status": "exact",
+  "new_start": 183504,
+  "new_end": 184228,
+  "ninsn": 198
+ },
+ {
+  "name": "_delete",
+  "start": 174476,
+  "end": 175299,
+  "status": "exact",
+  "new_start": 184232,
+  "new_end": 185055,
+  "ninsn": 205
+ },
+ {
+  "name": "myputc",
+  "start": 176056,
+  "end": 176145,
+  "status": "exact",
+  "new_start": 185812,
+  "new_end": 185901,
+  "ninsn": 27
+ },
+ {
+  "name": "lzwexpand_to_mem",
+  "start": 176572,
+  "end": 176641,
+  "status": "exact",
+  "new_start": 186328,
+  "new_end": 186397,
+  "ninsn": 23
+ },
+ {
+  "name": "intr",
+  "start": 199560,
+  "end": 199696,
+  "status": "exact",
+  "new_start": 209316,
+  "new_end": 209452,
+  "ninsn": 34
+ },
+ {
+  "name": "mgetgraphpos",
+  "start": 199736,
+  "end": 200093,
+  "status": "exact",
+  "new_start": 209492,
+  "new_end": 209849,
+  "ninsn": 96
+ },
+ {
+  "name": "domouse",
+  "start": 200096,
+  "end": 200788,
+  "status": "exact",
+  "new_start": 209852,
+  "new_end": 210544,
+  "ninsn": 199
+ },
+ {
+  "name": "ismouseinbox",
+  "start": 200792,
+  "end": 200881,
+  "status": "exact",
+  "new_start": 210548,
+  "new_end": 210637,
+  "ninsn": 32
+ },
+ {
+  "name": "mfreemem",
+  "start": 200884,
+  "end": 200973,
+  "status": "exact",
+  "new_start": 210640,
+  "new_end": 210729,
+  "ninsn": 28
+ },
+ {
+  "name": "mnewcursor",
+  "start": 200976,
+  "end": 201018,
+  "status": "exact",
+  "new_start": 210732,
+  "new_end": 210774,
+  "ninsn": 15
+ },
+ {
+  "name": "mgetbutton",
+  "start": 201140,
+  "end": 201333,
+  "status": "exact",
+  "new_start": 210896,
+  "new_end": 211089,
+  "ninsn": 40
+ },
+ {
+  "name": "mbutrelease",
+  "start": 201336,
+  "end": 201425,
+  "status": "exact",
+  "new_start": 211092,
+  "new_end": 211181,
+  "ninsn": 20
+ },
+ {
+  "name": "misbuttondown",
+  "start": 201428,
+  "end": 201509,
+  "status": "exact",
+  "new_start": 211184,
+  "new_end": 211265,
+  "ninsn": 25
+ },
+ {
+  "name": "mgetbuttonmask",
+  "start": 201512,
+  "end": 201553,
+  "status": "exact",
+  "new_start": 211268,
+  "new_end": 211309,
+  "ninsn": 13
+ },
+ {
+  "name": "mconfine",
+  "start": 201556,
+  "end": 201680,
+  "status": "exact",
+  "new_start": 211312,
+  "new_end": 211436,
+  "ninsn": 30
+ },
+ {
+  "name": "mgraphconfine",
+  "start": 201684,
+  "end": 201790,
+  "status": "exact",
+  "new_start": 211440,
+  "new_end": 211546,
+  "ninsn": 26
+ },
+ {
+  "name": "mgetpos",
+  "start": 201792,
+  "end": 201870,
+  "status": "exact",
+  "new_start": 211548,
+  "new_end": 211626,
+  "ninsn": 21
+ },
+ {
+  "name": "msetpos",
+  "start": 201872,
+  "end": 201936,
+  "status": "exact",
+  "new_start": 211628,
+  "new_end": 211692,
+  "ninsn": 17
+ },
+ {
+  "name": "msetgraphpos",
+  "start": 201940,
+  "end": 202318,
+  "status": "exact",
+  "new_start": 211696,
+  "new_end": 212074,
+  "ninsn": 101
+ },
+ {
+  "name": "mchangestyle",
+  "start": 202320,
+  "end": 202375,
+  "status": "exact",
+  "new_start": 212076,
+  "new_end": 212131,
+  "ninsn": 14
+ },
+ {
+  "name": "mshow",
+  "start": 202376,
+  "end": 202404,
+  "status": "exact",
+  "new_start": 212132,
+  "new_end": 212160,
+  "ninsn": 9
+ },
+ {
+  "name": "mhide",
+  "start": 202408,
+  "end": 202436,
+  "status": "exact",
+  "new_start": 212164,
+  "new_end": 212192,
+  "ninsn": 9
+ },
+ {
+  "name": "msethotspot",
+  "start": 202440,
+  "end": 202460,
+  "status": "exact",
+  "new_start": 212196,
+  "new_end": 212216,
+  "ninsn": 8
+ },
+ {
+  "name": "minstalled",
+  "start": 202464,
+  "end": 202521,
+  "status": "exact",
+  "new_start": 212220,
+  "new_end": 212277,
+  "ninsn": 18
+ },
+ {
+  "name": "can_see_from",
+  "start": 203836,
+  "end": 203929,
+  "status": "exact",
+  "new_start": 213592,
+  "new_end": 213685,
+  "ninsn": 28
+ },
+ {
+  "name": "try_this_square",
+  "start": 204592,
+  "end": 205566,
+  "status": "exact",
+  "new_start": 214348,
+  "new_end": 215322,
+  "ninsn": 303
+ },
+ {
+  "name": "__find_route",
+  "start": 205568,
+  "end": 205881,
+  "status": "exact",
+  "new_start": 215324,
+  "new_end": 215637,
+  "ninsn": 107
+ },
+ {
+  "name": "fixtoi",
+  "start": 208444,
+  "end": 208480,
+  "status": "exact-ambiguous",
+  "new_start": 121800,
+  "new_end": 121836,
+  "ninsn": 17,
+  "candidates": 2
+ },
+ {
+  "name": "_getpixel",
+  "start": 208504,
+  "end": 208563,
+  "status": "exact-ambiguous",
+  "new_start": 121840,
+  "new_end": 121899,
+  "ninsn": 27,
+  "candidates": 2
+ },
+ {
+  "name": "_putpixel",
+  "start": 208564,
+  "end": 208618,
+  "status": "exact-ambiguous",
+  "new_start": 121900,
+  "new_end": 121954,
+  "ninsn": 25,
+  "candidates": 2
+ },
+ {
+  "name": "bmp_read_line",
+  "start": 208620,
+  "end": 208658,
+  "status": "exact-ambiguous",
+  "new_start": 121956,
+  "new_end": 121994,
+  "ninsn": 20,
+  "candidates": 2
+ },
+ {
+  "name": "bmp_write_line",
+  "start": 208660,
+  "end": 208698,
+  "status": "exact-ambiguous",
+  "new_start": 121996,
+  "new_end": 122034,
+  "ninsn": 20,
+  "candidates": 2
+ },
+ {
+  "name": "getpixel",
+  "start": 208700,
+  "end": 208751,
+  "status": "exact-ambiguous",
+  "new_start": 122392,
+  "new_end": 122443,
+  "ninsn": 27,
+  "candidates": 2
+ },
+ {
+  "name": "fget_long",
+  "start": 208888,
+  "end": 208925,
+  "status": "exact-ambiguous",
+  "new_start": 89520,
+  "new_end": 89557,
+  "ninsn": 17,
+  "candidates": 2
+ },
+ {
+  "name": "load_script_configuration",
+  "start": 209024,
+  "end": 209137,
+  "status": "exact",
+  "new_start": 218780,
+  "new_end": 218893,
+  "ninsn": 41
+ },
+ {
+  "name": "save_script_configuration",
+  "start": 209140,
+  "end": 209157,
+  "status": "exact",
+  "new_start": 218896,
+  "new_end": 218913,
+  "ninsn": 7
+ },
+ {
+  "name": "xfree",
+  "start": 643664,
+  "end": 643681,
+  "status": "exact",
+  "new_start": 654524,
+  "new_end": 654541,
+  "ninsn": 9
+ },
+ {
+  "name": "_npxsetup",
+  "start": 653592,
+  "end": 653933,
+  "status": "changed",
+  "ninsn": 105,
+  "best_similarity": 0.238
+ },
+ {
+  "name": "setup_core_selector",
+  "start": 653988,
+  "end": 654040,
+  "status": "exact",
+  "new_start": 663744,
+  "new_end": 663796,
+  "ninsn": 18
+ },
+ {
+  "name": "setup_screens",
+  "start": 654044,
+  "end": 654157,
+  "status": "exact",
+  "new_start": 663800,
+  "new_end": 663913,
+  "ninsn": 27
+ },
+ {
+  "name": "setup_go32_info_block",
+  "start": 654160,
+  "end": 654298,
+  "status": "exact",
+  "new_start": 663916,
+  "new_end": 664054,
+  "ninsn": 32
+ },
+ {
+  "name": "setup_environment",
+  "start": 654300,
+  "end": 654638,
+  "status": "exact",
+  "new_start": 664056,
+  "new_end": 664394,
+  "ninsn": 123
+ },
+ {
+  "name": "__crt1_startup",
+  "start": 654640,
+  "end": 654779,
+  "status": "exact",
+  "new_start": 664396,
+  "new_end": 664535,
+  "ninsn": 36
+ },
+ {
+  "name": "__djgpp_hw_exception",
+  "start": 655624,
+  "end": 655683,
+  "status": "exact",
+  "new_start": 665380,
+  "new_end": 665439,
+  "ninsn": 20
+ },
+ {
+  "name": "fread",
+  "start": 656620,
+  "end": 656917,
+  "status": "exact",
+  "new_start": 666376,
+  "new_end": 666673,
+  "ninsn": 125
+ },
+ {
+  "name": "fclose",
+  "start": 656920,
+  "end": 657091,
+  "status": "exact",
+  "new_start": 666676,
+  "new_end": 666847,
+  "ninsn": 52
+ },
+ {
+  "name": "feof",
+  "start": 657092,
+  "end": 657105,
+  "status": "exact",
+  "new_start": 666848,
+  "new_end": 666861,
+  "ninsn": 7
+ },
+ {
+  "name": "fseek",
+  "start": 657108,
+  "end": 657347,
+  "status": "exact",
+  "new_start": 666864,
+  "new_end": 667103,
+  "ninsn": 90
+ },
+ {
+  "name": "fwrite",
+  "start": 657348,
+  "end": 657877,
+  "status": "exact",
+  "new_start": 667104,
+  "new_end": 667633,
+  "ninsn": 210
+ },
+ {
+  "name": "strcmp",
+  "start": 657880,
+  "end": 657919,
+  "status": "exact",
+  "new_start": 667636,
+  "new_end": 667675,
+  "ninsn": 22
+ },
+ {
+  "name": "fileno",
+  "start": 657920,
+  "end": 657939,
+  "status": "exact",
+  "new_start": 667676,
+  "new_end": 667695,
+  "ninsn": 9
+ },
+ {
+  "name": "malloc",
+  "start": 657948,
+  "end": 658164,
+  "status": "exact",
+  "new_start": 667704,
+  "new_end": 667920,
+  "ninsn": 74
+ },
+ {
+  "name": "morecore",
+  "start": 658168,
+  "end": 658269,
+  "status": "exact",
+  "new_start": 667924,
+  "new_end": 668025,
+  "ninsn": 43
+ },
+ {
+  "name": "free",
+  "start": 658272,
+  "end": 658317,
+  "status": "exact",
+  "new_start": 668028,
+  "new_end": 668073,
+  "ninsn": 16
+ },
+ {
+  "name": "realloc",
+  "start": 658320,
+  "end": 658510,
+  "status": "exact",
+  "new_start": 668076,
+  "new_end": 668266,
+  "ninsn": 75
+ },
+ {
+  "name": "strlen",
+  "start": 658512,
+  "end": 658545,
+  "status": "exact",
+  "new_start": 668268,
+  "new_end": 668301,
+  "ninsn": 20
+ },
+ {
+  "name": "vsprintf",
+  "start": 658548,
+  "end": 658602,
+  "status": "exact",
+  "new_start": 668304,
+  "new_end": 668358,
+  "ninsn": 20
+ },
+ {
+  "name": "fopen",
+  "start": 658732,
+  "end": 659042,
+  "status": "exact",
+  "new_start": 668488,
+  "new_end": 668798,
+  "ninsn": 111
+ },
+ {
+  "name": "ftell",
+  "start": 659044,
+  "end": 659138,
+  "status": "exact",
+  "new_start": 668800,
+  "new_end": 668894,
+  "ninsn": 39
+ },
+ {
+  "name": "ferror",
+  "start": 659260,
+  "end": 659275,
+  "status": "exact",
+  "new_start": 669016,
+  "new_end": 669031,
+  "ninsn": 7
+ },
+ {
+  "name": "putw",
+  "start": 659276,
+  "end": 659329,
+  "status": "exact",
+  "new_start": 669032,
+  "new_end": 669085,
+  "ninsn": 26
+ },
+ {
+  "name": "memcpy",
+  "start": 659340,
+  "end": 659365,
+  "status": "exact",
+  "new_start": 669096,
+  "new_end": 669121,
+  "ninsn": 13
+ },
+ {
+  "name": "memset",
+  "start": 659368,
+  "end": 659428,
+  "status": "exact",
+  "new_start": 669124,
+  "new_end": 669184,
+  "ninsn": 28
+ },
+ {
+  "name": "sprintf",
+  "start": 659432,
+  "end": 659485,
+  "status": "exact",
+  "new_start": 669188,
+  "new_end": 669241,
+  "ninsn": 19
+ },
+ {
+  "name": "strcpy",
+  "start": 659488,
+  "end": 659524,
+  "status": "exact",
+  "new_start": 669244,
+  "new_end": 669280,
+  "ninsn": 20
+ },
+ {
+  "name": "printf",
+  "start": 659528,
+  "end": 659567,
+  "status": "exact",
+  "new_start": 669284,
+  "new_end": 669323,
+  "ninsn": 14
+ },
+ {
+  "name": "exit",
+  "start": 659568,
+  "end": 659666,
+  "status": "exact",
+  "new_start": 669324,
+  "new_end": 669422,
+  "ninsn": 36
+ },
+ {
+  "name": "puttext",
+  "start": 659740,
+  "end": 659854,
+  "status": "exact",
+  "new_start": 669560,
+  "new_end": 669674,
+  "ninsn": 46
+ },
+ {
+  "name": "gettext",
+  "start": 659856,
+  "end": 659970,
+  "status": "exact",
+  "new_start": 669676,
+  "new_end": 669790,
+  "ninsn": 46
+ },
+ {
+  "name": "gotoxy",
+  "start": 659972,
+  "end": 660032,
+  "status": "exact",
+  "new_start": 669792,
+  "new_end": 669852,
+  "ninsn": 21
+ },
+ {
+  "name": "wherex",
+  "start": 660036,
+  "end": 660073,
+  "status": "exact",
+  "new_start": 669856,
+  "new_end": 669893,
+  "ninsn": 15
+ },
+ {
+  "name": "textcolor",
+  "start": 660300,
+  "end": 660332,
+  "status": "exact",
+  "new_start": 670120,
+  "new_end": 670152,
+  "ninsn": 11
+ },
+ {
+  "name": "textbackground",
+  "start": 660336,
+  "end": 660371,
+  "status": "exact",
+  "new_start": 670156,
+  "new_end": 670191,
+  "ninsn": 12
+ },
+ {
+  "name": "_setcursortype",
+  "start": 660452,
+  "end": 660500,
+  "status": "exact",
+  "new_start": 670272,
+  "new_end": 670320,
+  "ninsn": 20
+ },
+ {
+  "name": "setcursor",
+  "start": 660504,
+  "end": 660533,
+  "status": "exact",
+  "new_start": 670324,
+  "new_end": 670353,
+  "ninsn": 12
+ },
+ {
+  "name": "fillrow",
+  "start": 660680,
+  "end": 660781,
+  "status": "exact",
+  "new_start": 670500,
+  "new_end": 670601,
+  "ninsn": 42
+ },
+ {
+  "name": "clrscr",
+  "start": 660784,
+  "end": 660968,
+  "status": "exact",
+  "new_start": 670604,
+  "new_end": 670788,
+  "ninsn": 58
+ },
+ {
+  "name": "putch",
+  "start": 660972,
+  "end": 661247,
+  "status": "exact",
+  "new_start": 670792,
+  "new_end": 671067,
+  "ninsn": 89
+ },
+ {
+  "name": "getche",
+  "start": 661248,
+  "end": 661282,
+  "status": "exact",
+  "new_start": 671068,
+  "new_end": 671102,
+  "ninsn": 13
+ },
+ {
+  "name": "getch",
+  "start": 661284,
+  "end": 661338,
+  "status": "exact",
+  "new_start": 671104,
+  "new_end": 671158,
+  "ninsn": 17
+ },
+ {
+  "name": "ungetch",
+  "start": 661340,
+  "end": 661378,
+  "status": "exact",
+  "new_start": 671160,
+  "new_end": 671198,
+  "ninsn": 12
+ },
+ {
+  "name": "_conio_kbhit",
+  "start": 661380,
+  "end": 661406,
+  "status": "exact",
+  "new_start": 671200,
+  "new_end": 671226,
+  "ninsn": 11
+ },
+ {
+  "name": "run_setup",
+  "start": 661408,
+  "end": 661417,
+  "status": "exact",
+  "new_start": 671228,
+  "new_end": 671237,
+  "ninsn": 5
+ },
+ {
+  "name": "delline",
+  "start": 661608,
+  "end": 661795,
+  "status": "exact",
+  "new_start": 671428,
+  "new_end": 671615,
+  "ninsn": 66
+ },
+ {
+  "name": "cputs",
+  "start": 661892,
+  "end": 662349,
+  "status": "exact",
+  "new_start": 671712,
+  "new_end": 672169,
+  "ninsn": 141
+ },
+ {
+  "name": "cprintf",
+  "start": 662352,
+  "end": 662401,
+  "status": "exact",
+  "new_start": 672172,
+  "new_end": 672221,
+  "ninsn": 20
+ },
+ {
+  "name": "_gettextinfo",
+  "start": 662680,
+  "end": 662782,
+  "status": "exact",
+  "new_start": 672500,
+  "new_end": 672602,
+  "ninsn": 34
+ },
+ {
+  "name": "gettextinfo",
+  "start": 662784,
+  "end": 662825,
+  "status": "exact",
+  "new_start": 672604,
+  "new_end": 672645,
+  "ninsn": 13
+ },
+ {
+  "name": "getvideomode",
+  "start": 662828,
+  "end": 662865,
+  "status": "exact",
+  "new_start": 672648,
+  "new_end": 672685,
+  "ninsn": 15
+ },
+ {
+  "name": "bell",
+  "start": 662868,
+  "end": 662894,
+  "status": "exact",
+  "new_start": 672688,
+  "new_end": 672714,
+  "ninsn": 11
+ },
+ {
+  "name": "get_screenattrib",
+  "start": 662896,
+  "end": 662928,
+  "status": "exact",
+  "new_start": 672716,
+  "new_end": 672748,
+  "ninsn": 13
+ },
+ {
+  "name": "set_scan_lines_and_font",
+  "start": 663120,
+  "end": 663212,
+  "status": "exact",
+  "new_start": 672940,
+  "new_end": 673032,
+  "ninsn": 31
+ },
+ {
+  "name": "maybe_create_8x10_font",
+  "start": 663216,
+  "end": 663425,
+  "status": "exact",
+  "new_start": 673036,
+  "new_end": 673245,
+  "ninsn": 67
+ },
+ {
+  "name": "load_8x10_font",
+  "start": 663428,
+  "end": 663497,
+  "status": "exact",
+  "new_start": 673248,
+  "new_end": 673317,
+  "ninsn": 20
+ },
+ {
+  "name": "set_scan_lines_and_8x10_font",
+  "start": 663500,
+  "end": 663575,
+  "status": "exact",
+  "new_start": 673320,
+  "new_end": 673395,
+  "ninsn": 25
+ },
+ {
+  "name": "gppconio_init",
+  "start": 664000,
+  "end": 664131,
+  "status": "exact",
+  "new_start": 673820,
+  "new_end": 673951,
+  "ninsn": 28
+ },
+ {
+  "name": "strcat",
+  "start": 664148,
+  "end": 664192,
+  "status": "exact",
+  "new_start": 673968,
+  "new_end": 674012,
+  "ninsn": 26
+ },
+ {
+  "name": "_shell_command",
+  "start": 664284,
+  "end": 664964,
+  "status": "changed",
+  "ninsn": 227,
+  "best_similarity": 0.128
+ },
+ {
+  "name": "plainsystem",
+  "start": 664996,
+  "end": 665655,
+  "status": "exact",
+  "new_start": 686020,
+  "new_end": 686679,
+  "ninsn": 210
+ },
+ {
+  "name": "check_for",
+  "start": 665656,
+  "end": 665720,
+  "status": "exact",
+  "new_start": 686680,
+  "new_end": 686744,
+  "ninsn": 30
+ },
+ {
+  "name": "system1",
+  "start": 665828,
+  "end": 666260,
+  "status": "changed",
+  "ninsn": 137,
+  "best_similarity": 0.219
+ },
+ {
+  "name": "__unquote",
+  "start": 666264,
+  "end": 666384,
+  "status": "exact",
+  "new_start": 687288,
+  "new_end": 687408,
+  "ninsn": 59
+ },
+ {
+  "name": "get_sym",
+  "start": 666392,
+  "end": 666735,
+  "status": "changed",
+  "ninsn": 134,
+  "best_similarity": 0.216
+ },
+ {
+  "name": "getw",
+  "start": 668936,
+  "end": 668996,
+  "status": "exact",
+  "new_start": 669496,
+  "new_end": 669556,
+  "ninsn": 28
+ },
+ {
+  "name": "calloc",
+  "start": 669000,
+  "end": 669044,
+  "status": "exact",
+  "new_start": 674032,
+  "new_end": 674076,
+  "ninsn": 22
+ },
+ {
+  "name": "strstr",
+  "start": 669048,
+  "end": 669139,
+  "status": "exact",
+  "new_start": 674080,
+  "new_end": 674171,
+  "ninsn": 49
+ },
+ {
+  "name": "rand",
+  "start": 669140,
+  "end": 669255,
+  "status": "exact",
+  "new_start": 674348,
+  "new_end": 674463,
+  "ninsn": 38
+ },
+ {
+  "name": "srand",
+  "start": 669256,
+  "end": 669277,
+  "status": "exact",
+  "new_start": 674464,
+  "new_end": 674485,
+  "ninsn": 8
+ },
+ {
+  "name": "strncpy",
+  "start": 669280,
+  "end": 669339,
+  "status": "exact",
+  "new_start": 674488,
+  "new_end": 674547,
+  "ninsn": 37
+ },
+ {
+  "name": "gettime",
+  "start": 669340,
+  "end": 669392,
+  "status": "exact",
+  "new_start": 674548,
+  "new_end": 674600,
+  "ninsn": 21
+ },
+ {
+  "name": "_dos_getdiskfree",
+  "start": 669396,
+  "end": 669510,
+  "status": "exact",
+  "new_start": 674604,
+  "new_end": 674718,
+  "ninsn": 33
+ },
+ {
+  "name": "atexit",
+  "start": 669512,
+  "end": 669565,
+  "status": "exact",
+  "new_start": 674720,
+  "new_end": 674773,
+  "ninsn": 21
+ },
+ {
+  "name": "time",
+  "start": 669568,
+  "end": 669616,
+  "status": "exact",
+  "new_start": 674776,
+  "new_end": 674824,
+  "ninsn": 21
+ },
+ {
+  "name": "_go32_dpmi_lock_data",
+  "start": 669620,
+  "end": 669707,
+  "status": "exact",
+  "new_start": 674828,
+  "new_end": 674915,
+  "ninsn": 37
+ },
+ {
+  "name": "_go32_dpmi_lock_code",
+  "start": 669708,
+  "end": 669795,
+  "status": "exact",
+  "new_start": 674916,
+  "new_end": 675003,
+  "ninsn": 37
+ },
+ {
+  "name": "_go32_dpmi_chain_protected_mode_interrupt_vector_with_stack",
+  "start": 669796,
+  "end": 670292,
+  "status": "exact",
+  "new_start": 675004,
+  "new_end": 675500,
+  "ninsn": 154
+ },
+ {
+  "name": "_go32_dpmi_allocate_iret_wrapper_with_stack",
+  "start": 670316,
+  "end": 670736,
+  "status": "exact",
+  "new_start": 675524,
+  "new_end": 675944,
+  "ninsn": 135
+ },
+ {
+  "name": "fgets",
+  "start": 670820,
+  "end": 671036,
+  "status": "exact",
+  "new_start": 676012,
+  "new_end": 676228,
+  "ninsn": 85
+ },
+ {
+  "name": "strnicmp",
+  "start": 671040,
+  "end": 671126,
+  "status": "exact",
+  "new_start": 674172,
+  "new_end": 674258,
+  "ninsn": 35
+ },
+ {
+  "name": "sscanf",
+  "start": 671128,
+  "end": 671194,
+  "status": "exact",
+  "new_start": 676232,
+  "new_end": 676298,
+  "ninsn": 25
+ },
+ {
+  "name": "getenv",
+  "start": 671196,
+  "end": 671286,
+  "status": "exact",
+  "new_start": 676300,
+  "new_end": 676390,
+  "ninsn": 47
+ },
+ {
+  "name": "fprintf",
+  "start": 671288,
+  "end": 671417,
+  "status": "exact",
+  "new_start": 676392,
+  "new_end": 676521,
+  "ninsn": 43
+ },
+ {
+  "name": "__dpmi_int",
+  "start": 671420,
+  "end": 671546,
+  "status": "exact",
+  "new_start": 676524,
+  "new_end": 676650,
+  "ninsn": 37
+ },
+ {
+  "name": "strncmp",
+  "start": 671564,
+  "end": 671623,
+  "status": "exact",
+  "new_start": 676668,
+  "new_end": 676727,
+  "ninsn": 33
+ },
+ {
+  "name": "_get_volume_info",
+  "start": 671624,
+  "end": 672051,
+  "status": "exact",
+  "new_start": 676728,
+  "new_end": 677155,
+  "ninsn": 145
+ },
+ {
+  "name": "_use_lfn",
+  "start": 672056,
+  "end": 672330,
+  "status": "changed",
+  "ninsn": 83,
+  "best_similarity": 0.265
+ },
+ {
+  "name": "strncat",
+  "start": 672332,
+  "end": 672392,
+  "status": "exact",
+  "new_start": 677436,
+  "new_end": 677496,
+  "ninsn": 34
+ },
+ {
+  "name": "__get_current_directory",
+  "start": 672396,
+  "end": 672585,
+  "status": "exact",
+  "new_start": 677500,
+  "new_end": 677689,
+  "ninsn": 64
+ },
+ {
+  "name": "_fixpath",
+  "start": 672588,
+  "end": 673307,
+  "status": "exact",
+  "new_start": 677692,
+  "new_end": 678411,
+  "ninsn": 246
+ },
+ {
+  "name": "memmove",
+  "start": 673308,
+  "end": 673345,
+  "status": "exact",
+  "new_start": 678412,
+  "new_end": 678449,
+  "ninsn": 23
+ },
+ {
+  "name": "strchr",
+  "start": 673348,
+  "end": 673389,
+  "status": "exact",
+  "new_start": 678452,
+  "new_end": 678493,
+  "ninsn": 26
+ },
+ {
+  "name": "try",
+  "start": 673416,
+  "end": 673548,
+  "status": "exact",
+  "new_start": 678520,
+  "new_end": 678652,
+  "ninsn": 41
+ },
+ {
+  "name": "tmpnam",
+  "start": 673568,
+  "end": 673801,
+  "status": "changed",
+  "ninsn": 65,
+  "best_similarity": 0.292
+ },
+ {
+  "name": "pow",
+  "start": 674022,
+  "end": 674121,
+  "status": "exact",
+  "new_start": 679126,
+  "new_end": 679225,
+  "ninsn": 42
+ },
+ {
+  "name": "sin",
+  "start": 674132,
+  "end": 674151,
+  "status": "exact",
+  "new_start": 679236,
+  "new_end": 679255,
+  "ninsn": 8
+ },
+ {
+  "name": "_get_dos_version",
+  "start": 674332,
+  "end": 674596,
+  "status": "changed",
+  "ninsn": 79,
+  "best_similarity": 0.253
+ },
+ {
+  "name": "itox",
+  "start": 674600,
+  "end": 674674,
+  "status": "exact",
+  "new_start": 679704,
+  "new_end": 679778,
+  "ninsn": 34
+ },
+ {
+  "name": "show_call_frame",
+  "start": 674884,
+  "end": 675034,
+  "status": "exact",
+  "new_start": 679988,
+  "new_end": 680138,
+  "ninsn": 55
+ },
+ {
+  "name": "dump_selector",
+  "start": 675320,
+  "end": 675486,
+  "status": "exact",
+  "new_start": 680424,
+  "new_end": 680590,
+  "ninsn": 59
+ },
+ {
+  "name": "do_faulting_finish_message",
+  "start": 675660,
+  "end": 676450,
+  "status": "changed",
+  "ninsn": 236,
+  "best_similarity": 0.055
+ },
+ {
+  "name": "signal",
+  "start": 676456,
+  "end": 676515,
+  "status": "exact",
+  "new_start": 681560,
+  "new_end": 681619,
+  "ninsn": 17
+ },
+ {
+  "name": "raise",
+  "start": 676652,
+  "end": 676863,
+  "status": "exact",
+  "new_start": 681756,
+  "new_end": 681967,
+  "ninsn": 69
+ },
+ {
+  "name": "__djgpp_exception_toggle",
+  "start": 677020,
+  "end": 677285,
+  "status": "exact",
+  "new_start": 682124,
+  "new_end": 682389,
+  "ninsn": 77
+ },
+ {
+  "name": "__djgpp_exception_setup",
+  "start": 677288,
+  "end": 677585,
+  "status": "exact",
+  "new_start": 682392,
+  "new_end": 682689,
+  "ninsn": 69
+ },
+ {
+  "name": "__djgpp_set_ctrl_c",
+  "start": 677588,
+  "end": 677635,
+  "status": "exact",
+  "new_start": 682692,
+  "new_end": 682739,
+  "ninsn": 17
+ },
+ {
+  "name": "_exit",
+  "start": 677636,
+  "end": 677675,
+  "status": "exact",
+  "new_start": 682740,
+  "new_end": 682779,
+  "ninsn": 11
+ },
+ {
+  "name": "_write",
+  "start": 677680,
+  "end": 677913,
+  "status": "exact",
+  "new_start": 682784,
+  "new_end": 683017,
+  "ninsn": 84
+ },
+ {
+  "name": "fmod",
+  "start": 677916,
+  "end": 677946,
+  "status": "exact",
+  "new_start": 683020,
+  "new_end": 683050,
+  "ninsn": 15
+ },
+ {
+  "name": "delay",
+  "start": 677948,
+  "end": 678034,
+  "status": "exact",
+  "new_start": 674260,
+  "new_end": 674346,
+  "ninsn": 35
+ },
+ {
+  "name": "strtol",
+  "start": 678036,
+  "end": 678417,
+  "status": "exact",
+  "new_start": 683052,
+  "new_end": 683433,
+  "ninsn": 132
+ },
+ {
+  "name": "strpbrk",
+  "start": 678420,
+  "end": 678485,
+  "status": "exact",
+  "new_start": 683436,
+  "new_end": 683501,
+  "ninsn": 38
+ },
+ {
+  "name": "_go32_dpmi_allocate_real_mode_callback_retf_with_stack",
+  "start": 678504,
+  "end": 678831,
+  "status": "exact",
+  "new_start": 683520,
+  "new_end": 683847,
+  "ninsn": 107
+ },
+ {
+  "name": "_go32_dpmi_allocate_real_mode_callback_iret_with_stack",
+  "start": 678852,
+  "end": 679183,
+  "status": "exact",
+  "new_start": 683868,
+  "new_end": 684199,
+  "ninsn": 109
+ },
+ {
+  "name": "_go32_dpmi_free_real_mode_callback",
+  "start": 679204,
+  "end": 679254,
+  "status": "exact",
+  "new_start": 684220,
+  "new_end": 684270,
+  "ninsn": 20
+ },
+ {
+  "name": "__dpmi_get_protected_mode_interrupt_vector",
+  "start": 679256,
+  "end": 679299,
+  "status": "exact",
+  "new_start": 684272,
+  "new_end": 684315,
+  "ninsn": 18
+ },
+ {
+  "name": "__dpmi_set_protected_mode_interrupt_vector",
+  "start": 679300,
+  "end": 679343,
+  "status": "exact",
+  "new_start": 684316,
+  "new_end": 684359,
+  "ninsn": 18
+ },
+ {
+  "name": "__dpmi_allocate_dos_memory",
+  "start": 679344,
+  "end": 679400,
+  "status": "exact",
+  "new_start": 684360,
+  "new_end": 684416,
+  "ninsn": 23
+ },
+ {
+  "name": "__dpmi_physical_address_mapping",
+  "start": 679404,
+  "end": 679469,
+  "status": "exact",
+  "new_start": 684420,
+  "new_end": 684485,
+  "ninsn": 26
+ },
+ {
+  "name": "__dpmi_lock_linear_region",
+  "start": 679472,
+  "end": 679526,
+  "status": "exact",
+  "new_start": 684488,
+  "new_end": 684542,
+  "ninsn": 23
+ },
+ {
+  "name": "__dpmi_free_physical_address_mapping",
+  "start": 679528,
+  "end": 679570,
+  "status": "exact",
+  "new_start": 684544,
+  "new_end": 684586,
+  "ninsn": 17
+ },
+ {
+  "name": "__dpmi_allocate_ldt_descriptors",
+  "start": 679572,
+  "end": 679605,
+  "status": "exact",
+  "new_start": 684588,
+  "new_end": 684621,
+  "ninsn": 13
+ },
+ {
+  "name": "__dpmi_set_segment_base_address",
+  "start": 679608,
+  "end": 679650,
+  "status": "exact",
+  "new_start": 684624,
+  "new_end": 684666,
+  "ninsn": 17
+ },
+ {
+  "name": "__dpmi_set_segment_limit",
+  "start": 679652,
+  "end": 679694,
+  "status": "exact",
+  "new_start": 684668,
+  "new_end": 684710,
+  "ninsn": 17
+ },
+ {
+  "name": "__dpmi_free_ldt_descriptor",
+  "start": 679696,
+  "end": 679730,
+  "status": "exact",
+  "new_start": 684712,
+  "new_end": 684746,
+  "ninsn": 15
+ },
+ {
+  "name": "__dpmi_get_segment_base_address",
+  "start": 679732,
+  "end": 679775,
+  "status": "exact",
+  "new_start": 684748,
+  "new_end": 684791,
+  "ninsn": 18
+ },
+ {
+  "name": "__dpmi_unlock_linear_region",
+  "start": 679776,
+  "end": 679830,
+  "status": "exact",
+  "new_start": 684792,
+  "new_end": 684846,
+  "ninsn": 23
+ },
+ {
+  "name": "__djgpp_nearptr_enable",
+  "start": 679832,
+  "end": 679926,
+  "status": "exact",
+  "new_start": 684848,
+  "new_end": 684942,
+  "ninsn": 38
+ },
+ {
+  "name": "__djgpp_nearptr_disable",
+  "start": 679928,
+  "end": 680008,
+  "status": "exact",
+  "new_start": 684944,
+  "new_end": 685024,
+  "ninsn": 25
+ },
+ {
+  "name": "strtok",
+  "start": 680012,
+  "end": 680143,
+  "status": "exact",
+  "new_start": 685028,
+  "new_end": 685159,
+  "ninsn": 67
+ },
+ {
+  "name": "__dpmi_free_dos_memory",
+  "start": 680144,
+  "end": 680176,
+  "status": "exact",
+  "new_start": 685160,
+  "new_end": 685192,
+  "ninsn": 13
+ },
+ {
+  "name": "abort",
+  "start": 680180,
+  "end": 680199,
+  "status": "exact",
+  "new_start": 685196,
+  "new_end": 685215,
+  "ninsn": 8
+ },
+ {
+  "name": "remove",
+  "start": 680228,
+  "end": 680412,
+  "status": "exact",
+  "new_start": 689984,
+  "new_end": 690168,
+  "ninsn": 65
+ },
+ {
+  "name": "init_stack",
+  "start": 680416,
+  "end": 680575,
+  "status": "exact",
+  "new_start": 690172,
+  "new_end": 690331,
+  "ninsn": 37
+ },
+ {
+  "name": "push_dir",
+  "start": 680576,
+  "end": 680816,
+  "status": "exact",
+  "new_start": 690332,
+  "new_end": 690572,
+  "ninsn": 78
+ },
+ {
+  "name": "pop_dir",
+  "start": 680820,
+  "end": 680861,
+  "status": "exact",
+  "new_start": 690576,
+  "new_end": 690617,
+  "ninsn": 17
+ },
+ {
+  "name": "is_parent",
+  "start": 680864,
+  "end": 680952,
+  "status": "exact",
+  "new_start": 690620,
+  "new_end": 690708,
+  "ninsn": 37
+ },
+ {
+  "name": "_dos_setfileattr",
+  "start": 682168,
+  "end": 682266,
+  "status": "exact",
+  "new_start": 691924,
+  "new_end": 692022,
+  "ninsn": 33
+ },
+ {
+  "name": "__dpmi_simulate_real_mode_procedure_retf",
+  "start": 682268,
+  "end": 682325,
+  "status": "exact",
+  "new_start": 692024,
+  "new_end": 692081,
+  "ninsn": 23
+ },
+ {
+  "name": "__dpmi_simulate_real_mode_interrupt",
+  "start": 682328,
+  "end": 682383,
+  "status": "exact",
+  "new_start": 692084,
+  "new_end": 692139,
+  "ninsn": 23
+ },
+ {
+  "name": "__dpmi_get_free_memory_information",
+  "start": 682384,
+  "end": 682418,
+  "status": "exact",
+  "new_start": 692140,
+  "new_end": 692174,
+  "ninsn": 15
+ },
+ {
+  "name": "fflush",
+  "start": 682424,
+  "end": 682551,
+  "status": "exact",
+  "new_start": 692180,
+  "new_end": 692307,
+  "ninsn": 53
+ },
+ {
+  "name": "gethostname",
+  "start": 682572,
+  "end": 682741,
+  "status": "changed",
+  "ninsn": 58,
+  "best_similarity": 0.276
+ },
+ {
+  "name": "log10",
+  "start": 682744,
+  "end": 682752,
+  "status": "exact",
+  "new_start": 692500,
+  "new_end": 692508,
+  "ninsn": 4
+ },
+ {
+  "name": "init_dirent_table",
+  "start": 682756,
+  "end": 683199,
+  "status": "exact",
+  "new_start": 692512,
+  "new_end": 692955,
+  "ninsn": 127
+ },
+ {
+  "name": "get_inode_from_sda",
+  "start": 683200,
+  "end": 683549,
+  "status": "exact",
+  "new_start": 692956,
+  "new_end": 693305,
+  "ninsn": 112
+ },
+ {
+  "name": "stat_assist",
+  "start": 683580,
+  "end": 685416,
+  "status": "changed",
+  "ninsn": 507,
+  "best_similarity": 0.059
+ },
+ {
+  "name": "stat",
+  "start": 685420,
+  "end": 685615,
+  "status": "exact",
+  "new_start": 695176,
+  "new_end": 695371,
+  "ninsn": 65
+ },
+ {
+  "name": "longjmp",
+  "start": 685616,
+  "end": 685728,
+  "status": "exact",
+  "new_start": 695372,
+  "new_end": 695484,
+  "ninsn": 35
+ },
+ {
+  "name": "strdup",
+  "start": 685732,
+  "end": 685805,
+  "status": "exact",
+  "new_start": 695488,
+  "new_end": 695561,
+  "ninsn": 37
+ },
+ {
+  "name": "strtoul",
+  "start": 685808,
+  "end": 686149,
+  "status": "exact",
+  "new_start": 695564,
+  "new_end": 695905,
+  "ninsn": 120
+ },
+ {
+  "name": "itoa",
+  "start": 686152,
+  "end": 686326,
+  "status": "exact",
+  "new_start": 695908,
+  "new_end": 696082,
+  "ninsn": 80
+ },
+ {
+  "name": "strtod",
+  "start": 686356,
+  "end": 686743,
+  "status": "exact",
+  "new_start": 696112,
+  "new_end": 696499,
+  "ninsn": 162
+ },
+ {
+  "name": "setjmp",
+  "start": 686744,
+  "end": 686831,
+  "status": "exact",
+  "new_start": 696500,
+  "new_end": 696587,
+  "ninsn": 32
+ },
+ {
+  "name": "random",
+  "start": 687640,
+  "end": 687776,
+  "status": "exact",
+  "new_start": 697396,
+  "new_end": 697532,
+  "ninsn": 36
+ },
+ {
+  "name": "__dpmi_set_coprocessor_emulation",
+  "start": 687780,
+  "end": 687818,
+  "status": "exact",
+  "new_start": 697536,
+  "new_end": 697574,
+  "ninsn": 19
+ },
+ {
+  "name": "_detect_80387",
+  "start": 687820,
+  "end": 687894,
+  "status": "exact",
+  "new_start": 697576,
+  "new_end": 697650,
+  "ninsn": 34
+ },
+ {
+  "name": "_control87",
+  "start": 687896,
+  "end": 687933,
+  "status": "exact",
+  "new_start": 697652,
+  "new_end": 697689,
+  "ninsn": 19
+ },
+ {
+  "name": "_dxe_load",
+  "start": 687936,
+  "end": 688128,
+  "status": "exact",
+  "new_start": 697692,
+  "new_end": 697884,
+  "ninsn": 72
+ },
+ {
+  "name": "__dpmi_get_version",
+  "start": 688132,
+  "end": 688186,
+  "status": "exact",
+  "new_start": 697888,
+  "new_end": 697942,
+  "ninsn": 23
+ },
+ {
+  "name": "__movedata",
+  "start": 688188,
+  "end": 688228,
+  "status": "exact",
+  "new_start": 697944,
+  "new_end": 697984,
+  "ninsn": 19
+ },
+ {
+  "name": "__putenv",
+  "start": 688232,
+  "end": 688843,
+  "status": "exact",
+  "new_start": 697988,
+  "new_end": 698599,
+  "ninsn": 177
+ },
+ {
+  "name": "c1xmalloc",
+  "start": 688876,
+  "end": 688917,
+  "status": "modified",
+  "new_start": 29972,
+  "new_end": 30009,
+  "ninsn": 16,
+  "similarity": 0.562
+ },
+ {
+  "name": "far_strlen",
+  "start": 688920,
+  "end": 688949,
+  "status": "exact",
+  "new_start": 698676,
+  "new_end": 698705,
+  "ninsn": 15
+ },
+ {
+  "name": "atohex",
+  "start": 688952,
+  "end": 689000,
+  "status": "exact",
+  "new_start": 698708,
+  "new_end": 698756,
+  "ninsn": 22
+ },
+ {
+  "name": "new_arg",
+  "start": 689004,
+  "end": 689033,
+  "status": "exact",
+  "new_start": 698760,
+  "new_end": 698789,
+  "ninsn": 14
+ },
+ {
+  "name": "delete_arg",
+  "start": 689036,
+  "end": 689136,
+  "status": "exact",
+  "new_start": 698792,
+  "new_end": 698892,
+  "ninsn": 41
+ },
+ {
+  "name": "new_arglist",
+  "start": 689140,
+  "end": 689192,
+  "status": "exact",
+  "new_start": 698896,
+  "new_end": 698948,
+  "ninsn": 23
+ },
+ {
+  "name": "delete_arglist",
+  "start": 689196,
+  "end": 689251,
+  "status": "exact",
+  "new_start": 698952,
+  "new_end": 699007,
+  "ninsn": 25
+ },
+ {
+  "name": "parse_arg",
+  "start": 689264,
+  "end": 689470,
+  "status": "changed",
+  "ninsn": 82,
+  "best_similarity": 0.28
+ },
+ {
+  "name": "parse_bytes",
+  "start": 689472,
+  "end": 689660,
+  "status": "exact",
+  "new_start": 699228,
+  "new_end": 699416,
+  "ninsn": 77
+ },
+ {
+  "name": "count_args",
+  "start": 689664,
+  "end": 689751,
+  "status": "exact",
+  "new_start": 699420,
+  "new_end": 699507,
+  "ninsn": 44
+ },
+ {
+  "name": "fill_args",
+  "start": 689752,
+  "end": 689915,
+  "status": "exact",
+  "new_start": 699508,
+  "new_end": 699671,
+  "ninsn": 66
+ },
+ {
+  "name": "expand_response_files",
+  "start": 689916,
+  "end": 690098,
+  "status": "exact",
+  "new_start": 699672,
+  "new_end": 699854,
+  "ninsn": 72
+ },
+ {
+  "name": "expand_wildcards",
+  "start": 690100,
+  "end": 690178,
+  "status": "exact",
+  "new_start": 699856,
+  "new_end": 699934,
+  "ninsn": 35
+ },
+ {
+  "name": "__crt0_setup_arguments",
+  "start": 690180,
+  "end": 691412,
+  "status": "exact",
+  "new_start": 699936,
+  "new_end": 701168,
+  "ninsn": 346
+ },
+ {
+  "name": "__main",
+  "start": 692828,
+  "end": 692892,
+  "status": "exact",
+  "new_start": 702584,
+  "new_end": 702648,
+  "ninsn": 25
+ },
+ {
+  "name": "__file_handle_set",
+  "start": 693152,
+  "end": 693336,
+  "status": "exact",
+  "new_start": 702908,
+  "new_end": 703092,
+  "ninsn": 54
+ },
+ {
+  "name": "_filbuf",
+  "start": 693344,
+  "end": 693720,
+  "status": "exact",
+  "new_start": 703100,
+  "new_end": 703476,
+  "ninsn": 129
+ },
+ {
+  "name": "__lseek",
+  "start": 693740,
+  "end": 693837,
+  "status": "exact",
+  "new_start": 703496,
+  "new_end": 703593,
+  "ninsn": 34
+ },
+ {
+  "name": "_flsbuf",
+  "start": 693840,
+  "end": 694142,
+  "status": "exact",
+  "new_start": 703596,
+  "new_end": 703898,
+  "ninsn": 115
+ },
+ {
+  "name": "roundl",
+  "start": 699612,
+  "end": 699921,
+  "status": "exact",
+  "new_start": 709368,
+  "new_end": 709677,
+  "ninsn": 127
+ },
+ {
+  "name": "exponentl",
+  "start": 699924,
+  "end": 700128,
+  "status": "exact",
+  "new_start": 709680,
+  "new_end": 709884,
+  "ninsn": 92
+ },
+ {
+  "name": "isspeciall",
+  "start": 700140,
+  "end": 700225,
+  "status": "changed",
+  "ninsn": 26,
+  "best_similarity": 0.346
+ },
+ {
+  "name": "__alloc_file",
+  "start": 700232,
+  "end": 700392,
+  "status": "exact",
+  "new_start": 709988,
+  "new_end": 710148,
+  "ninsn": 65
+ },
+ {
+  "name": "__open",
+  "start": 700396,
+  "end": 700609,
+  "status": "exact",
+  "new_start": 710152,
+  "new_end": 710365,
+  "ninsn": 78
+ },
+ {
+  "name": "__dj_movedata",
+  "start": 700740,
+  "end": 700779,
+  "status": "exact",
+  "new_start": 710496,
+  "new_end": 710535,
+  "ninsn": 17
+ },
+ {
+  "name": "__setmode",
+  "start": 700832,
+  "end": 701059,
+  "status": "exact",
+  "new_start": 710588,
+  "new_end": 710815,
+  "ninsn": 82
+ },
+ {
+  "name": "__stricmp",
+  "start": 701060,
+  "end": 701138,
+  "status": "exact",
+  "new_start": 710816,
+  "new_end": 710894,
+  "ninsn": 31
+ },
+ {
+  "name": "ScreenSetCursor",
+  "start": 701140,
+  "end": 701178,
+  "status": "exact",
+  "new_start": 710896,
+  "new_end": 710934,
+  "ninsn": 15
+ },
+ {
+  "name": "ScreenGetCursor",
+  "start": 701180,
+  "end": 701231,
+  "status": "exact",
+  "new_start": 710936,
+  "new_end": 710987,
+  "ninsn": 22
+ },
+ {
+  "name": "ScreenPutChar",
+  "start": 701232,
+  "end": 701333,
+  "status": "exact",
+  "new_start": 710988,
+  "new_end": 711089,
+  "ninsn": 37
+ },
+ {
+  "name": "kbhit",
+  "start": 701336,
+  "end": 701415,
+  "status": "exact",
+  "new_start": 711092,
+  "new_end": 711171,
+  "ninsn": 31
+ },
+ {
+  "name": "_doscan",
+  "start": 701416,
+  "end": 701444,
+  "status": "exact",
+  "new_start": 711172,
+  "new_end": 711200,
+  "ninsn": 10
+ },
+ {
+  "name": "_instr",
+  "start": 703264,
+  "end": 703525,
+  "status": "exact",
+  "new_start": 713020,
+  "new_end": 713281,
+  "ninsn": 95
+ },
+ {
+  "name": "_getccl",
+  "start": 703528,
+  "end": 703732,
+  "status": "exact",
+  "new_start": 713284,
+  "new_end": 713488,
+  "ninsn": 84
+ },
+ {
+  "name": "ScreenCols",
+  "start": 703736,
+  "end": 703763,
+  "status": "exact",
+  "new_start": 713492,
+  "new_end": 713519,
+  "ninsn": 9
+ },
+ {
+  "name": "ScreenRows",
+  "start": 703764,
+  "end": 703791,
+  "status": "exact",
+  "new_start": 713520,
+  "new_end": 713547,
+  "ninsn": 10
+ },
+ {
+  "name": "ScreenMode",
+  "start": 703792,
+  "end": 703818,
+  "status": "exact",
+  "new_start": 713548,
+  "new_end": 713574,
+  "ninsn": 9
+ },
+ {
+  "name": "talloc",
+  "start": 703820,
+  "end": 703840,
+  "status": "exact",
+  "new_start": 716612,
+  "new_end": 716632,
+  "ninsn": 8
+ },
+ {
+  "name": "check_talloc",
+  "start": 703844,
+  "end": 703883,
+  "status": "exact",
+  "new_start": 716636,
+  "new_end": 716675,
+  "ninsn": 12
+ },
+ {
+  "name": "direct_exec_tail",
+  "start": 703884,
+  "end": 705454,
+  "status": "exact",
+  "new_start": 716676,
+  "new_end": 718246,
+  "ninsn": 418
+ },
+ {
+  "name": "_dos_exec",
+  "start": 705456,
+  "end": 705514,
+  "status": "exact",
+  "new_start": 718248,
+  "new_end": 718306,
+  "ninsn": 17
+ },
+ {
+  "name": "list_member",
+  "start": 705588,
+  "end": 705680,
+  "status": "changed",
+  "ninsn": 43,
+  "best_similarity": 0.372
+ },
+ {
+  "name": "direct_exec",
+  "start": 705728,
+  "end": 706167,
+  "status": "changed",
+  "ninsn": 157,
+  "best_similarity": 0.146
+ },
+ {
+  "name": "go32_exec",
+  "start": 706224,
+  "end": 707973,
+  "status": "exact",
+  "new_start": 719016,
+  "new_end": 720765,
+  "ninsn": 447
+ },
+ {
+  "name": "__dosexec_command_exec",
+  "start": 708016,
+  "end": 708749,
+  "status": "changed",
+  "ninsn": 257,
+  "best_similarity": 0.093
+ },
+ {
+  "name": "script_exec",
+  "start": 708768,
+  "end": 709464,
+  "status": "exact",
+  "new_start": 721560,
+  "new_end": 722256,
+  "ninsn": 188
+ },
+ {
+  "name": "__dosexec_find_on_path",
+  "start": 709512,
+  "end": 710120,
+  "status": "changed",
+  "ninsn": 207,
+  "best_similarity": 0.092
+ },
+ {
+  "name": "__spawnve",
+  "start": 710124,
+  "end": 710576,
+  "status": "exact",
+  "new_start": 722916,
+  "new_end": 723368,
+  "ninsn": 131
+ },
+ {
+  "name": "__write",
+  "start": 710580,
+  "end": 710912,
+  "status": "exact",
+  "new_start": 715872,
+  "new_end": 716204,
+  "ninsn": 112
+ },
+ {
+  "name": "fputs",
+  "start": 710916,
+  "end": 711195,
+  "status": "exact",
+  "new_start": 723372,
+  "new_end": 723651,
+  "ninsn": 85
+ },
+ {
+  "name": "strerror",
+  "start": 711212,
+  "end": 711402,
+  "status": "exact",
+  "new_start": 723668,
+  "new_end": 723858,
+  "ninsn": 66
+ },
+ {
+  "name": "__fsync",
+  "start": 711404,
+  "end": 711500,
+  "status": "exact",
+  "new_start": 723860,
+  "new_end": 723956,
+  "ninsn": 32
+ },
+ {
+  "name": "__chdir",
+  "start": 711504,
+  "end": 711712,
+  "status": "exact",
+  "new_start": 723960,
+  "new_end": 724168,
+  "ninsn": 65
+ },
+ {
+  "name": "__getcwd",
+  "start": 711716,
+  "end": 712242,
+  "status": "exact",
+  "new_start": 724172,
+  "new_end": 724698,
+  "ninsn": 169
+ },
+ {
+  "name": "__dup",
+  "start": 712244,
+  "end": 712332,
+  "status": "exact",
+  "new_start": 724700,
+  "new_end": 724788,
+  "ninsn": 30
+ },
+ {
+  "name": "__dup2",
+  "start": 712336,
+  "end": 712458,
+  "status": "exact",
+  "new_start": 724792,
+  "new_end": 724914,
+  "ninsn": 46
+ },
+ {
+  "name": "__gettimeofday",
+  "start": 712460,
+  "end": 712675,
+  "status": "exact",
+  "new_start": 714528,
+  "new_end": 714743,
+  "ninsn": 72
+ },
+ {
+  "name": "__findfirst",
+  "start": 712684,
+  "end": 713185,
+  "status": "changed",
+  "ninsn": 143,
+  "best_similarity": 0.175
+ },
+ {
+  "name": "__findnext",
+  "start": 713188,
+  "end": 713625,
+  "status": "exact",
+  "new_start": 714088,
+  "new_end": 714525,
+  "ninsn": 117
+ },
+ {
+  "name": "__dpmi_get_real_mode_interrupt_vector",
+  "start": 713628,
+  "end": 713672,
+  "status": "exact",
+  "new_start": 714744,
+  "new_end": 714788,
+  "ninsn": 18
+ },
+ {
+  "name": "__dpmi_set_real_mode_interrupt_vector",
+  "start": 713676,
+  "end": 713720,
+  "status": "exact",
+  "new_start": 714792,
+  "new_end": 714836,
+  "ninsn": 18
+ },
+ {
+  "name": "__dpmi_get_processor_exception_handler_vector",
+  "start": 713724,
+  "end": 713767,
+  "status": "exact",
+  "new_start": 714840,
+  "new_end": 714883,
+  "ninsn": 18
+ },
+ {
+  "name": "__dpmi_set_processor_exception_handler_vector",
+  "start": 713768,
+  "end": 713811,
+  "status": "exact",
+  "new_start": 714884,
+  "new_end": 714927,
+  "ninsn": 18
+ },
+ {
+  "name": "__dpmi_allocate_real_mode_callback",
+  "start": 713812,
+  "end": 713876,
+  "status": "exact",
+  "new_start": 714928,
+  "new_end": 714992,
+  "ninsn": 29
+ },
+ {
+  "name": "__dpmi_free_real_mode_callback",
+  "start": 713880,
+  "end": 713919,
+  "status": "exact",
+  "new_start": 714996,
+  "new_end": 715035,
+  "ninsn": 15
+ },
+ {
+  "name": "__dpmi_get_segment_limit",
+  "start": 713920,
+  "end": 713937,
+  "status": "exact",
+  "new_start": 715036,
+  "new_end": 715053,
+  "ninsn": 9
+ },
+ {
+  "name": "_dos_getdrive",
+  "start": 713940,
+  "end": 713976,
+  "status": "exact",
+  "new_start": 715056,
+  "new_end": 715092,
+  "ninsn": 16
+ },
+ {
+  "name": "_preserve_fncase",
+  "start": 713988,
+  "end": 714040,
+  "status": "changed",
+  "ninsn": 18,
+  "best_similarity": 0.5
+ },
+ {
+  "name": "msdos_toupper_fname",
+  "start": 714044,
+  "end": 714075,
+  "status": "exact",
+  "new_start": 715160,
+  "new_end": 715191,
+  "ninsn": 14
+ },
+ {
+  "name": "_lfn_gen_short_fname",
+  "start": 714076,
+  "end": 714379,
+  "status": "exact",
+  "new_start": 715192,
+  "new_end": 715495,
+  "ninsn": 116
+ },
+ {
+  "name": "__access",
+  "start": 714380,
+  "end": 714587,
+  "status": "exact",
+  "new_start": 715496,
+  "new_end": 715703,
+  "ninsn": 64
+ },
+ {
+  "name": "__read",
+  "start": 714588,
+  "end": 714753,
+  "status": "exact",
+  "new_start": 715704,
+  "new_end": 715869,
+  "ninsn": 75
+ },
+ {
+  "name": "__FSEXT_set_function",
+  "start": 714904,
+  "end": 715053,
+  "status": "exact",
+  "new_start": 716356,
+  "new_end": 716505,
+  "ninsn": 47
+ },
+ {
+  "name": "__FSEXT_get_function",
+  "start": 715056,
+  "end": 715125,
+  "status": "exact",
+  "new_start": 716508,
+  "new_end": 716577,
+  "ninsn": 20
+ },
+ {
+  "name": "__doserr_to_errno",
+  "start": 715128,
+  "end": 715158,
+  "status": "exact",
+  "new_start": 716580,
+  "new_end": 716610,
+  "ninsn": 13
+ },
+ {
+  "name": "__isatty",
+  "start": 715160,
+  "end": 715214,
+  "status": "exact",
+  "new_start": 724916,
+  "new_end": 724970,
+  "ninsn": 20
+ },
+ {
+  "name": "_chmod",
+  "start": 715216,
+  "end": 715353,
+  "status": "exact",
+  "new_start": 724972,
+  "new_end": 725109,
+  "ninsn": 45
+ },
+ {
+  "name": "__mkdir",
+  "start": 715356,
+  "end": 715504,
+  "status": "exact",
+  "new_start": 725112,
+  "new_end": 725260,
+  "ninsn": 51
+ },
+ {
+  "name": "_rename",
+  "start": 715528,
+  "end": 716220,
+  "status": "exact",
+  "new_start": 725284,
+  "new_end": 725976,
+  "ninsn": 190
+ },
+ {
+  "name": "__getdisk",
+  "start": 716224,
+  "end": 716250,
+  "status": "exact",
+  "new_start": 725980,
+  "new_end": 726006,
+  "ninsn": 11
+ },
+ {
+  "name": "_truename",
+  "start": 716252,
+  "end": 716756,
+  "status": "exact",
+  "new_start": 726008,
+  "new_end": 726512,
+  "ninsn": 149
+ },
+ {
+  "name": "strrchr",
+  "start": 716760,
+  "end": 716797,
+  "status": "exact",
+  "new_start": 726516,
+  "new_end": 726553,
+  "ninsn": 19
+ },
+ {
+  "name": "__file_tree_walk",
+  "start": 716808,
+  "end": 717245,
+  "status": "exact",
+  "new_start": 726564,
+  "new_end": 727001,
+  "ninsn": 150
+ },
+ {
+  "name": "_put_path2",
+  "start": 717292,
+  "end": 717486,
+  "status": "changed",
+  "ninsn": 68,
+  "best_similarity": 0.235
+ },
+ {
+  "name": "_file_time_stamp",
+  "start": 717488,
+  "end": 717595,
+  "status": "exact",
+  "new_start": 727244,
+  "new_end": 727351,
+  "ninsn": 43
+ },
+ {
+  "name": "_invent_inode",
+  "start": 717688,
+  "end": 718076,
+  "status": "exact",
+  "new_start": 727444,
+  "new_end": 727832,
+  "ninsn": 128
+ },
+ {
+  "name": "_is_remote_drive",
+  "start": 718104,
+  "end": 718253,
+  "status": "exact",
+  "new_start": 727860,
+  "new_end": 728009,
+  "ninsn": 54
+ },
+ {
+  "name": "_get_magic",
+  "start": 718256,
+  "end": 718712,
+  "status": "exact",
+  "new_start": 728012,
+  "new_end": 728468,
+  "ninsn": 138
+ },
+ {
+  "name": "_is_executable",
+  "start": 718716,
+  "end": 719025,
+  "status": "exact",
+  "new_start": 728472,
+  "new_end": 728781,
+  "ninsn": 117
+ },
+ {
+  "name": "memchr",
+  "start": 719028,
+  "end": 719073,
+  "status": "exact",
+  "new_start": 728784,
+  "new_end": 728829,
+  "ninsn": 26
+ },
+ {
+  "name": "_open",
+  "start": 719076,
+  "end": 719292,
+  "status": "exact",
+  "new_start": 728832,
+  "new_end": 729048,
+  "ninsn": 65
+ },
+ {
+  "name": "_read",
+  "start": 719296,
+  "end": 719517,
+  "status": "exact",
+  "new_start": 729052,
+  "new_end": 729273,
+  "ninsn": 77
+ },
+ {
+  "name": "_close",
+  "start": 719520,
+  "end": 719616,
+  "status": "exact",
+  "new_start": 729276,
+  "new_end": 729372,
+  "ninsn": 38
+ },
+ {
+  "name": "__crt0_glob_function",
+  "start": 719620,
+  "end": 719655,
+  "status": "exact",
+  "new_start": 729376,
+  "new_end": 729411,
+  "ninsn": 18
+ },
+ {
+  "name": "__modfl",
+  "start": 719672,
+  "end": 719715,
+  "status": "exact",
+  "new_start": 729428,
+  "new_end": 729471,
+  "ninsn": 18
+ },
+ {
+  "name": "__file_exists",
+  "start": 719716,
+  "end": 719762,
+  "status": "exact",
+  "new_start": 729472,
+  "new_end": 729518,
+  "ninsn": 17
+ },
+ {
+  "name": "_creat",
+  "start": 719764,
+  "end": 719978,
+  "status": "exact",
+  "new_start": 729520,
+  "new_end": 729734,
+  "ninsn": 67
+ },
+ {
+  "name": "_fwalk",
+  "start": 719980,
+  "end": 720043,
+  "status": "exact",
+  "new_start": 729736,
+  "new_end": 729799,
+  "ninsn": 32
+ },
+ {
+  "name": "__sync",
+  "start": 720160,
+  "end": 720192,
+  "status": "exact",
+  "new_start": 736144,
+  "new_end": 736176,
+  "ninsn": 15
+ },
+ {
+  "name": "detzcode",
+  "start": 720280,
+  "end": 720313,
+  "status": "changed",
+  "ninsn": 17,
+  "best_similarity": 0.412
+ },
+ {
+  "name": "settzname",
+  "start": 720316,
+  "end": 720457,
+  "status": "exact",
+  "new_start": 729956,
+  "new_end": 730097,
+  "ninsn": 38
+ },
+ {
+  "name": "tzdir",
+  "start": 720484,
+  "end": 720614,
+  "status": "changed",
+  "ninsn": 36,
+  "best_similarity": 0.389
+ },
+ {
+  "name": "tzload",
+  "start": 720644,
+  "end": 721615,
+  "status": "exact",
+  "new_start": 730284,
+  "new_end": 731255,
+  "ninsn": 289
+ },
+ {
+  "name": "getzname",
+  "start": 721720,
+  "end": 721764,
+  "status": "changed",
+  "ninsn": 20,
+  "best_similarity": 0.3
+ },
+ {
+  "name": "getnum",
+  "start": 721768,
+  "end": 721869,
+  "status": "exact",
+  "new_start": 731408,
+  "new_end": 731509,
+  "ninsn": 44
+ },
+ {
+  "name": "getsecs",
+  "start": 721872,
+  "end": 722010,
+  "status": "exact",
+  "new_start": 731512,
+  "new_end": 731650,
+  "ninsn": 64
+ },
+ {
+  "name": "getoffset",
+  "start": 722012,
+  "end": 722094,
+  "status": "exact",
+  "new_start": 731652,
+  "new_end": 731734,
+  "ninsn": 38
+ },
+ {
+  "name": "getrule",
+  "start": 722096,
+  "end": 722289,
+  "status": "exact",
+  "new_start": 731736,
+  "new_end": 731929,
+  "ninsn": 79
+ },
+ {
+  "name": "transtime",
+  "start": 722292,
+  "end": 722807,
+  "status": "exact",
+  "new_start": 731932,
+  "new_end": 732447,
+  "ninsn": 188
+ },
+ {
+  "name": "tzparse",
+  "start": 722808,
+  "end": 723957,
+  "status": "exact",
+  "new_start": 732448,
+  "new_end": 733597,
+  "ninsn": 347
+ },
+ {
+  "name": "gmtload",
+  "start": 723960,
+  "end": 724002,
+  "status": "exact",
+  "new_start": 733600,
+  "new_end": 733642,
+  "ninsn": 17
+ },
+ {
+  "name": "__tzset",
+  "start": 724008,
+  "end": 724185,
+  "status": "changed",
+  "ninsn": 47,
+  "best_similarity": 0.426
+ },
+ {
+  "name": "tzsetwall",
+  "start": 724188,
+  "end": 724239,
+  "status": "exact",
+  "new_start": 733828,
+  "new_end": 733879,
+  "ninsn": 15
+ },
+ {
+  "name": "localsub",
+  "start": 724240,
+  "end": 724443,
+  "status": "exact",
+  "new_start": 733880,
+  "new_end": 734083,
+  "ninsn": 70
+ },
+ {
+  "name": "gmtsub",
+  "start": 724472,
+  "end": 724557,
+  "status": "exact",
+  "new_start": 734112,
+  "new_end": 734197,
+  "ninsn": 28
+ },
+ {
+  "name": "timesub",
+  "start": 724588,
+  "end": 725084,
+  "status": "exact",
+  "new_start": 734228,
+  "new_end": 734724,
+  "ninsn": 170
+ },
+ {
+  "name": "asctime",
+  "start": 725176,
+  "end": 725245,
+  "status": "changed",
+  "ninsn": 22,
+  "best_similarity": 0.409
+ },
+ {
+  "name": "normalize",
+  "start": 725268,
+  "end": 725364,
+  "status": "exact",
+  "new_start": 734908,
+  "new_end": 735004,
+  "ninsn": 52
+ },
+ {
+  "name": "tmcomp",
+  "start": 725368,
+  "end": 725422,
+  "status": "exact",
+  "new_start": 735008,
+  "new_end": 735062,
+  "ninsn": 23
+ },
+ {
+  "name": "time2",
+  "start": 725424,
+  "end": 726135,
+  "status": "exact",
+  "new_start": 735064,
+  "new_end": 735775,
+  "ninsn": 245
+ },
+ {
+  "name": "time1",
+  "start": 726136,
+  "end": 726434,
+  "status": "exact",
+  "new_start": 735776,
+  "new_end": 736074,
+  "ninsn": 87
+ },
+ {
+  "name": "mktime",
+  "start": 726436,
+  "end": 726455,
+  "status": "exact",
+  "new_start": 736076,
+  "new_end": 736095,
+  "ninsn": 8
+ },
+ {
+  "name": "__crlf2nl",
+  "start": 726456,
+  "end": 726502,
+  "status": "exact",
+  "new_start": 736096,
+  "new_end": 736142,
+  "ninsn": 27
+ },
+ {
+  "name": "__FSEXT_call_open_handlers",
+  "start": 726556,
+  "end": 726619,
+  "status": "exact",
+  "new_start": 736312,
+  "new_end": 736375,
+  "ninsn": 31
+ },
+ {
+  "name": "msdos_tolower_fname",
+  "start": 726620,
+  "end": 726640,
+  "status": "exact",
+  "new_start": 736376,
+  "new_end": 736396,
+  "ninsn": 10
+ },
+ {
+  "name": "add",
+  "start": 726644,
+  "end": 726782,
+  "status": "exact",
+  "new_start": 736400,
+  "new_end": 736538,
+  "ninsn": 56
+ },
+ {
+  "name": "glob_dirs",
+  "start": 726788,
+  "end": 727293,
+  "status": "exact",
+  "new_start": 736544,
+  "new_end": 737049,
+  "ninsn": 148
+ },
+ {
+  "name": "glob2",
+  "start": 727300,
+  "end": 728795,
+  "status": "changed",
+  "ninsn": 422,
+  "best_similarity": 0.062
+ },
+ {
+  "name": "__glob",
+  "start": 728816,
+  "end": 729263,
+  "status": "exact",
+  "new_start": 738572,
+  "new_end": 739019,
+  "ninsn": 128
+ },
+ {
+  "name": "_strtold",
+  "start": 729296,
+  "end": 729703,
+  "status": "changed",
+  "ninsn": 162,
+  "best_similarity": 0.136
+ },
+ {
+  "name": "find_slash",
+  "start": 729704,
+  "end": 729741,
+  "status": "exact",
+  "new_start": 739460,
+  "new_end": 739497,
+  "ninsn": 20
+ },
+ {
+  "name": "rangematch",
+  "start": 729744,
+  "end": 729956,
+  "status": "exact",
+  "new_start": 739500,
+  "new_end": 739712,
+  "ninsn": 77
+ },
+ {
+  "name": "__fnmatch",
+  "start": 729964,
+  "end": 730453,
+  "status": "changed",
+  "ninsn": 179,
+  "best_similarity": 0.179
+ },
+ {
+  "name": "qst",
+  "start": 730456,
+  "end": 730890,
+  "status": "exact",
+  "new_start": 740212,
+  "new_end": 740646,
+  "ninsn": 163
+ },
+ {
+  "name": "qsort",
+  "start": 730892,
+  "end": 731183,
+  "status": "exact",
+  "new_start": 740648,
+  "new_end": 740939,
+  "ninsn": 110
+ }
+]

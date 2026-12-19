@@ -1,0 +1,463 @@
+{
+  "function": "main",
+  "verdict": "mismatch",
+  "notes": [
+    "end in orig/ac_symbols.txt was 0x1b82c, corrected to 0x1ba42 (code end measured on the original)",
+    "1 trailing non-code instructions (data after the function) ignored"
+  ],
+  "object": "/workspace/doswork/ags206/src/AC.O",
+  "object_symbol": "_main",
+  "object_offset": "0x17870",
+  "target_range": [
+    "0x194fc",
+    "0x1ba42"
+  ],
+  "range_source": "orig/ac_symbols.txt (end measured)",
+  "target_insns": 1833,
+  "object_insns": 1824,
+  "target_bytes": 9543,
+  "object_bytes": 9507,
+  "padding": {
+    "target": {
+      "lea esi,[esi+0x0] [3B]": 13,
+      "mov esi,esi [2B]": 16,
+      "nop [1B]": 14
+    },
+    "object": {
+      "lea esi,[esi+0x0] [3B]": 13,
+      "lea esi,[esi] [2B]": 15,
+      "nop [1B]": 14
+    },
+    "target_all": {
+      "lea esi,[esi+0x0] [3B]": 13,
+      "mov esi,esi [2B]": 16,
+      "nop [1B]": 14
+    },
+    "object_all": {
+      "lea esi,[esi+0x0] [3B]": 13,
+      "lea esi,[esi] [2B]": 15,
+      "nop [1B]": 14
+    },
+    "target_leading": 0,
+    "target_trailing": 0,
+    "object_leading": 0,
+    "object_trailing": 0,
+    "target_body_pads": 43,
+    "object_body_pads": 42,
+    "encoding_differs": true,
+    "gap_layout_same": false,
+    "gap_diffs": [
+      {
+        "after_insn": 333,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 1
+      },
+      {
+        "after_insn": 334,
+        "target_pad_bytes": 3,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 339,
+        "target_pad_bytes": 1,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 399,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 1
+      },
+      {
+        "after_insn": 405,
+        "target_pad_bytes": 1,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 420,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 1
+      },
+      {
+        "after_insn": 426,
+        "target_pad_bytes": 1,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 431,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 3
+      },
+      {
+        "after_insn": 437,
+        "target_pad_bytes": 3,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 445,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 1
+      },
+      {
+        "after_insn": 451,
+        "target_pad_bytes": 1,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 543,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 3
+      },
+      {
+        "after_insn": 549,
+        "target_pad_bytes": 3,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 589,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 3
+      },
+      {
+        "after_insn": 590,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 2
+      },
+      {
+        "after_insn": 593,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 1
+      },
+      {
+        "after_insn": 595,
+        "target_pad_bytes": 3,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 596,
+        "target_pad_bytes": 2,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 599,
+        "target_pad_bytes": 1,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 743,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 3
+      },
+      {
+        "after_insn": 752,
+        "target_pad_bytes": 2,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 910,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 3
+      },
+      {
+        "after_insn": 919,
+        "target_pad_bytes": 3,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 923,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 2
+      },
+      {
+        "after_insn": 932,
+        "target_pad_bytes": 2,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 957,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 1
+      },
+      {
+        "after_insn": 963,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 3
+      },
+      {
+        "after_insn": 966,
+        "target_pad_bytes": 1,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 972,
+        "target_pad_bytes": 3,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 974,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 1
+      },
+      {
+        "after_insn": 983,
+        "target_pad_bytes": 1,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1009,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 2
+      },
+      {
+        "after_insn": 1018,
+        "target_pad_bytes": 2,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1066,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 2
+      },
+      {
+        "after_insn": 1075,
+        "target_pad_bytes": 2,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1101,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 1
+      },
+      {
+        "after_insn": 1102,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 3
+      },
+      {
+        "after_insn": 1110,
+        "target_pad_bytes": 1,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1111,
+        "target_pad_bytes": 3,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1185,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 2
+      },
+      {
+        "after_insn": 1194,
+        "target_pad_bytes": 2,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1354,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 2
+      },
+      {
+        "after_insn": 1363,
+        "target_pad_bytes": 2,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1387,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 1
+      },
+      {
+        "after_insn": 1396,
+        "target_pad_bytes": 1,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1417,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 3
+      },
+      {
+        "after_insn": 1424,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 1
+      },
+      {
+        "after_insn": 1426,
+        "target_pad_bytes": 3,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1433,
+        "target_pad_bytes": 1,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1623,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 2
+      },
+      {
+        "after_insn": 1629,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 2
+      },
+      {
+        "after_insn": 1632,
+        "target_pad_bytes": 2,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1638,
+        "target_pad_bytes": 2,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1677,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 2
+      },
+      {
+        "after_insn": 1685,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 2
+      },
+      {
+        "after_insn": 1686,
+        "target_pad_bytes": 2,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1694,
+        "target_pad_bytes": 2,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1715,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 1
+      },
+      {
+        "after_insn": 1724,
+        "target_pad_bytes": 1,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1727,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 1
+      },
+      {
+        "after_insn": 1736,
+        "target_pad_bytes": 1,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1808,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 2
+      },
+      {
+        "after_insn": 1809,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 2
+      },
+      {
+        "after_insn": 1811,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 1
+      },
+      {
+        "after_insn": 1816,
+        "target_pad_bytes": 0,
+        "object_pad_bytes": 3
+      },
+      {
+        "after_insn": 1817,
+        "target_pad_bytes": 2,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1818,
+        "target_pad_bytes": 2,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1820,
+        "target_pad_bytes": 1,
+        "object_pad_bytes": 0
+      },
+      {
+        "after_insn": 1825,
+        "target_pad_bytes": 3,
+        "object_pad_bytes": 0
+      }
+    ]
+  },
+  "first_diff_index": 328,
+  "first_diff": {
+    "index": 328,
+    "target": {
+      "addr": "0x19b48",
+      "text": "cmp    DWORD PTR [ebp-0x10],0xfffffffc",
+      "norm": "cmp DWORD PTR [ebp-0x10],0xfffffffc"
+    },
+    "object": {
+      "addr": "0x17ebc",
+      "text": "push   0x1721c",
+      "norm": "push T"
+    }
+  },
+  "diff": [
+    "--- original:main",
+    "+++ built:_main",
+    "@@ -322,10 +322,4 @@",
+    " add esp,0x4",
+    " cmp DWORD PTR [ebp-0x10],0xffffffff",
+    "-jne T",
+    "-push T",
+    "-call T",
+    "-add esp,0x4",
+    "-jmp T",
+    "-cmp DWORD PTR [ebp-0x10],0xfffffffc",
+    " jne T",
+    " push T",
+    "@@ -654,7 +648,4 @@",
+    " mov DWORD PTR ds:G,0x140",
+    " mov DWORD PTR ds:G,0xc8",
+    "-mov edx,DWORD PTR ds:G",
+    "-inc edx",
+    "-mov DWORD PTR ds:G,edx",
+    " cmp DWORD PTR ds:G,0x1",
+    " jne T",
+    "@@ -665,11 +656,14 @@",
+    " mov DWORD PTR ds:G,0x3c0",
+    " mov DWORD PTR ds:G,0x258",
+    "-mov edi,DWORD PTR ds:G",
+    "-mov DWORD PTR [ebp-0x440],edi",
+    "-mov eax,DWORD PTR [ebp-0x440]",
+    "-mov ds:G,eax",
+    " mov edx,DWORD PTR ds:G",
+    " mov DWORD PTR [ebp-0x440],edx",
+    " mov edi,DWORD PTR [ebp-0x440]",
+    "+mov DWORD PTR ds:G,edi",
+    "+mov eax,ds:G",
+    "+mov DWORD PTR [ebp-0x440],eax",
+    "+mov edx,DWORD PTR [ebp-0x440]",
+    "+mov DWORD PTR ds:G,edx",
+    "+mov edi,DWORD PTR ds:G",
+    "+dec edi",
+    " mov DWORD PTR ds:G,edi",
+    " mov eax,ds:G",
+    "@@ -677,8 +671,5 @@",
+    " mov ds:G,eax",
+    " mov edx,DWORD PTR ds:G",
+    "-dec edx",
+    "-mov DWORD PTR ds:G,edx",
+    "-mov edi,DWORD PTR ds:G",
+    "-mov DWORD PTR [ebp-0x440],edi",
+    "+mov DWORD PTR [ebp-0x440],edx",
+    " mov ecx,0x66666667",
+    " mov eax,DWORD PTR [ebp-0x440]"
+  ]
+}

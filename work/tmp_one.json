@@ -1,0 +1,19 @@
+{
+ "generated": "2026-12-19 12:07:39",
+ "total": 1,
+ "counts": {
+  "error": 1
+ },
+ "functions_matched": 0,
+ "insn_total": 0,
+ "insn_matched": 0,
+ "results": [
+  {
+   "name": "vga256",
+   "start": 5576,
+   "end": 5648,
+   "status": "error",
+   "error": "KeyError: 'tvma'"
+  }
+ ]
+}
