@@ -43,13 +43,13 @@ VERSIONS = {
     '2.06': {'image': 'ags206/orig/ac.coff', 'symbols': 'ags206/orig/ac_symbols_resolved.txt',
              'externals': 'ags206/orig/externals_report.json', 'prev_src': 'ags205/src',
              'play': 0xc24e8, 'game': 0xb67d0},
-    '2.07': {'image': 'ags207/orig/ac.coff', 'symbols': 'work/parasite/2.07/ac_symbols_resolved.txt',
+    '2.07': {'image': 'ags207/orig/ac.coff', 'symbols': 'ags207/orig/ac_symbols.txt', 'report': 'ags207/orig/ac_symbols_report.json',
              'externals': 'work/parasite/2.07/externals_report.json', 'prev_src': 'ags206/src',
              'play': 0xcbc7c, 'game': None},
-    '2.20': {'image': 'ags220/orig/ac.coff', 'symbols': 'work/parasite/2.20/ac_symbols_resolved.txt',
+    '2.20': {'image': 'ags220/orig/ac.coff', 'symbols': 'ags220/orig/ac_symbols.txt', 'report': 'ags220/orig/ac_symbols_report.json',
              'externals': 'work/parasite/2.20/externals_report.json', 'prev_src': 'ags207/src',
              'play': 0xc52ac, 'game': None},
-    '2.50': {'image': 'ags250/orig/ac.coff', 'symbols': 'work/parasite/2.50/ac_symbols_resolved.txt',
+    '2.50': {'image': 'ags250/orig/ac.coff', 'symbols': 'ags250/orig/ac_symbols.txt', 'report': 'ags250/orig/ac_symbols_report.json',
              'externals': 'work/parasite/2.50/externals_report.json', 'prev_src': 'ags220/src',
              'play': 0x18d820, 'game': None},
 }
@@ -61,6 +61,8 @@ EXTERNALS = ''
 PREV_SRC = ''
 PLAY_BASE = 0
 GAME_BASE = None
+REPORT = ''
+UNRESOLVED_NAMES = set()
 POOL = os.environ.get('WS_POOL_JSON', '/workspace/.pool/credentials.json')
 
 # the lanes, the model ids and the minimum interval between two calls (the RPM)
@@ -75,6 +77,65 @@ LANES = {
                 'model': 'gemini-3.5-flash-lite', 'hdr': 'x-goog-api-key', 'key': 'MEGADAEMON_LLM_GEMINI',
                 'min_interval': 4.2},
 }
+
+# ---- the quota state -------------------------------------------------------
+# A 429 is not a failure of the TARGET, it is a failure of the LANE. The lane
+# goes into a cooldown (the measured reason is kept) and the drafter moves on
+# to the next lane; if every lane is cooling down it waits for the first one to
+# thaw. MEASURED 2026-12-19: without this, 5 of 24 targets died on a 429 while
+# 19 landed.
+COOLDOWN = {}
+COOLDOWN_LOCK = threading.Lock()
+LANE_LOCKS = {}
+LANE_LAST = {}
+SHARE = 1  # how many runners share each lane (the interval is multiplied)
+
+
+def quota_reason(detail):
+    d = (detail or '').lower()
+    if 'tokens per day' in d or 'tpd' in d:
+        return 3600, 'the daily token quota'
+    if 'per month' in d or 'monthly' in d:
+        return 3600, 'the monthly quota'
+    if 'per day' in d or 'rpd' in d:
+        return 3600, 'the daily quota'
+    if 'calls / minute' in d or 'calls per minute' in d or 'per minute' in d:
+        return 65, 'the per-minute rate limit'
+    if 'quota' in d:
+        return 3600, 'the plan quota'
+    return 60, 'a rate limit'
+
+
+def note_quota(lane, detail):
+    secs, why = quota_reason(detail)
+    until = time.time() + secs
+    with COOLDOWN_LOCK:
+        prev = COOLDOWN.get(lane)
+        if not prev or prev[0] < until:
+            COOLDOWN[lane] = (until, why)
+    return until, why
+
+
+def cooling(lane):
+    with COOLDOWN_LOCK:
+        c = COOLDOWN.get(lane)
+    if not c:
+        return 0.0, ''
+    return max(0.0, c[0] - time.time()), c[1]
+
+
+def lane_wait(lane):
+    """the global per-lane rate limit: ANY thread that calls this lane waits."""
+    gap = LANES[lane]['min_interval'] * max(1, SHARE)
+    with COOLDOWN_LOCK:
+        lock = LANE_LOCKS.setdefault(lane, threading.Lock())
+    with lock:
+        last = LANE_LAST.get(lane, 0.0)
+        nap = last + gap - time.time()
+        if nap > 0:
+            time.sleep(nap)
+        LANE_LAST[lane] = time.time()
+
 
 # the GameState layout (the data-symbol map): play+offset -> field
 PLAY_FIELDS = {
@@ -158,7 +219,7 @@ puts putchar getchar fgets fgetc ungetc
 
 
 def select_version(name):
-    global VERSION, IMAGE, SYMBOLS, EXTERNALS, PREV_SRC, PLAY_BASE, GAME_BASE
+    global VERSION, IMAGE, SYMBOLS, EXTERNALS, PREV_SRC, PLAY_BASE, GAME_BASE, REPORT, UNRESOLVED_NAMES
     if name not in VERSIONS:
         raise SystemExit('unknown version: ' + name)
     v = VERSIONS[name]
@@ -184,6 +245,15 @@ def select_version(name):
         pass
     SECTIONS = sections(IMAGE)
     IMAGE_BYTES = open(IMAGE, 'rb').read()
+    UNRESOLVED_NAMES = set()
+    try:
+        with open(os.path.join(REPO, v.get('report', ''))) as fh:
+            rep2 = json.load(fh)
+        for u in rep2.get('unresolved', []):
+            for nm in u.get('names', []):
+                UNRESOLVED_NAMES.add(nm)
+    except Exception:
+        pass
 
 
 def load_pool():
@@ -358,6 +428,7 @@ def post(lane, prompt, timeout=120):
     key = key_of(lane)
     if not key:
         return None, 0.0, 'NO KEY'
+    lane_wait(lane)
     url = spec['url'].format(model=spec['model'])
     if lane == 'gemini':
         payload = {'contents': [{'parts': [{'text': prompt}]}],
@@ -388,6 +459,8 @@ def post(lane, prompt, timeout=120):
         return text, time.time() - t0, 200
     except urllib.error.HTTPError as e:
         detail = e.read().decode('utf-8', 'replace')[:200]
+        if e.code == 429:
+            note_quota(lane, detail)
         return None, time.time() - t0, 'HTTP %s %s' % (e.code, detail)
     except Exception as e:
         return None, time.time() - t0, repr(e)[:160]
@@ -443,26 +516,42 @@ def quality(body, allowed):
     return flags, sorted(unknown)
 
 
-def draft_one(fn, start, end, lanes, allowed, fn_hash=0):
+def draft_one(fn, start, end, lanes, allowed, fn_hash=0, max_wait=120):
     lines = disasm(start, end)
     lines, callees, datasyms = annotate(lines)
     prev = prev_source(fn)
     prompt = build_prompt(fn, start, end, lines, callees, datasyms, prev)
     attempts = []
-    order = list(lanes)
-    if order:
-        k = fn_hash % len(order)
-        order = order[k:] + order[:k]
-    for i, lane in enumerate(order):
-        text, dt, code = post(lane, prompt)
-        body, rung = parse(text, fn) if code == 200 else ('', 'http')
-        attempts.append({'lane': lane, 'model': LANES[lane]['model'], 'seconds': round(dt, 2), 'result': str(code)})
-        if body:
-            allowed2 = set(allowed) | set(re.findall(r'\b[A-Za-z_][A-Za-z0-9_]*\b', prev or ''))
-            flags, unknown = quality(body, allowed2)
-            return body, {'provider': lane, 'model': LANES[lane]['model'], 'attempts': attempts,
-                          'parse': rung, 'seconds': round(dt, 2), 'flags': flags,
-                          'unknown_identifiers': unknown[:20]}
+    deadline = time.time() + max_wait
+    rnd = 0
+    while True:
+        order = list(lanes)
+        if order:
+            k = (fn_hash + rnd) % len(order)
+            order = order[k:] + order[:k]
+        for lane in order:
+            cool, why = cooling(lane)
+            if cool > 0:
+                attempts.append({'lane': lane, 'result': 'COOLDOWN %s (%.0fs left)' % (why, cool)})
+                continue
+            text, dt, code = post(lane, prompt)
+            body, rung = parse(text, fn) if code == 200 else ('', 'http')
+            attempts.append({'lane': lane, 'model': LANES[lane]['model'], 'seconds': round(dt, 2), 'result': str(code)})
+            if body:
+                allowed2 = set(allowed) | set(re.findall(r'\b[A-Za-z_][A-Za-z0-9_]*\b', prev or ''))
+                flags, unknown = quality(body, allowed2)
+                return body, {'provider': lane, 'model': LANES[lane]['model'], 'attempts': attempts,
+                              'parse': rung, 'seconds': round(dt, 2), 'flags': flags,
+                              'unknown_identifiers': unknown[:20]}
+        now = time.time()
+        if now >= deadline:
+            break
+        waits = [cooling(l)[0] for l in lanes]
+        waits = [w for w in waits if w > 0]
+        nap = min(waits) if waits else 5.0
+        nap = max(0.5, min(nap, deadline - now))
+        time.sleep(nap)
+        rnd += 1
     return None, {'provider': None, 'attempts': attempts, 'parse': 'failed', 'flags': ['no_draft']}
 
 
@@ -477,19 +566,47 @@ def main():
     ap.add_argument('--lanes', default='groq,nvidia,cohere,gemini')
     ap.add_argument('--out', default='')
     ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--max-wait', type=int, default=120,
+                    help='the seconds to wait for a cooling lane to thaw')
+    ap.add_argument('--lane-share', type=int, default=1,
+                    help='how many runners share each lane (the interval is multiplied)')
+    ap.add_argument('--lane-offset', type=int, default=-1,
+                    help='rotate the lanes so that every shard starts on a different one')
     a = ap.parse_args()
     select_version(a.version)
 
+    global SHARE
+    SHARE = max(1, a.lane_share)
     lanes = [l for l in a.lanes.split(',') if l in LANES]
+    if a.lane_offset < 0 and lanes:
+        vidx = ['2.06', '2.07', '2.20', '2.50'].index(VERSION)
+        a.lane_offset = (vidx * max(1, a.shard_count) + a.shard_index) % len(lanes)
+    if lanes and a.lane_offset:
+        k = a.lane_offset % len(lanes)
+        lanes = lanes[k:] + lanes[:k]
     items = []
     label = ''
     if a.targets:
         data = json.load(open(a.targets))
-        items = [{'name': t['name'], 'start': int(t['start']), 'end': int(t['end'])}
-                 for t in data['targets']]
+        items = []
+        skipped = []
+        for t in data['targets']:
+            name = t['name']
+            if name in UNRESOLVED_NAMES:
+                skipped.append(name)
+                continue
+            if name in SYMS:
+                st, en = SYMS[name][0], SYMS[name][1]
+            else:
+                st, en = int(t['start']), int(t['end'])
+            items.append({'name': name, 'start': st, 'end': en})
+        if skipped:
+            print('::notice::the base name of these is NOT re-established (they are not drafted):'
+                  ' '.join(skipped))
         label = os.path.basename(a.targets).replace('.json', '')
     elif a.all:
-        items = [{'name': n, 'start': st, 'end': en} for st, (n, en) in sorted(SYMS.items())]
+        items = [{'name': n, 'start': st, 'end': en} for st, (n, en) in sorted(SYMS.items())
+                 if n not in UNRESOLVED_NAMES]
         label = 'all'
     else:
         shards = json.load(open(os.path.join(REPO, 'research', 'shards.json')))
@@ -519,7 +636,6 @@ def main():
     lock = threading.Lock()
 
     def worker(lane):
-        last = 0.0
         while True:
             try:
                 fn_rec = q.get_nowait()
@@ -528,12 +644,7 @@ def main():
             fn = fn_rec['name']
             fn_hash = sum(ord(c) for c in fn)
             start, end = fn_rec['start'], fn_rec['end']
-            gap = LANES[lane]['min_interval']
-            wait = last + gap - time.time()
-            if wait > 0:
-                time.sleep(wait)
-            body, info = draft_one(fn, start, end, lanes, allowed, fn_hash)
-            last = time.time()
+            body, info = draft_one(fn, start, end, lanes, allowed, fn_hash, a.max_wait)
             info['function'] = fn
             with lock:
                 if body:
