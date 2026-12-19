@@ -65,17 +65,22 @@ REPORT = ''
 UNRESOLVED_NAMES = set()
 POOL = os.environ.get('WS_POOL_JSON', '/workspace/.pool/credentials.json')
 
-# the lanes, the model ids and the minimum interval between two calls (the RPM)
+# the lanes, the model ids and the minimum interval between two calls.
+# MEASURED RPM (the free tiers): cohere 20 calls/min, gemini 15 RPM, groq 30 RPM,
+# nvidia 40 RPM. The interval below is the per-LANE interval; --lane-share
+# multiplies it by the number of runners that share the key, so the aggregate
+# rate stays inside the limit. MEASURED: the old cohere 1.2 s (50/min) was
+# above its own 20/min and every call answered 429.
 LANES = {
     'groq':    {'url': 'https://api.groq.com/openai/v1/chat/completions', 'model': 'openai/gpt-oss-120b',
-                'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_GROQ', 'min_interval': 2.2},
+                'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_GROQ', 'min_interval': 2.0},
     'nvidia':  {'url': 'https://integrate.api.nvidia.com/v1/chat/completions', 'model': 'nvidia/nemotron-3.5-lightning-30b-a3b',
-                'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_NVIDIA', 'min_interval': 1.6},
+                'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_NVIDIA', 'min_interval': 1.5},
     'cohere':  {'url': 'https://api.cohere.com/v2/chat', 'model': 'command-a-03-2025',
-                'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_COHERE', 'min_interval': 1.2},
+                'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_COHERE', 'min_interval': 3.0},
     'gemini':  {'url': 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
                 'model': 'gemini-3.5-flash-lite', 'hdr': 'x-goog-api-key', 'key': 'MEGADAEMON_LLM_GEMINI',
-                'min_interval': 4.2},
+                'min_interval': 4.0},
 }
 
 # ---- the quota state -------------------------------------------------------
