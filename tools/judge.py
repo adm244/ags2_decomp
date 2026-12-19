@@ -643,6 +643,30 @@ def pad_kind(text):
     return None
 
 
+# THE ONE-BIT SHIFT HAS TWO ENCODINGS FOR THE SAME OPERATION:
+#   d1 f8        sar eax,1      (the short form)
+#   c1 f8 01     sar eax,0x1    (the form with an explicit immediate)
+# MEASURED 2026-12-19 on 2.50 CreateTextOverlay: the original emits d1 f8 and
+# ours c1 f8 01. It is the same instruction, not a different one, so it is
+# normalized like the padding encodings are (and REPORTED separately).
+SHIFT1 = re.compile(r'^(sar|shr)\s+([a-z0-9]+),0x1$')
+
+
+def normalize_shift1(s):
+    m = SHIFT1.match(s)
+    if m:
+        return m.group(1) + ' ' + m.group(2) + ',1'
+    return s
+
+
+def count_shift1(items):
+    n = 0
+    for it in items:
+        if SHIFT1.match(collapse(it.get('text', ''))):
+            n += 1
+    return n
+
+
 def classify_value_tokens(s):
     """Value-based classification of immediates (the project's normalization).
 
@@ -668,6 +692,7 @@ def classify_value_tokens(s):
 
 def normalize_target_text(text):
     s = collapse(text)
+    s = normalize_shift1(s)
     m = BRANCH.match(s)
     if m:
         op = m.group(2).strip()
@@ -679,6 +704,7 @@ def normalize_target_text(text):
 
 def normalize_object_text(text, insn, own_obj, notes):
     s = collapse(text)
+    s = normalize_shift1(s)
     m = BRANCH.match(s)
     if m:
         op = m.group(2).strip()
@@ -1105,6 +1131,17 @@ def main():
                               'object_pad_bytes': og.get(k, 0)})
         pad['gap_diffs'] = diffs
     res['padding'] = pad
+
+    # the one-bit shift encoding: normalized, and REPORTED
+    t_sh1 = count_shift1(t_strict)
+    o_sh1 = count_shift1(o_strict)
+    res['shift1'] = {'target': t_sh1, 'object': o_sh1,
+                     'normalized': t_sh1 != o_sh1}
+    if t_sh1 or o_sh1:
+        res['notes'].append(
+            'the one-bit shift encoding was normalized (d1 f8 vs c1 f8 01: the'
+            ' same operation): the target has %d and the object %d'
+            % (t_sh1, o_sh1))
 
     # 6. compare -----------------------------------------------------------
     t_norms = [(it, idx) for idx, (_, it) in enumerate(t_strict)]
