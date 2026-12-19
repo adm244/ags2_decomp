@@ -1161,6 +1161,7 @@ struct DialogTopic {
 #define OPT_SPEECHTYPE      10
 #define OPT_PIXPERFECT      11
 #define OPT_NOWALKMODE      12
+#define OPT_LETTERBOX       13
 // 2.06 added an option for instant-change between rooms instead of fading.
 // Its index is MEASURED (game.options[19] is loaded into play.no_fade); the
 // identifier below is provisional - the binary cannot tell us the spelling.

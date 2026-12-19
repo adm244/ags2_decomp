@@ -861,28 +861,31 @@ void main_loop_until(int untilwhat,int udata,int mousestuff) {
 //         5: place at
 void run_animation_stage(AnimationStruct*stage) {
   if (stage->action==0) quit("!undefined animation command");
-  if (stage->object==MANOBJNUM) ;
+  if ((stage->object>=MANOBJNUM) & (stage->object<game.numcharacters+100)) ;
   else if (stage->object>=10)
-    quit("!invalid object number specified for animation. must be 0-9 or 99.");
+    quit("!invalid object number specified for animation. must be 0-9 or CHAR+100.");
+  CharacterInfo*chin=NULL;
+  if (stage->object==MANOBJNUM) chin=playerchar;
+  else if (stage->object>=100) chin=&game.chars[stage->object-100];
   if (stage->action==1) { // set object view
     if (stage->data==0) stage->data=playerchar->defview;
-    if (stage->object==MANOBJNUM) {
-      playerchar->view=stage->data-1;
-      playerchar->loop=0;
-      playerchar->frame=0;
+    if (chin!=NULL) {
+      chin->view=stage->data-1;
+      chin->loop=0;
+      chin->frame=0;
     }
     else SetObjectView(stage->object,stage->data);
   }
   else if (stage->action==2) { // animate
-    if (stage->object==MANOBJNUM) {
-      playerchar->animating=1;
-      if ((stage->y & 1)!=0) playerchar->animating|=CHANIM_REPEAT;
-      playerchar->animating|=stage->speed<<8;
-      playerchar->loop=stage->data;
-      playerchar->frame=0;
-      playerchar->wait=views[playerchar->view].frames[playerchar->loop][0].speed+playerchar->animspeed;
+    if (chin!=NULL) {
+      chin->animating=1;
+      if ((stage->y & 1)!=0) chin->animating|=CHANIM_REPEAT;
+      chin->animating|=stage->speed<<8;
+      chin->loop=stage->data;
+      chin->frame=0;
+      chin->wait=views[chin->view].frames[chin->loop][0].speed+chin->animspeed;
       if (stage->wait)
-        do_main_cycle(UNTIL_CHARIS0,(int)&playerchar->animating);
+        do_main_cycle(UNTIL_CHARIS0,(int)&chin->animating);
     }
     else {
       AnimateObject(stage->object,stage->data,stage->speed,stage->y & 1);
@@ -893,18 +896,20 @@ void run_animation_stage(AnimationStruct*stage) {
   else if ((stage->action==3) | (stage->action==4)) { // move to
     int ignwal=0;
     if (stage->action==4) ignwal=1;
-    if (stage->object!=MANOBJNUM) {
+    if (chin==NULL) {
       move_object(stage->object,stage->x,stage->y,stage->speed,ignwal);
       if (stage->wait) do_main_cycle(UNTIL_MOVEEND,(int)&objs[stage->object].moving);
     } else {
-      walk_character(game.playercharacter,stage->x,stage->y,ignwal,false);
-      if (stage->wait) do_main_cycle(UNTIL_MOVEEND,(int)&playerchar->walking);
+      int chnum=game.playercharacter;
+      if (stage->object>MANOBJNUM) chnum=stage->object-100;
+      walk_character(chnum,stage->x,stage->y,ignwal,false);
+      if (stage->wait) do_main_cycle(UNTIL_MOVEEND,(int)&chin->walking);
     }
   }
   else if (stage->action==5) { // place at
-    if (stage->object==MANOBJNUM) {
-      playerchar->x=stage->x;
-      playerchar->y=stage->y;
+    if (chin!=NULL) {
+      chin->x=stage->x;
+      chin->y=stage->y;
     }
     else {
       objs[stage->object].x=stage->x;
@@ -2360,6 +2365,9 @@ void play_flc_file(int numb,int playflags) {
 // FLIC player end
 
 SAMPLE*soundfx=NULL;
+// 2.06: WAV background music sample (BSS 0xc2438). The spelling "wavptr" is
+// descriptive/provisional - the 2.06 binary has no symbol for this global.
+SAMPLE*wavptr=NULL;
 void play_sound(char*val1) {
   if (soundfx!=NULL) destroy_sample(soundfx);
   soundfx=load_sample(val1);
@@ -2704,6 +2712,10 @@ void stopmusic() {
     libamp_loaded=0;
     unload_amp();
   }
+  if (wavptr!=NULL) {
+    destroy_sample(wavptr);
+    wavptr=NULL;
+  }
   if (opts.mod_player!=0) {
     if (is_mod_playing()!=0) {
       stop_mod();
@@ -2724,6 +2736,8 @@ void update_music_volume() {
     amp_setvolume(newvol);
   else if ((opts.mod_player!=0) && (is_mod_playing()!=0))
     set_mod_volume(newvol);
+  else if (wavptr!=NULL)
+    adjust_sample(wavptr,newvol,128,1000,1);
   else set_volume(-1,newvol);
 }
 
@@ -2736,6 +2750,10 @@ void newmusic(int mnum) {
   char fname[20];
   sprintf(fname,"music%d.mid",mnum);
 
+  if (wavptr!=NULL) {
+    destroy_sample(wavptr);
+    wavptr=NULL;
+  }
   if (libamp_loaded!=0) unload_amp();
   libamp_loaded=0;
   if (opts.mod_player!=0) {
@@ -2764,16 +2782,22 @@ void newmusic(int mnum) {
   if (libamp_loaded!=0) ;
   else if (midiptr!=NULL) ;
   else {
-    if (opts.mod_player==0) cur_music_number=0;
+    sprintf(fname,"music%d.wav",mnum);
+    wavptr=load_sample(fname);
+    if (wavptr!=NULL)
+      play_sample(wavptr,150,128,1000,1);
     else {
-      cur_music_number=0;
-      sprintf(fname,"music%d.mod",mnum);
-      modptr=load_mod(fname);
-      if(modptr==NULL) {
-        sprintf(fname,"music%d.xm",mnum);
+      if (opts.mod_player==0) cur_music_number=0;
+      else {
+        cur_music_number=0;
+        sprintf(fname,"music%d.mod",mnum);
         modptr=load_mod(fname);
+        if(modptr==NULL) {
+          sprintf(fname,"music%d.xm",mnum);
+          modptr=load_mod(fname);
+        }
+        if (modptr!=NULL) play_mod(modptr,-1);
       }
-      if (modptr!=NULL) play_mod(modptr,-1);
     }
   }
 
@@ -3895,6 +3919,8 @@ void mainloop() {
     setevent(EV_FADEIN,0,0,0);
     if (in_new_room==2)  // first time enters screen
       setevent(EV_RUNEVBLOCK,EVB_ROOM,0,4);
+    if (in_new_room!=3)  // enters screen after fade-in
+      setevent(EV_RUNEVBLOCK,EVB_ROOM,0,7);
   }
   in_new_room=0;
   processallevents(numevents,event);
@@ -4241,6 +4267,19 @@ int main(int argc,char*argv[]) {
     else if (ee==-3)
       DisplayAlert("Script link failed [error %d]\n-- %s --)\n",scErrorNo,scErrorMsg);
     return 6;
+  }
+  our_eip=-91;
+  if (game.options[OPT_LETTERBOX]!=0) {
+    if (scrnhit==200) initasy=240;
+    if (scrnhit==400) initasy=480;
+    if (set_gfx_mode(GFX_AUTODETECT,initasx,initasy,0,0)!=0) {
+      set_gfx_mode(GFX_AUTODETECT,scrnwid,scrnhit,0,0);
+    }
+    else {
+      _old_screen=screen;
+      clear(_old_screen);
+      screen=create_sub_bitmap(_old_screen,0,(initasy/2)-(scrnhit/2),scrnwid,scrnhit);
+    }
   }
   our_eip=-7;
   for (ee=0;ee<MAX_SPRITES;ee++) {
