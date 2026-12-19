@@ -543,7 +543,11 @@ def draft_one(fn, start, end, lanes, allowed, fn_hash=0, max_wait=120):
             body, rung = parse(text, fn) if code == 200 else ('', 'http')
             attempts.append({'lane': lane, 'model': LANES[lane]['model'], 'seconds': round(dt, 2), 'result': str(code)})
             if body:
-                allowed2 = set(allowed) | set(re.findall(r'\b[A-Za-z_][A-Za-z0-9_]*\b', prev or ''))
+                # the name of the function is always allowed: an additive entry of the
+                # anchored table (a callee body named from the wrapper that calls it) is
+                # NOT in the symbol table, so its own name would be counted as an invented
+                # identifier.
+                allowed2 = (set(allowed) | {fn} | set(re.findall(r'\b[A-Za-z_][A-Za-z0-9_]*\b', prev or '')))
                 flags, unknown = quality(body, allowed2)
                 return body, {'provider': lane, 'model': LANES[lane]['model'], 'attempts': attempts,
                               'parse': rung, 'seconds': round(dt, 2), 'flags': flags,
