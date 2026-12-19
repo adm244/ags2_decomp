@@ -472,6 +472,8 @@ def main():
     ap.add_argument('--shard', default='')
     ap.add_argument('--targets', default='')
     ap.add_argument('--all', action='store_true', help='draft the functions of the symbol list of the version (no target list yet)')
+    ap.add_argument('--shard-index', type=int, default=0, help='this shard of the list (the shards are interleaved)')
+    ap.add_argument('--shard-count', type=int, default=1, help='the number of shards')
     ap.add_argument('--lanes', default='groq,nvidia,cohere,gemini')
     ap.add_argument('--out', default='')
     ap.add_argument('--limit', type=int, default=0)
@@ -506,6 +508,8 @@ def main():
     allowed = set(SYMS[v][0] for v in SYMS) | set(n for n, _ in EXT_TARGETS.values())
     allowed |= set(PLAY_FIELDS.values()) | {'play', 'game', 'quit', 'MAXGSVALUES'}
 
+    if a.shard_count > 1:
+        items = [it for i, it in enumerate(items) if i % a.shard_count == a.shard_index]
     if a.limit:
         items = items[:a.limit]
     q = queue.Queue()
@@ -549,7 +553,7 @@ def main():
     for t in threads:
         t.join()
     ok = sum(1 for r in results if r.get('parse') == 'fence')
-    print('%s %s: %d/%d drafted into %s' % (VERSION, label, ok, len(items), outdir))
+    print('%s %s (shard %d/%d): %d/%d drafted into %s' % (VERSION, label, a.shard_index, a.shard_count, ok, len(items), outdir))
     return 0
 
 
