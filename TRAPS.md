@@ -143,3 +143,55 @@ evidence; never delete one.
       'tag_name is not a valid tag' (use the real HEAD sha), and the toolchain
       tarball (49 MB unpacked / 14,585,475 bytes gz) must go to the release
       asset 'djgpp281-toolchain.tar.gz' (sha256 3f4e3fca...9edf5), never git.
+
+43. MEASURED 2026-12-19 (stub classification by disassembly of the ORIGINAL images
+    only, no DOSBox; the tree's 6-arg _display_at / 5-arg is_pos_in_sprite and the
+    zero return of CreateTextOverlay are all contradicted by the binary):
+    - 2.50 _display_at = 0x1fba4 (0x11070 is the 2.20 address, NOT a 2.50 function).
+      It takes 7 args in BOTH versions: the callee reads [ebp+0x20] (2.50: 0x1fc4c,
+      0x1fc8d, 0x1fdc4, 0x1fddc, 0x1fea7; 2.20: 6 hits of 0x20(%ebp) in 0x11070..0x11734)
+      and every caller does 'add $0x1c,%esp' (0x20512, 0x202b5 / 0x11833). Args are
+      (xx, yy, wii, todis, saved, fontid, -clr): arg6 is a font index into fonts[]
+      (0x18d7e8) and arg7 is neg(clr) (neg at 0x204ec / 0x11810). It returns int:
+      CreateTextOverlay returns its eax ('mov %eax,%edx; mov %edx,%eax' 0x20515), not 0;
+      in 2.50 arg4 is &buf (the formatted buffer), in 2.20 it is texx.
+    - 2.50 is_pos_in_sprite = 0x26560, 8 args (reads [ebp+0x1c], [ebp+0x20], [ebp+0x24]);
+      both callers push 8 (0x267a4, 0x26e10; add $0x20). arg6 != 0 -> return -1 at once
+      (0x265f0 -> 0x2667c); arg7/arg8 == 0 -> default to spritewidth[pic]/sxmult-1
+      (0x2656d..0x2658d, 0x181c38) and spriteheight[pic]/symult-1 (0x26596..0x265b6,
+      0x1879f8). Call form: is_pos_in_sprite(xx,yy,arx,ary,pic,0,0,0).
+    - 2.50 save_room_data_segment = 0xf4fc: 0 args. Callers new_room 0x13221 and 0x31932
+      push nothing; the body 0xf4fc..0xf758 reads no positive [ebp+..] (only -0x4/-0x8).
+      The tree's no-arg form is right.
+    - 2.50 ShakeScreen 0x2b918: the wnewblock call 0x2b95d has 4 args (add $0x10):
+      push [0x18d818]-1, push [0x18d814]-1, push 0, push 0 -> wnewblock(0,0,scrnwid-1,
+      scrnhit-1). 0x18d814 is the WIDTH (movl $0x140/$0x280/$0x3c0 at 0x39c1b/0x39c45/
+      0x39c62), 0x18d818 the HEIGHT (from the screen bitmap h, 0x1075c). The guess from
+      2.20 is measured correct.
+    - 2.20 CallGlobalScript 0x18e6c: the inside_script branch DOES call sprintf (0x94fb8
+      at 0x18e8b, 3 args, add $0xc): dest = *(0xc0240)+0x14 ('add $0x14' at 0x18e87),
+      fmt = 0x18e66 "!%s", arg = 0x18e56 "gscript_request"; then *(curscript+0x34) =
+      scriptname (0x18e9b). The else branch is run_text_script_iparam (callee 0x7604,
+      3 args, add $0xc at 0x18eb4), NOT 2iparam: the tree's 4-arg call with a 4th 0 is
+      wrong.
+    - 2.20 SetObjectTransparency 0x138a0: the store is a DWORD at +0x08 (movl $0,
+      0x8(%edx,%eax,1) at 0x1392c; mov %edx,0x8(%eax,%edi,1) at 0x1398d), base 0xcf76c,
+      stride 0x20 (shl $5 at 0x13917). The 2.06 RoomObject of ags220/src/acruntim.h is
+      28 bytes with no +8 int; ags250/src/acroom.h ObjectInfo (int transparency +0x08,
+      sizeof 0x20 with assert) is the measured 2.20 layout. A raw BYTE write is wrong.
+    - 2.20 SaveGameSlot 0x1c4d8: the screen-height putw reads 0xc529c = scrnhit (set
+      $0xc8/$0x190/$0x258 at 0x21f14/0x21f3e/0x21f5b; the width 0xc5298 gets 0x140/0x280/
+      0x3c0). There is no scrnheight.
+    - scriptrt.cpp: its anchored symbols MATCH in both sweeps (fget_long,
+      load_script_configuration 0x40cd8, save_script_configuration 0x40d4c; status match
+      in work/sweep_220.json and work/sweep_250.json), so the 70-line file is not a
+      target; the unanchored parts have no symbol and cannot be a target.
+    - ci_tree.py trap: src/ has 13 .cpp but the real build.mk OBJS has 10: compress.cpp,
+      libamp.cpp and mousew32.cpp are in src/ and NOT compiled in 2.06/2.07/2.20/2.50.
+      ci_tree.py generated 13 objects (an extra compress.o libamp.o mousew32.o -> 3
+      objects the gate would try to build). Fixed: ci_tree.py skips those 3 stems. The
+      generated 'all: ac.exe' + link line still differs from the real 'all: $(OBJS)'
+      (the real link is link.mk: d:/ac220.exe, -Ld:/ags/deps/...); harmless under
+      'make -k' because the gate reads objects.
+    - tools/run2.c added: the source of RUN2.EXE found at /workspace/doswork/RUN2.C
+      (build with DJGPP gcc inside DOSBox; judge.py uses DOSWORK/run2.exe when present).

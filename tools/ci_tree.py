@@ -51,6 +51,8 @@ def main():
     srcdir = os.path.join(repo, ver, 'src')
     objs = []
     for f in sorted(os.listdir(srcdir)):
+        if f.lower()[:-4] in ('compress', 'libamp', 'mousew32'):
+            continue  # in src/ but NOT in the real build.mk OBJS (measured 2.06/2.07/2.20/2.50)
         if f.lower().endswith('.cpp'):
             objs.append(os.path.splitext(f)[0].lower() + '.o')
     if not objs:
