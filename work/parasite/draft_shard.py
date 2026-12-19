@@ -646,6 +646,20 @@ def main():
             return 2
         items = shard['functions']
         label = a.shard
+    # TWO ENTRIES CAN SHARE A NAME WITH DIFFERENT RANGES (the additive bodies
+    # of the anchored table: MEASURED 2026-12-19, GameStruct twice in the
+    # list of 2.20). The file name must be unique or one draft overwrites the
+    # other silently.
+    seen = {}
+    for it in items:
+        seen[it['name']] = seen.get(it['name'], 0) + 1
+    for it in items:
+        if seen[it['name']] > 1:
+            it['file'] = '%s@%s.c' % (it['name'], it['start'])
+            print('::notice::%s appears %d times in the list: the drafts are'
+                  ' written as %s' % (it['name'], seen[it['name']], it['file']),
+                  flush=True)
+
     outdir = a.out or os.path.join(REPO, 'work', 'parasite', VERSION, label)
     os.makedirs(outdir, exist_ok=True)
 
@@ -673,10 +687,15 @@ def main():
             start, end = fn_rec['start'], fn_rec['end']
             body, info = draft_one(fn, start, end, lanes, allowed, fn_hash, a.max_wait)
             info['function'] = fn
+            if fn_rec.get('file'):
+                info['file'] = fn_rec['file']
+                info['start'] = start
+                info['end'] = end
             if fn_rec.get('note'):
                 info['note'] = fn_rec['note']
             with lock:
                 if body:
+                    fname = fn_rec.get('file') or (fn + '.c')
                     with open(os.path.join(outdir, fn + '.c'), 'w') as fh:
                         fh.write(body + '\n')
                     print('%-22s %-8s %-7s %s' % (fn, info['provider'], info['parse'], ','.join(info['flags']) or 'clean'), flush=True)
