@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-19 13:34:29",
- "total": 694,
+ "generated": "2026-12-19 13:45:55",
+ "total": 773,
  "counts": {
   "match": 160,
   "mismatch": 214,
-  "not_in_objects": 320
+  "not_in_objects": 399
  },
  "engine_functions": 374,
  "functions_matched": 160,
- "insn_total": 19370,
+ "insn_total": 20812,
  "insn_matched": 4707,
  "results": [
   {
@@ -417,6 +417,12 @@
    "padding_diff": false
   },
   {
+   "name": "__my_wbutt_body_2030",
+   "start": 8240,
+   "end": 8261,
+   "status": "not_in_objects"
+  },
+  {
    "name": "printchar",
    "start": 9036,
    "end": 9578,
@@ -512,6 +518,12 @@
    }
   },
   {
+   "name": "wgtprintf_body",
+   "start": 9948,
+   "end": 10109,
+   "status": "not_in_objects"
+  },
+  {
    "name": "wgtprintf",
    "start": 10112,
    "end": 10184,
@@ -537,6 +549,12 @@
    },
    "status": "match",
    "padding_diff": false
+  },
+  {
+   "name": "RawClearScreen_body_284c",
+   "start": 10316,
+   "end": 10349,
+   "status": "not_in_objects"
   },
   {
    "name": "wremap",
@@ -722,6 +740,18 @@
    },
    "status": "match",
    "padding_diff": false
+  },
+  {
+   "name": "do_corner_body_2dd8",
+   "start": 11736,
+   "end": 12146,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "ChangeCursorGraphic_body",
+   "start": 12352,
+   "end": 12440,
+   "status": "not_in_objects"
   },
   {
    "name": "cpackbitl",
@@ -1252,6 +1282,30 @@
    "padding_diff": true
   },
   {
+   "name": "ListBoxAdd_body",
+   "start": 37648,
+   "end": 37788,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "ListBoxClear_body_93a0",
+   "start": 37792,
+   "end": 37900,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "RawRestoreScreen_body",
+   "start": 46656,
+   "end": 46831,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "SetSoundVolume_body",
+   "start": 50316,
+   "end": 50679,
+   "status": "not_in_objects"
+  },
+  {
    "name": "StopAmbientSound",
    "start": 50716,
    "end": 50810,
@@ -1584,6 +1638,18 @@
    }
   },
   {
+   "name": "restore_after_dialog_body",
+   "start": 55540,
+   "end": 55563,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "SaveGameDialog_body",
+   "start": 55564,
+   "end": 55630,
+   "status": "not_in_objects"
+  },
+  {
    "name": "restore_after_dialog",
    "start": 55632,
    "end": 55665,
@@ -1835,6 +1901,18 @@
    "padding_diff": true
   },
   {
+   "name": "RemoveOverlay_body",
+   "start": 58936,
+   "end": 59021,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "my_fade_out_body_e7d8",
+   "start": 59352,
+   "end": 59998,
+   "status": "not_in_objects"
+  },
+  {
    "name": "my_fade_out",
    "start": 60000,
    "end": 60057,
@@ -1905,6 +1983,12 @@
    }
   },
   {
+   "name": "FadeIn_body",
+   "start": 61164,
+   "end": 62243,
+   "status": "not_in_objects"
+  },
+  {
    "name": "fix_bitmap_size",
    "start": 62244,
    "end": 62525,
@@ -1951,6 +2035,24 @@
    }
   },
   {
+   "name": "new_room_body_f4fc",
+   "start": 62716,
+   "end": 63320,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "RemoveWalkableArea_body",
+   "start": 63324,
+   "end": 63505,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "SetAreaLightLevel_body",
+   "start": 63508,
+   "end": 63625,
+   "status": "not_in_objects"
+  },
+  {
    "name": "SetAreaLightLevel",
    "start": 63668,
    "end": 63761,
@@ -1992,6 +2094,12 @@
      "norm": "push T"
     }
    }
+  },
+  {
+   "name": "MoveToWalkableArea_body",
+   "start": 63764,
+   "end": 64147,
+   "status": "not_in_objects"
   },
   {
    "name": "MoveToWalkableArea",
@@ -2037,6 +2145,12 @@
    }
   },
   {
+   "name": "new_room_body_fb50",
+   "start": 64336,
+   "end": 64408,
+   "status": "not_in_objects"
+  },
+  {
    "name": "SetMouseBounds",
    "start": 64484,
    "end": 64807,
@@ -2078,6 +2192,18 @@
    }
   },
   {
+   "name": "new_room_body_fec0",
+   "start": 65216,
+   "end": 78218,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "new_room_body_131dc",
+   "start": 78300,
+   "end": 78339,
+   "status": "not_in_objects"
+  },
+  {
    "name": "new_room",
    "start": 78340,
    "end": 78391,
@@ -2117,6 +2243,12 @@
    }
   },
   {
+   "name": "do_main_cycle_body_13238",
+   "start": 78392,
+   "end": 78461,
+   "status": "not_in_objects"
+  },
+  {
    "name": "setevent",
    "start": 78488,
    "end": 78682,
@@ -2142,6 +2274,12 @@
    },
    "status": "match",
    "padding_diff": false
+  },
+  {
+   "name": "processallevents_body",
+   "start": 78848,
+   "end": 80774,
+   "status": "not_in_objects"
   },
   {
    "name": "processallevents",
@@ -2174,6 +2312,12 @@
    },
    "status": "match",
    "padding_diff": true
+  },
+  {
+   "name": "SetCursorMode_body",
+   "start": 80968,
+   "end": 81327,
+   "status": "not_in_objects"
   },
   {
    "name": "SetMouseCursor",
@@ -2338,6 +2482,12 @@
      "norm": "push T"
     }
    }
+  },
+  {
+   "name": "SetNextCursorMode_body",
+   "start": 82344,
+   "end": 82525,
+   "status": "not_in_objects"
   },
   {
    "name": "SetNextCursorMode",
@@ -3060,6 +3210,18 @@
    "padding_diff": false
   },
   {
+   "name": "do_corner_body_19ec0",
+   "start": 106176,
+   "end": 106604,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "SetViewport_body",
+   "start": 108000,
+   "end": 108172,
+   "status": "not_in_objects"
+  },
+  {
    "name": "atexit_handler",
    "start": 119840,
    "end": 119890,
@@ -3085,6 +3247,12 @@
    },
    "status": "match",
    "padding_diff": false
+  },
+  {
+   "name": "StopAmbientSound_body",
+   "start": 120536,
+   "end": 121293,
+   "status": "not_in_objects"
   },
   {
    "name": "FileClose",
@@ -3728,6 +3896,52 @@
    }
   },
   {
+   "name": "DisplaySpeech",
+   "start": 134668,
+   "end": 139844,
+   "object": "AC.O",
+   "object_symbol": "_DisplaySpeech__FPcii",
+   "object_offset": 54632,
+   "obj_notes": [
+    "1 trailing non-code instructions ignored"
+   ],
+   "target_insns": 1476,
+   "object_insns": 474,
+   "target_bytes": 5177,
+   "object_bytes": 1641,
+   "padding": {
+    "target_infn": {
+     "lea esi,[esi+0x0] [3B]": 10,
+     "mov esi,esi [2B]": 3
+    },
+    "object_infn": {
+     "lea esi,[esi+0x0] [3B]": 1,
+     "mov eax,eax [2B]": 2,
+     "nop [1B]": 1
+    },
+    "target_leading": 0,
+    "object_leading": 0,
+    "target_trailing": 0,
+    "object_trailing": 0,
+    "encoding_differs": true,
+    "gap_layout_same": false
+   },
+   "status": "mismatch",
+   "first_diff_index": 2,
+   "first_diff": {
+    "target": {
+     "addr": 134671,
+     "text": "sub    esp,0x58",
+     "norm": "sub esp,0x58"
+    },
+    "object": {
+     "addr": 54635,
+     "text": "sub    esp,0x34",
+     "norm": "sub esp,0x34"
+    }
+   }
+  },
+  {
    "name": "DisplaySpeechAt",
    "start": 139888,
    "end": 140012,
@@ -3979,51 +4193,6 @@
    }
   },
   {
-   "name": "DisplaySpeech",
-   "start": 140796,
-   "end": 140905,
-   "object": "AC.O",
-   "object_symbol": "_DisplaySpeech__FPcii",
-   "object_offset": 54632,
-   "obj_notes": [
-    "1 trailing non-code instructions ignored"
-   ],
-   "target_insns": 34,
-   "object_insns": 474,
-   "target_bytes": 110,
-   "object_bytes": 1641,
-   "padding": {
-    "target_infn": {
-     "mov eax,eax [2B]": 1
-    },
-    "object_infn": {
-     "lea esi,[esi+0x0] [3B]": 1,
-     "mov eax,eax [2B]": 2,
-     "nop [1B]": 1
-    },
-    "target_leading": 0,
-    "object_leading": 0,
-    "target_trailing": 0,
-    "object_trailing": 0,
-    "encoding_differs": true,
-    "gap_layout_same": false
-   },
-   "status": "mismatch",
-   "first_diff_index": 2,
-   "first_diff": {
-    "target": {
-     "addr": 140799,
-     "text": "sub    esp,0x1f8",
-     "norm": "sub esp,0x1f8"
-    },
-    "object": {
-     "addr": 54635,
-     "text": "sub    esp,0x34",
-     "norm": "sub esp,0x34"
-    }
-   }
-  },
-  {
    "name": "__sc_displayspeech",
    "start": 140796,
    "end": 140905,
@@ -4065,6 +4234,18 @@
      "norm": "cmp DWORD PTR [ebp+0x8],0x0"
     }
    }
+  },
+  {
+   "name": "quitdialog_body",
+   "start": 141556,
+   "end": 141641,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "GetMessageText_body",
+   "start": 141740,
+   "end": 142027,
+   "status": "not_in_objects"
   },
   {
    "name": "GetMessageText",
@@ -4909,6 +5090,12 @@
      "norm": "sub esp,0x8"
     }
    }
+  },
+  {
+   "name": "AnimateCharacter_body",
+   "start": 146584,
+   "end": 147066,
+   "status": "not_in_objects"
   },
   {
    "name": "AnimateObject",
@@ -6100,6 +6287,12 @@
    }
   },
   {
+   "name": "GetCharacterAt_body",
+   "start": 158220,
+   "end": 159395,
+   "status": "not_in_objects"
+  },
+  {
    "name": "GetCharacterAt",
    "start": 159396,
    "end": 159461,
@@ -6329,6 +6522,18 @@
      "norm": "push T"
     }
    }
+  },
+  {
+   "name": "MoveObject_body",
+   "start": 160384,
+   "end": 160645,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "MoveCharacter_body",
+   "start": 160716,
+   "end": 161095,
+   "status": "not_in_objects"
   },
   {
    "name": "RunHotspotInteraction",
@@ -6963,6 +7168,12 @@
    }
   },
   {
+   "name": "SetMusicVolume_body",
+   "start": 164176,
+   "end": 164403,
+   "status": "not_in_objects"
+  },
+  {
    "name": "SetMusicVolume",
    "start": 164468,
    "end": 164515,
@@ -7461,6 +7672,12 @@
    "padding_diff": false
   },
   {
+   "name": "ParseText_body",
+   "start": 167508,
+   "end": 168294,
+   "status": "not_in_objects"
+  },
+  {
    "name": "ParseText",
    "start": 168296,
    "end": 168326,
@@ -7529,6 +7746,12 @@
      "norm": "mov DWORD PTR [ebp-0x24],0x0"
     }
    }
+  },
+  {
+   "name": "FileClose_body",
+   "start": 168436,
+   "end": 168545,
+   "status": "not_in_objects"
   },
   {
    "name": "FileOpen",
@@ -8247,6 +8470,12 @@
      "norm": "push T"
     }
    }
+  },
+  {
+   "name": "ListBoxClear_body_2a104",
+   "start": 172292,
+   "end": 172536,
+   "status": "not_in_objects"
   },
   {
    "name": "ListBoxClear",
@@ -10848,6 +11077,12 @@
    "padding_diff": true
   },
   {
+   "name": "SetBackgroundFrame_body",
+   "start": 186368,
+   "end": 186430,
+   "status": "not_in_objects"
+  },
+  {
    "name": "SetBackgroundFrame",
    "start": 186484,
    "end": 186576,
@@ -10996,6 +11231,12 @@
    },
    "status": "match",
    "padding_diff": false
+  },
+  {
+   "name": "StrCat_body",
+   "start": 189928,
+   "end": 190013,
+   "status": "not_in_objects"
   },
   {
    "name": "StrCat",
@@ -11182,6 +11423,18 @@
    }
   },
   {
+   "name": "run_event_block_inv_body",
+   "start": 195252,
+   "end": 195872,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "RunDialog_body",
+   "start": 197488,
+   "end": 199961,
+   "status": "not_in_objects"
+  },
+  {
    "name": "SaveGameSlot",
    "start": 200356,
    "end": 201985,
@@ -11232,6 +11485,18 @@
      "norm": "sub esp,0x30"
     }
    }
+  },
+  {
+   "name": "RestartGame_body",
+   "start": 202496,
+   "end": 206521,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "invscreen_body",
+   "start": 206560,
+   "end": 213085,
+   "status": "not_in_objects"
   },
   {
    "name": "invscreen",
@@ -11445,6 +11710,12 @@
    "padding_diff": false
   },
   {
+   "name": "do_main_cycle_body_36bf4",
+   "start": 224244,
+   "end": 224737,
+   "status": "not_in_objects"
+  },
+  {
    "name": "do_main_cycle",
    "start": 224740,
    "end": 224789,
@@ -11590,6 +11861,12 @@
    "padding_diff": true
   },
   {
+   "name": "CallRoomScript_body",
+   "start": 246728,
+   "end": 246854,
+   "status": "not_in_objects"
+  },
+  {
    "name": "GameSetup",
    "start": 246856,
    "end": 246937,
@@ -11667,6 +11944,18 @@
    },
    "status": "match",
    "padding_diff": false
+  },
+  {
+   "name": "wputblock_body_3da94",
+   "start": 252564,
+   "end": 252653,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "RawClearScreen_body_3de24",
+   "start": 253476,
+   "end": 253511,
+   "status": "not_in_objects"
   },
   {
    "name": "bmp_read_line",
@@ -12065,6 +12354,12 @@
      "norm": "sub esp,0x30"
     }
    }
+  },
+  {
+   "name": "InputBox_body",
+   "start": 261032,
+   "end": 261315,
+   "status": "not_in_objects"
   },
   {
    "name": "savegamedialog",
@@ -13549,6 +13844,12 @@
    "padding_diff": false
   },
   {
+   "name": "lzwexpand_to_mem_body",
+   "start": 318308,
+   "end": 318710,
+   "status": "not_in_objects"
+  },
+  {
    "name": "lzwexpand_to_mem",
    "start": 318712,
    "end": 318781,
@@ -14287,6 +14588,90 @@
    "padding_diff": false
   },
   {
+   "name": "wfreesprites_body",
+   "start": 348908,
+   "end": 349105,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "wputblock_body_5df84",
+   "start": 384900,
+   "end": 385693,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "UpdatePalette_body",
+   "start": 398396,
+   "end": 398904,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "my_fade_out_body_61b7c",
+   "start": 400252,
+   "end": 400272,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "__my_wbutt_body_620b4",
+   "start": 401588,
+   "end": 401798,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "set_game_speed_body",
+   "start": 443036,
+   "end": 443058,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "SaveScreenShot_body",
+   "start": 461312,
+   "end": 461443,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "SeekMIDIPosition_body",
+   "start": 477260,
+   "end": 478131,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "SeekMP3PosMillis_body_b4c8c",
+   "start": 740492,
+   "end": 740588,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "GetMP3PosMillis_body_b5020",
+   "start": 741408,
+   "end": 741512,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "SeekMODPattern_body_bd278",
+   "start": 774776,
+   "end": 774835,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "SeekMODPattern_body_bd330",
+   "start": 774960,
+   "end": 774965,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "SeekMP3PosMillis_body_108384",
+   "start": 1082244,
+   "end": 1082276,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "GetMP3PosMillis_body_108548",
+   "start": 1082696,
+   "end": 1082756,
+   "status": "not_in_objects"
+  },
+  {
    "name": "xfree",
    "start": 1196160,
    "end": 1196177,
@@ -14326,6 +14711,12 @@
    "name": "atexit",
    "start": 1208240,
    "end": 1208293,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "wsetmode_body",
+   "start": 1208304,
+   "end": 1209233,
    "status": "not_in_objects"
   },
   {
@@ -14398,6 +14789,12 @@
    "name": "realloc",
    "start": 1211076,
    "end": 1211266,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "GetTranslationName_body",
+   "start": 1211280,
+   "end": 1211316,
    "status": "not_in_objects"
   },
   {
@@ -14608,6 +15005,12 @@
    "status": "not_in_objects"
   },
   {
+   "name": "gppconio_init_body",
+   "start": 1214824,
+   "end": 1215011,
+   "status": "not_in_objects"
+  },
+  {
    "name": "set_scan_lines_and_font",
    "start": 1215012,
    "end": 1215104,
@@ -14638,9 +15041,21 @@
    "status": "not_in_objects"
   },
   {
+   "name": "fputstring_body",
+   "start": 1216032,
+   "end": 1216158,
+   "status": "not_in_objects"
+  },
+  {
    "name": "fopen",
    "start": 1216160,
    "end": 1216470,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "fgetstring_body",
+   "start": 1216480,
+   "end": 1216596,
    "status": "not_in_objects"
   },
   {
@@ -14729,6 +15144,18 @@
    "status": "not_in_objects"
   },
   {
+   "name": "StrToUpperCase_body",
+   "start": 1217072,
+   "end": 1217108,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "INIreadint_body",
+   "start": 1217120,
+   "end": 1217136,
+   "status": "not_in_objects"
+  },
+  {
    "name": "fprintf",
    "start": 1217152,
    "end": 1217281,
@@ -14780,6 +15207,12 @@
    "name": "gettime",
    "start": 1217888,
    "end": 1217940,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "StrToLowerCase_body",
+   "start": 1218016,
+   "end": 1218052,
    "status": "not_in_objects"
   },
   {
@@ -14936,6 +15369,12 @@
    "name": "tmpnam",
    "start": 1223992,
    "end": 1224225,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "getw_body",
+   "start": 1224272,
+   "end": 1224388,
    "status": "not_in_objects"
   },
   {
@@ -15521,6 +15960,18 @@
    "status": "not_in_objects"
   },
   {
+   "name": "cd_sendrequest_body",
+   "start": 1253104,
+   "end": 1253135,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "cd_getdriveletters_body",
+   "start": 1253136,
+   "end": 1253167,
+   "status": "not_in_objects"
+  },
+  {
    "name": "__file_handle_set",
    "start": 1253360,
    "end": 1253544,
@@ -15548,6 +15999,12 @@
    "name": "__dj_movedata",
    "start": 1254368,
    "end": 1254407,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "vsprintf_body",
+   "start": 1254696,
+   "end": 1257942,
    "status": "not_in_objects"
   },
   {
@@ -15599,6 +16056,12 @@
    "status": "not_in_objects"
   },
   {
+   "name": "_doscan_body",
+   "start": 1260848,
+   "end": 1261593,
+   "status": "not_in_objects"
+  },
+  {
    "name": "_instr",
    "start": 1262664,
    "end": 1262925,
@@ -15638,6 +16101,12 @@
    "name": "__stricmp",
    "start": 1263600,
    "end": 1263678,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "putw_body",
+   "start": 1263680,
+   "end": 1263806,
    "status": "not_in_objects"
   },
   {
@@ -15890,6 +16359,12 @@
    "name": "__isatty",
    "start": 1277792,
    "end": 1277846,
+   "status": "not_in_objects"
+  },
+  {
+   "name": "_dos_setfileattr_body",
+   "start": 1277856,
+   "end": 1277870,
    "status": "not_in_objects"
   },
   {

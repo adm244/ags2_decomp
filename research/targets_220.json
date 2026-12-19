@@ -4,12 +4,12 @@
  "engine_functions": 334,
  "matched": 199,
  "mismatched": 135,
- "insn_total": 17148,
+ "insn_total": 18065,
  "insn_matched": 6866,
  "counts": {
   "match": 199,
   "mismatch": 135,
-  "not_in_objects": 326
+  "not_in_objects": 389
  },
  "targets": [
   {
@@ -593,6 +593,26 @@
    "note": ""
   },
   {
+   "name": "DisplaySpeech",
+   "start": "73164",
+   "end": "76461",
+   "target_insns": 937,
+   "object_insns": 427,
+   "first_diff": {
+    "target": {
+     "addr": 73167,
+     "text": "sub    esp,0x3c",
+     "norm": "sub esp,0x3c"
+    },
+    "object": {
+     "addr": 54507,
+     "text": "sub    esp,0x34",
+     "norm": "sub esp,0x34"
+    }
+   },
+   "note": ""
+  },
+  {
    "name": "SetScreenTransition",
    "start": "76704",
    "end": "76746",
@@ -648,26 +668,6 @@
      "addr": 55963,
      "text": "sub    esp,0x158",
      "norm": "sub esp,0x158"
-    }
-   },
-   "note": ""
-  },
-  {
-   "name": "DisplaySpeech",
-   "start": "77040",
-   "end": "77096",
-   "target_insns": 20,
-   "object_insns": 427,
-   "first_diff": {
-    "target": {
-     "addr": 77043,
-     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
-     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
-    },
-    "object": {
-     "addr": 54507,
-     "text": "sub    esp,0x34",
-     "norm": "sub esp,0x34"
     }
    },
    "note": ""
@@ -2713,6 +2713,12 @@
    "note": ""
   },
   {
+   "name": "__my_wbutt_body_24cc",
+   "start": "9420",
+   "end": "9441",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
    "name": "RestartGame",
    "start": "27488",
    "end": "27594",
@@ -2728,6 +2734,66 @@
    "name": "SaveGameDialog",
    "start": "28556",
    "end": "28606",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "CallGlobalScript_body",
+   "start": "30212",
+   "end": "30297",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "RemoveOverlay_body",
+   "start": "30760",
+   "end": "30845",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "CaptureScreen_body_78a0",
+   "start": "30880",
+   "end": "31173",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "FadeIn_body",
+   "start": "32068",
+   "end": "32125",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "new_room_body_7e64",
+   "start": "32356",
+   "end": "32860",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "RemoveWalkableArea_body",
+   "start": "32864",
+   "end": "33045",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "new_room_body_8158",
+   "start": "33112",
+   "end": "38893",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "new_room_body_97f4",
+   "start": "38900",
+   "end": "38939",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "processallevents_body",
+   "start": "40644",
+   "end": "41943",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SetCursorMode_body",
+   "start": "42084",
+   "end": "42291",
    "note": "unmeasured: the object is missing ()"
   },
   {
@@ -2761,6 +2827,12 @@
    "note": "unmeasured: the object is missing ()"
   },
   {
+   "name": "RestartGame_body_fb30",
+   "start": "64304",
+   "end": "64931",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
    "name": "PlayFlic",
    "start": "85868",
    "end": "86410",
@@ -2776,6 +2848,24 @@
    "name": "AddInventory",
    "start": "86920",
    "end": "86986",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "MoveObject_body",
+   "start": "92748",
+   "end": "93009",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "MoveCharacter_body",
+   "start": "93080",
+   "end": "93434",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SetMusicVolume_body",
+   "start": "96144",
+   "end": "96338",
    "note": "unmeasured: the object is missing ()"
   },
   {
@@ -2821,9 +2911,33 @@
    "note": "unmeasured: the object is missing ()"
   },
   {
+   "name": "RunDialog_body",
+   "start": "113920",
+   "end": "115588",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "RestartGame_body_1cb60",
+   "start": "117600",
+   "end": "120665",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "invscreen_body",
+   "start": "120668",
+   "end": "125501",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
    "name": "InventoryScreen",
    "start": "125568",
    "end": "125584",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "do_main_cycle_body",
+   "start": "131856",
+   "end": "132221",
    "note": "unmeasured: the object is missing ()"
   },
   {
@@ -2893,6 +3007,12 @@
    "note": "unmeasured: the object is missing ()"
   },
   {
+   "name": "InputBox_body",
+   "start": "162008",
+   "end": "162291",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
    "name": "MyTextBox",
    "start": "164936",
    "end": "165051",
@@ -2923,6 +3043,36 @@
    "note": "unmeasured: the object is missing ()"
   },
   {
+   "name": "GetLanguageString_body_29818",
+   "start": "170008",
+   "end": "170519",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "GetLanguageString_body_2b840",
+   "start": "178240",
+   "end": "178472",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "poll_mp3_body_2bbe8",
+   "start": "179176",
+   "end": "179924",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "poll_mp3_body_2c4f4",
+   "start": "181492",
+   "end": "181629",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "GetLanguageString_body_2c580",
+   "start": "181632",
+   "end": "181636",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
    "name": "CD_IOCTL",
    "start": "182888",
    "end": "182921",
@@ -2932,6 +3082,156 @@
    "name": "CD_DEVINFO",
    "start": "182924",
    "end": "182945",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "GetLanguageString_body_32a48",
+   "start": "207432",
+   "end": "207713",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "GetLanguageString_body_32b64",
+   "start": "207716",
+   "end": "207740",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "lzwexpand_to_mem_body",
+   "start": "231552",
+   "end": "231954",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "vga256_body_46abc",
+   "start": "289468",
+   "end": "290413",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "vga256_body_47354",
+   "start": "291668",
+   "end": "292715",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "CaptureScreen_body_482b4",
+   "start": "295604",
+   "end": "295626",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "wfreesprites_body",
+   "start": "295628",
+   "end": "295796",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "wputblock_body",
+   "start": "304160",
+   "end": "305277",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "can_see_from_body",
+   "start": "316864",
+   "end": "317652",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "UpdatePalette_body",
+   "start": "321920",
+   "end": "322101",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "my_fade_out_body",
+   "start": "322132",
+   "end": "322151",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__my_wbutt_body_4f04c",
+   "start": "323660",
+   "end": "323822",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "set_game_speed_body",
+   "start": "326176",
+   "end": "326386",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SetSoundVolume_body",
+   "start": "345960",
+   "end": "346140",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "play_sound_body_54820",
+   "start": "346144",
+   "end": "346231",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "play_sound_body_5494c",
+   "start": "346444",
+   "end": "346523",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "play_sound_body_5499c",
+   "start": "346524",
+   "end": "346672",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "IsSoundPlaying_body",
+   "start": "347276",
+   "end": "347317",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SaveScreenShot_body",
+   "start": "371928",
+   "end": "372029",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "stopmusic_body_5e024",
+   "start": "385060",
+   "end": "385154",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "stopmusic_body_5e0b8",
+   "start": "385208",
+   "end": "385220",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "stopmusic_body_88a34",
+   "start": "559668",
+   "end": "560118",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SeekMODPattern_body",
+   "start": "561160",
+   "end": "561219",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "stopmusic_body_89044",
+   "start": "561220",
+   "end": "561343",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "stopmusic_body_890c0",
+   "start": "561344",
+   "end": "561349",
    "note": "unmeasured: the object is missing ()"
   },
   {
@@ -2974,6 +3274,12 @@
    "name": "__djgpp_hw_exception",
    "start": "606360",
    "end": "606419",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "wsetmode_body",
+   "start": "606424",
+   "end": "607353",
    "note": "unmeasured: the object is missing ()"
   },
   {
@@ -3067,6 +3373,12 @@
    "note": "unmeasured: the object is missing ()"
   },
   {
+   "name": "fputstring_body",
+   "start": "609340",
+   "end": "609466",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
    "name": "fopen",
    "start": "609468",
    "end": "609778",
@@ -3076,6 +3388,12 @@
    "name": "ftell",
    "start": "609780",
    "end": "609874",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "fgetstring_body",
+   "start": "609876",
+   "end": "609992",
    "note": "unmeasured: the object is missing ()"
   },
   {
@@ -3115,6 +3433,12 @@
    "note": "unmeasured: the object is missing ()"
   },
   {
+   "name": "GetSaveSlotDescription_body",
+   "start": "610288",
+   "end": "610324",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
    "name": "printf",
    "start": "610328",
    "end": "610367",
@@ -3124,6 +3448,12 @@
    "name": "exit",
    "start": "610368",
    "end": "610466",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "INIreadint_body",
+   "start": "610520",
+   "end": "610536",
    "note": "unmeasured: the object is missing ()"
   },
   {
@@ -3268,6 +3598,12 @@
    "name": "get_screenattrib",
    "start": "613828",
    "end": "613860",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "gppconio_init_body",
+   "start": "613864",
+   "end": "614051",
    "note": "unmeasured: the object is missing ()"
   },
   {
@@ -3478,6 +3814,12 @@
    "name": "tmpnam",
    "start": "619704",
    "end": "619937",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "getw_body",
+   "start": "619956",
+   "end": "620072",
    "note": "unmeasured: the object is missing ()"
   },
   {
@@ -3949,6 +4291,18 @@
    "note": "unmeasured: the object is missing ()"
   },
   {
+   "name": "cd_sendrequest_body",
+   "start": "639724",
+   "end": "639755",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "cd_getdriveletters_body",
+   "start": "639756",
+   "end": "639787",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
    "name": "__file_handle_set",
    "start": "639980",
    "end": "640164",
@@ -3970,6 +4324,12 @@
    "name": "_flsbuf",
    "start": "640668",
    "end": "640970",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "vsprintf_body",
+   "start": "641248",
+   "end": "641637",
    "note": "unmeasured: the object is missing ()"
   },
   {
@@ -4000,6 +4360,12 @@
    "name": "__open",
    "start": "647224",
    "end": "647437",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "putw_body",
+   "start": "647440",
+   "end": "647566",
    "note": "unmeasured: the object is missing ()"
   },
   {
@@ -4048,6 +4414,12 @@
    "name": "_doscan",
    "start": "648248",
    "end": "648276",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_doscan_body",
+   "start": "648280",
+   "end": "649025",
    "note": "unmeasured: the object is missing ()"
   },
   {
@@ -4360,6 +4732,12 @@
    "name": "__file_tree_walk",
    "start": "664052",
    "end": "664489",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_dos_setfileattr_body",
+   "start": "664492",
+   "end": "664506",
    "note": "unmeasured: the object is missing ()"
   },
   {

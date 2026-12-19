@@ -19,6 +19,7 @@ wgettextheight	mismatch	47	46	42	imul   edx,DWORD PTR ds:0xa60b4	mov    eax,edx
 wouttextxy	match	34	34				
 wgtprintf	match	25	25				
 wputblock	match	35	35				
+__my_wbutt_body_24cc	not_in_objects						
 wremap	mismatch	117	117	4	mov    DWORD PTR [ebp-0x4],0x0	mov    DWORD PTR [ebp-0x4],0x1	
 wremapall	match	14	14				
 readheader	match	4	4				
@@ -59,16 +60,26 @@ RestoreGameDialog	not_in_objects
 restore_game_dialog	mismatch	33	27	5	mov    eax,ds:0xc0240	inc    DWORD PTR ds:0x2f044	
 SaveGameDialog	not_in_objects						
 save_game_dialog	match	16	16				
+CallGlobalScript_body	not_in_objects						
 remove_screen_overlay	match	106	106				
+RemoveOverlay_body	not_in_objects						
+CaptureScreen_body_78a0	not_in_objects						
 my_fade_from_range	match	77	77				
 my_fade_out	match	20	20				
 FadeOut	mismatch	161	10	2	sub    esp,0x20	push   0xff	
+FadeIn_body	not_in_objects						
 fix_bitmap_size	mismatch	86	92	5	mov    DWORD PTR [ebp-0x4],edx	cmp    DWORD PTR ds:0x2f198,edx	
+new_room_body_7e64	not_in_objects						
+RemoveWalkableArea_body	not_in_objects						
+new_room_body_8158	not_in_objects						
+new_room_body_97f4	not_in_objects						
 new_room	mismatch	14	11	2	push   0x8	call   61d0 <_save_room_data_segment__Fv>	
 main_loop_until	match	13	13				
 run_animation	match	39	39				
 setevent	match	50	50				
+processallevents_body	not_in_objects						
 processallevents	match	30	30				
+SetCursorMode_body	not_in_objects						
 SetMouseCursor	not_in_objects						
 set_mouse_cursor	mismatch	38	38	8	mov    edx,DWORD PTR [edx+eax*1+0x2544]	mov    edx,DWORD PTR [edx+eax*1+0x708]	
 SetDefaultCursor	not_in_objects						
@@ -87,6 +98,7 @@ SetActiveInventory	mismatch	46	44	14	setle  dl	jle    18214 <_SetActiveInventory
 update_invorder	match	26	26				
 clear_sprite_list	match	5	5				
 atexit_handler	match	15	15				
+RestartGame_body_fb30	not_in_objects						
 FileClose	match	8	8				
 poll_mp3	match	11	11				
 do_corner	match	39	39				
@@ -99,12 +111,12 @@ MoveOverlay	mismatch	37	39	35	leave	jmp    17860 <_MoveOverlay__Fiii+0x84>
 DisplaySpeechBackground	mismatch	68	71	2	sub    esp,0x4	sub    esp,0xc	
 DisplayAt	mismatch	73	73	2	sub    esp,0x1f8	sub    esp,0x130	
 SetVoiceMode	mismatch	20	18	2	mov    eax,DWORD PTR [ebp+0x8]	cmp    DWORD PTR [ebp+0x8],0x0	
+DisplaySpeech	mismatch	937	427	2	sub    esp,0x3c	sub    esp,0x34	
 SetGlobalInt	match	21	21				
 GetGlobalInt	match	22	22				
 SetScreenTransition	mismatch	14	16	12	leave	jmp    18ea8 <_SetScreenTransition__Fi+0x30>	
 SetSkipSpeech	mismatch	14	16	12	leave	jmp    18f10 <_SetSkipSpeech__Fi+0x30>	
 Display	mismatch	49	49	2	sub    esp,0x1f8	sub    esp,0x158	
-DisplaySpeech	mismatch	20	427	2	cmp    DWORD PTR [ebp+0x8],0x0	sub    esp,0x34	
 __sc_displayspeech	match	20	20				
 DisplayMessage	mismatch	113	87	2	sub    esp,0x164	sub    esp,0x4	
 CaptureScreen	match	31	31				
@@ -144,6 +156,8 @@ check_click_on_character	mismatch	77	77	53	add    eax,0xb5268	add    eax,DWORD P
 GetObjectX	mismatch	21	22	12	mov    edx,eax	mov    ecx,eax	
 GetObjectY	mismatch	21	22	12	mov    edx,eax	mov    ecx,eax	
 IsObjectAnimating	mismatch	23	26	12	mov    edx,eax	mov    ecx,eax	
+MoveObject_body	not_in_objects						
+MoveCharacter_body	not_in_objects						
 ProcessClick	mismatch	175	175	21	call   0xf370	mov    eax,ds:0x1e428	
 RemoveWalkableArea	mismatch	20	18	3	setle  dl	jle    17988 <_RemoveWalkableArea__Fi+0x14>	
 RestoreWalkableArea	mismatch	20	18	3	setle  dl	jle    17a04 <_RestoreWalkableArea__Fi+0x14>	
@@ -154,6 +168,7 @@ FlipScreen	mismatch	17	14	2	mov    eax,DWORD PTR [ebp+0x8]	cmp    DWORD PTR [ebp
 stopmusic	mismatch	38	37	14	mov    DWORD PTR ds:0xc03ac,0xffffffff	cmp    DWORD PTR ds:0x2ef70,0x0	
 IsMusicPlaying	mismatch	36	35	8	mov    eax,ds:0xfadc0	cmp    DWORD PTR ds:0xfadc0,0x0	
 SeekMODPattern	mismatch	13	13	5	test   eax,eax	mov    eax,DWORD PTR [ebp+0x8]	
+SetMusicVolume_body	not_in_objects						
 SetMusicVolume	mismatch	15	17	13	leave	jmp    18cc8 <_SetMusicVolume__Fi+0x38>	
 SetMusicMasterVolume	mismatch	21	18	2	push   ebx	cmp    DWORD PTR [ebp+0x8],0x0	
 SetSoundVolume	mismatch	20	19	2	mov    eax,DWORD PTR [ebp+0x8]	cmp    DWORD PTR [ebp+0x8],0x0	
@@ -243,11 +258,15 @@ get_graph_variable	mismatch	22	22	9	mov    edx,DWORD PTR [edx+eax*1+0x14]	mov   
 set_graph_variable	mismatch	19	19	9	mov    DWORD PTR [eax+edx*1+0x14],ecx	mov    DWORD PTR [eax+edx*1+0x114],ecx	
 fget_long	match	16	16				
 run_graph_script	mismatch	99	95	2	sub    esp,0xa0	sub    esp,0x3c	
+RunDialog_body	not_in_objects						
 SaveGameSlot	mismatch	449	458	2	sub    esp,0x28	sub    esp,0x30	
+RestartGame_body_1cb60	not_in_objects						
+invscreen_body	not_in_objects						
 invscreen	match	20	20				
 InventoryScreen	not_in_objects						
 sc_invscreen	mismatch	6	5	2	mov    eax,ds:0xc0240	mov    DWORD PTR ds:0x2f040,0x1	
 check_write_access	mismatch	52	54	50	leave	jmp    1ac64 <_check_write_access__Fv+0xb0>	
+do_main_cycle_body	not_in_objects						
 do_main_cycle	mismatch	17	19	15	leave	jmp    1ae30 <_do_main_cycle__Fii+0x38>	
 init_cd_player	mismatch	24	26	22	leave	jmp    1aea8 <_init_cd_player__Fv+0x74>	
 GameStruct	not_in_objects						
@@ -285,6 +304,7 @@ CSCIWaitMessage	match	186	186
 CSCIDeleteControl	match	17	17				
 CSCISendControlMessage	match	46	46				
 loadgamedialog	mismatch	189	190	2	sub    esp,0x34	sub    esp,0x30	
+InputBox_body	not_in_objects						
 savegamedialog	mismatch	507	503	451	push   0x0	push   0x3126	
 myscimessagebox	match	85	85				
 introdialog	match	103	103				
@@ -307,6 +327,7 @@ clearlist	match	23	23
 pressedon	match	70	70				
 drawandmouse	match	26	26				
 line	match	28	28				
+GetLanguageString_body_29818	not_in_objects						
 init_language_text	match	61	61				
 draw_box	mismatch	200	200	56	push   0x29c04	push   0x15ac	
 restore_backup_line	match	52	52				
@@ -315,7 +336,11 @@ draw_text_centre	match	22	22
 cgetch	match	15	15				
 domessagebox	match	77	77				
 setupmain	mismatch	466	466	278	push   0x9	push   0x8	
+GetLanguageString_body_2b840	not_in_objects						
 GetLanguageString	mismatch	28	28	9	je     0x2ba1c	jne    123f4 <_GetLanguageString__FiPc+0x30>	
+poll_mp3_body_2bbe8	not_in_objects						
+poll_mp3_body_2c4f4	not_in_objects						
+GetLanguageString_body_2c580	not_in_objects						
 cd_installed	match	22	22				
 cd_getversion	match	17	17				
 cd_getdriveletters	match	27	27				
@@ -337,9 +362,12 @@ cd_isplayingaudio	match	16	16
 cd_playtrack	match	36	36				
 CD_IOCTL	not_in_objects						
 CD_DEVINFO	not_in_objects						
+GetLanguageString_body_32a48	not_in_objects						
+GetLanguageString_body_32b64	not_in_objects						
 insert	match	191	191				
 _delete	match	202	202				
 myputc	match	25	25				
+lzwexpand_to_mem_body	not_in_objects						
 lzwexpand_to_mem	match	22	22				
 intr	match	34	34				
 mgetgraphpos	mismatch	116	96	48	cmp    DWORD PTR ds:0xc03f0,0xf0	cmp    DWORD PTR ds:0x0,0x1e0	
@@ -369,6 +397,28 @@ getpixel	match	27	27
 fget_long	match	16	16				
 load_script_configuration	match	38	38				
 save_script_configuration	match	7	7				
+vga256_body_46abc	not_in_objects						
+vga256_body_47354	not_in_objects						
+CaptureScreen_body_482b4	not_in_objects						
+wfreesprites_body	not_in_objects						
+wputblock_body	not_in_objects						
+can_see_from_body	not_in_objects						
+UpdatePalette_body	not_in_objects						
+my_fade_out_body	not_in_objects						
+__my_wbutt_body_4f04c	not_in_objects						
+set_game_speed_body	not_in_objects						
+SetSoundVolume_body	not_in_objects						
+play_sound_body_54820	not_in_objects						
+play_sound_body_5494c	not_in_objects						
+play_sound_body_5499c	not_in_objects						
+IsSoundPlaying_body	not_in_objects						
+SaveScreenShot_body	not_in_objects						
+stopmusic_body_5e024	not_in_objects						
+stopmusic_body_5e0b8	not_in_objects						
+stopmusic_body_88a34	not_in_objects						
+SeekMODPattern_body	not_in_objects						
+stopmusic_body_89044	not_in_objects						
+stopmusic_body_890c0	not_in_objects						
 xfree	not_in_objects						
 _npxsetup	not_in_objects						
 setup_core_selector	not_in_objects						
@@ -376,6 +426,7 @@ setup_screens	not_in_objects
 setup_go32_info_block	not_in_objects						
 setup_environment	not_in_objects						
 __djgpp_hw_exception	not_in_objects						
+wsetmode_body	not_in_objects						
 fread	not_in_objects						
 fclose	not_in_objects						
 feof	not_in_objects						
@@ -391,16 +442,20 @@ realloc	not_in_objects
 StrLen	not_in_objects						
 strlen	not_in_objects						
 vsprintf	not_in_objects						
+fputstring_body	not_in_objects						
 fopen	not_in_objects						
 ftell	not_in_objects						
+fgetstring_body	not_in_objects						
 ferror	not_in_objects						
 putw	not_in_objects						
 memcpy	not_in_objects						
 getw	not_in_objects						
 memset	not_in_objects						
 sprintf	not_in_objects						
+GetSaveSlotDescription_body	not_in_objects						
 printf	not_in_objects						
 exit	not_in_objects						
+INIreadint_body	not_in_objects						
 fprintf	not_in_objects						
 puttext	not_in_objects						
 gettext	not_in_objects						
@@ -426,6 +481,7 @@ gettextinfo	not_in_objects
 getvideomode	not_in_objects						
 bell	not_in_objects						
 get_screenattrib	not_in_objects						
+gppconio_init_body	not_in_objects						
 set_scan_lines_and_font	not_in_objects						
 maybe_create_8x10_font	not_in_objects						
 load_8x10_font	not_in_objects						
@@ -461,6 +517,7 @@ _fixpath	not_in_objects
 memmove	not_in_objects						
 try	not_in_objects						
 tmpnam	not_in_objects						
+getw_body	not_in_objects						
 pow	not_in_objects						
 sin	not_in_objects						
 _get_dos_version	not_in_objects						
@@ -539,15 +596,19 @@ expand_response_files	not_in_objects
 expand_wildcards	not_in_objects						
 __crt0_setup_arguments	not_in_objects						
 __main	not_in_objects						
+cd_sendrequest_body	not_in_objects						
+cd_getdriveletters_body	not_in_objects						
 __file_handle_set	not_in_objects						
 _filbuf	not_in_objects						
 __lseek	not_in_objects						
 _flsbuf	not_in_objects						
+vsprintf_body	not_in_objects						
 roundl	not_in_objects						
 exponentl	not_in_objects						
 isspeciall	not_in_objects						
 __alloc_file	not_in_objects						
 __open	not_in_objects						
+putw_body	not_in_objects						
 __dj_movedata	not_in_objects						
 __setmode	not_in_objects						
 __stricmp	not_in_objects						
@@ -556,6 +617,7 @@ ScreenGetCursor	not_in_objects
 ScreenPutChar	not_in_objects						
 kbhit	not_in_objects						
 _doscan	not_in_objects						
+_doscan_body	not_in_objects						
 _instr	not_in_objects						
 _getccl	not_in_objects						
 ScreenCols	not_in_objects						
@@ -608,6 +670,7 @@ __getdisk	not_in_objects
 _truename	not_in_objects						
 strrchr	not_in_objects						
 __file_tree_walk	not_in_objects						
+_dos_setfileattr_body	not_in_objects						
 _put_path2	not_in_objects						
 _open	not_in_objects						
 _read	not_in_objects						

@@ -274,3 +274,32 @@ evidence; never delete one.
       4,707 of 19,370 (unchanged: the three corrections are measurably closer but the
       sar-by-1 encoding and GetObjectAt's frame keep both functions in the mismatch
       list). research/targets_220.json = 461 targets, targets_250.json = 534 targets.
+
+47. MEASURED 2026-12-19 (hidden callee bodies added to the 2.20/2.50 anchored tables):
+    the 64 (2.20) / 80 (2.50) uncovered callee bodies of research/hidden_bodies.md are
+    now entries of ags{220,250}/orig/ac_symbols.txt (2.20 660->723 lines, distinct
+    starts 642->706; 2.50 694->773 lines, distinct starts 675->755) and of the matching
+    ac_symbols_report.json (kind hidden-body, method hidden-body audit, provenance:
+    wrapper / wrapper_ranges / callee_address / instruction_count / evidence).
+    - Name collision resolution (TRAPS 44): 2 collisions, one per version, on
+      DisplaySpeech. The wrapper 77040-77096 (2.20) / 140796-140905 (2.50) keeps only
+      __sc_displayspeech and the body takes the plain engine name: 2.20 DisplaySpeech
+      73164-76461 (942 insns), 2.50 DisplaySpeech 134668-139844 (1489). Every other
+      body is <wrapper>_body (first wrapper name from the audit) and gets _<hexstart>
+      when one wrapper owns several uncovered callees or shares the first-wrapper name
+      (2.20: 9 bases / 23 bodies; 2.50: 11 bases / 23 bodies). Result: no duplicated
+      name-and-start (duplicate_name_start 0) and no overlapping ranges (overlaps []).
+    - Side effect: validation.all_export_function_addresses_have_their_export_name is
+      now false for DisplaySpeech - the script export at 0x12cf0 / 0x225fc still points
+      at the __sc_displayspeech wrapper while the plain name labels the body.
+    - Gate re-run (tools/sweep.py, no rebuild: src unchanged, AC.O newer than ac.cpp):
+      2.20 = 334 engine / 199 matched / 135 mismatched / 389 not_in_objects (723
+      symbols), 6,866 of 18,065 insns (was 6,866 of 17,148; -20 DisplaySpeech wrapper
+      mismatch +937 measured body). 2.50 = 374 / 160 / 214 / 399 (773 symbols), 4,707
+      of 20,812 insns (was 4,707 of 19,370; -34 wrapper +1,476 body).
+    - Only DisplaySpeech is measured, and it MISMATCHES both versions: 2.20 937 target
+      vs 427 object insns (first diff sub esp,0x3c vs 0x34 at 73167), 2.50 1,476 vs 474
+      (sub esp,0x58 vs 0x34 at 134671). The other 63 / 79 new entries are
+      not_in_objects because no built object carries a <wrapper>_body symbol; they are
+      in research/targets_*.json with the unmeasured note. Targets: 2.20 461->524,
+      2.50 534->613; all 64 / 80 hidden bodies are in the target lists.

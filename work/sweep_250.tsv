@@ -11,15 +11,20 @@ wloadsprites	mismatch	195	188	2	sub    esp,0x34	sub    esp,0x30
 wfreesprites	match	29	29				
 wsavesprites	mismatch	172	159	2	sub    esp,0x18	sub    esp,0x14	
 wputblock	match	35	35				
+__my_wbutt_body_2030	not_in_objects						
 printchar	mismatch	180	134	2	sub    esp,0x18	sub    esp,0x14	
 wgettextheight	mismatch	60	46	4	mov    eax,DWORD PTR [ebp+0xc]	mov    DWORD PTR [ebp-0xc],0x0	
+wgtprintf_body	not_in_objects						
 wgtprintf	match	25	25				
+RawClearScreen_body_284c	not_in_objects						
 wremap	mismatch	117	117	4	mov    DWORD PTR [ebp-0x4],0x0	mov    DWORD PTR [ebp-0x4],0x1	
 wremapall	match	14	14				
 readheader	match	4	4				
 checkpassword	match	6	6				
 wtimer	match	88	88				
 wcopyscreen	match	36	36				
+do_corner_body_2dd8	not_in_objects						
+ChangeCursorGraphic_body	not_in_objects						
 cpackbitl	match	144	144				
 csavecompressed	match	159	159				
 cunpackbitl	mismatch	91	91	46	jg     0x3a08	jne    1634 <_cunpackbitl__FPUciP4FILE+0x98>	
@@ -35,6 +40,10 @@ INIreadchar	match	12	12
 INIreaditem	mismatch	354	348	2	sub    esp,0x6c	sub    esp,0x1c	
 INIreadint	match	31	31				
 INIgetdirec	match	48	48				
+ListBoxAdd_body	not_in_objects						
+ListBoxClear_body_93a0	not_in_objects						
+RawRestoreScreen_body	not_in_objects						
+SetSoundVolume_body	not_in_objects						
 StopAmbientSound	mismatch	31	11	2	push   esi	push   0xc61c	
 PlayAmbientSound	mismatch	109	46	2	sub    esp,0x20	sub    esp,0x40	
 RestartGame	not_in_objects						
@@ -45,6 +54,8 @@ IsTranslationAvailable	mismatch	10	9	3	je     0xd2a0	setne  al
 GetTranslationName	match	34	34				
 set_game_speed	match	25	25				
 TintScreen	mismatch	94	84	81	mov    eax,DWORD PTR [ebp+0xc]	mov    DWORD PTR ds:0x35cb0,0x0	
+restore_after_dialog_body	not_in_objects						
+SaveGameDialog_body	not_in_objects						
 restore_after_dialog	match	12	12				
 RestoreGameSlot	mismatch	15	16	5	mov    edx,DWORD PTR [ebp+0x8]	add    eax,0xc	
 GetSaveSlotDescription	mismatch	28	25	14	jne    0xd9e8	je     171d8 <_GetSaveSlotDescription__FiPc+0x34>	
@@ -53,21 +64,35 @@ restore_game_dialog	mismatch	39	27	3	cmp    BYTE PTR ds:0x17322a,0x1	cmp    DWOR
 SaveGameDialog	not_in_objects						
 save_game_dialog	mismatch	22	16	3	cmp    BYTE PTR ds:0x17322a,0x1	call   58e0 <_setup_for_dialog__Fv>	
 remove_screen_overlay	match	106	106				
+RemoveOverlay_body	not_in_objects						
+my_fade_out_body_e7d8	not_in_objects						
 my_fade_out	match	20	20				
 FadeOut	mismatch	316	10	2	sub    esp,0x38	push   0xff	
+FadeIn_body	not_in_objects						
 fix_bitmap_size	mismatch	99	92	5	mov    DWORD PTR [ebp-0x4],edx	cmp    DWORD PTR ds:0x34ff4,edx	
+new_room_body_f4fc	not_in_objects						
+RemoveWalkableArea_body	not_in_objects						
+SetAreaLightLevel_body	not_in_objects						
 SetAreaLightLevel	mismatch	25	11	2	cmp    DWORD PTR [ebp+0x8],0x0	push   0xf8b4	
+MoveToWalkableArea_body	not_in_objects						
 MoveToWalkableArea	mismatch	39	35	2	mov    eax,DWORD PTR [ebp+0x8]	sub    esp,0x4	
+new_room_body_fb50	not_in_objects						
 SetMouseBounds	mismatch	94	11	2	push   ebx	push   0xfbe4	
+new_room_body_fec0	not_in_objects						
+new_room_body_131dc	not_in_objects						
 new_room	mismatch	19	11	2	push   0x8	call   61e4 <_save_room_data_segment__Fv>	
+do_main_cycle_body_13238	not_in_objects						
 setevent	match	50	50				
+processallevents_body	not_in_objects						
 processallevents	match	30	30				
+SetCursorMode_body	not_in_objects						
 SetMouseCursor	not_in_objects						
 set_mouse_cursor	mismatch	170	38	2	sub    esp,0xc	mov    edx,DWORD PTR [ebp+0x8]	
 SetDefaultCursor	not_in_objects						
 set_default_cursor	match	8	8				
 ChangeCursorGraphic	mismatch	32	11	2	cmp    DWORD PTR [ebp+0x8],0x0	push   0x14084	
 ChangeCursorHotspot	mismatch	37	11	2	cmp    DWORD PTR [ebp+0x8],0x0	push   0x1411c	
+SetNextCursorMode_body	not_in_objects						
 SetNextCursorMode	mismatch	12	11	2	mov    eax,ds:0x18e9a8	push   0x14260	
 SetCursorMode	not_in_objects						
 set_cursor_mode	mismatch	37	22	2	mov    DWORD PTR ds:0x13fac4,0x1	mov    edx,DWORD PTR [ebp+0x8]	
@@ -88,7 +113,10 @@ SetFrameSound	mismatch	90	11	2	push   edi	push   0x16ad4
 UpdateInventory	mismatch	27	11	2	sub    esp,0x4	push   0x199e0	
 update_invorder	mismatch	27	26	13	cmp    WORD PTR [edx+eax*1+0x70],0x0	cmp    WORD PTR [edx+eax*1+0x44],0x0	
 clear_sprite_list	match	5	5				
+do_corner_body_19ec0	not_in_objects						
+SetViewport_body	not_in_objects						
 atexit_handler	match	15	15				
+StopAmbientSound_body	not_in_objects						
 FileClose	match	8	8				
 do_corner	mismatch	38	39	7	push   eax	mov    edx,eax	
 RemoveOverlay	match	17	17				
@@ -106,6 +134,7 @@ PlaySpeech	mismatch	7	11	3	call   0x1d6d8	push   0x1a6e2
 SetVoiceMode	match	26	26				
 IsVoxAvailable	mismatch	10	11	2	cmp    DWORD PTR ds:0x18e448,0x0	push   0x20d48	
 IsMusicVoxAvailable	mismatch	7	11	2	mov    edx,DWORD PTR ds:0x18e4c0	push   0x20d64	
+DisplaySpeech	mismatch	1476	474	2	sub    esp,0x58	sub    esp,0x34	
 DisplaySpeechAt	mismatch	41	11	2	sub    esp,0x4	push   0x22270	
 SetGlobalInt	match	21	21				
 GetGlobalInt	match	22	22				
@@ -113,8 +142,9 @@ SetScreenTransition	match	14	14
 SetSkipSpeech	match	14	14				
 DisplayAtY	mismatch	57	11	2	cmp    DWORD PTR [ebp+0x8],0xffffffff	push   0x224d4	
 Display	mismatch	23	50	2	sub    esp,0x388	sub    esp,0x158	
-DisplaySpeech	mismatch	34	474	2	sub    esp,0x1f8	sub    esp,0x34	
 __sc_displayspeech	mismatch	34	20	2	sub    esp,0x1f8	cmp    DWORD PTR [ebp+0x8],0x0	
+quitdialog_body	not_in_objects						
+GetMessageText_body	not_in_objects						
 GetMessageText	match	16	16				
 DisplayMessageAtY	mismatch	94	11	2	sub    esp,0x3ec	push   0x22b84	
 DisplayMessage	mismatch	9	87	2	push   0xffffffff	sub    esp,0x4	
@@ -135,6 +165,7 @@ SetObjectBaseline	mismatch	20	11	2	mov    eax,DWORD PTR [ebp+0x8]	push   0x23924
 SetCharacterBaseline	mismatch	24	11	2	mov    eax,DWORD PTR [ebp+0x8]	push   0x23998	
 SetCharacterTransparency	mismatch	120	78	2	sub    esp,0x8	sub    esp,0xc	
 AnimateCharacter	mismatch	15	81	2	push   0x0	sub    esp,0x8	
+AnimateCharacter_body	not_in_objects						
 AnimateObject	mismatch	175	125	2	sub    esp,0x10	sub    esp,0x8	
 MergeObject	mismatch	89	89	23	mov    eax,DWORD PTR [eax+edx*1+0x2898]	mov    eax,DWORD PTR [eax+edx*1+0x387c]	
 ObjectOff	mismatch	26	20	12	mov    edx,eax	mov    ecx,eax	
@@ -165,12 +196,15 @@ IsGUIOn	mismatch	27	11	2	cmp    DWORD PTR [ebp+0x8],0x0	push   0x264b8
 isposinbox	match	30	30				
 GetObjectAt	mismatch	120	113	2	sub    esp,0x18	sub    esp,0x1c	
 RunObjectInteraction	mismatch	91	11	2	sub    esp,0x8	push   0x2685c	
+GetCharacterAt_body	not_in_objects						
 GetCharacterAt	mismatch	23	11	2	mov    ecx,DWORD PTR ds:0x181260	push   0x26ea4	
 RunCharacterInteraction	mismatch	74	11	2	sub    esp,0x8	push   0x26f20	
 GetObjectX	match	21	21				
 GetObjectY	match	21	21				
 IsObjectAnimating	match	23	23				
 IsObjectMoving	mismatch	23	11	2	mov    eax,DWORD PTR [ebp+0x8]	push   0x271dc	
+MoveObject_body	not_in_objects						
+MoveCharacter_body	not_in_objects						
 RunHotspotInteraction	mismatch	104	11	2	sub    esp,0x8	push   0x27548	
 ProcessClick	mismatch	94	175	2	sub    esp,0x4	sub    esp,0xc	
 RemoveWalkableArea	mismatch	20	16	3	setle  dl	jle    18128 <_RemoveWalkableArea__Fi+0x14>	
@@ -186,6 +220,7 @@ SeekMP3PosMillis	mismatch	21	11	2	cmp    DWORD PTR ds:0x1817c4,0x5	push   0x2806
 GetMP3PosMillis	mismatch	28	11	2	cmp    DWORD PTR ds:0x1817c4,0x5	push   0x280a8	
 SeekMIDIPosition	mismatch	10	11	2	cmp    DWORD PTR ds:0x1817d8,0x0	push   0x28100	
 GetMIDIPosition	mismatch	15	11	2	cmp    DWORD PTR ds:0x1817d8,0x0	push   0x2811c	
+SetMusicVolume_body	not_in_objects						
 SetMusicVolume	mismatch	15	15	11	mov    ds:0x17322d,al	mov    BYTE PTR ds:0x20d71,al	
 SetMusicMasterVolume	match	21	21				
 SetSoundVolume	mismatch	38	30	2	push   esi	sub    esp,0x4	
@@ -201,8 +236,10 @@ SetCharacterProperty	mismatch	74	50	2	push   edi	sub    esp,0x4
 QuitGame	match	17	17				
 InputBox	match	20	20				
 SaidUnknownWord	match	20	20				
+ParseText_body	not_in_objects						
 ParseText	match	12	12				
 Said	mismatch	20	20	3	mov    DWORD PTR [ebp-0x4],0x0	mov    DWORD PTR [ebp-0x24],0x0	
+FileClose_body	not_in_objects						
 FileOpen	mismatch	97	13	2	sub    esp,0x4	mov    eax,DWORD PTR [ebp+0xc]	
 FileClose	mismatch	19	8	2	push   ebx	mov    eax,DWORD PTR [ebp+0x8]	
 FileWrite	mismatch	32	27	2	push   0x2947d	mov    eax,DWORD PTR [ebp+0x8]	
@@ -220,6 +257,7 @@ PauseGame	match	5	5
 UnPauseGame	mismatch	7	5	2	cmp    DWORD PTR ds:0x181224,0x0	dec    DWORD PTR ds:0x0	
 GetTextBoxText	mismatch	87	11	2	sub    esp,0x4	push   0x29db8	
 SetTextBoxText	mismatch	92	11	2	sub    esp,0x4	push   0x29f6c	
+ListBoxClear_body_2a104	not_in_objects						
 ListBoxClear	mismatch	16	11	2	sub    esp,0x4	push   0x2a1fc	
 ListBoxAdd	match	23	23				
 ListBoxGetSelected	mismatch	27	11	2	sub    esp,0x4	push   0x2a298	
@@ -287,12 +325,14 @@ SetViewport	mismatch	12	11	8	call   0x1a5e0	mov    WORD PTR ds:0x35c22,0x1
 ReleaseViewport	match	5	5				
 GetViewportX	match	13	13				
 GetViewportY	match	13	13				
+SetBackgroundFrame_body	not_in_objects						
 SetBackgroundFrame	mismatch	25	24	22	call   0x2d800	leave	
 GetBackgroundFrame	match	7	7				
 Debug	not_in_objects						
 CDAudio	not_in_objects						
 SetTimer	match	18	18				
 IsTimerExpired	match	27	27				
+StrCat_body	not_in_objects						
 StrCat	not_in_objects						
 _sc_strcat	mismatch	35	37	2	sub    esp,0x4	sub    esp,0x8	
 StrCopy	not_in_objects						
@@ -300,7 +340,11 @@ strcpy	not_in_objects
 StrToLowerCase	mismatch	17	11	2	cmp    DWORD PTR [ebp+0x8],0x1000	push   0x2e6dc	
 StrToUpperCase	mismatch	17	11	2	cmp    DWORD PTR [ebp+0x8],0x1000	push   0x2e710	
 StrFormat	mismatch	40	25	3	cmp    DWORD PTR [ebp+0x8],0x1000	lea    eax,[ebp+0x10]	
+run_event_block_inv_body	not_in_objects						
+RunDialog_body	not_in_objects						
 SaveGameSlot	mismatch	478	412	2	sub    esp,0x24	sub    esp,0x30	
+RestartGame_body	not_in_objects						
+invscreen_body	not_in_objects						
 invscreen	mismatch	21	20	12	mov    DWORD PTR ds:0x13fac4,0x1	push   0x4	
 InventoryScreen	not_in_objects						
 sc_invscreen	mismatch	6	5	2	mov    eax,ds:0x1816e4	mov    DWORD PTR ds:0x34e9c,0x1	
@@ -308,10 +352,12 @@ SetInvDimensions	match	9	9
 StartCutscene	match	19	19				
 EndCutscene	match	18	18				
 check_write_access	match	52	52				
+do_main_cycle_body_36bf4	not_in_objects						
 do_main_cycle	match	17	17				
 init_cd_player	mismatch	24	24	17	mov    al,ds:0x1b50a4	mov    al,BYTE PTR ds:0x48fc4	
 is_valid_object	match	20	20				
 is_valid_character	match	19	19				
+CallRoomScript_body	not_in_objects						
 GameSetup	not_in_objects						
 GameStruct	not_in_objects						
 MouseCursor	not_in_objects						
@@ -321,6 +367,8 @@ FullAnimation	not_in_objects
 AnimationStruct	not_in_objects						
 sprstruc	not_in_objects						
 fixtof	match	13	13				
+wputblock_body_3da94	not_in_objects						
+RawClearScreen_body_3de24	not_in_objects						
 bmp_read_line	match	19	19				
 bmp_write_line	match	19	19				
 __my_wbutt	mismatch	38	34	2	push   0x7	mov    BYTE PTR ds:0x0,0x7	
@@ -332,6 +380,7 @@ CSCIWaitMessage	mismatch	191	186	72	cmp    DWORD PTR [ebp-0x8],0x1f	cmp    DWORD
 CSCIDeleteControl	match	17	17				
 CSCISendControlMessage	match	46	46				
 loadgamedialog	mismatch	189	190	2	sub    esp,0x34	sub    esp,0x30	
+InputBox_body	not_in_objects						
 savegamedialog	mismatch	507	503	4	push   0x3db	push   0x20	
 myscimessagebox	match	85	85				
 quitdialog	mismatch	34	34	3	push   0x3e1	push   0x25	
@@ -381,6 +430,7 @@ CD_DEVINFO	not_in_objects
 insert	match	191	191				
 _delete	match	202	202				
 myputc	match	25	25				
+lzwexpand_to_mem_body	not_in_objects						
 lzwexpand_to_mem	match	22	22				
 intr	match	34	34				
 mgetgraphpos	mismatch	153	96	28	sar    eax,1	sar    eax,0x1	
@@ -405,6 +455,20 @@ getpixel	mismatch	27	27	13	mov    ecx,DWORD PTR [eax+0x20]	mov    ecx,DWORD PTR 
 fget_long	match	16	16				
 load_script_configuration	match	38	38				
 save_script_configuration	match	7	7				
+wfreesprites_body	not_in_objects						
+wputblock_body_5df84	not_in_objects						
+UpdatePalette_body	not_in_objects						
+my_fade_out_body_61b7c	not_in_objects						
+__my_wbutt_body_620b4	not_in_objects						
+set_game_speed_body	not_in_objects						
+SaveScreenShot_body	not_in_objects						
+SeekMIDIPosition_body	not_in_objects						
+SeekMP3PosMillis_body_b4c8c	not_in_objects						
+GetMP3PosMillis_body_b5020	not_in_objects						
+SeekMODPattern_body_bd278	not_in_objects						
+SeekMODPattern_body_bd330	not_in_objects						
+SeekMP3PosMillis_body_108384	not_in_objects						
+GetMP3PosMillis_body_108548	not_in_objects						
 xfree	not_in_objects						
 _npxsetup	not_in_objects						
 setup_core_selector	not_in_objects						
@@ -412,6 +476,7 @@ setup_go32_info_block	not_in_objects
 setup_environment	not_in_objects						
 __djgpp_hw_exception	not_in_objects						
 atexit	not_in_objects						
+wsetmode_body	not_in_objects						
 fread	not_in_objects						
 fclose	not_in_objects						
 feof	not_in_objects						
@@ -424,6 +489,7 @@ malloc	not_in_objects
 morecore	not_in_objects						
 free	not_in_objects						
 realloc	not_in_objects						
+GetTranslationName_body	not_in_objects						
 StrComp	not_in_objects						
 strcmp	not_in_objects						
 StrLen	not_in_objects						
@@ -455,12 +521,15 @@ gettextinfo	not_in_objects
 getvideomode	not_in_objects						
 bell	not_in_objects						
 get_screenattrib	not_in_objects						
+gppconio_init_body	not_in_objects						
 set_scan_lines_and_font	not_in_objects						
 maybe_create_8x10_font	not_in_objects						
 load_8x10_font	not_in_objects						
 set_scan_lines_and_8x10_font	not_in_objects						
 gppconio_init	not_in_objects						
+fputstring_body	not_in_objects						
 fopen	not_in_objects						
+fgetstring_body	not_in_objects						
 ferror	not_in_objects						
 StrCaseComp	mismatch	1	11	0	jmp    0x1347f0	push   ebp	
 putw	not_in_objects						
@@ -469,6 +538,8 @@ memset	not_in_objects
 sprintf	not_in_objects						
 printf	not_in_objects						
 exit	not_in_objects						
+StrToUpperCase_body	not_in_objects						
+INIreadint_body	not_in_objects						
 fprintf	not_in_objects						
 strnicmp	not_in_objects						
 rand	not_in_objects						
@@ -478,6 +549,7 @@ strncpy	not_in_objects
 strncmp	not_in_objects						
 strchr	not_in_objects						
 gettime	not_in_objects						
+StrToLowerCase_body	not_in_objects						
 delay	not_in_objects						
 time	not_in_objects						
 _dos_getdiskfree	not_in_objects						
@@ -504,6 +576,7 @@ getenv	not_in_objects
 strpbrk	not_in_objects						
 try	not_in_objects						
 tmpnam	not_in_objects						
+getw_body	not_in_objects						
 fputs	not_in_objects						
 fflush	not_in_objects						
 qst	not_in_objects						
@@ -601,11 +674,14 @@ expand_response_files	not_in_objects
 expand_wildcards	not_in_objects						
 __crt0_setup_arguments	not_in_objects						
 __main	not_in_objects						
+cd_sendrequest_body	not_in_objects						
+cd_getdriveletters_body	not_in_objects						
 __file_handle_set	not_in_objects						
 _filbuf	not_in_objects						
 __lseek	not_in_objects						
 _flsbuf	not_in_objects						
 __dj_movedata	not_in_objects						
+vsprintf_body	not_in_objects						
 roundl	not_in_objects						
 exponentl	not_in_objects						
 isspeciall	not_in_objects						
@@ -614,6 +690,7 @@ ScreenGetCursor	not_in_objects
 ScreenPutChar	not_in_objects						
 kbhit	not_in_objects						
 _doscan	not_in_objects						
+_doscan_body	not_in_objects						
 _instr	not_in_objects						
 _getccl	not_in_objects						
 ScreenCols	not_in_objects						
@@ -621,6 +698,7 @@ ScreenMode	not_in_objects
 __alloc_file	not_in_objects						
 __open	not_in_objects						
 __stricmp	not_in_objects						
+putw_body	not_in_objects						
 __setmode	not_in_objects						
 __findfirst	not_in_objects						
 __findnext	not_in_objects						
@@ -663,6 +741,7 @@ __FSEXT_set_function	not_in_objects
 __FSEXT_get_function	not_in_objects						
 __doserr_to_errno	not_in_objects						
 __isatty	not_in_objects						
+_dos_setfileattr_body	not_in_objects						
 _put_path2	not_in_objects						
 __fsync	not_in_objects						
 __dup2	not_in_objects						

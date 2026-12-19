@@ -64,8 +64,8 @@
    "export_functions_total": 153
   },
   "after": {
-   "entries": 660,
-   "distinct_starts": 642,
+   "entries": 723,
+   "distinct_starts": 706,
    "export_functions_with_symbol_at_measured_address": 153,
    "export_functions_with_their_name_in_list": 153,
    "export_functions_total": 153
@@ -78,7 +78,8 @@
   "entries_by_kind": {
    "transferred": 600,
    "export-alias": 1,
-   "export-boundary": 59
+   "export-boundary": 59,
+   "hidden-body": 64
   },
   "entries_by_method": {
    "exact": 421,
@@ -88,16 +89,17 @@
    "export-anchor-fuzzy": 56,
    "export-alias": 1,
    "export-boundary": 59,
-   "export-anchor-exact": 54
+   "export-anchor-exact": 54,
+   "hidden-body audit": 64
   },
   "entries_by_source_version": {
    "2.07": 600,
-   "2.20": 60
+   "2.20": 124
   },
   "entries_by_origin_version": {
    "2.06": 539,
    "2.07": 61,
-   "2.20": 60
+   "2.20": 124
   },
   "transferred_exact": 494,
   "transferred_fuzzy": 106,
@@ -108,7 +110,8 @@
   "unresolved_base_entries": 60,
   "mislabels_dropped": 0,
   "homonym_names": 2,
-  "duplicate_names": 10
+  "duplicate_names": 10,
+  "hidden_bodies_added": 64
  },
  "validation": {
   "format_ok": true,
@@ -117,7 +120,10 @@
   "range_valid": true,
   "overlapping_starts": 0,
   "overlaps": [],
-  "all_export_function_addresses_have_their_export_name": true,
+  "all_export_function_addresses_have_their_export_name": false,
+  "export_addresses_without_their_export_name": [
+   "DisplaySpeech"
+  ],
   "end_boundary_bad": 0
  },
  "exports": [
@@ -2500,6 +2506,33 @@
    "boundary_source": "matched instruction window"
   },
   {
+   "name": "__my_wbutt_body_24cc",
+   "start": 9420,
+   "end": 9441,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 9,
+   "wrapper": "__my_wbutt",
+   "wrapper_names": [
+    "__my_wbutt"
+   ],
+   "wrapper_ranges": [
+    "157536-157632"
+   ],
+   "callee_address": 9420,
+   "instruction_count": 9,
+   "instruction_count_norm": 9,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper __my_wbutt (157536-157632); callee address 9420 (0x24cc); 9 instructions (9 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "wremap",
    "start": 9528,
    "end": 10079,
@@ -3245,6 +3278,33 @@
    "boundary_source": "matched instruction window"
   },
   {
+   "name": "CallGlobalScript_body",
+   "start": 30212,
+   "end": 30297,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 34,
+   "wrapper": "CallGlobalScript",
+   "wrapper_names": [
+    "CallGlobalScript"
+   ],
+   "wrapper_ranges": [
+    "101996-102072"
+   ],
+   "callee_address": 30212,
+   "instruction_count": 35,
+   "instruction_count_norm": 34,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper CallGlobalScript (101996-102072); callee address 30212 (0x7604); 35 instructions (34 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "remove_screen_overlay",
    "start": 30392,
    "end": 30759,
@@ -3262,6 +3322,62 @@
    "origin_version": "2.06",
    "match": "exact",
    "boundary_source": "matched instruction window"
+  },
+  {
+   "name": "RemoveOverlay_body",
+   "start": 30760,
+   "end": 30845,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 29,
+   "wrapper": "RemoveOverlay",
+   "wrapper_names": [
+    "MoveOverlay",
+    "RemoveOverlay"
+   ],
+   "wrapper_ranges": [
+    "71216-71263",
+    "71968-72095"
+   ],
+   "callee_address": 30760,
+   "instruction_count": 30,
+   "instruction_count_norm": 29,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper RemoveOverlay (71216-71263, 71968-72095); callee address 30760 (0x7828); 30 instructions (29 normalised); no COFF export - the wrapper is the export; shared helper called by 2 wrapper ranges: MoveOverlay, RemoveOverlay",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "CaptureScreen_body_78a0",
+   "start": 30880,
+   "end": 31173,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 80,
+   "wrapper": "CaptureScreen",
+   "wrapper_names": [
+    "CaptureScreen"
+   ],
+   "wrapper_ranges": [
+    "78452-78541"
+   ],
+   "callee_address": 30880,
+   "instruction_count": 81,
+   "instruction_count_norm": 80,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper CaptureScreen (78452-78541); callee address 30880 (0x78a0); 81 instructions (80 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
   },
   {
    "name": "my_fade_from_range",
@@ -3321,6 +3437,33 @@
    "boundary_source": "end-rule: last ret before next prologue"
   },
   {
+   "name": "FadeIn_body",
+   "start": 32068,
+   "end": 32125,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 21,
+   "wrapper": "FadeIn",
+   "wrapper_names": [
+    "FadeIn"
+   ],
+   "wrapper_ranges": [
+    "103176-103197"
+   ],
+   "callee_address": 32068,
+   "instruction_count": 21,
+   "instruction_count_norm": 21,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper FadeIn (103176-103197); callee address 32068 (0x7d44); 21 instructions (21 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "fix_bitmap_size",
    "start": 32128,
    "end": 32353,
@@ -3338,6 +3481,116 @@
    "origin_version": "2.06",
    "match": "fuzzy",
    "boundary_source": "matched instruction window"
+  },
+  {
+   "name": "new_room_body_7e64",
+   "start": 32356,
+   "end": 32860,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 132,
+   "wrapper": "new_room",
+   "wrapper_names": [
+    "new_room"
+   ],
+   "wrapper_ranges": [
+    "38940-38975"
+   ],
+   "callee_address": 32356,
+   "instruction_count": 135,
+   "instruction_count_norm": 132,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper new_room (38940-38975); callee address 32356 (0x7e64); 135 instructions (132 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "RemoveWalkableArea_body",
+   "start": 32864,
+   "end": 33045,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 63,
+   "wrapper": "RemoveWalkableArea",
+   "wrapper_names": [
+    "RemoveWalkableArea",
+    "RestoreWalkableArea"
+   ],
+   "wrapper_ranges": [
+    "95176-95240",
+    "95304-95368"
+   ],
+   "callee_address": 32864,
+   "instruction_count": 63,
+   "instruction_count_norm": 63,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper RemoveWalkableArea (95176-95240, 95304-95368); callee address 32864 (0x8060); 63 instructions (63 normalised); no COFF export - the wrapper is the export; shared helper called by 2 wrapper ranges: RemoveWalkableArea, RestoreWalkableArea",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "new_room_body_8158",
+   "start": 33112,
+   "end": 38893,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 1601,
+   "wrapper": "new_room",
+   "wrapper_names": [
+    "new_room"
+   ],
+   "wrapper_ranges": [
+    "38940-38975"
+   ],
+   "callee_address": 33112,
+   "instruction_count": 1621,
+   "instruction_count_norm": 1601,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper new_room (38940-38975); callee address 33112 (0x8158); 1621 instructions (1601 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "new_room_body_97f4",
+   "start": 38900,
+   "end": 38939,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 13,
+   "wrapper": "new_room",
+   "wrapper_names": [
+    "new_room"
+   ],
+   "wrapper_ranges": [
+    "38940-38975"
+   ],
+   "callee_address": 38900,
+   "instruction_count": 13,
+   "instruction_count_norm": 13,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper new_room (38940-38975); callee address 38900 (0x97f4); 13 instructions (13 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
   },
   {
    "name": "new_room",
@@ -3416,6 +3669,33 @@
    "boundary_source": "matched instruction window"
   },
   {
+   "name": "processallevents_body",
+   "start": 40644,
+   "end": 41943,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 370,
+   "wrapper": "processallevents",
+   "wrapper_names": [
+    "processallevents"
+   ],
+   "wrapper_ranges": [
+    "41944-42047"
+   ],
+   "callee_address": 40644,
+   "instruction_count": 374,
+   "instruction_count_norm": 370,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper processallevents (41944-42047); callee address 40644 (0x9ec4); 374 instructions (370 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "processallevents",
    "start": 41944,
    "end": 42047,
@@ -3433,6 +3713,36 @@
    "origin_version": "2.06",
    "match": "exact",
    "boundary_source": "matched instruction window"
+  },
+  {
+   "name": "SetCursorMode_body",
+   "start": 42084,
+   "end": 42291,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 57,
+   "wrapper": "SetCursorMode",
+   "wrapper_names": [
+    "SetCursorMode",
+    "SetInvItemPic",
+    "set_cursor_mode"
+   ],
+   "wrapper_ranges": [
+    "42612-42727",
+    "42780-42900"
+   ],
+   "callee_address": 42084,
+   "instruction_count": 57,
+   "instruction_count_norm": 57,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper SetCursorMode (42612-42727, 42780-42900); callee address 42084 (0xa464); 57 instructions (57 normalised); no COFF export - the wrapper is the export; shared helper called by 2 wrapper ranges: SetCursorMode, SetInvItemPic, set_cursor_mode",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
   },
   {
    "name": "SetMouseCursor",
@@ -3767,6 +4077,113 @@
    "boundary_source": "matched instruction window"
   },
   {
+   "name": "RestartGame_body_fb30",
+   "start": 64304,
+   "end": 64931,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 167,
+   "wrapper": "RestartGame",
+   "wrapper_names": [
+    "AddInventory",
+    "DisableHotspot",
+    "DisplaySpeech",
+    "EnableHotspot",
+    "EndCapture",
+    "FileClose",
+    "FileRead",
+    "FileReadInt",
+    "FlipScreen",
+    "GetGlobalInt",
+    "GetInvName",
+    "GetObjectX",
+    "GetObjectY",
+    "IsObjectAnimating",
+    "MoveOverlay",
+    "ObjectOff",
+    "ObjectOn",
+    "QuitGame",
+    "RemoveOverlay",
+    "RemoveWalkableArea",
+    "RestartGame",
+    "RestoreWalkableArea",
+    "RunDialog",
+    "SetBackgroundFrame",
+    "SetGlobalInt",
+    "SetInvItemPic",
+    "SetMusicMasterVolume",
+    "SetMusicVolume",
+    "SetObjectGraphic",
+    "SetPlayerCharacter",
+    "SetScreenTransition",
+    "SetSkipSpeech",
+    "SetSoundVolume",
+    "SetVoiceMode",
+    "SetWalkBehindBase",
+    "StopDialog",
+    "__sc_displayspeech",
+    "add_inventory",
+    "additem",
+    "ensure_text_valid",
+    "play_sound",
+    "save_script_configuration"
+   ],
+   "wrapper_ranges": [
+    "27488-27594",
+    "42780-42900",
+    "64932-64948",
+    "68960-69005",
+    "71216-71263",
+    "71968-72095",
+    "72952-73013",
+    "76492-76558",
+    "76588-76657",
+    "76704-76746",
+    "76800-76842",
+    "77040-77096",
+    "78596-78632",
+    "82208-82287",
+    "82324-82403",
+    "82448-82528",
+    "86444-86573",
+    "86920-86986",
+    "87256-87337",
+    "92392-92453",
+    "92492-92553",
+    "92596-92665",
+    "95176-95240",
+    "95304-95368",
+    "95412-95471",
+    "95516-95575",
+    "95632-95703",
+    "95740-95788",
+    "96400-96448",
+    "96504-96564",
+    "96620-96676",
+    "97580-97674",
+    "98088-98142",
+    "98344-98432",
+    "98516-98573",
+    "102176-102209",
+    "104728-104813",
+    "108260-108347",
+    "167512-167622",
+    "265548-265565"
+   ],
+   "callee_address": 64304,
+   "instruction_count": 170,
+   "instruction_count_norm": 167,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper RestartGame (27488-27594, 42780-42900, 64932-64948, 68960-69005, 71216-71263, 71968-72095, 72952-73013, 76492-76558, 76588-76657, 76704-76746, 76800-76842, 77040-77096, 78596-78632, 82208-82287, 82324-82403, 82448-82528, 86444-86573, 86920-86986, 87256-87337, 92392-92453, 92492-92553, 92596-92665, 95176-95240, 95304-95368, 95412-95471, 95516-95575, 95632-95703, 95740-95788, 96400-96448, 96504-96564, 96620-96676, 97580-97674, 98088-98142, 98344-98432, 98516-98573, 102176-102209, 104728-104813, 108260-108347, 167512-167622, 265548-265565); callee address 64304 (0xfb30); 170 instructions (167 normalised); no COFF export - the wrapper is the export; shared helper called by 40 wrapper ranges: AddInventory, DisableHotspot, DisplaySpeech, EnableHotspot, EndCapture, FileClose, FileRead, FileReadInt, FlipScreen, GetGlobalInt, GetInvName, GetObjectX, GetObjectY, IsObjectAnimating, MoveOverlay, ObjectOff, ObjectOn, QuitGame, RemoveOverlay, RemoveWalkableArea, RestartGame, RestoreWalkableArea, RunDialog, SetBackgroundFrame, SetGlobalInt, SetInvItemPic, SetMusicMasterVolume, SetMusicVolume, SetObjectGraphic, SetPlayerCharacter, SetScreenTransition, SetSkipSpeech, SetSoundVolume, SetVoiceMode, SetWalkBehindBase, StopDialog, __sc_displayspeech, add_inventory, additem, ensure_text_valid, play_sound, save_script_configuration",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "FileClose",
    "start": 64932,
    "end": 64948,
@@ -3960,6 +4377,34 @@
    "boundary_source": "end-rule: last ret before next prologue"
   },
   {
+   "name": "DisplaySpeech",
+   "start": 73164,
+   "end": 76461,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 941,
+   "wrapper": "DisplaySpeech",
+   "wrapper_names": [
+    "DisplaySpeech",
+    "__sc_displayspeech"
+   ],
+   "wrapper_ranges": [
+    "77040-77096"
+   ],
+   "callee_address": 73164,
+   "instruction_count": 942,
+   "instruction_count_norm": 941,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper DisplaySpeech (77040-77096); callee address 73164 (0x11dcc); 942 instructions (941 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "SetGlobalInt",
    "start": 76492,
    "end": 76558,
@@ -4043,25 +4488,6 @@
    "origin_version": "2.06",
    "match": "fuzzy",
    "boundary_source": "end-rule: last ret before next prologue"
-  },
-  {
-   "name": "DisplaySpeech",
-   "start": 77040,
-   "end": 77096,
-   "kind": "transferred",
-   "source_version": "2.07",
-   "method": "export-anchor-exact",
-   "quality": 1.0,
-   "exact": true,
-   "base_start": 63140,
-   "base_end": 63196,
-   "base_insns": 21,
-   "target_insns": 21,
-   "export_name_of_target": "DisplaySpeech",
-   "note": "base export DisplaySpeech -> target 0x12cf0; end by next-prologue+last-ret",
-   "origin_version": "2.07",
-   "match": "exact",
-   "boundary_source": "matched instruction window"
   },
   {
    "name": "__sc_displayspeech",
@@ -4755,6 +5181,66 @@
    "boundary_source": "end-rule: last ret before next prologue"
   },
   {
+   "name": "MoveObject_body",
+   "start": 92748,
+   "end": 93009,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 86,
+   "wrapper": "MoveObject",
+   "wrapper_names": [
+    "MoveObject",
+    "MoveObjectDirect"
+   ],
+   "wrapper_ranges": [
+    "105216-105246",
+    "105248-105278"
+   ],
+   "callee_address": 92748,
+   "instruction_count": 86,
+   "instruction_count_norm": 86,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper MoveObject (105216-105246, 105248-105278); callee address 92748 (0x16a4c); 86 instructions (86 normalised); no COFF export - the wrapper is the export; shared helper called by 2 wrapper ranges: MoveObject, MoveObjectDirect",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "MoveCharacter_body",
+   "start": 93080,
+   "end": 93434,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 122,
+   "wrapper": "MoveCharacter",
+   "wrapper_names": [
+    "MoveCharacter",
+    "MoveCharacterDirect",
+    "MoveCharacterToObject"
+   ],
+   "wrapper_ranges": [
+    "104816-104844",
+    "104848-104876",
+    "107496-107600"
+   ],
+   "callee_address": 93080,
+   "instruction_count": 122,
+   "instruction_count_norm": 122,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper MoveCharacter (104816-104844, 104848-104876, 107496-107600); callee address 93080 (0x16b98); 122 instructions (122 normalised); no COFF export - the wrapper is the export; shared helper called by 3 wrapper ranges: MoveCharacter, MoveCharacterDirect, MoveCharacterToObject",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "ProcessClick",
    "start": 93436,
    "end": 94055,
@@ -4918,6 +5404,35 @@
    "origin_version": "2.20",
    "match": "export",
    "boundary_source": "end-rule: last ret before next prologue"
+  },
+  {
+   "name": "SetMusicVolume_body",
+   "start": 96144,
+   "end": 96338,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 60,
+   "wrapper": "SetMusicVolume",
+   "wrapper_names": [
+    "SetMusicMasterVolume",
+    "SetMusicVolume"
+   ],
+   "wrapper_ranges": [
+    "96400-96448",
+    "96504-96564"
+   ],
+   "callee_address": 96144,
+   "instruction_count": 60,
+   "instruction_count_norm": 60,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper SetMusicVolume (96400-96448, 96504-96564); callee address 96144 (0x17790); 60 instructions (60 normalised); no COFF export - the wrapper is the export; shared helper called by 2 wrapper ranges: SetMusicMasterVolume, SetMusicVolume",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
   },
   {
    "name": "SetMusicVolume",
@@ -6471,6 +6986,33 @@
    "boundary_source": "matched instruction window"
   },
   {
+   "name": "RunDialog_body",
+   "start": 113920,
+   "end": 115588,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 509,
+   "wrapper": "RunDialog",
+   "wrapper_names": [
+    "RunDialog"
+   ],
+   "wrapper_ranges": [
+    "87256-87337"
+   ],
+   "callee_address": 113920,
+   "instruction_count": 515,
+   "instruction_count_norm": 509,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper RunDialog (87256-87337); callee address 113920 (0x1bd00); 515 instructions (509 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "SaveGameSlot",
    "start": 115796,
    "end": 117272,
@@ -6483,6 +7025,67 @@
    "origin_version": "2.20",
    "match": "export",
    "boundary_source": "end-rule: last ret before next prologue"
+  },
+  {
+   "name": "RestartGame_body_1cb60",
+   "start": 117600,
+   "end": 120665,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 832,
+   "wrapper": "RestartGame",
+   "wrapper_names": [
+    "GetSaveSlotDescription",
+    "RestartGame",
+    "RestoreGameDialog",
+    "RestoreGameSlot",
+    "restore_game_dialog"
+   ],
+   "wrapper_ranges": [
+    "27488-27594",
+    "28284-28327",
+    "28344-28401",
+    "28436-28554"
+   ],
+   "callee_address": 117600,
+   "instruction_count": 835,
+   "instruction_count_norm": 832,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper RestartGame (27488-27594, 28284-28327, 28344-28401, 28436-28554); callee address 117600 (0x1cb60); 835 instructions (832 normalised); no COFF export - the wrapper is the export; shared helper called by 4 wrapper ranges: GetSaveSlotDescription, RestartGame, RestoreGameDialog, RestoreGameSlot, restore_game_dialog",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "invscreen_body",
+   "start": 120668,
+   "end": 125501,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 971,
+   "wrapper": "invscreen",
+   "wrapper_names": [
+    "invscreen"
+   ],
+   "wrapper_ranges": [
+    "125504-125565"
+   ],
+   "callee_address": 120668,
+   "instruction_count": 981,
+   "instruction_count_norm": 971,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper invscreen (125504-125565); callee address 120668 (0x1d75c); 981 instructions (971 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
   },
   {
    "name": "invscreen",
@@ -6559,6 +7162,33 @@
    "origin_version": "2.06",
    "match": "exact",
    "boundary_source": "matched instruction window"
+  },
+  {
+   "name": "do_main_cycle_body",
+   "start": 131856,
+   "end": 132221,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 88,
+   "wrapper": "do_main_cycle",
+   "wrapper_names": [
+    "do_main_cycle"
+   ],
+   "wrapper_ranges": [
+    "132224-132273"
+   ],
+   "callee_address": 131856,
+   "instruction_count": 89,
+   "instruction_count_norm": 88,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper do_main_cycle (132224-132273); callee address 131856 (0x20310); 89 instructions (88 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
   },
   {
    "name": "do_main_cycle",
@@ -7264,6 +7894,33 @@
    "boundary_source": "matched instruction window"
   },
   {
+   "name": "InputBox_body",
+   "start": 162008,
+   "end": 162291,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 101,
+   "wrapper": "InputBox",
+   "wrapper_names": [
+    "InputBox"
+   ],
+   "wrapper_ranges": [
+    "98144-98174"
+   ],
+   "callee_address": 162008,
+   "instruction_count": 101,
+   "instruction_count_norm": 101,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper InputBox (98144-98174); callee address 162008 (0x278d8); 101 instructions (101 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "savegamedialog",
    "start": 162392,
    "end": 164207,
@@ -7682,6 +8339,35 @@
    "boundary_source": "matched instruction window"
   },
   {
+   "name": "GetLanguageString_body_29818",
+   "start": 170008,
+   "end": 170519,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 151,
+   "wrapper": "GetLanguageString",
+   "wrapper_names": [
+    "GetLanguageString",
+    "quitdialog"
+   ],
+   "wrapper_ranges": [
+    "107992-108073",
+    "164840-164933"
+   ],
+   "callee_address": 170008,
+   "instruction_count": 155,
+   "instruction_count_norm": 151,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper GetLanguageString (107992-108073, 164840-164933); callee address 170008 (0x29818); 155 instructions (151 normalised); no COFF export - the wrapper is the export; shared helper called by 2 wrapper ranges: GetLanguageString, quitdialog",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "init_language_text",
    "start": 170780,
    "end": 171009,
@@ -7834,6 +8520,33 @@
    "boundary_source": "matched instruction window"
   },
   {
+   "name": "GetLanguageString_body_2b840",
+   "start": 178240,
+   "end": 178472,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 69,
+   "wrapper": "GetLanguageString",
+   "wrapper_names": [
+    "GetLanguageString"
+   ],
+   "wrapper_ranges": [
+    "178668-178749"
+   ],
+   "callee_address": 178240,
+   "instruction_count": 70,
+   "instruction_count_norm": 69,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper GetLanguageString (178668-178749); callee address 178240 (0x2b840); 70 instructions (69 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "GetLanguageString",
    "start": 178668,
    "end": 178749,
@@ -7856,6 +8569,89 @@
     "to": 178749,
     "reason": "base boundary ended on 'leave' (mid-function); corrected with next-prologue+last-ret ending on 'ret'"
    }
+  },
+  {
+   "name": "poll_mp3_body_2bbe8",
+   "start": 179176,
+   "end": 179924,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 174,
+   "wrapper": "poll_mp3",
+   "wrapper_names": [
+    "poll_mp3"
+   ],
+   "wrapper_ranges": [
+    "67092-67131"
+   ],
+   "callee_address": 179176,
+   "instruction_count": 174,
+   "instruction_count_norm": 174,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper poll_mp3 (67092-67131); callee address 179176 (0x2bbe8); 174 instructions (174 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "poll_mp3_body_2c4f4",
+   "start": 181492,
+   "end": 181629,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 30,
+   "wrapper": "poll_mp3",
+   "wrapper_names": [
+    "poll_mp3",
+    "stopmusic"
+   ],
+   "wrapper_ranges": [
+    "67092-67131",
+    "95792-95969"
+   ],
+   "callee_address": 181492,
+   "instruction_count": 30,
+   "instruction_count_norm": 30,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper poll_mp3 (67092-67131, 95792-95969); callee address 181492 (0x2c4f4); 30 instructions (30 normalised); no COFF export - the wrapper is the export; shared helper called by 2 wrapper ranges: poll_mp3, stopmusic",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "GetLanguageString_body_2c580",
+   "start": 181632,
+   "end": 181636,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 4,
+   "wrapper": "GetLanguageString",
+   "wrapper_names": [
+    "GetLanguageString"
+   ],
+   "wrapper_ranges": [
+    "178668-178749"
+   ],
+   "callee_address": 181632,
+   "instruction_count": 4,
+   "instruction_count_norm": 4,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper GetLanguageString (178668-178749); callee address 181632 (0x2c580); 4 instructions (4 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
   },
   {
    "name": "cd_installed",
@@ -8257,6 +9053,60 @@
    "boundary_source": "matched instruction window"
   },
   {
+   "name": "GetLanguageString_body_32a48",
+   "start": 207432,
+   "end": 207713,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 98,
+   "wrapper": "GetLanguageString",
+   "wrapper_names": [
+    "GetLanguageString"
+   ],
+   "wrapper_ranges": [
+    "178668-178749"
+   ],
+   "callee_address": 207432,
+   "instruction_count": 99,
+   "instruction_count_norm": 98,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper GetLanguageString (178668-178749); callee address 207432 (0x32a48); 99 instructions (98 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "GetLanguageString_body_32b64",
+   "start": 207716,
+   "end": 207740,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 10,
+   "wrapper": "GetLanguageString",
+   "wrapper_names": [
+    "GetLanguageString"
+   ],
+   "wrapper_ranges": [
+    "178668-178749"
+   ],
+   "callee_address": 207716,
+   "instruction_count": 10,
+   "instruction_count_norm": 10,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper GetLanguageString (178668-178749); callee address 207716 (0x32b64); 10 instructions (10 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "insert",
    "start": 229132,
    "end": 229856,
@@ -8312,6 +9162,33 @@
    "origin_version": "2.06",
    "match": "exact",
    "boundary_source": "matched instruction window"
+  },
+  {
+   "name": "lzwexpand_to_mem_body",
+   "start": 231552,
+   "end": 231954,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 131,
+   "wrapper": "lzwexpand_to_mem",
+   "wrapper_names": [
+    "lzwexpand_to_mem"
+   ],
+   "wrapper_ranges": [
+    "231956-232025"
+   ],
+   "callee_address": 231552,
+   "instruction_count": 131,
+   "instruction_count_norm": 131,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper lzwexpand_to_mem (231956-232025); callee address 231552 (0x38880); 131 instructions (131 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
   },
   {
    "name": "lzwexpand_to_mem",
@@ -8865,6 +9742,615 @@
    "boundary_source": "matched instruction window"
   },
   {
+   "name": "vga256_body_46abc",
+   "start": 289468,
+   "end": 290413,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 224,
+   "wrapper": "vga256",
+   "wrapper_names": [
+    "vga256"
+   ],
+   "wrapper_ranges": [
+    "5576-5648"
+   ],
+   "callee_address": 289468,
+   "instruction_count": 229,
+   "instruction_count_norm": 224,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper vga256 (5576-5648); callee address 289468 (0x46abc); 229 instructions (224 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "vga256_body_47354",
+   "start": 291668,
+   "end": 292715,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 266,
+   "wrapper": "vga256",
+   "wrapper_names": [
+    "vga256"
+   ],
+   "wrapper_ranges": [
+    "5576-5648"
+   ],
+   "callee_address": 291668,
+   "instruction_count": 269,
+   "instruction_count_norm": 266,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper vga256 (5576-5648); callee address 291668 (0x47354); 269 instructions (266 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "CaptureScreen_body_482b4",
+   "start": 295604,
+   "end": 295626,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 6,
+   "wrapper": "CaptureScreen",
+   "wrapper_names": [
+    "CaptureScreen"
+   ],
+   "wrapper_ranges": [
+    "78452-78541"
+   ],
+   "callee_address": 295604,
+   "instruction_count": 6,
+   "instruction_count_norm": 6,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper CaptureScreen (78452-78541); callee address 295604 (0x482b4); 6 instructions (6 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "wfreesprites_body",
+   "start": 295628,
+   "end": 295796,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 64,
+   "wrapper": "wfreesprites",
+   "wrapper_names": [
+    "freeall",
+    "mfreemem",
+    "wfreesprites"
+   ],
+   "wrapper_ranges": [
+    "7168-7265",
+    "12760-12845",
+    "256340-256429"
+   ],
+   "callee_address": 295628,
+   "instruction_count": 66,
+   "instruction_count_norm": 64,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper wfreesprites (7168-7265, 12760-12845, 256340-256429); callee address 295628 (0x482cc); 66 instructions (64 normalised); no COFF export - the wrapper is the export; shared helper called by 3 wrapper ranges: freeall, mfreemem, wfreesprites",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "wputblock_body",
+   "start": 304160,
+   "end": 305277,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 327,
+   "wrapper": "wputblock",
+   "wrapper_names": [
+    "wcopyscreen",
+    "wputblock"
+   ],
+   "wrapper_ranges": [
+    "9160-9244",
+    "10388-10476"
+   ],
+   "callee_address": 304160,
+   "instruction_count": 329,
+   "instruction_count_norm": 327,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper wputblock (9160-9244, 10388-10476); callee address 304160 (0x4a420); 329 instructions (327 normalised); no COFF export - the wrapper is the export; shared helper called by 2 wrapper ranges: wcopyscreen, wputblock",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "can_see_from_body",
+   "start": 316864,
+   "end": 317652,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 277,
+   "wrapper": "can_see_from",
+   "wrapper_names": [
+    "can_see_from"
+   ],
+   "wrapper_ranges": [
+    "260180-260273"
+   ],
+   "callee_address": 316864,
+   "instruction_count": 279,
+   "instruction_count_norm": 277,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper can_see_from (260180-260273); callee address 316864 (0x4d5c0); 279 instructions (277 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "UpdatePalette_body",
+   "start": 321920,
+   "end": 322101,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 58,
+   "wrapper": "UpdatePalette",
+   "wrapper_names": [
+    "CyclePalette",
+    "SetPalRGB",
+    "UpdatePalette",
+    "setpal"
+   ],
+   "wrapper_ranges": [
+    "27596-27622",
+    "103060-103112",
+    "103116-103172"
+   ],
+   "callee_address": 321920,
+   "instruction_count": 58,
+   "instruction_count_norm": 58,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper UpdatePalette (27596-27622, 103060-103112, 103116-103172); callee address 321920 (0x4e980); 58 instructions (58 normalised); no COFF export - the wrapper is the export; shared helper called by 3 wrapper ranges: CyclePalette, SetPalRGB, UpdatePalette, setpal",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "my_fade_out_body",
+   "start": 322132,
+   "end": 322151,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 6,
+   "wrapper": "my_fade_out",
+   "wrapper_names": [
+    "my_fade_out"
+   ],
+   "wrapper_ranges": [
+    "31460-31517"
+   ],
+   "callee_address": 322132,
+   "instruction_count": 6,
+   "instruction_count_norm": 6,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper my_fade_out (31460-31517); callee address 322132 (0x4ea54); 6 instructions (6 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "__my_wbutt_body_4f04c",
+   "start": 323660,
+   "end": 323822,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 71,
+   "wrapper": "__my_wbutt",
+   "wrapper_names": [
+    "__my_wbutt"
+   ],
+   "wrapper_ranges": [
+    "157536-157632"
+   ],
+   "callee_address": 323660,
+   "instruction_count": 71,
+   "instruction_count_norm": 71,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper __my_wbutt (157536-157632); callee address 323660 (0x4f04c); 71 instructions (71 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "set_game_speed_body",
+   "start": 326176,
+   "end": 326386,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 72,
+   "wrapper": "set_game_speed",
+   "wrapper_names": [
+    "set_game_speed"
+   ],
+   "wrapper_ranges": [
+    "28060-28130"
+   ],
+   "callee_address": 326176,
+   "instruction_count": 72,
+   "instruction_count_norm": 72,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper set_game_speed (28060-28130); callee address 326176 (0x4fa20); 72 instructions (72 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "SetSoundVolume_body",
+   "start": 345960,
+   "end": 346140,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 61,
+   "wrapper": "SetSoundVolume",
+   "wrapper_names": [
+    "SetSoundVolume"
+   ],
+   "wrapper_ranges": [
+    "96620-96676"
+   ],
+   "callee_address": 345960,
+   "instruction_count": 61,
+   "instruction_count_norm": 61,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper SetSoundVolume (96620-96676); callee address 345960 (0x54768); 61 instructions (61 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "play_sound_body_54820",
+   "start": 346144,
+   "end": 346231,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 32,
+   "wrapper": "play_sound",
+   "wrapper_names": [
+    "play_sound"
+   ],
+   "wrapper_ranges": [
+    "86444-86573"
+   ],
+   "callee_address": 346144,
+   "instruction_count": 33,
+   "instruction_count_norm": 32,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper play_sound (86444-86573); callee address 346144 (0x54820); 33 instructions (32 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "play_sound_body_5494c",
+   "start": 346444,
+   "end": 346523,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 31,
+   "wrapper": "play_sound",
+   "wrapper_names": [
+    "play_sound",
+    "stopmusic"
+   ],
+   "wrapper_ranges": [
+    "86444-86573",
+    "95792-95969"
+   ],
+   "callee_address": 346444,
+   "instruction_count": 31,
+   "instruction_count_norm": 31,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper play_sound (86444-86573, 95792-95969); callee address 346444 (0x5494c); 31 instructions (31 normalised); no COFF export - the wrapper is the export; shared helper called by 2 wrapper ranges: play_sound, stopmusic",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "play_sound_body_5499c",
+   "start": 346524,
+   "end": 346672,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 54,
+   "wrapper": "play_sound",
+   "wrapper_names": [
+    "play_sound"
+   ],
+   "wrapper_ranges": [
+    "86444-86573"
+   ],
+   "callee_address": 346524,
+   "instruction_count": 54,
+   "instruction_count_norm": 54,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper play_sound (86444-86573); callee address 346524 (0x5499c); 54 instructions (54 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "IsSoundPlaying_body",
+   "start": 347276,
+   "end": 347317,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 14,
+   "wrapper": "IsSoundPlaying",
+   "wrapper_names": [
+    "IsSoundPlaying"
+   ],
+   "wrapper_ranges": [
+    "86576-86625"
+   ],
+   "callee_address": 347276,
+   "instruction_count": 14,
+   "instruction_count_norm": 14,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper IsSoundPlaying (86576-86625); callee address 347276 (0x54c8c); 14 instructions (14 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "SaveScreenShot_body",
+   "start": 371928,
+   "end": 372029,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 41,
+   "wrapper": "SaveScreenShot",
+   "wrapper_names": [
+    "SaveScreenShot"
+   ],
+   "wrapper_ranges": [
+    "78956-79001"
+   ],
+   "callee_address": 371928,
+   "instruction_count": 42,
+   "instruction_count_norm": 41,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper SaveScreenShot (78956-79001); callee address 371928 (0x5acd8); 42 instructions (41 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "stopmusic_body_5e024",
+   "start": 385060,
+   "end": 385154,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 34,
+   "wrapper": "stopmusic",
+   "wrapper_names": [
+    "stopmusic"
+   ],
+   "wrapper_ranges": [
+    "95792-95969"
+   ],
+   "callee_address": 385060,
+   "instruction_count": 34,
+   "instruction_count_norm": 34,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper stopmusic (95792-95969); callee address 385060 (0x5e024); 34 instructions (34 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "stopmusic_body_5e0b8",
+   "start": 385208,
+   "end": 385220,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 5,
+   "wrapper": "stopmusic",
+   "wrapper_names": [
+    "stopmusic"
+   ],
+   "wrapper_ranges": [
+    "95792-95969"
+   ],
+   "callee_address": 385208,
+   "instruction_count": 5,
+   "instruction_count_norm": 5,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper stopmusic (95792-95969); callee address 385208 (0x5e0b8); 5 instructions (5 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "stopmusic_body_88a34",
+   "start": 559668,
+   "end": 560118,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 141,
+   "wrapper": "stopmusic",
+   "wrapper_names": [
+    "stopmusic"
+   ],
+   "wrapper_ranges": [
+    "95792-95969"
+   ],
+   "callee_address": 559668,
+   "instruction_count": 142,
+   "instruction_count_norm": 141,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper stopmusic (95792-95969); callee address 559668 (0x88a34); 142 instructions (141 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "SeekMODPattern_body",
+   "start": 561160,
+   "end": 561219,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 11,
+   "wrapper": "SeekMODPattern",
+   "wrapper_names": [
+    "SeekMODPattern"
+   ],
+   "wrapper_ranges": [
+    "96104-96140"
+   ],
+   "callee_address": 561160,
+   "instruction_count": 11,
+   "instruction_count_norm": 11,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper SeekMODPattern (96104-96140); callee address 561160 (0x89008); 11 instructions (11 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "stopmusic_body_89044",
+   "start": 561220,
+   "end": 561343,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 33,
+   "wrapper": "stopmusic",
+   "wrapper_names": [
+    "stopmusic"
+   ],
+   "wrapper_ranges": [
+    "95792-95969"
+   ],
+   "callee_address": 561220,
+   "instruction_count": 33,
+   "instruction_count_norm": 33,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper stopmusic (95792-95969); callee address 561220 (0x89044); 33 instructions (33 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "stopmusic_body_890c0",
+   "start": 561344,
+   "end": 561349,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 2,
+   "wrapper": "stopmusic",
+   "wrapper_names": [
+    "SeekMODPattern",
+    "stopmusic"
+   ],
+   "wrapper_ranges": [
+    "95792-95969",
+    "96104-96140"
+   ],
+   "callee_address": 561344,
+   "instruction_count": 2,
+   "instruction_count_norm": 2,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper stopmusic (95792-95969, 96104-96140); callee address 561344 (0x890c0); 2 instructions (2 normalised); no COFF export - the wrapper is the export; shared helper called by 2 wrapper ranges: SeekMODPattern, stopmusic",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "xfree",
    "start": 595504,
    "end": 595521,
@@ -8996,6 +10482,37 @@
    "origin_version": "2.06",
    "match": "exact",
    "boundary_source": "matched instruction window"
+  },
+  {
+   "name": "wsetmode_body",
+   "start": 606424,
+   "end": 607353,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 438,
+   "wrapper": "wsetmode",
+   "wrapper_names": [
+    "intr",
+    "wgetmode",
+    "wsetmode"
+   ],
+   "wrapper_ranges": [
+    "5652-5684",
+    "5688-5733",
+    "254944-255080"
+   ],
+   "callee_address": 606424,
+   "instruction_count": 442,
+   "instruction_count_norm": 438,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper wsetmode (5652-5684, 5688-5733, 254944-255080); callee address 606424 (0x940d8); 442 instructions (438 normalised); no COFF export - the wrapper is the export; shared helper called by 3 wrapper ranges: intr, wgetmode, wsetmode",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
   },
   {
    "name": "fread",
@@ -9283,6 +10800,37 @@
    "boundary_source": "matched instruction window"
   },
   {
+   "name": "fputstring_body",
+   "start": 609340,
+   "end": 609466,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 55,
+   "wrapper": "fputstring",
+   "wrapper_names": [
+    "FileWriteInt",
+    "fputstring",
+    "myputc"
+   ],
+   "wrapper_ranges": [
+    "12268-12343",
+    "98436-98470",
+    "231440-231529"
+   ],
+   "callee_address": 609340,
+   "instruction_count": 55,
+   "instruction_count_norm": 55,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper fputstring (12268-12343, 98436-98470, 231440-231529); callee address 609340 (0x94c3c); 55 instructions (55 normalised); no COFF export - the wrapper is the export; shared helper called by 3 wrapper ranges: FileWriteInt, fputstring, myputc",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "fopen",
    "start": 609468,
    "end": 609778,
@@ -9319,6 +10867,39 @@
    "origin_version": "2.06",
    "match": "exact",
    "boundary_source": "matched instruction window"
+  },
+  {
+   "name": "fgetstring_body",
+   "start": 609876,
+   "end": 609992,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 50,
+   "wrapper": "fgetstring",
+   "wrapper_names": [
+    "FileReadInt",
+    "FileReadRawChar",
+    "INIreadchar",
+    "fgetstring"
+   ],
+   "wrapper_ranges": [
+    "12344-12425",
+    "24368-24397",
+    "98516-98573",
+    "98576-98601"
+   ],
+   "callee_address": 609876,
+   "instruction_count": 50,
+   "instruction_count_norm": 50,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper fgetstring (12344-12425, 24368-24397, 98516-98573, 98576-98601); callee address 609876 (0x94e54); 50 instructions (50 normalised); no COFF export - the wrapper is the export; shared helper called by 4 wrapper ranges: FileReadInt, FileReadRawChar, INIreadchar, fgetstring",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
   },
   {
    "name": "ferror",
@@ -9435,6 +11016,49 @@
    "boundary_source": "matched instruction window"
   },
   {
+   "name": "GetSaveSlotDescription_body",
+   "start": 610288,
+   "end": 610324,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 20,
+   "wrapper": "GetSaveSlotDescription",
+   "wrapper_names": [
+    "GetInvName",
+    "GetLanguageString",
+    "GetSaveSlotDescription",
+    "InterfaceElement",
+    "MyLabel",
+    "PushButton",
+    "additem",
+    "quitdialog",
+    "tzdir"
+   ],
+   "wrapper_ranges": [
+    "28344-28401",
+    "104728-104813",
+    "107992-108073",
+    "151268-151360",
+    "164840-164933",
+    "165052-165147",
+    "165312-165415",
+    "167512-167622",
+    "666072-666202"
+   ],
+   "callee_address": 610288,
+   "instruction_count": 20,
+   "instruction_count_norm": 20,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper GetSaveSlotDescription (28344-28401, 104728-104813, 107992-108073, 151268-151360, 164840-164933, 165052-165147, 165312-165415, 167512-167622, 666072-666202); callee address 610288 (0x94ff0); 20 instructions (20 normalised); no COFF export - the wrapper is the export; shared helper called by 9 wrapper ranges: GetInvName, GetLanguageString, GetSaveSlotDescription, InterfaceElement, MyLabel, PushButton, additem, quitdialog, tzdir",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "printf",
    "start": 610328,
    "end": 610367,
@@ -9471,6 +11095,35 @@
    "origin_version": "2.06",
    "match": "fuzzy",
    "boundary_source": "matched instruction window"
+  },
+  {
+   "name": "INIreadint_body",
+   "start": 610520,
+   "end": 610536,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 8,
+   "wrapper": "INIreadint",
+   "wrapper_names": [
+    "INIreadint",
+    "StringToInt"
+   ],
+   "wrapper_ranges": [
+    "25560-25645",
+    "85236-85261"
+   ],
+   "callee_address": 610520,
+   "instruction_count": 8,
+   "instruction_count_norm": 8,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper INIreadint (25560-25645, 85236-85261); callee address 610520 (0x950d8); 8 instructions (8 normalised); no COFF export - the wrapper is the export; shared helper called by 2 wrapper ranges: INIreadint, StringToInt",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
   },
   {
    "name": "fprintf",
@@ -9946,6 +11599,33 @@
    "origin_version": "2.06",
    "match": "exact",
    "boundary_source": "matched instruction window"
+  },
+  {
+   "name": "gppconio_init_body",
+   "start": 613864,
+   "end": 614051,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 65,
+   "wrapper": "gppconio_init",
+   "wrapper_names": [
+    "gppconio_init"
+   ],
+   "wrapper_ranges": [
+    "614932-615063"
+   ],
+   "callee_address": 613864,
+   "instruction_count": 65,
+   "instruction_count_norm": 65,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper gppconio_init (614932-615063); callee address 613864 (0x95de8); 65 instructions (65 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
   },
   {
    "name": "set_scan_lines_and_font",
@@ -10611,6 +12291,33 @@
    "origin_version": "2.06",
    "match": "fuzzy",
    "boundary_source": "matched instruction window"
+  },
+  {
+   "name": "getw_body",
+   "start": 619956,
+   "end": 620072,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 50,
+   "wrapper": "getw",
+   "wrapper_names": [
+    "getw"
+   ],
+   "wrapper_ranges": [
+    "610104-610164"
+   ],
+   "callee_address": 619956,
+   "instruction_count": 50,
+   "instruction_count_norm": 50,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper getw (610104-610164); callee address 619956 (0x975b4); 50 instructions (50 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
   },
   {
    "name": "pow",
@@ -12095,6 +13802,62 @@
    "boundary_source": "matched instruction window"
   },
   {
+   "name": "cd_sendrequest_body",
+   "start": 639724,
+   "end": 639755,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 13,
+   "wrapper": "cd_sendrequest",
+   "wrapper_names": [
+    "cd_sendrequest"
+   ],
+   "wrapper_ranges": [
+    "181892-182026"
+   ],
+   "callee_address": 639724,
+   "instruction_count": 13,
+   "instruction_count_norm": 13,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper cd_sendrequest (181892-182026); callee address 639724 (0x9c2ec); 13 instructions (13 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
+   "name": "cd_getdriveletters_body",
+   "start": 639756,
+   "end": 639787,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 13,
+   "wrapper": "cd_getdriveletters",
+   "wrapper_names": [
+    "cd_getdriveletters",
+    "cd_sendrequest"
+   ],
+   "wrapper_ranges": [
+    "181796-181889",
+    "181892-182026"
+   ],
+   "callee_address": 639756,
+   "instruction_count": 13,
+   "instruction_count_norm": 13,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper cd_getdriveletters (181796-181889, 181892-182026); callee address 639756 (0x9c30c); 13 instructions (13 normalised); no COFF export - the wrapper is the export; shared helper called by 2 wrapper ranges: cd_getdriveletters, cd_sendrequest",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "__file_handle_set",
    "start": 639980,
    "end": 640164,
@@ -12169,6 +13932,37 @@
    "origin_version": "2.06",
    "match": "exact",
    "boundary_source": "matched instruction window"
+  },
+  {
+   "name": "vsprintf_body",
+   "start": 641248,
+   "end": 641637,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 94,
+   "wrapper": "vsprintf",
+   "wrapper_names": [
+    "printf",
+    "sprintf",
+    "vsprintf"
+   ],
+   "wrapper_ranges": [
+    "609284-609338",
+    "610232-610285",
+    "610328-610367"
+   ],
+   "callee_address": 641248,
+   "instruction_count": 95,
+   "instruction_count_norm": 94,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper vsprintf (609284-609338, 610232-610285, 610328-610367); callee address 641248 (0x9c8e0); 95 instructions (94 normalised); no COFF export - the wrapper is the export; shared helper called by 3 wrapper ranges: printf, sprintf, vsprintf",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
   },
   {
    "name": "roundl",
@@ -12264,6 +14058,33 @@
    "origin_version": "2.06",
    "match": "exact",
    "boundary_source": "matched instruction window"
+  },
+  {
+   "name": "putw_body",
+   "start": 647440,
+   "end": 647566,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 55,
+   "wrapper": "putw",
+   "wrapper_names": [
+    "putw"
+   ],
+   "wrapper_ranges": [
+    "610012-610065"
+   ],
+   "callee_address": 647440,
+   "instruction_count": 55,
+   "instruction_count_norm": 55,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper putw (610012-610065); callee address 647440 (0x9e110); 55 instructions (55 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
   },
   {
    "name": "__dj_movedata",
@@ -12416,6 +14237,33 @@
    "origin_version": "2.06",
    "match": "exact",
    "boundary_source": "matched instruction window"
+  },
+  {
+   "name": "_doscan_body",
+   "start": 648280,
+   "end": 649025,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 254,
+   "wrapper": "_doscan",
+   "wrapper_names": [
+    "_doscan"
+   ],
+   "wrapper_ranges": [
+    "648248-648276"
+   ],
+   "callee_address": 648280,
+   "instruction_count": 257,
+   "instruction_count_norm": 254,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper _doscan (648248-648276); callee address 648280 (0x9e458); 257 instructions (254 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
   },
   {
    "name": "_instr",
@@ -13406,6 +15254,33 @@
    "boundary_source": "matched instruction window"
   },
   {
+   "name": "_dos_setfileattr_body",
+   "start": 664492,
+   "end": 664506,
+   "kind": "hidden-body",
+   "source_version": "2.20",
+   "method": "hidden-body audit",
+   "quality": 1.0,
+   "exact": null,
+   "target_insns": 7,
+   "wrapper": "_dos_setfileattr",
+   "wrapper_names": [
+    "_dos_setfileattr"
+   ],
+   "wrapper_ranges": [
+    "632824-632922"
+   ],
+   "callee_address": 664492,
+   "instruction_count": 7,
+   "instruction_count_norm": 7,
+   "export_name_of_target": null,
+   "note": "internal callee body of wrapper _dos_setfileattr (632824-632922); callee address 664492 (0xa23ac); 7 instructions (7 normalised); no COFF export - the wrapper is the export",
+   "origin_version": "2.20",
+   "match": "hidden-body",
+   "boundary_source": "objdump from callee start to last ret (research/hidden_bodies.md)",
+   "evidence": "research/hidden_bodies.md (TRAPS 45)"
+  },
+  {
    "name": "_put_path2",
    "start": 664536,
    "end": 664730,
@@ -14374,5 +16249,15 @@
    "match": "exact",
    "boundary_source": "matched instruction window"
   }
- ]
+ ],
+ "hidden_bodies_audit": {
+  "source": "research/hidden_bodies.md (TRAPS 45)",
+  "method": "hidden-body audit",
+  "added": 64,
+  "wrappers_releasing_the_plain_name": [
+   "DisplaySpeech 77040-77096 -> wrapper entry kept as __sc_displayspeech only, body takes DisplaySpeech"
+  ],
+  "naming": "DisplaySpeech body takes the plain engine name (2.07 precedent); every other body is <wrapper>_body, disambiguated with _<hexstart> when one wrapper has several uncovered callees or shares the first-wrapper name",
+  "note": "the DisplaySpeech export address keeps its __sc_displayspeech wrapper entry; its plain name now labels the body (see validation.export_addresses_without_their_export_name)"
+ }
 }
