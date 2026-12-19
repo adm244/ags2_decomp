@@ -299,7 +299,13 @@ def build_engine(force=False, verbose=False):
     logp = os.path.join(DOSWORK, 'JBUILD.LOG')
     if os.path.exists(logp):
         os.remove(logp)
-    t = _run_dosbox(['cd d:\\%s\\src' % VER, 'run2 d:\\jbuild.log make -f ..\\build.mk'],
+    # -k: KEEP GOING after a failing file. THE GATE COMPARES THE ORIGINAL
+    # IMAGE AGAINST THE BUILT OBJECT: the link is not needed. 2.20 and
+    # 2.50 fail in ac.cpp, which is the FIRST object of the makefile, so
+    # without -k make stops there and NO object is built: the whole
+    # version measures 0. With -k every other file is compiled and every
+    # function that is not defined in the broken file is measured.
+    t = _run_dosbox(['cd d:\\%s\\src' % VER, 'run2 d:\\jbuild.log make -k -f ..\\build.mk'],
                     timeout=900.0)
     log = ''
     for cand in ('JBUILD.LOG', 'jbuild.log'):

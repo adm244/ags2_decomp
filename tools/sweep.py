@@ -267,6 +267,19 @@ def write_targets(path, sw, version_name, all_targets=False, syms=None, note=Non
                 },
                 'note': '',
             })
+    # the functions whose object was NOT built are UNMEASURED. They MUST stay
+    # in the list: a target list that silently drops them would tell the
+    # drafter that they are fine (policy 2: nobody drafts what already
+    # matches - but an unmeasured function is NOT a match).
+    for r in sw.get('results', []):
+        if r.get('status') not in ('not_in_objects', 'error'):
+            continue
+        targets.append({
+            'name': r['name'],
+            'start': str(r['start']),
+            'end': str(r['end']),
+            'note': 'unmeasured: the object is missing (' + str(r.get('error', ''))[:120] + ')',
+        })
     out = {
         'version': version_name,
         'generated_from': sw.get('generated_from', 'sweep'),
