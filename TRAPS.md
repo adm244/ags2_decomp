@@ -82,3 +82,22 @@ evidence; never delete one.
 30. The free quota of AI Studio (gemini) is exhausted after a CI job: 429
     'You exceeded your current quota'. The lane recovers after a while; do not
     read that 429 as a dead key.
+
+31. The workflow looked for research/targets_2.07.json while the file on disk
+    is targets_207.json: the 2.07 shards drafted EVERY function instead of the
+    24 mismatches and the scarce quota was spent on functions that already
+    match. Try BOTH names, and keep the dotless copy in the tree.
+32. A 429 killed the TARGET instead of the LANE: the drafter tried the 4 lanes
+    once and gave up (5 of 24 died on a 429 while 19 landed; the same 5 came
+    back on the first retry with a cooldown). The lane cools down (the reason
+    is read from the body) and the target waits for a lane to thaw.
+33. The per-lane interval was ABOVE the RPM of the lane itself: cohere at
+    1.2 s is 50 calls/min against its own 20/min, and every call answered
+    429. The interval is the per-LANE rate; --lane-share multiplies it by the
+    number of runners that share the key (12 runners, 4 keys = 3).
+34. The rate limit was per WORKER while the worker could call ANY lane: one
+    lane could get 4x the calls it was allowed. The limiter is global and
+    thread-safe now.
+35. The artefact of the GitHub API is a REDIRECT: curl needs -L (urllib
+    follows it by itself) and the read-only token of this session answers 401
+    to 'Authorization: Bearer' - use the curl config (tools/harvest_ci.py).
