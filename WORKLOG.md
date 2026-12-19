@@ -68,3 +68,33 @@ NOT VERIFIED
   - the workflow has never run on GitHub (it is not dispatched);
   - no credential of the 24 has been read yet: they are sealed in Actions;
   - the 10 new rows of the catalog are NOT in megadaemon yet.
+
+## 2026-12-19 — Mavis (free tier + secrets side, then the drafting capacity)
+
+- The CREDENTIAL DELIVERY is DONE (megadaemon @ 9e7a872):
+  - the real id of API_KEYS.txt is 1qmvd_7VHktlBwXSaAzWjLPhAP6wakmUX (the
+    hard-coded one did not exist: the 404 killed the step and, with it, the
+    upload of the artefact);
+  - the file of the owner is a HUMAN file (the adb host key, the Alibaba pair,
+    the daemon and MCP tokens): the step now MERGES instead of overwriting
+    (tools/drive_merge.py), and it resolves the file BY NAME;
+  - measured against the real Drive: 7037 -> 9736 bytes, 26 credential
+    sections, the adb PEM and the readable ADC fields intact, idempotent;
+  - a PRIVATE copy with all 28 (24 + the 4 of the session, including the PAT)
+    is in the private root of the Drive of the owner (owner only);
+  - the credential CANNOT change the permissions of a file it did not create
+    (HTTP 403): the lock step now reads the real state and says the truth.
+- The POOL left the git history of the mirror (ags-workspace @ 319e95c): it
+  lives in each session (/workspace/.pool, mode 600) and in the Drive of the
+  owner. The history still holds it: rotate the PAT and the private key.
+- The 2.06 SWEEP changed the plan: 281 of 297 engine functions already match
+  EXACTLY (94.6%), so drafting the 2.06 shards was 97% waste. The 55 drafts of
+  s04/s05 were stopped on that measurement and are kept as a record; THREE of
+  them cover functions that actually differ (draw_box, setupmain,
+  GetLanguageString).
+- work/parasite/draft_shard.py is now VERSION-AWARE (--version 2.06 / 2.07 /
+  2.20 / 2.50, --targets <sweep targets>): the image, the symbol list, the
+  externals report, the source of the previous version and the base of play
+  (gs_globals - 0x14) are selected per version. The mass is in 2.07, 2.20 and
+  2.50, which are at ZERO instruction-matched functions.
+- research/lanes.json updated with the measured corrections; TRAPS.md 25-30.

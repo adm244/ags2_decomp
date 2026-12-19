@@ -34,11 +34,33 @@ import urllib.error
 import urllib.request
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-IMAGE = os.path.join(REPO, 'ags206', 'orig', 'ac.coff')
-SYMBOLS = os.path.join(REPO, 'ags206', 'orig', 'ac_symbols_resolved.txt')
-EXTERNALS = os.path.join(REPO, 'ags206', 'orig', 'externals_report.json')
-SHARDS = os.path.join(REPO, 'research', 'shards.json')
-PREV_SRC = os.path.join(REPO, 'ags205', 'src')
+
+# THE VERSIONS. The 2.06 sweep measured 281 of 297 engine functions matching
+# EXACTLY (94.6%): the mass is in 2.07, 2.20 and 2.50, which are at ZERO
+# instruction-matched functions. play = gs_globals - 0x14 (the export
+# 'gs_globals' is the address of GameState.globalvars[0]).
+VERSIONS = {
+    '2.06': {'image': 'ags206/orig/ac.coff', 'symbols': 'ags206/orig/ac_symbols_resolved.txt',
+             'externals': 'ags206/orig/externals_report.json', 'prev_src': 'ags205/src',
+             'play': 0xc24e8, 'game': 0xb67d0},
+    '2.07': {'image': 'ags207/orig/ac.coff', 'symbols': 'ags207/orig/ac_symbols.txt',
+             'externals': 'ags207/orig/externals_report.json', 'prev_src': 'ags206/src',
+             'play': 0xcbc7c, 'game': None},
+    '2.20': {'image': 'ags220/orig/ac.coff', 'symbols': 'ags220/orig/ac_symbols.txt',
+             'externals': 'ags220/orig/externals_report.json', 'prev_src': 'ags207/src',
+             'play': 0xc52ac, 'game': None},
+    '2.50': {'image': 'ags250/orig/ac.coff', 'symbols': 'ags250/orig/ac_symbols.txt',
+             'externals': 'ags250/orig/externals_report.json', 'prev_src': 'ags220/src',
+             'play': 0x18d820, 'game': None},
+}
+
+VERSION = '2.06'
+IMAGE = ''
+SYMBOLS = ''
+EXTERNALS = ''
+PREV_SRC = ''
+PLAY_BASE = 0
+GAME_BASE = None
 POOL = os.environ.get('WS_POOL_JSON', '/workspace/.pool/credentials.json')
 
 # the lanes, the model ids and the minimum interval between two calls (the RPM)
@@ -135,6 +157,35 @@ puts putchar getchar fgets fgetc ungetc
 """.split())
 
 
+def select_version(name):
+    global VERSION, IMAGE, SYMBOLS, EXTERNALS, PREV_SRC, PLAY_BASE, GAME_BASE
+    if name not in VERSIONS:
+        raise SystemExit('unknown version: ' + name)
+    v = VERSIONS[name]
+    VERSION = name
+    IMAGE = os.path.join(REPO, v['image'])
+    SYMBOLS = os.path.join(REPO, v['symbols'])
+    EXTERNALS = os.path.join(REPO, v['externals'])
+    PREV_SRC = os.path.join(REPO, v['prev_src'])
+    PLAY_BASE = v['play']
+    GAME_BASE = v['game']
+    global SYMS, EXT_TARGETS, SECTIONS, IMAGE_BYTES
+    SYMS = load_symbols()
+    EXT_TARGETS = {}
+    try:
+        if not os.path.exists(EXTERNALS):
+            raise IOError('no externals report for this version yet')
+        with open(EXTERNALS) as fh:
+            rep = json.load(fh)
+        for t in rep.get('targets', []):
+            if t.get('resolved_name'):
+                EXT_TARGETS[int(t['target'])] = (t['resolved_name'], t.get('confidence'))
+    except Exception:
+        pass
+    SECTIONS = sections(IMAGE)
+    IMAGE_BYTES = open(IMAGE, 'rb').read()
+
+
 def load_pool():
     try:
         with open(POOL) as fh:
@@ -170,16 +221,8 @@ def load_symbols():
     return syms
 
 
-SYMS = load_symbols()
+SYMS = {}
 EXT_TARGETS = {}
-try:
-    with open(EXTERNALS) as fh:
-        rep = json.load(fh)
-    for t in rep.get('targets', []):
-        if t.get('resolved_name'):
-            EXT_TARGETS[int(t['target'])] = (t['resolved_name'], t.get('confidence'))
-except Exception:
-    pass
 
 
 def sections(coff):
@@ -192,8 +235,8 @@ def sections(coff):
     return secs
 
 
-SECTIONS = sections(IMAGE)
-IMAGE_BYTES = open(IMAGE, 'rb').read()
+SECTIONS = {}
+IMAGE_BYTES = b''
 
 
 def cstr_at(vma):
@@ -241,7 +284,7 @@ def annotate(lines):
             l = l.rstrip() + ('        ;; -> ' + nm if nm else '        ;; -> UNRESOLVED external at 0x%x' % tgt)
         for dm in re.finditer(r'0x([0-9a-f]{4,})', l.split(';;')[0]):
             a = int(dm.group(1), 16)
-            if a >= PLAY_BASE and a < PLAY_BASE + 0x400:
+            if a >= PLAY_BASE and a < PLAY_BASE + 0x600:
                 off = a - PLAY_BASE
                 if off in PLAY_FIELDS:
                     sym = 'play.%s' % PLAY_FIELDS[off]
@@ -279,6 +322,10 @@ def prev_source(name):
 
 
 def build_prompt(fn, start, end, lines, callees, datasyms, prev):
+    ctx = CONTEXT.replace('AGS (Adventure Game Studio) 2.06 DOS engine', 'AGS (Adventure Game Studio) %s DOS engine' % VERSION)
+    ctx = ctx.replace('play  = struct GameState at absolute 0xc24e8', 'play  = struct GameState at absolute 0x%x' % PLAY_BASE)
+    if GAME_BASE:
+        ctx = ctx.replace('game  = struct GameSetupStruct at absolute 0xb67d0', 'game  = struct GameSetupStruct at absolute 0x%x' % GAME_BASE)
     strings = {}
     for l in lines:
         for m in re.finditer(r'push\s+0x([0-9a-f]+)', l.split(';;')[0]):
@@ -286,7 +333,7 @@ def build_prompt(fn, start, end, lines, callees, datasyms, prev):
             s = cstr_at(vma)
             if s:
                 strings[vma] = s
-    parts = [CONTEXT]
+    parts = [ctx]
     parts.append('SYMBOL: ' + fn)
     parts.append('RANGE: %d-%d' % (start, end))
     if strings:
@@ -300,7 +347,7 @@ def build_prompt(fn, start, end, lines, callees, datasyms, prev):
     if datasyms:
         parts.append('DATA SYMBOLS (use them instead of a raw address):\n  ' + ', '.join(sorted(set(datasyms))))
     if prev:
-        parts.append('THE SAME FUNCTION IN THE PREVIOUS VERSION (2.05) - use it for the NAMES and the '
+        parts.append('THE SAME FUNCTION IN THE PREVIOUS VERSION - use it for the NAMES and the '
                      'SHAPE; the disassembly is the truth for the details:\n' + prev[:2500])
     parts.append('DISASSEMBLY:\n' + '\n'.join(lines))
     return '\n\n'.join(parts)
@@ -421,28 +468,40 @@ def draft_one(fn, start, end, lanes, allowed, fn_hash=0):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--shard', required=True)
+    ap.add_argument('--version', default='2.06')
+    ap.add_argument('--shard', default='')
+    ap.add_argument('--targets', default='')
     ap.add_argument('--lanes', default='groq,nvidia,cohere,gemini')
     ap.add_argument('--out', default='')
     ap.add_argument('--limit', type=int, default=0)
     a = ap.parse_args()
+    select_version(a.version)
 
     lanes = [l for l in a.lanes.split(',') if l in LANES]
-    shards = json.load(open(SHARDS))
-    shard = None
-    for s in shards['shards']:
-        if s['id'] == a.shard:
-            shard = s
-    if shard is None:
-        print('no such shard: ' + a.shard)
-        return 2
-    outdir = a.out or os.path.join(REPO, 'work', 'parasite', '2.06', a.shard)
+    items = []
+    label = ''
+    if a.targets:
+        data = json.load(open(a.targets))
+        items = [{'name': t['name'], 'start': int(t['start']), 'end': int(t['end'])}
+                 for t in data['targets']]
+        label = os.path.basename(a.targets).replace('.json', '')
+    else:
+        shards = json.load(open(os.path.join(REPO, 'research', 'shards.json')))
+        shard = None
+        for sh in shards['shards']:
+            if sh['id'] == a.shard:
+                shard = sh
+        if shard is None:
+            print('no such shard: ' + a.shard)
+            return 2
+        items = shard['functions']
+        label = a.shard
+    outdir = a.out or os.path.join(REPO, 'work', 'parasite', VERSION, label)
     os.makedirs(outdir, exist_ok=True)
 
     allowed = set(SYMS[v][0] for v in SYMS) | set(n for n, _ in EXT_TARGETS.values())
     allowed |= set(PLAY_FIELDS.values()) | {'play', 'game', 'quit', 'MAXGSVALUES'}
 
-    items = list(shard['functions'])
     if a.limit:
         items = items[:a.limit]
     q = queue.Queue()
@@ -477,7 +536,7 @@ def main():
                     print('%-22s FAILED %s' % (fn, info.get('attempts')), flush=True)
                 results.append(info)
                 with open(os.path.join(outdir, 'results.json'), 'w') as fh:
-                    json.dump({'shard': a.shard, 'lanes': lanes, 'results': results}, fh, indent=1)
+                    json.dump({'version': VERSION, 'target': label, 'lanes': lanes, 'results': results}, fh, indent=1)
             q.task_done()
 
     threads = [threading.Thread(target=worker, args=(l,), daemon=True) for l in lanes]
@@ -486,7 +545,7 @@ def main():
     for t in threads:
         t.join()
     ok = sum(1 for r in results if r.get('parse') == 'fence')
-    print('SHARD %s: %d/%d drafted into %s' % (a.shard, ok, len(items), outdir))
+    print('%s %s: %d/%d drafted into %s' % (VERSION, label, ok, len(items), outdir))
     return 0
 
 
