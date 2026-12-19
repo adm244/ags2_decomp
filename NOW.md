@@ -1,0 +1,67 @@
+# NOW — the live board (session 469666360164469, leading from 2026-12-19 12:45Z)
+
+Read HANDOFF.md (the state of the AGS session), STRATEGY.md (agreed) and
+TRAPS.md (30 measured failures) BEFORE acting. This file is the live board:
+what is running right now, what is next, and what is measured.
+
+## WHAT IS RUNNING RIGHT NOW
+- CI sweep run 50487323170 (boolforge/megadaemon @ fbd37bf5): the matrix of
+  2.07 / 2.20 / 2.50 drafts the bodies with the four usable lanes and uploads
+  the drafts as the artefacts ags-sweep-2.07 / -2.20 / -2.50. The drafting
+  harness is work/parasite/draft_shard.py (version-aware).
+- The resolver of 2.07 (background, this session): the externals report of the
+  2.07 image, so the prompts of 2.07 carry the resolved callee names.
+
+## THE STATE (measured)
+- 2.06: 281 of 297 engine functions bit-matched (94.6%); 16 differ
+  (research/targets_206.json). The drafts of s04/s05 cover THREE of those 16
+  (draw_box, setupmain, GetLanguageString).
+- 2.07 / 2.20 / 2.50: 0 instruction-matched. That is where the mass is.
+- 2.20 does NOT build (the SCOM3/AGSScript rewrite is not reconstructed).
+- The lanes (research/lanes.json): groq (needs a browser User-Agent), nvidia
+  (slow with a long prompt), cohere (/v2/chat, different body shape), gemini
+  (the free quota comes and goes). 16 providers are in do_not_use, each with
+  its own measured verdict.
+- The drafting quality (measured on the real binary, 46 drafts): 100% parsed,
+  54% still contain a raw data address, 76% an invented identifier. The LLM
+  is a drafter; the compile+diff gate is the judge.
+- The credentials: the 24 of the repository are delivered (the sealed box, the
+  artefact, and the Drive of the owner). The file of the owner is PUBLIC by
+  the owner's design and the repository's credential cannot change that
+  (HTTP 403): one click by the owner unshares it.
+
+## THE NEXT ACTIONS (in order)
+1. Read the artefacts ags-sweep-2.07 / -2.20 / -2.50 of the run above and
+   merge the drafts into work/parasite/2.07/ , 2.20/ , 2.50/ (never into
+   src/: the gate is STRATEGY.md section 1).
+2. Land the 2.07 externals report (the resolver run of this session) so the
+   prompts of 2.07 carry the resolved callee names; do the same for 2.20 and
+   2.50.
+3. Finish the 16 mismatches of 2.06 (the sweep targets_206.json).
+4. Reconstruct the SCOM3/AGSScript layer of 2.20 (it blocks that build).
+5. Rotate the PAT and the private key of the pool when the work is over (they
+   are in the git history of the mirror: a git rm does not erase a commit).
+
+## THE RULES THAT MUST SURVIVE
+- The gate: compile + EXACT normalized-instruction match. A draft never
+  enters src/ alone.
+- One DOSBox at a time locally. The Actions runners are the parallel pool.
+- Never git add -A (it swept another agent's scratch): use explicit paths.
+- Pull before work, push after every milestone; NOW.md is the board.
+- A workflow that MOVES CREDENTIALS is announced to the other session first
+  and is not dispatched until it answers. (The sweep only reads the keys of
+  the lanes: it moves nothing.)
+- The secrets never appear in argv, in a log or in the tree.
+
+## WHERE THINGS ARE
+- boolforge/ags2_decomp (branch pre250): the AGS work, the research corpus,
+  research/lanes.json, research/targets_206.json, work/parasite/draft_shard.py,
+  WORKLOG.md, NOW.md.
+- boolforge/megadaemon (main): the provider roster (rust-core/src/provider_catalog.rs),
+  the sealed delivery (.github/workflows/dump-secrets.yml, tools/seal_secrets.mjs,
+  tools/unseal_secrets.mjs, tools/drive_merge.py) and the CI (port-parasite.yml,
+  ags-sweep.yml).
+- boolforge/ags-workspace (PRIVATE): the worktree mirror,
+  sessions/<session-id>/{research, work, tools, megadaemon_files}. The
+  credential pool is NOT in it any more (it lives in each session's
+  /workspace/.pool and in the Drive of the owner).
