@@ -88,3 +88,37 @@ what is running right now, what is next, and what is measured.
   sessions/<session-id>/{research, work, tools, megadaemon_files}. The
   credential pool is NOT in it any more (it lives in each session's
   /workspace/.pool and in the Drive of the owner).
+
+## 2026-12-19 12:50 — the parallel decompiling is in place
+
+- 2.06 IS COMPLETE: 299 of 299 engine functions and 27,784 of 27,784
+  instructions match (100%), committed by the AGS session at 121cdb9. It is
+  closed: nobody re-runs its sweep and nobody touches its 16.
+- 2.07: 230 of 254 matched; the 24 mismatches are research/targets_207.json
+  (canonical) and they are DRAFTED (work/parasite/2.07/targets, 24/24).
+- The CI sweep is now a MATRIX of versions x shards: 3 versions x 4 shards =
+  12 runners with 4 lanes each (48 concurrent drafting threads), dispatched
+  as run 50489181243. The drafter learned --shard-index/--shard-count (the
+  shards are interleaved so they balance). The artefacts are
+  ags-sweep-<version>-<shard>.
+- The anchored symbol tables of 2.07/2.20/2.50 (660/660/694 entries, every
+  export at its measured address) are in the tree of the AGS session,
+  uncommitted on purpose: they are asked for, because the sweeps of those
+  versions need them.
+
+## THE HARVEST, PER VERSION (the question of the owner)
+
+| version | binary | harvested | instruction-matched |
+|---|---|---|---|
+| 2.00-2.05 | yes | yes | 100% (upstream) |
+| 2.06 | yes | yes | 100% (299/299, 27,784/27,784) |
+| 2.07 | yes | yes | 230/254 (90.6%) |
+| 2.20 | yes | yes | 0 (it does not build: the SCOM3/AGSScript layer) |
+| 2.25, 2.30-2.50 | yes | the deltas only | 0 |
+| the intermediate SRs | NO binary anywhere we can reach | - | - |
+
+The gap is NOT in the harvest of the versions we have: every 2.x engine that
+exists in an archive we can reach is collected (30 of 30) and 25 of them are
+normalized to COFF. The gap is (a) the intermediate service releases and
+2.13, which no archive we can reach has, and (b) the MATCHING of 2.20 and
+2.50, which is the work in flight.
