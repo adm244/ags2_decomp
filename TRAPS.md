@@ -218,3 +218,18 @@ evidence; never delete one.
       So 146880 is OriGameStruct's ctor and 147016 is GameStruct's wrapper (the
       name GameStruct truly belongs to 147016). 2.50 has only the 136-byte body
       (249236-249371, next symbol MouseCursor at 249372): no duplicate there.
+
+45. MEASURED 2026-12-19 (2.20/2.50 hidden bodies): objdump linear disassembly of these
+    DOS COFF images desyncs on strings/data embedded in .text (lines with no mnemonic).
+    Always re-run objdump with --start-address/--stop-address per symbol/callee. Do not
+    bound a hidden function with a raw 55 89 e5 prologue scan: frame-pointer-less
+    functions start 55 57 56 53 or 83 ec ... instead (2.20 0x4fa20 starts 55 57 56 53;
+    a 55 89 e5 scan swallowed 22k instructions). Robust end for these GCC functions:
+    disassemble from start, take the first ret that is not followed (after padding 90 /
+    89 f6 / 8d 76 00) by a branch target of the same function - early-return blocks are
+    jumped into, the true end is not. Validated 616/625 (2.20) and 646/655 (2.50) table
+    symbols <=600 bytes match end = last instruction address; misses are only special
+    asm/setjmp functions (exit/_exit/longjmp/setjmp/gppconio_init/...). Evidence in
+    research/hidden_bodies.md: 2.20 real DisplaySpeech body 0x11dcc=73164..76461 (942
+    insns, string 0x11d36 "!DisplaySpeech: invalid character") is not covered by
+    ags220/orig/ac_symbols.txt; same in 2.50 0x20e0c=134668..139844 (1489 insns).
