@@ -1,4 +1,14 @@
 {
+ "actions_fallback": {
+  "conclusion": "success",
+  "dispatch_http": 204,
+  "dispatched": "worker-lane.yml@pre250",
+  "note": "repo has 0 secrets -> drafting skipped; no engine-objs-ags206 artifact -> sweep skipped",
+  "pushed_branch": "worker/ci",
+  "run_url": "https://github.com/boolforge/ags2_decomp/actions/runs/50488194362",
+  "summary_present": true,
+  "workflow_on_default_branch": "main 460a6f5 (the API only dispatches workflows visible on the default branch)"
+ },
  "adc_refresh_token": {
   "error": null,
   "error_description": "",

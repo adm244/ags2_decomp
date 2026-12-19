@@ -72,17 +72,19 @@ def main():
         log('   https://github.com/%s/actions' % a.repo)
         return 0
 
-    st, wf = call('GET', '/repos/%s/actions/workflows/%s' % (a.repo, a.workflow), tok)
-    repo, workflow = a.repo, a.workflow
+    # NOTE: GET /actions/workflows only lists workflows of the DEFAULT branch; a workflow
+    # that exists only on pre250 must be checked with the contents API at that ref.
+    st, wf = call('GET', '/repos/%s/contents/.github/workflows/%s?ref=%s' % (a.repo, a.workflow, a.ref), tok)
+    repo, workflow, ref = a.repo, a.workflow, a.ref
     inputs = {'lane': a.lane, 'version': a.version, 'max_drafts': a.max_drafts}
     if st != 200:
-        log('workflow %s is not in %s (HTTP %s)' % (a.workflow, a.repo, st))
+        log('workflow %s is not on %s@%s (contents API HTTP %s)' % (a.workflow, a.repo, a.ref, st))
         # second choice: the megadaemon drafting pool (it holds the 24 LLM keys)
-        st2, wf2 = call('GET', '/repos/boolforge/megadaemon/actions/workflows/ags-sweep.yml', tok)
+        st2, wf2 = call('GET', '/repos/boolforge/megadaemon/contents/.github/workflows/ags-sweep.yml?ref=main', tok)
         if st2 == 200:
-            repo, workflow = 'boolforge/megadaemon', 'ags-sweep.yml'
+            repo, workflow, ref = 'boolforge/megadaemon', 'ags-sweep.yml', 'main'
             inputs = {'version': a.version, 'budget': a.max_drafts, 'workers': '4', 'build': 'no'}
-            log('falling back to %s / %s' % (repo, workflow))
+            log('falling back to %s / %s @ %s' % (repo, workflow, ref))
         else:
             log('no dispatchable workflow; open https://github.com/%s/actions manually' % a.repo)
             return 0
@@ -97,8 +99,8 @@ def main():
         log('      (names: MEGADAEMON_LLM_GROQ, MEGADAEMON_LLM_COHERE, MEGADAEMON_LLM_GEMINI)')
 
     st, r = call('POST', '/repos/%s/actions/workflows/%s/dispatches' % (repo, workflow),
-                 tok, {'ref': a.ref, 'inputs': inputs})
-    log('dispatch %s@%s -> HTTP %s %s' % (workflow, a.ref, st, str(r)[:120] if st >= 300 else ''))
+                 tok, {'ref': ref, 'inputs': inputs})
+    log('dispatch %s@%s -> HTTP %s %s' % (workflow, ref, st, str(r)[:120] if st >= 300 else ''))
     if st != 204:
         log('dispatch refused; open https://github.com/%s/actions manually' % repo)
         return 0
