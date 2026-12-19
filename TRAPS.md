@@ -54,3 +54,31 @@ evidence; never delete one.
     rebase with a dirty tree fails; never force-push over the other session.
 24. LLM drafts are advisory: measured 8 of 36 with raw data addresses, 7 with
     untyped var_XX locals. Nothing enters src/ without the compile+diff gate.
+
+## Drive / credentials (measured 2026-12-19, session 469666360164469)
+25. The credential of the repository CANNOT read or change the permissions of
+    a file it did NOT create: files/<id>/permissions answers HTTP 403. A lock
+    step that ignores the answer CLAIMS to have locked the file while it did
+    nothing - it passed for hours. Always READ the real state (the
+    files.list route with the permissions field DOES work) and print it.
+26. The id of API_KEYS.txt in the Drive of the owner is
+    1qmvd_7VHktlBwXSaAzWjLPhAP6wakmUX. The id that was hard-coded in the
+    workflow did not exist: the step failed with 'File not found' and, because
+    the artefact upload came AFTER it, the only copy of the ciphertext died
+    with the runner. Resolve the file BY NAME inside the folder.
+27. The file of the owner is a HUMAN file: a header, one section per provider
+    (## label, secret: NAME, key: VALUE, nota: ...) and material the
+    repository knows nothing about (the adb host private key, the Alibaba
+    AccessKey pair, the daemon tokens, the MCP tokens). A blind overwrite
+    DESTROYS it. MERGE: replace the known values, append the missing ones in
+    the same format, keep the sections that have no key: line, delete
+    nothing. A value with newlines goes as base64 so the file stays one value
+    per line.
+28. Cloudflare 1010 blocks the default User-Agent of urllib: groq answers
+    HTTP 403 'error code: 1010' to urllib and HTTP 200 to a browser UA. Send
+    a browser User-Agent on every lane.
+29. cohere answers /v2/chat (NOT /v2/chat/completions, which answers 405) and
+    its body is {message:{content:[{type:text,text:...}]}}, NOT {choices:[...]}.
+30. The free quota of AI Studio (gemini) is exhausted after a CI job: 429
+    'You exceeded your current quota'. The lane recovers after a while; do not
+    read that 429 as a dead key.

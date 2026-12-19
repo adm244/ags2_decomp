@@ -1,47 +1,71 @@
 {
- "measured": "2026-12-19 with the real keys",
+ "measured": "2026-12-19 with the real keys (session 469666360164469); the throughput is the drafting of the real binary, not a ping",
  "usable": [
   {
    "id": "groq",
    "model": "openai/gpt-oss-120b",
    "latency_s": 0.17,
-   "key_env": "MEGADAEMON_LLM_GROQ"
+   "key_env": "MEGADAEMON_LLM_GROQ",
+   "note": "Cloudflare blocks the default User-Agent of urllib with 'error code: 1010' (HTTP 403). With a browser UA it answers 200. ALWAYS send a browser User-Agent on this lane.",
+   "drafting_s": 1.7
   },
   {
    "id": "nvidia",
    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
    "latency_s": 0.22,
-   "key_env": "MEGADAEMON_LLM_NVIDIA"
+   "key_env": "MEGADAEMON_LLM_NVIDIA",
+   "note": "answers 200 but with a LONG prompt it takes 30-70 s per draft (the generation is long). meta/llama-3.1-8b-instruct is 410 (EOL).",
+   "drafting_s": 45
   },
   {
    "id": "cohere",
    "model": "command-a-03-2025",
    "latency_s": 0.26,
    "key_env": "MEGADAEMON_LLM_COHERE",
-   "note": "endpoint is /v2/chat, not /v2/chat/completions"
+   "note": "the endpoint is /v2/chat (NOT /v2/chat/completions, which answers 405) and the answer is {message:{content:[{type:text,text:...}]}}, NOT {choices:[...]}. Trial tier: 1,000 calls/month.",
+   "drafting_s": 1.5
   },
   {
    "id": "gemini",
    "model": "gemini-3.5-flash-lite",
    "latency_s": 0.38,
-   "key_env": "MEGADAEMON_LLM_GEMINI"
+   "key_env": "MEGADAEMON_LLM_GEMINI",
+   "note": "429 'You exceeded your current quota' since the CI job burned it (AI Studio: 15 RPM / 500 RPD). It recovers after a while; the other three lanes do not need it.",
+   "drafting_s": 0.65
   },
   {
    "id": "minimax",
    "model": "MiniMax-M3.1-Flash",
    "latency_s": 0.48,
    "key_env": "MEGADAEMON_LLM_MINIMAX",
-   "note": "PAID tier"
+   "note": "PAID tier: the key works, the credits are the owner's",
+   "drafting_s": null
   }
  ],
  "do_not_use": {
   "openrouter": "429 free-models-per-day, needs 10 credits",
-  "chutes/deepinfra/deepseek/huggingface/mistral/sambanova/novita": "402/403 balance",
-  "cerebras": "model id changed",
-  "perplexity": "id dead (Sonar is now the Agent API)",
-  "hyperbolic": "Cloudflare 1010",
-  "zai": "429 transient",
-  "modelscope/qwencloud/siliconflow/stepfun": "401 key rejected"
+  "chutes": "402 quota+balance exhausted (the key lists 25 models)",
+  "deepinfra": "402 positive balance needed",
+  "deepseek": "402 insufficient balance (prepaid, no free tier)",
+  "huggingface": "402 purchase pre-paid credits",
+  "mistral": "402 subscription needed (the key lists 51 models)",
+  "sambanova": "402 balance_units 0",
+  "cerebras": "the id changed: the key lists only gpt-oss-120b, inkling-2-small, qwen-3.8-27b",
+  "novita": "403 NOT_ENOUGH_BALANCE",
+  "perplexity": "the id is dead (Sonar is now the Agent API)",
+  "hyperbolic": "403 Cloudflare 1010",
+  "zai": "429 transient (code 1305)",
+  "modelscope": "401 the key is rejected",
+  "qwencloud": "401 the key is rejected",
+  "siliconflow": "401 the token is invalid",
+  "stepfun": "401 the key is rejected"
  },
- "load": "source /workspace/tools/pool_env.sh   # never prints a value"
+ "load": "bash tools/ws_credentials.sh   # materialises /workspace/.pool (mode 600); it never prints a value",
+ "drafting_harness": "work/parasite/draft_shard.py (session 469666360164469): 4 lanes in parallel, one thread per lane, the resolver-informed prompt, the results under work/parasite/2.06/<shard>/",
+ "parser_ladder": [
+  "rung 1: one fenced c block",
+  "rung 2: no fence, but the body of the function is extracted from the first '{' after the signature",
+  "rung 3: nothing -> the function is re-queued for another lane"
+ ],
+ "flags": "per draft: raw_addresses (a 0x... literal), untyped_var_locals (var_XX), invented_identifiers (an identifier that is not in the resolved callees, the data symbols, the previous source, the C library or a local it declares)"
 }
