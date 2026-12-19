@@ -1,0 +1,1699 @@
+{
+ "version": "2.07",
+ "target": "targets_207",
+ "lanes": [
+  "groq",
+  "nvidia",
+  "cohere",
+  "gemini"
+ ],
+ "results": [
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 9.12,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 9.12,
+   "flags": [
+    "invented_identifiers:18"
+   ],
+   "unknown_identifiers": [
+    "Assuming",
+    "GameSetupStruct",
+    "GameState",
+    "and",
+    "are",
+    "as",
+    "defined",
+    "elsewhere",
+    "globals",
+    "h",
+    "include",
+    "information",
+    "necessary",
+    "per",
+    "provided",
+    "stdio",
+    "structures",
+    "the"
+   ],
+   "function": "AreCharObjColliding"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 15.86,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 15.86,
+   "flags": [
+    "invented_identifiers:1"
+   ],
+   "unknown_identifiers": [
+    "specified"
+   ],
+   "function": "DisplaySpeech"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.1,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199651, Re"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 31.96,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 4.19,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 4.19,
+   "flags": [],
+   "unknown_identifiers": [],
+   "function": "FaceLocation"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.13,
+     "result": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    },
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199832, Re"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 37.75,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 1.26,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 1.26,
+   "flags": [
+    "invented_identifiers:8"
+   ],
+   "unknown_identifiers": [
+    "File",
+    "I",
+    "back",
+    "in",
+    "order",
+    "read",
+    "stream",
+    "wrong"
+   ],
+   "function": "FileReadInt"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 75.37,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 75.37,
+   "flags": [
+    "raw_addresses:7",
+    "invented_identifiers:16"
+   ],
+   "unknown_identifiers": [
+    "Call",
+    "__asm__",
+    "__volatile__",
+    "a",
+    "at",
+    "call",
+    "eax",
+    "esp",
+    "external",
+    "n",
+    "necessary",
+    "push",
+    "tadd",
+    "tcall",
+    "tmov",
+    "unresolved"
+   ],
+   "function": "GetLanguageString"
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\"id\":\"b046ef83-de2c-47d9-ab82-431f3da71edd\",\"message\":\"You are using a Trial key, which is limited to 20 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production "
+    },
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.69,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 0.69,
+   "flags": [
+    "invented_identifiers:5"
+   ],
+   "unknown_identifiers": [
+    "Matching",
+    "decompilation",
+    "implemented",
+    "not",
+    "yet"
+   ],
+   "function": "GetLocationName"
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "attempts": [
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199761, Re"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 43.53,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 0.08,
+     "result": "HTTP 429 {\"id\":\"fb273c25-a87a-44ae-9ecf-5bf0b8cb9a97\",\"message\":\"You are using a Trial key, which is limited to 20 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production "
+    },
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.69,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 0.69,
+   "flags": [
+    "invented_identifiers:2"
+   ],
+   "unknown_identifiers": [
+    "GUI",
+    "numiface"
+   ],
+   "function": "InterfaceOff"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 65.83,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 65.83,
+   "flags": [
+    "raw_addresses:3",
+    "invented_identifiers:22"
+   ],
+   "unknown_identifiers": [
+    "Calculate",
+    "Check",
+    "GUI",
+    "Increment",
+    "Turn",
+    "a",
+    "already",
+    "and",
+    "be",
+    "bounds",
+    "iface_ptr",
+    "is",
+    "it",
+    "of",
+    "off",
+    "out",
+    "pointer",
+    "s",
+    "seems",
+    "special"
+   ],
+   "function": "InterfaceOn"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 48.71,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 2.12,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 2.12,
+   "flags": [
+    "invented_identifiers:5"
+   ],
+   "unknown_identifiers": [
+    "inv_order",
+    "invalid",
+    "inventory",
+    "number",
+    "options"
+   ],
+   "function": "LoseInventory"
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "attempts": [
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199721, Re"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 33.81,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 0.08,
+     "result": "HTTP 429 {\"id\":\"e7440fa2-7f90-4f8a-95fa-c973b594952b\",\"message\":\"You are using a Trial key, which is limited to 20 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production "
+    },
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.61,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 0.61,
+   "flags": [
+    "invented_identifiers:1"
+   ],
+   "unknown_identifiers": [
+    "was"
+   ],
+   "function": "NewRoomEx"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 10.46,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 10.46,
+   "flags": [
+    "raw_addresses:1",
+    "invented_identifiers:40"
+   ],
+   "unknown_identifiers": [
+    "However",
+    "This",
+    "a",
+    "an",
+    "and",
+    "are",
+    "area",
+    "as",
+    "assembly",
+    "at",
+    "byte",
+    "calculation",
+    "clear",
+    "code",
+    "disassembly",
+    "exact",
+    "external",
+    "from",
+    "have",
+    "in"
+   ],
+   "function": "RemoveWalkableArea"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199933, Re"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 34.65,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 55.05,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 55.05,
+   "flags": [
+    "raw_addresses:1",
+    "invented_identifiers:7"
+   ],
+   "unknown_identifiers": [
+    "area",
+    "at",
+    "external",
+    "invalid",
+    "number",
+    "specified",
+    "unresolved"
+   ],
+   "function": "RestoreWalkableArea"
+  },
+  {
+   "provider": null,
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 36.38,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\"id\":\"b1d9a1db-bd71-4dbf-b478-1aed4a64a914\",\"message\":\"You are using a Trial key, which is limited to 20 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production "
+    },
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.11,
+     "result": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    },
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199647, Re"
+    }
+   ],
+   "parse": "failed",
+   "flags": [
+    "no_draft"
+   ],
+   "function": "SetLabelText"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 5.97,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 5.97,
+   "flags": [
+    "raw_addresses:3",
+    "invented_identifiers:12"
+   ],
+   "unknown_identifiers": [
+    "GUI",
+    "SetLabelTexT",
+    "a",
+    "control",
+    "invalid",
+    "is",
+    "label",
+    "not",
+    "number",
+    "object",
+    "specified",
+    "too"
+   ],
+   "function": "SetLabelText"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 33.83,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 1.51,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 1.51,
+   "flags": [
+    "raw_addresses:2",
+    "invented_identifiers:7"
+   ],
+   "unknown_identifiers": [
+    "at",
+    "be",
+    "external",
+    "from",
+    "invalid",
+    "must",
+    "unresolved"
+   ],
+   "function": "SetMusicMasterVolume"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 45.38,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 1.79,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 1.79,
+   "flags": [
+    "raw_addresses:2",
+    "invented_identifiers:9"
+   ],
+   "unknown_identifiers": [
+    "at",
+    "be",
+    "cl",
+    "edx",
+    "external",
+    "from",
+    "invalid",
+    "must",
+    "unresolved"
+   ],
+   "function": "SetSoundVolume"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199668, Re"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 31.02,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 3.4,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 3.4,
+   "flags": [
+    "raw_addresses:7",
+    "invented_identifiers:4"
+   ],
+   "unknown_identifiers": [
+    "at",
+    "block_handle",
+    "external",
+    "unresolved"
+   ],
+   "function": "ShakeScreen"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.1,
+     "result": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    },
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.12,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197541, Re"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 63.01,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 63.01,
+   "flags": [
+    "raw_addresses:12",
+    "invented_identifiers:1"
+   ],
+   "unknown_identifiers": [
+    "next_object"
+   ],
+   "function": "check_click_on_object"
+  },
+  {
+   "provider": null,
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 35.75,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\"id\":\"26d50648-6694-4ee4-adf1-147889df4b2d\",\"message\":\"You are using a Trial key, which is limited to 20 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production "
+    },
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.1,
+     "result": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    },
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199500, Re"
+    }
+   ],
+   "parse": "failed",
+   "flags": [
+    "no_draft"
+   ],
+   "function": "clibfilesize"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 7.56,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 7.56,
+   "flags": [
+    "invented_identifiers:6"
+   ],
+   "unknown_identifiers": [
+    "buffer",
+    "file_data",
+    "file_handles",
+    "file_sizes",
+    "max_file_handles",
+    "options"
+   ],
+   "function": "clibfilesize"
+  },
+  {
+   "provider": null,
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 34.38,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 0.08,
+     "result": "HTTP 429 {\"id\":\"3076d6b5-8ecd-424b-9503-a2bc02987a35\",\"message\":\"You are using a Trial key, which is limited to 20 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production "
+    },
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    },
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199486, Re"
+    }
+   ],
+   "parse": "failed",
+   "flags": [
+    "no_draft"
+   ],
+   "function": "cliboffset"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 0.1,
+     "result": "HTTP 429 {\"id\":\"3774ae8d-7417-40c9-8b32-6332ada790a4\",\"message\":\"You are using a Trial key, which is limited to 20 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production "
+    },
+    {
+     "lane": "gemini",
+     "result": "COOLDOWN the plan quota (3598s left)"
+    },
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3594s left)"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 51.12,
+     "result": "200"
+    },
+    {
+     "lane": "gemini",
+     "result": "COOLDOWN the plan quota (3533s left)"
+    },
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3529s left)"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 52.98,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\"id\":\"3f92432d-a609-4b92-90ab-53a5a151cfe1\",\"message\":\"You are using a Trial key, which is limited to 20 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production "
+    },
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3410s left)"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 47.2,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\"id\":\"3145f8f2-77ba-49b7-b512-d24e1ff30a38\",\"message\":\"You are using a Trial key, which is limited to 20 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production "
+    },
+    {
+     "lane": "gemini",
+     "result": "COOLDOWN the plan quota (3366s left)"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 36.04,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 3.24,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 3.24,
+   "flags": [
+    "invented_identifiers:11"
+   ],
+   "unknown_identifiers": [
+    "Assuming",
+    "an",
+    "array",
+    "h",
+    "include",
+    "ints",
+    "is",
+    "of",
+    "options",
+    "stdio",
+    "string"
+   ],
+   "function": "cliboffset"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3545s left)"
+    },
+    {
+     "lane": "gemini",
+     "result": "COOLDOWN the plan quota (3553s left)"
+    },
+    {
+     "lane": "cohere",
+     "result": "COOLDOWN the per-minute rate limit (58s left)"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 38.85,
+     "result": "200"
+    },
+    {
+     "lane": "gemini",
+     "result": "COOLDOWN the plan quota (3495s left)"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 4.84,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 4.84,
+   "flags": [
+    "raw_addresses:9"
+   ],
+   "unknown_identifiers": [],
+   "function": "disable_cursor_mode"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3392s left)"
+    },
+    {
+     "lane": "gemini",
+     "result": "COOLDOWN the plan quota (3400s left)"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 11.31,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 11.31,
+   "flags": [
+    "raw_addresses:1",
+    "invented_identifiers:38"
+   ],
+   "unknown_identifiers": [
+    "Assuming",
+    "Check",
+    "DoDialog",
+    "GameSetupStruct",
+    "GameState",
+    "Get",
+    "Handle",
+    "Initialize",
+    "ZHwypqhkilIK",
+    "all",
+    "and",
+    "any",
+    "are",
+    "been",
+    "defined",
+    "dialog",
+    "disabled",
+    "elsewhere",
+    "globals",
+    "h"
+   ],
+   "function": "do_conversation"
+  },
+  {
+   "provider": null,
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 0.1,
+     "result": "HTTP 429 {\"id\":\"23c8a0a8-9972-422e-a671-4f6b5fa07ef0\",\"message\":\"You are using a Trial key, which is limited to 20 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production "
+    },
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.13,
+     "result": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    },
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.11,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199637, Re"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 25.99,
+     "result": "200"
+    }
+   ],
+   "parse": "failed",
+   "flags": [
+    "no_draft"
+   ],
+   "function": "draw_box"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.14,
+     "result": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    },
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3596s left)"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 72.17,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 24.38,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 24.38,
+   "flags": [
+    "raw_addresses:1",
+    "invented_identifiers:21"
+   ],
+   "unknown_identifiers": [
+    "Assuming",
+    "Out",
+    "are",
+    "at",
+    "c",
+    "called",
+    "defined",
+    "elsewhere",
+    "external",
+    "following",
+    "globals",
+    "h",
+    "here",
+    "include",
+    "is",
+    "memory",
+    "of",
+    "stdio",
+    "stdlib",
+    "the"
+   ],
+   "function": "draw_box"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 69.78,
+     "result": "200"
+    },
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3471s left)"
+    },
+    {
+     "lane": "gemini",
+     "result": "COOLDOWN the plan quota (3479s left)"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\"id\":\"4c491942-51ed-4e82-8a0f-2f7cd8c2a159\",\"message\":\"You are using a Trial key, which is limited to 20 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production "
+    },
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3406s left)"
+    },
+    {
+     "lane": "gemini",
+     "result": "COOLDOWN the plan quota (3414s left)"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 19.88,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 19.88,
+   "flags": [
+    "raw_addresses:6",
+    "invented_identifiers:2"
+   ],
+   "unknown_identifiers": [
+    "external",
+    "unresolved"
+   ],
+   "function": "draw_screen_background"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 44.6,
+     "result": "200"
+    },
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3512s left)"
+    },
+    {
+     "lane": "gemini",
+     "result": "COOLDOWN the plan quota (3520s left)"
+    },
+    {
+     "lane": "cohere",
+     "result": "COOLDOWN the per-minute rate limit (25s left)"
+    },
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3487s left)"
+    },
+    {
+     "lane": "gemini",
+     "result": "COOLDOWN the plan quota (3495s left)"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 44.92,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 44.92,
+   "flags": [
+    "raw_addresses:1"
+   ],
+   "unknown_identifiers": [],
+   "function": "enable_cursor_mode"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 32.77,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 5.0,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 5.0,
+   "flags": [],
+   "unknown_identifiers": [],
+   "function": "fix_player_sprite"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3442s left)"
+    },
+    {
+     "lane": "gemini",
+     "result": "COOLDOWN the plan quota (3450s left)"
+    },
+    {
+     "lane": "cohere",
+     "result": "COOLDOWN the per-minute rate limit (36s left)"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 34.57,
+     "result": "200"
+    },
+    {
+     "lane": "gemini",
+     "result": "COOLDOWN the plan quota (3414s left)"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 10.25,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 10.25,
+   "flags": [
+    "raw_addresses:5",
+    "invented_identifiers:40"
+   ],
+   "unknown_identifiers": [
+    "Calculate",
+    "Check",
+    "Invalid",
+    "Result",
+    "adjustments",
+    "and",
+    "bounding",
+    "box",
+    "call",
+    "check_pixel",
+    "check_pixel_perfect",
+    "cmp",
+    "coordinates",
+    "done",
+    "eax",
+    "ebx",
+    "ecx",
+    "edx",
+    "esp",
+    "height"
+   ],
+   "function": "is_pos_in_sprite"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.11,
+     "result": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 55.57,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 55.57,
+   "flags": [
+    "raw_addresses:34",
+    "invented_identifiers:3"
+   ],
+   "unknown_identifiers": [
+    "at",
+    "external",
+    "unresolved"
+   ],
+   "function": "load_main_block"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 48.16,
+     "result": "200"
+    },
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3552s left)"
+    },
+    {
+     "lane": "gemini",
+     "result": "COOLDOWN the plan quota (3560s left)"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 0.11,
+     "result": "HTTP 429 {\"id\":\"381fbce4-5f8e-4b56-9e6f-e8cecf936798\",\"message\":\"You are using a Trial key, which is limited to 20 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production "
+    },
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3487s left)"
+    },
+    {
+     "lane": "gemini",
+     "result": "COOLDOWN the plan quota (3495s left)"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 14.76,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 14.76,
+   "flags": [
+    "raw_addresses:20",
+    "invented_identifiers:4"
+   ],
+   "unknown_identifiers": [
+    "at",
+    "external",
+    "nthis",
+    "unresolved"
+   ],
+   "function": "load_room"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.14,
+     "result": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 54.73,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 54.73,
+   "flags": [
+    "raw_addresses:4",
+    "invented_identifiers:8"
+   ],
+   "unknown_identifiers": [
+    "__asm__",
+    "__volatile__",
+    "at",
+    "call",
+    "external",
+    "push",
+    "r",
+    "unresolved"
+   ],
+   "function": "loadcompressed_allegro"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 13.19,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 13.19,
+   "flags": [
+    "raw_addresses:3",
+    "invented_identifiers:44"
+   ],
+   "unknown_identifiers": [
+    "Check",
+    "Get",
+    "Handle",
+    "Loop",
+    "Process",
+    "Set",
+    "Unresolved",
+    "Update",
+    "and",
+    "animation",
+    "as",
+    "at",
+    "background",
+    "based",
+    "body",
+    "call",
+    "calls",
+    "counter",
+    "disassembly",
+    "empty"
+   ],
+   "function": "mainloop"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.11,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198424, Re"
+    },
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.1,
+     "result": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 35.13,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 35.13,
+   "flags": [
+    "invented_identifiers:5"
+   ],
+   "unknown_identifiers": [
+    "request_param1",
+    "request_param2",
+    "sc_error_msg",
+    "sc_error_no",
+    "u"
+   ],
+   "function": "post_script_cleanup"
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "attempts": [
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.7,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 0.7,
+   "flags": [
+    "raw_addresses:1"
+   ],
+   "unknown_identifiers": [],
+   "function": "printchar"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 45.18,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 45.18,
+   "flags": [
+    "raw_addresses:5",
+    "invented_identifiers:9"
+   ],
+   "unknown_identifiers": [
+    "__asm__",
+    "__volatile__",
+    "at",
+    "call",
+    "esp",
+    "external",
+    "push",
+    "t",
+    "unresolved"
+   ],
+   "function": "quit"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 39.03,
+     "result": "200"
+    },
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3427s left)"
+    },
+    {
+     "lane": "gemini",
+     "result": "COOLDOWN the plan quota (3435s left)"
+    },
+    {
+     "lane": "cohere",
+     "result": "COOLDOWN the per-minute rate limit (21s left)"
+    },
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3406s left)"
+    },
+    {
+     "lane": "gemini",
+     "result": "COOLDOWN the plan quota (3414s left)"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 12.99,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 12.99,
+   "flags": [
+    "invented_identifiers:36"
+   ],
+   "unknown_identifiers": [
+    "Assuming",
+    "GameSetupStruct",
+    "GameState",
+    "Handle",
+    "and",
+    "are",
+    "block",
+    "c",
+    "character",
+    "defined",
+    "elsewhere",
+    "event",
+    "found",
+    "globals",
+    "h",
+    "here",
+    "hotspot",
+    "i",
+    "include",
+    "inventory"
+   ],
+   "function": "run_event_block"
+  },
+  {
+   "provider": null,
+   "attempts": [
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 0.09,
+     "result": "HTTP 429 {\"id\":\"5360e2cd-74c6-481a-a591-3efd922d704a\",\"message\":\"You are using a Trial key, which is limited to 20 API calls / minute. You can continue to use the Trial key for free or upgrade to a Production "
+    },
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.12,
+     "result": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    },
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.12,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199637, Re"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 41.38,
+     "result": "200"
+    }
+   ],
+   "parse": "failed",
+   "flags": [
+    "no_draft"
+   ],
+   "function": "setupmain"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.17,
+     "result": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    },
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 0.13,
+     "result": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ma5jwe15eexs2eg6731nfga2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199153, Re"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 49.66,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "result": "COOLDOWN the per-minute rate limit (21s left)"
+    },
+    {
+     "lane": "groq",
+     "result": "COOLDOWN the daily token quota (3529s left)"
+    },
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 38.67,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 16.14,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 16.14,
+   "flags": [
+    "raw_addresses:6",
+    "invented_identifiers:52"
+   ],
+   "unknown_identifiers": [
+    "Assuming",
+    "Error",
+    "GameSetupStruct",
+    "Get",
+    "Handle",
+    "INI",
+    "Initialize",
+    "Invalid",
+    "Read",
+    "Reset",
+    "Save",
+    "Validate",
+    "and",
+    "are",
+    "at",
+    "configuration",
+    "cursor",
+    "d",
+    "defined",
+    "digiindx_str"
+   ],
+   "function": "setupmain"
+  },
+  {
+   "provider": "cohere",
+   "model": "command-a-03-2025",
+   "attempts": [
+    {
+     "lane": "nvidia",
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "seconds": 56.39,
+     "result": "200"
+    },
+    {
+     "lane": "cohere",
+     "model": "command-a-03-2025",
+     "seconds": 2.34,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 2.34,
+   "flags": [
+    "raw_addresses:4"
+   ],
+   "unknown_identifiers": [],
+   "function": "wgettextheight"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "attempts": [
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 3.13,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 3.13,
+   "flags": [
+    "raw_addresses:1"
+   ],
+   "unknown_identifiers": [],
+   "function": "wgettextwidth"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "attempts": [
+    {
+     "lane": "groq",
+     "model": "openai/gpt-oss-120b",
+     "seconds": 5.09,
+     "result": "200"
+    }
+   ],
+   "parse": "fence",
+   "seconds": 5.09,
+   "flags": [
+    "raw_addresses:2",
+    "invented_identifiers:8"
+   ],
+   "unknown_identifiers": [
+    "bitmap",
+    "build",
+    "colour",
+    "dst",
+    "map",
+    "pixels",
+    "remap",
+    "src"
+   ],
+   "function": "wremap"
+  }
+ ]
+}

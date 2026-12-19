@@ -1,0 +1,7 @@
+void bell()
+{
+  char reg_ebx[0x34];
+  reg_ebx[0x17] = 0xe;
+  reg_ebx[0x18] = 0x7;
+  __dpmi_int(0x10, reg_ebx);
+}

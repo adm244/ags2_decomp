@@ -42,3 +42,8 @@ This table is updated manually and represents current status of code in the repo
 |  2.70   |  0%  |  0%  |  0%  |
 |  2.71   |  0%  |  0%  |  0%  |
 |  2.72   |  0%  |  0%  |  0%  |
+
+> 2.06, 2.07, 2.20 and 2.50 have a scaffolded directory in this fork: the
+> original images are unpacked into `orig/`, function symbols were transferred
+> from the previous version, and `src/` is still the 2.05 baseline. See each
+> version README and `docs/research/` for the pending deltas.

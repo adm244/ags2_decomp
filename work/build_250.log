@@ -1,0 +1,49 @@
+g++ -c -I. -I../deps/allegro -I../deps/libamp/src -I../deps/jgmod/src -I../deps/seer -o ac.o ac.cpp
+In file included from ac.cpp:36:
+acroom.h:1309: warning: implicit declaration of function `int __builtin_offsetof(...)'
+acroom.h:1309: parse error before `,'
+acroom.h:1310: parse error before `,'
+ac.cpp: In function `int CreateGraphicOverlay(int, int, int, int)':
+ac.cpp:4013: warning: initialization to `int' from `BITMAP *' lacks a cast
+ac.cpp:4014: warning: passing `int' to argument 1 of `wsetscreen(BITMAP *)' lacks a cast
+ac.cpp:4015: warning: passing `int' to argument 1 of `bitmap_mask_color(BITMAP *)' lacks a cast
+ac.cpp:4015: warning: passing `int' to argument 1 of `clear_to_color(BITMAP *, int)' lacks a cast
+ac.cpp:4017: warning: passing `int' to argument 4 of `add_screen_overlay(int, int, int, BITMAP *)' lacks a cast
+ac.cpp: In function `int CreateTextOverlay(int, int, int, int, int, char * ...)':
+ac.cpp:1985: too many arguments to function `_display_at(int, int, int, char *, int, int)'
+ac.cpp:4046: at this point in file
+ac.cpp:4046: warning: return of void value in function returning non-void
+ac.cpp: In function `int GetObjectAt(int, int)':
+ac.cpp:2516: too many arguments to function `is_pos_in_sprite(int, int, int, int, int)'
+ac.cpp:4292: at this point in file
+ac.cpp: In function `int IsMusicPlaying()':
+ac.cpp:4495: void value not ignored as it ought to be
+ac.cpp: In function `void MergeObject(int)':
+ac.cpp:4590: warning: initialization to `int' from `BITMAP *' lacks a cast
+ac.cpp:4598: warning: assignment to `BITMAP *' from `int' lacks a cast
+ac.cpp: In function `void MoveCharacterBlocking(int, int, int, int)':
+ac.cpp:4613: warning: passing `short int *' to argument 2 of `do_main_cycle(int, int)' lacks a cast
+ac.cpp: In function `void MoveCharacterStraight(int, int, int)':
+ac.cpp:4642: warning: implicit declaration of function `int can_see_from(...)'
+ac.cpp: In function `void SaveGameSlot(int, char *)':
+ac.cpp:667: too many arguments to function `save_room_data_segment()'
+ac.cpp:4920: at this point in file
+ac.cpp: In function `void SeekMODPattern(int)':
+ac.cpp:4945: void value not ignored as it ought to be
+ac.cpp: In function `void SetLabelText(int, int, char *)':
+ac.cpp:5145: warning: implicit declaration of function `int StrLen(...)'
+ac.cpp: In function `void ShakeScreen(int)':
+ac.cpp:5411: warning: initialization to `int' from `BITMAP *' lacks a cast
+ac.cpp:5413: warning: implicit declaration of function `int platform_delay(...)'
+ac.cpp:5414: warning: passing `int' to argument 1 of `blit(BITMAP *, BITMAP *, int, int, int, int, int, int)' lacks a cast
+../deps/allegro/allegro.h:1478: too few arguments to function `void blit(struct BITMAP *, struct BITMAP *, int, int, int, int, int, int)'
+ac.cpp:5414: at this point in file
+ac.cpp:5415: warning: passing `int' to argument 1 of `blit(BITMAP *, BITMAP *, int, int, int, int, int, int)' lacks a cast
+ac.cpp:5415: warning: passing `int' to argument 2 of `blit(BITMAP *, BITMAP *, int, int, int, int, int, int)' lacks a cast
+../deps/allegro/allegro.h:1478: too few arguments to function `void blit(struct BITMAP *, struct BITMAP *, int, int, int, int, int, int)'
+ac.cpp:5415: at this point in file
+ac.cpp:5418: warning: passing `int' to argument 1 of `blit(BITMAP *, BITMAP *, int, int, int, int, int, int)' lacks a cast
+../deps/allegro/allegro.h:1478: too few arguments to function `void blit(struct BITMAP *, struct BITMAP *, int, int, int, int, int, int)'
+ac.cpp:5418: at this point in file
+ac.cpp:5419: warning: passing `int' to argument 1 of `destroy_bitmap(BITMAP *)' lacks a cast
+make.exe: *** [ac.o] Error 1

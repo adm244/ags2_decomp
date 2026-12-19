@@ -1,0 +1,819 @@
+{
+ "2.07": {
+  "counts": {
+   "before": {
+    "entries": 293,
+    "distinct_starts": 282,
+    "export_functions_with_symbol_at_measured_address": 95,
+    "export_functions_with_their_name_in_list": 95,
+    "export_functions_total": 95
+   },
+   "after": {
+    "entries": 660,
+    "distinct_starts": 642,
+    "export_functions_with_symbol_at_measured_address": 95,
+    "export_functions_with_their_name_in_list": 95,
+    "export_functions_total": 95
+   },
+   "entries_by_match": {
+    "exact": 557,
+    "fuzzy": 58,
+    "export": 45
+   },
+   "entries_by_kind": {
+    "transferred": 597,
+    "export-boundary": 45,
+    "export-alias": 18
+   },
+   "entries_by_method": {
+    "exact": 472,
+    "exact-order": 2,
+    "fuzzy": 49,
+    "export-boundary": 45,
+    "export-alias": 18,
+    "export-anchor-exact": 44,
+    "export-anchor-fuzzy": 6,
+    "exact-monotonic": 24
+   },
+   "entries_by_source_version": {
+    "2.06": 597,
+    "2.07": 63
+   },
+   "entries_by_origin_version": {
+    "2.06": 597,
+    "2.07": 63
+   },
+   "transferred_exact": 542,
+   "transferred_fuzzy": 55,
+   "export_aliases": 18,
+   "export_boundary_only": 45,
+   "unresolved_base_groups": 16,
+   "unresolved_base_entries": 16,
+   "mislabels_dropped": 1,
+   "homonym_names": 3,
+   "duplicate_names": 16
+  },
+  "validation": {
+   "format_ok": true,
+   "sorted_by_start": true,
+   "duplicate_name_start": 0,
+   "range_valid": true,
+   "overlapping_starts": 0,
+   "overlaps": [],
+   "all_export_function_addresses_have_their_export_name": true,
+   "end_boundary_bad": 0
+  },
+  "exports_without_body_evidence": [
+   "AreCharObjColliding",
+   "AreObjectsColliding",
+   "CDAudio",
+   "CapturedPrint",
+   "ChangeCharacterView",
+   "Debug",
+   "DisableInterface",
+   "EnableInterface",
+   "EndCapture",
+   "FaceLocation",
+   "FileClose",
+   "FileRead",
+   "FileReadInt",
+   "FileWriteInt",
+   "GetCurrentMusic",
+   "GetGlobalInt",
+   "GetLanguageString",
+   "GetPalette",
+   "GetPlayerCharacter",
+   "InterfaceOff",
+   "InterfaceOn",
+   "LoseInventory",
+   "MoveCharacterDirect",
+   "NewRoomEx",
+   "PauseGame",
+   "PlayMusic",
+   "QuitGame",
+   "ReleaseCharacterView",
+   "RemoveWalkableArea",
+   "RestartGame",
+   "RestoreWalkableArea",
+   "SetBackgroundFrame",
+   "SetDialogOption",
+   "SetGlobalInt",
+   "SetLabelText",
+   "SetMusicMasterVolume",
+   "SetMusicRepeat",
+   "SetMusicVolume",
+   "SetObjectFrame",
+   "SetObjectGraphic",
+   "SetPlayerCharacter",
+   "SetSoundVolume",
+   "ShakeScreen",
+   "UnPauseGame",
+   "Wait"
+  ],
+  "unresolved_names": [
+   [
+    "load_new_room"
+   ],
+   [
+    "remove_popup_interface"
+   ],
+   [
+    "process_interface_click"
+   ],
+   [
+    "check_controls"
+   ],
+   [
+    "printtext"
+   ],
+   [
+    "draw_interface"
+   ],
+   [
+    "draw_topbar"
+   ],
+   [
+    "setup_sierra_interface"
+   ],
+   [
+    "draw_button_background"
+   ],
+   [
+    "_display_at"
+   ],
+   [
+    "is_pos_on_character"
+   ],
+   [
+    "walk_character"
+   ],
+   [
+    "update_music_volume"
+   ],
+   [
+    "main"
+   ],
+   [
+    "set"
+   ],
+   [
+    "__crt1_startup"
+   ]
+  ]
+ },
+ "2.20": {
+  "counts": {
+   "before": {
+    "entries": 221,
+    "distinct_starts": 221,
+    "export_functions_with_symbol_at_measured_address": 35,
+    "export_functions_with_their_name_in_list": 26,
+    "export_functions_total": 153
+   },
+   "after": {
+    "entries": 660,
+    "distinct_starts": 642,
+    "export_functions_with_symbol_at_measured_address": 153,
+    "export_functions_with_their_name_in_list": 153,
+    "export_functions_total": 153
+   },
+   "entries_by_match": {
+    "exact": 495,
+    "fuzzy": 106,
+    "export": 59
+   },
+   "entries_by_kind": {
+    "transferred": 600,
+    "export-alias": 1,
+    "export-boundary": 59
+   },
+   "entries_by_method": {
+    "exact": 421,
+    "fuzzy": 50,
+    "exact-monotonic": 17,
+    "exact-order": 2,
+    "export-anchor-fuzzy": 56,
+    "export-alias": 1,
+    "export-boundary": 59,
+    "export-anchor-exact": 54
+   },
+   "entries_by_source_version": {
+    "2.07": 600,
+    "2.20": 60
+   },
+   "entries_by_origin_version": {
+    "2.06": 539,
+    "2.07": 61,
+    "2.20": 60
+   },
+   "transferred_exact": 494,
+   "transferred_fuzzy": 106,
+   "export_aliases": 1,
+   "export_boundary_only": 59,
+   "unresolved_base_groups": 59,
+   "unresolved_base_entries": 60,
+   "mislabels_dropped": 0,
+   "homonym_names": 2,
+   "duplicate_names": 10
+  },
+  "validation": {
+   "format_ok": true,
+   "sorted_by_start": true,
+   "duplicate_name_start": 0,
+   "range_valid": true,
+   "overlapping_starts": 0,
+   "overlaps": [],
+   "all_export_function_addresses_have_their_export_name": true,
+   "end_boundary_bad": 0
+  },
+  "exports_without_body_evidence": [
+   "AreCharactersColliding",
+   "CallGlobalScript",
+   "CreateGraphicOverlay",
+   "CreateTextOverlay",
+   "DisableHotspot",
+   "DisplaySpeechBackground",
+   "EnableHotspot",
+   "FileReadRawChar",
+   "FileReadRawInt",
+   "FlipScreen",
+   "FollowCharacter",
+   "FollowCharacterEx",
+   "GetBackgroundFrame",
+   "GetGameSpeed",
+   "GetHotspotAt",
+   "GetLocationType",
+   "GetObjectAt",
+   "GetObjectX",
+   "GetObjectY",
+   "GetSaveSlotDescription",
+   "GetSliderValue",
+   "GetTime",
+   "GetViewportX",
+   "GetViewportY",
+   "InputBox",
+   "IsMusicPlaying",
+   "IsObjectAnimating",
+   "IsSoundPlaying",
+   "MergeObject",
+   "MoveCharacterBlocking",
+   "MoveCharacterStraight",
+   "MoveObjectDirect",
+   "MoveOverlay",
+   "ReleaseViewport",
+   "RemoveOverlay",
+   "ResetRoom",
+   "RestoreGameSlot",
+   "SaveGameSlot",
+   "SeekMODPattern",
+   "SetActiveInventory",
+   "SetButtonPic",
+   "SetCharacterClickable",
+   "SetCharacterIdle",
+   "SetCharacterSpeed",
+   "SetCharacterTransparency",
+   "SetGUIPosition",
+   "SetInvItemPic",
+   "SetObjectTransparency",
+   "SetScreenTransition",
+   "SetSkipSpeech",
+   "SetSliderValue",
+   "SetTalkingColor",
+   "SetTextOverlay",
+   "SetViewport",
+   "SetVoiceMode",
+   "SetWalkBehindBase",
+   "StopDialog",
+   "StrFormat",
+   "StringToInt"
+  ],
+  "unresolved_names": [
+   [
+    "wtextcolor"
+   ],
+   [
+    "wbutt"
+   ],
+   [
+    "save_lzw"
+   ],
+   [
+    "load_lzw"
+   ],
+   [
+    "save_room"
+   ],
+   [
+    "encrypt_text"
+   ],
+   [
+    "load_main_block"
+   ],
+   [
+    "load_room"
+   ],
+   [
+    "pack_fopen"
+   ],
+   [
+    "prepare_text_script"
+   ],
+   [
+    "post_script_cleanup"
+   ],
+   [
+    "run_text_script"
+   ],
+   [
+    "run_text_script_iparam"
+   ],
+   [
+    "run_text_script_2iparam"
+   ],
+   [
+    "add_screen_overlay"
+   ],
+   [
+    "my_fade_in"
+   ],
+   [
+    "process_event"
+   ],
+   [
+    "fix_player_sprite"
+   ],
+   [
+    "update_stuff"
+   ],
+   [
+    "sort_out_walk_behinds"
+   ],
+   [
+    "add_to_sprite_list"
+   ],
+   [
+    "draw_sprite_list"
+   ],
+   [
+    "draw_screen_background"
+   ],
+   [
+    "update_screen"
+   ],
+   [
+    "quit"
+   ],
+   [
+    "break_up_text_into_lines"
+   ],
+   [
+    "DisplaySpeech"
+   ],
+   [
+    "AnimateCharacter"
+   ],
+   [
+    "fli_callback"
+   ],
+   [
+    "is_pos_in_sprite"
+   ],
+   [
+    "check_click_on_object"
+   ],
+   [
+    "move_object"
+   ],
+   [
+    "do_movelist_move"
+   ],
+   [
+    "SetPalette",
+    "scSetPal"
+   ],
+   [
+    "GetPalette"
+   ],
+   [
+    "do_conversation"
+   ],
+   [
+    "find_highest_room_entered"
+   ],
+   [
+    "__actual_invscreen"
+   ],
+   [
+    "mainloop"
+   ],
+   [
+    "draw"
+   ],
+   [
+    "draw"
+   ],
+   [
+    "draw"
+   ],
+   [
+    "clibfilesize"
+   ],
+   [
+    "cliboffset"
+   ],
+   [
+    "clibfopen"
+   ],
+   [
+    "_getpixel"
+   ],
+   [
+    "_putpixel"
+   ],
+   [
+    "bmp_read_line"
+   ],
+   [
+    "bmp_write_line"
+   ],
+   [
+    "abort"
+   ],
+   [
+    "init_dirent_table"
+   ],
+   [
+    "get_inode_from_sda"
+   ],
+   [
+    "stat_assist"
+   ],
+   [
+    "stat"
+   ],
+   [
+    "strdup"
+   ],
+   [
+    "strtoul"
+   ],
+   [
+    "itoa"
+   ],
+   [
+    "setjmp"
+   ],
+   [
+    "_is_remote_drive"
+   ]
+  ]
+ },
+ "2.50": {
+  "counts": {
+   "before": {
+    "entries": 181,
+    "distinct_starts": 181,
+    "export_functions_with_symbol_at_measured_address": 31,
+    "export_functions_with_their_name_in_list": 19,
+    "export_functions_total": 243
+   },
+   "after": {
+    "entries": 694,
+    "distinct_starts": 675,
+    "export_functions_with_symbol_at_measured_address": 243,
+    "export_functions_with_their_name_in_list": 243,
+    "export_functions_total": 243
+   },
+   "entries_by_match": {
+    "exact": 427,
+    "fuzzy": 173,
+    "export": 94
+   },
+   "entries_by_kind": {
+    "transferred": 599,
+    "export-boundary": 94,
+    "export-alias": 1
+   },
+   "entries_by_method": {
+    "exact": 373,
+    "fuzzy": 54,
+    "exact-order": 1,
+    "export-boundary": 94,
+    "export-anchor-fuzzy": 118,
+    "export-anchor-exact": 48,
+    "export-alias": 1,
+    "exact-monotonic": 5
+   },
+   "entries_by_source_version": {
+    "2.20": 599,
+    "2.50": 95
+   },
+   "entries_by_origin_version": {
+    "2.06": 482,
+    "2.50": 95,
+    "2.07": 58,
+    "2.20": 59
+   },
+   "transferred_exact": 427,
+   "transferred_fuzzy": 172,
+   "export_aliases": 1,
+   "export_boundary_only": 94,
+   "unresolved_base_groups": 61,
+   "unresolved_base_entries": 61,
+   "mislabels_dropped": 0,
+   "homonym_names": 1,
+   "duplicate_names": 2
+  },
+  "validation": {
+   "format_ok": true,
+   "sorted_by_start": true,
+   "duplicate_name_start": 0,
+   "range_valid": true,
+   "overlapping_starts": 0,
+   "overlaps": [],
+   "all_export_function_addresses_have_their_export_name": true,
+   "end_boundary_bad": 0
+  },
+  "exports_without_body_evidence": [
+   "AnimateCharacter",
+   "CallRoomScript",
+   "ChangeCursorGraphic",
+   "ChangeCursorHotspot",
+   "DisplayAtY",
+   "DisplayMessageAtY",
+   "DisplaySpeechAt",
+   "EndCutscene",
+   "FileIsEOF",
+   "FileWriteRawLine",
+   "GetCharacterAt",
+   "GetGUIAt",
+   "GetGUIObjectAt",
+   "GetMIDIPosition",
+   "GetMP3PosMillis",
+   "GetMessageText",
+   "GetObjectGraphic",
+   "GetTextBoxText",
+   "GetTranslation",
+   "GetTranslationName",
+   "GetWalkableAreaAt",
+   "IsButtonDown",
+   "IsGUIOn",
+   "IsInterfaceEnabled",
+   "IsKeyPressed",
+   "IsMusicVoxAvailable",
+   "IsObjectMoving",
+   "IsTimerExpired",
+   "IsTranslationAvailable",
+   "IsVoxAvailable",
+   "ListBoxAdd",
+   "ListBoxClear",
+   "ListBoxDirList",
+   "ListBoxGetItemText",
+   "ListBoxGetNumItems",
+   "ListBoxGetSelected",
+   "ListBoxSaveGameList",
+   "ListBoxSetSelected",
+   "ListBoxSetTopItem",
+   "MoveCharacterPath",
+   "MoveToWalkableArea",
+   "ParseText",
+   "PlayAmbientSound",
+   "PlayMP3File",
+   "PlaySpeech",
+   "PlayVideo",
+   "RawClearScreen",
+   "RawDrawImage",
+   "RawDrawLine",
+   "RawDrawTriangle",
+   "RawPrint",
+   "RawPrintMessageWrapped",
+   "RawRestoreScreen",
+   "RawSaveScreen",
+   "RawSetColor",
+   "RunCharacterInteraction",
+   "RunHotspotInteraction",
+   "RunInventoryInteraction",
+   "RunObjectInteraction",
+   "Said",
+   "SaidUnknownWord",
+   "SeekMIDIPosition",
+   "SeekMP3PosMillis",
+   "SetAreaLightLevel",
+   "SetCharacterBaseline",
+   "SetCharacterIgnoreLight",
+   "SetCharacterIgnoreWalkbehinds",
+   "SetCharacterProperty",
+   "SetFrameSound",
+   "SetGUIBackgroundPic",
+   "SetInvDimensions",
+   "SetLabelFont",
+   "SetMouseBounds",
+   "SetNextCursorMode",
+   "SetNormalFont",
+   "SetObjectBaseline",
+   "SetObjectClickable",
+   "SetObjectIgnoreWalkbehinds",
+   "SetRestartPoint",
+   "SetSpeechFont",
+   "SetSpeechStyle",
+   "SetSpeechVolume",
+   "SetTextBoxText",
+   "SetTimer",
+   "StartCutscene",
+   "StopAmbientSound",
+   "StopMusic",
+   "StrCaseComp",
+   "StrGetCharAt",
+   "StrToLowerCase",
+   "StrToUpperCase",
+   "TintScreen",
+   "WaitKey",
+   "WaitMouseKey"
+  ],
+  "unresolved_names": [
+   [
+    "vga256"
+   ],
+   [
+    "wloadfont"
+   ],
+   [
+    "wtextbackground"
+   ],
+   [
+    "wgettextwidth"
+   ],
+   [
+    "wouttextxy"
+   ],
+   [
+    "allocall"
+   ],
+   [
+    "freeall"
+   ],
+   [
+    "loadcompressed_allegro"
+   ],
+   [
+    "INIerror"
+   ],
+   [
+    "dj_timer_handler"
+   ],
+   [
+    "write_screen"
+   ],
+   [
+    "cremovemenu"
+   ],
+   [
+    "setup_for_dialog"
+   ],
+   [
+    "my_fade_from_range"
+   ],
+   [
+    "main_loop_until"
+   ],
+   [
+    "run_animation"
+   ],
+   [
+    "find_next_enabled_cursor"
+   ],
+   [
+    "offset_over_inv"
+   ],
+   [
+    "poll_mp3"
+   ],
+   [
+    "ensure_text_valid"
+   ],
+   [
+    "CaptureScreen"
+   ],
+   [
+    "EndCapture"
+   ],
+   [
+    "CapturedPrint"
+   ],
+   [
+    "make_ts_func_name"
+   ],
+   [
+    "play_sound"
+   ],
+   [
+    "run_event_block"
+   ],
+   [
+    "check_click_on_character"
+   ],
+   [
+    "stopmusic"
+   ],
+   [
+    "CallGlobalScript"
+   ],
+   [
+    "GetLanguageString"
+   ],
+   [
+    "get_graph_variable"
+   ],
+   [
+    "set_graph_variable"
+   ],
+   [
+    "fget_long"
+   ],
+   [
+    "run_graph_script"
+   ],
+   [
+    "GameStruct"
+   ],
+   [
+    "RoomStatus"
+   ],
+   [
+    "roomstruct"
+   ],
+   [
+    "fixtoi"
+   ],
+   [
+    "_getpixel"
+   ],
+   [
+    "_putpixel"
+   ],
+   [
+    "clear_to_color"
+   ],
+   [
+    "draw_sprite"
+   ],
+   [
+    "rectfill"
+   ],
+   [
+    "line"
+   ],
+   [
+    "hline"
+   ],
+   [
+    "putpixel"
+   ],
+   [
+    "getpixel"
+   ],
+   [
+    "introdialog"
+   ],
+   [
+    "pressedon"
+   ],
+   [
+    "pressedon"
+   ],
+   [
+    "init_language_text"
+   ],
+   [
+    "setupmain"
+   ],
+   [
+    "GetLanguageString"
+   ],
+   [
+    "mnewcursor"
+   ],
+   [
+    "can_see_from"
+   ],
+   [
+    "try_this_square"
+   ],
+   [
+    "__find_route"
+   ],
+   [
+    "fixtoi"
+   ],
+   [
+    "setup_screens"
+   ],
+   [
+    "sin"
+   ],
+   [
+    "strtok"
+   ]
+  ]
+ }
+}

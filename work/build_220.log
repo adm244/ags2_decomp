@@ -1,0 +1,32 @@
+g++ -c -I. -I../deps/allegro -I../deps/libamp/src -I../deps/jgmod/src -I../deps/seer -o ac.o ac.cpp
+ac.cpp: In function `void CallGlobalScript(char *)':
+ac.cpp:3961: `struct scInstance' has no member named `scriptname'
+ac.cpp:3965: warning: passing `char *' to argument 3 of `run_text_script_2iparam(scInstance *, char *, int, int)' lacks a cast
+ac.cpp:583: too few arguments to function `int run_text_script_2iparam(struct scInstance *, char *, int, int)'
+ac.cpp:3965: at this point in file
+ac.cpp: In function `int CreateTextOverlay(int, int, int, int, int, char * ...)':
+ac.cpp:2012: too many arguments to function `_display_at(int, int, int, char *, int, int)'
+ac.cpp:4017: at this point in file
+ac.cpp:4017: warning: return of void value in function returning non-void
+ac.cpp: In function `int GetLocationType(int, int)':
+ac.cpp:4127: warning: implicit declaration of function `int GetObjectAt(...)'
+ac.cpp: In function `int GetObjectAt(int, int)':
+ac.cpp:2545: too many arguments to function `is_pos_in_sprite(int, int, int, int, int)'
+ac.cpp:4145: at this point in file
+ac.cpp: In function `int IsMusicPlaying()':
+ac.cpp:4229: void value not ignored as it ought to be
+ac.cpp: In function `void MoveCharacterBlocking(int, int, int, int)':
+ac.cpp:4287: warning: implicit declaration of function `int MoveCharacterDirect(...)'
+ac.cpp:4289: warning: passing `short int *' to argument 2 of `do_main_cycle(int, int)' lacks a cast
+ac.cpp: In function `void SaveGameSlot(int, char *)':
+ac.cpp:4419: `scrnheight' undeclared (first use this function)
+ac.cpp:4419: (Each undeclared identifier is reported only once
+ac.cpp:4419: for each function it appears in.)
+ac.cpp: In function `void SeekMODPattern(int)':
+ac.cpp:4473: void value not ignored as it ought to be
+ac.cpp: In function `void SetObjectTransparency(int, int)':
+ac.cpp:4641: `struct RoomObject' has no member named `transparency'
+ac.cpp:4643: `struct RoomObject' has no member named `transparency'
+ac.cpp: In function `void ShakeScreen(int)':
+ac.cpp:4732: `scrnheight' undeclared (first use this function)
+make.exe: *** [ac.o] Error 1

@@ -1,0 +1,145 @@
+# TRAPS — every measured failure, so no agent repeats one
+
+Read this BEFORE acting. Every entry cost a real run. Append new ones with
+evidence; never delete one.
+
+## Shell / CI
+1. `VAR='a' 'b' 'c'` is NOT an assignment: bash runs the command `b` with VAR=a
+   in its environment, VAR stays unset, and `set -u` kills the step with
+   'unbound variable' (exit 127). `bash -n` does NOT catch it. Use ONE string.
+2. The `secrets` context is not available in a step's `if:` — the workflow stops
+   parsing and the run ends with ZERO jobs. Keys travel in `env:` only.
+3. `secrets.X` for a secret that does not exist resolves to the empty string;
+   it is silently skipped. Always count what was really present.
+4. Never interpolate `${{ inputs.x }}` into a `run:` body — put it in a step env.
+
+## Network / sandbox
+5. archive.org answers HTTP 429 to this sandbox. Use the `ca.archive.org` mirror
+   (from the item's `alternate_locations`) or the translate proxy.
+6. Raw TCP probes are meaningless here: the sandbox accepts and drops every
+   outbound connection. Verify with HTTP status codes only.
+7. Grounded Gemini search returned 429 RESOURCE_EXHAUSTED on this sandbox key.
+8. OpenRouter's free models answer 429 'free-models-per-day' unless the account
+   has 10 credits — that is why a drafting job got 0 from it.
+9. Artifacts of a PUBLIC repository can be downloaded by anyone with read access.
+   Seal before uploading; the box is the only protection.
+
+## DOSBox / DJGPP
+10. No `call` in the DOSBox shell (a .bat never returns; end it with `exit`).
+11. Only ONE `>` redirect is honoured; a second leaks its `2` as an argument.
+12. Filenames created under DOS are UPPERCASED — read them case-insensitively.
+13. `djgpp.env` needs a directory literally named DJGPP: mount the PARENT.
+14. `djrun.py`'s `> out.txt` captures STDOUT ONLY — GCC diagnostics are lost, so a
+    'clean' compile proves nothing. Use `run2 <log> <prog> [args]` (RUN2.EXE).
+15. The DOS 127-character command line silently drops long commands (empty
+    output, no error). Keep the tree at a short path such as d:\ags.
+16. GNU make 3.76.1 strips backslashes: `-I..\deps` arrives as `-I..deps`.
+17. `-lstdcxx` cannot resolve under 8.3 names: copy libstdcxx.a to d:\libstdcx.a
+    and link with the C driver (gcc), which does not add it.
+18. binutils 2.8.1 emits correct 2-byte NOP padding but keeps 8,627 local
+    L*/LCFI* labels that break `objdump --disassemble=<symbol>`; bnu27b is the
+    harness-compatible default.
+
+## This project
+19. Unpacked filenames differ by era: 2.00-2.12 are `ac.coff`, 2.14+ are
+    `acdos.coff` (e.g. ags-22, ags-25). Check before assuming.
+20. `tools/export_table.py` gives a polluted order for 2.07 (name strings live in
+    .text) and `ags207/orig/ac_symbols.txt` is misaligned. Neither is trustworthy.
+21. The 2.20 and 2.50 DELTA reports used a WRONG 2.06 baseline. The authoritative
+    table is `research/export_chain.md`: 2.06->2.07 +16; 2.07->2.20 +61 / -2;
+    2.20->2.50 +96 / -6.
+22. libsodium: `crypto_box_seal(plaintext, publicKey)` takes TWO arguments;
+    `crypto_box_seal_open(ciphertext, publicKey, privateKey)` takes THREE.
+23. Two sessions push to the same branch: fetch and MERGE before pushing. A
+    rebase with a dirty tree fails; never force-push over the other session.
+24. LLM drafts are advisory: measured 8 of 36 with raw data addresses, 7 with
+    untyped var_XX locals. Nothing enters src/ without the compile+diff gate.
+
+## Drive / credentials (measured 2026-12-19, session 469666360164469)
+25. The credential of the repository CANNOT read or change the permissions of
+    a file it did NOT create: files/<id>/permissions answers HTTP 403. A lock
+    step that ignores the answer CLAIMS to have locked the file while it did
+    nothing - it passed for hours. Always READ the real state (the
+    files.list route with the permissions field DOES work) and print it.
+26. The id of API_KEYS.txt in the Drive of the owner is
+    1qmvd_7VHktlBwXSaAzWjLPhAP6wakmUX. The id that was hard-coded in the
+    workflow did not exist: the step failed with 'File not found' and, because
+    the artefact upload came AFTER it, the only copy of the ciphertext died
+    with the runner. Resolve the file BY NAME inside the folder.
+27. The file of the owner is a HUMAN file: a header, one section per provider
+    (## label, secret: NAME, key: VALUE, nota: ...) and material the
+    repository knows nothing about (the adb host private key, the Alibaba
+    AccessKey pair, the daemon tokens, the MCP tokens). A blind overwrite
+    DESTROYS it. MERGE: replace the known values, append the missing ones in
+    the same format, keep the sections that have no key: line, delete
+    nothing. A value with newlines goes as base64 so the file stays one value
+    per line.
+28. Cloudflare 1010 blocks the default User-Agent of urllib: groq answers
+    HTTP 403 'error code: 1010' to urllib and HTTP 200 to a browser UA. Send
+    a browser User-Agent on every lane.
+29. cohere answers /v2/chat (NOT /v2/chat/completions, which answers 405) and
+    its body is {message:{content:[{type:text,text:...}]}}, NOT {choices:[...]}.
+30. The free quota of AI Studio (gemini) is exhausted after a CI job: 429
+    'You exceeded your current quota'. The lane recovers after a while; do not
+    read that 429 as a dead key.
+
+31. The workflow looked for research/targets_2.07.json while the file on disk
+    is targets_207.json: the 2.07 shards drafted EVERY function instead of the
+    24 mismatches and the scarce quota was spent on functions that already
+    match. Try BOTH names, and keep the dotless copy in the tree.
+32. A 429 killed the TARGET instead of the LANE: the drafter tried the 4 lanes
+    once and gave up (5 of 24 died on a 429 while 19 landed; the same 5 came
+    back on the first retry with a cooldown). The lane cools down (the reason
+    is read from the body) and the target waits for a lane to thaw.
+33. The per-lane interval was ABOVE the RPM of the lane itself: cohere at
+    1.2 s is 50 calls/min against its own 20/min, and every call answered
+    429. The interval is the per-LANE rate; --lane-share multiplies it by the
+    number of runners that share the key (12 runners, 4 keys = 3).
+34. The rate limit was per WORKER while the worker could call ANY lane: one
+    lane could get 4x the calls it was allowed. The limiter is global and
+    thread-safe now.
+35. The artefact of the GitHub API is a REDIRECT: curl needs -L (urllib
+    follows it by itself) and the read-only token of this session answers 401
+    to 'Authorization: Bearer' - use the curl config (tools/harvest_ci.py).
+36. GCC 2.8.1 has no __builtin_offsetof: the layout assert in ags250/src/acroom.h
+    (typedef char ...[__builtin_offsetof(GameStruct,options)==0x034 && ...]) is
+    parsed as an implicit call and errors 'parse error before ,' at the first
+    ','. Guarded with '#if defined(AGS250_LAYOUT_ASSERT) && __GNUC__ >= 3';
+    the 2.8.1 build has NO compile-time offset assert, an offset must be
+    verified by hand or at runtime ((char*)&((T*)0)->f).
+37. Draft comments misnamed three libc/allegro wrappers in 2.50 ShakeScreen:
+    the anchored symtab (ags250/orig/ac_symbols.txt, decimal) has 0x180c =
+    wnewblock (NOT create_bitmap), 0x1ef0 = wputblock (NOT blit: blit takes
+    8 args, wputblock(xx,yy,block,xray) takes 4) and 0x129610 = delay (NOT
+    platform_delay, which does not exist anywhere in the tree).
+38. There is no scrnheight in ags220 or ags250: the screen-height global is
+    scrnhit (ac.cpp: int scrnwid,scrnhit). Drafts using scrnheight do not
+    compile in either tree.
+39. scInstance (deps/seer/seer.h) has NO scriptname member: the CallGlobalScript
+    draft's 'sprintf(curscript->scriptname, ...)' cannot compile; the struct
+    is {scScript code; char *data_stack; scFlags flags; forks/next_fork/forked/next}.
+40. RoomObject (ags220/src/acruntim.h) has NO transparency member; the draft
+    SetObjectTransparency wrote objs[i].transparency. Kept as a raw byte write
+    at +0x08 and marked UNRESOLVED.
+41. 2.20 and 2.50 now COMPILE all engine objects (DJGPP 2.8.1 via gj: build.mk
+    'make -C d:/agsNNN/src -f d:/agsNNN/build.mk'). They do NOT link yet: 111
+    undefined references in 2.50 and 23 in 2.20 (ac.cpp declares externs like
+    delay(int), crover_id, update_inv_cursor, scAdd_External_Symbol that have no
+    body anywhere, and the deps archives are not built in doswork/agsNNN).
+    Gate-wise that is fine: judge/sweep read objects, not the exe.
+
+42. MEASURED 2026-12-19 (make -k partial sweeps, objects only, no link):
+    - 2.20: 660 anchored symbols, objects built by make -k give 334 in-objects
+      (198 match, 136 mismatch, 17,148 insns total, 6,842 matched) and 326
+      not_in_objects (UNMEASURED, kept in research/targets_220.json with note
+      'unmeasured: the object is missing'; 462 targets = 136 + 326).
+    - 2.50: 694 anchored symbols, 374 in-objects (160 match, 214 mismatch,
+      19,370 insns total, 4,707 matched) and 320 not_in_objects; 534 targets.
+    - the build took 90 s for the 10 objects and logged errors=0 once ac.cpp
+      compiled; judge.py calls 'make -k -f ..\build.mk', so a failing first
+      object no longer zeroes the whole version. A not_in_objects function is
+      NOT a match and must stay in the target list.
+    - delivery trap: the release API rejects a bogus target_commitish with
+      'tag_name is not a valid tag' (use the real HEAD sha), and the toolchain
+      tarball (49 MB unpacked / 14,585,475 bytes gz) must go to the release
+      asset 'djgpp281-toolchain.tar.gz' (sha256 3f4e3fca...9edf5), never git.

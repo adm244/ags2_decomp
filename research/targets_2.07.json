@@ -1,0 +1,796 @@
+{
+ "version": "2.07",
+ "generated_from": "work/sweep_207_anchored.json",
+ "engine_functions": 322,
+ "matched": 283,
+ "mismatched": 39,
+ "insn_total": 24126,
+ "insn_matched": 16402,
+ "counts": {
+  "match": 283,
+  "mismatch": 39,
+  "not_in_objects": 338
+ },
+ "targets": [
+  {
+   "name": "printchar",
+   "start": "8080",
+   "end": "8626",
+   "target_insns": 180,
+   "object_insns": 134,
+   "first_diff": {
+    "target": {
+     "addr": 8083,
+     "text": "sub    esp,0x18",
+     "norm": "sub esp,0x18"
+    },
+    "object": {
+     "addr": 2547,
+     "text": "sub    esp,0x14",
+     "norm": "sub esp,0x14"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "wgettextwidth",
+   "start": "8628",
+   "end": "8761",
+   "target_insns": 41,
+   "object_insns": 40,
+   "first_diff": {
+    "target": {
+     "addr": 8747,
+     "text": "imul   edx,DWORD PTR ds:0xb54ac",
+     "norm": "imul edx,DWORD PTR ds:G"
+    },
+    "object": {
+     "addr": 3063,
+     "text": "mov    eax,edx",
+     "norm": "mov eax,edx"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "wgettextheight",
+   "start": "8764",
+   "end": "8913",
+   "target_insns": 47,
+   "object_insns": 46,
+   "first_diff": {
+    "target": {
+     "addr": 8899,
+     "text": "imul   edx,DWORD PTR ds:0xb54ac",
+     "norm": "imul edx,DWORD PTR ds:G"
+    },
+    "object": {
+     "addr": 3207,
+     "text": "mov    eax,edx",
+     "norm": "mov eax,edx"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "wremap",
+   "start": "9180",
+   "end": "9731",
+   "target_insns": 117,
+   "object_insns": 117,
+   "first_diff": {
+    "target": {
+     "addr": 9190,
+     "text": "mov    DWORD PTR [ebp-0x4],0x0",
+     "norm": "mov DWORD PTR [ebp-0x4],0x0"
+    },
+    "object": {
+     "addr": 3490,
+     "text": "mov    DWORD PTR [ebp-0x4],0x1",
+     "norm": "mov DWORD PTR [ebp-0x4],0x1"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "loadcompressed_allegro",
+   "start": "13140",
+   "end": "13345",
+   "target_insns": 71,
+   "object_insns": 78,
+   "first_diff": {
+    "target": {
+     "addr": 13146,
+     "text": "mov    eax,DWORD PTR [ebp+0xc]",
+     "norm": "mov eax,DWORD PTR [ebp+0xc]"
+    },
+    "object": {
+     "addr": 7450,
+     "text": "push   0x0",
+     "norm": "push 0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "load_main_block",
+   "start": "17916",
+   "end": "24066",
+   "target_insns": 1332,
+   "object_insns": 1323,
+   "first_diff": {
+    "target": {
+     "addr": 23254,
+     "text": "push   0x0",
+     "norm": "push 0x0"
+    },
+    "object": {
+     "addr": 17578,
+     "text": "jmp    4516 <_load_main_block__FP10roomstructPcP4FILEG16room_file_header+0x1546>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "load_room",
+   "start": "24348",
+   "end": "26283",
+   "target_insns": 552,
+   "object_insns": 543,
+   "first_diff": {
+    "target": {
+     "addr": 26197,
+     "text": "mov    eax,DWORD PTR [ebp-0x4]",
+     "norm": "mov eax,DWORD PTR [ebp-0x4]"
+    },
+    "object": {
+     "addr": 20481,
+     "text": "push   0x0",
+     "norm": "push 0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "post_script_cleanup",
+   "start": "30388",
+   "end": "30615",
+   "target_insns": 56,
+   "object_insns": 44,
+   "first_diff": {
+    "target": {
+     "addr": 30416,
+     "text": "dec    DWORD PTR ds:0xc9a84",
+     "norm": "dec DWORD PTR ds:G"
+    },
+    "object": {
+     "addr": 23240,
+     "text": "cmp    DWORD PTR ds:0x2a61c,0x0",
+     "norm": "cmp DWORD PTR ds:G,0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "enable_cursor_mode",
+   "start": "40392",
+   "end": "40734",
+   "target_insns": 100,
+   "object_insns": 116,
+   "first_diff": {
+    "target": {
+     "addr": 40398,
+     "text": "push   esi",
+     "norm": "push esi"
+    },
+    "object": {
+     "addr": 33414,
+     "text": "push   edi",
+     "norm": "push edi"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "disable_cursor_mode",
+   "start": "40736",
+   "end": "41100",
+   "target_insns": 107,
+   "object_insns": 123,
+   "first_diff": {
+    "target": {
+     "addr": 40742,
+     "text": "push   esi",
+     "norm": "push esi"
+    },
+    "object": {
+     "addr": 33838,
+     "text": "push   edi",
+     "norm": "push edi"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "fix_player_sprite",
+   "start": "44144",
+   "end": "44492",
+   "target_insns": 97,
+   "object_insns": 97,
+   "first_diff": {
+    "target": {
+     "addr": 44158,
+     "text": "mov    DWORD PTR [ebp-0x8],0x0",
+     "norm": "mov DWORD PTR [ebp-0x8],0x0"
+    },
+    "object": {
+     "addr": 36550,
+     "text": "mov    DWORD PTR [ebp-0x8],0xffffffff",
+     "norm": "mov DWORD PTR [ebp-0x8],0xffffffff"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "draw_screen_background",
+   "start": "49276",
+   "end": "53315",
+   "target_insns": 1090,
+   "object_insns": 1015,
+   "first_diff": {
+    "target": {
+     "addr": 49300,
+     "text": "mov    DWORD PTR ds:0xc9a24,0x1e",
+     "norm": "mov DWORD PTR ds:G,0x1e"
+    },
+    "object": {
+     "addr": 43664,
+     "text": "cmp    WORD PTR ds:0x1e87c,0x140",
+     "norm": "cmp WORD PTR ds:G,0x140"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "quit",
+   "start": "54896",
+   "end": "55177",
+   "target_insns": 76,
+   "object_insns": 57,
+   "first_diff": {
+    "target": {
+     "addr": 54899,
+     "text": "sub    esp,0x128",
+     "norm": "sub esp,0x128"
+    },
+    "object": {
+     "addr": 49119,
+     "text": "push   0x0",
+     "norm": "push 0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "DisplaySpeech",
+   "start": "61164",
+   "end": "62942",
+   "target_insns": 494,
+   "object_insns": 427,
+   "first_diff": {
+    "target": {
+     "addr": 61173,
+     "text": "mov    eax,DWORD PTR [ebp+0x10]",
+     "norm": "mov eax,DWORD PTR [ebp+0x10]"
+    },
+    "object": {
+     "addr": 55181,
+     "text": "cmp    DWORD PTR [ebp+0xc],0x0",
+     "norm": "cmp DWORD PTR [ebp+0xc],0x0"
+    }
+   },
+   "note": "the real 494-insn DisplaySpeech body; built DisplaySpeech has 427 insns"
+  },
+  {
+   "name": "DisplaySpeech",
+   "start": "63140",
+   "end": "63196",
+   "target_insns": 20,
+   "object_insns": 427,
+   "first_diff": {
+    "target": {
+     "addr": 63143,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    },
+    "object": {
+     "addr": 55175,
+     "text": "sub    esp,0x34",
+     "norm": "sub esp,0x34"
+    }
+   },
+   "note": "anchored table has two DisplaySpeech entries: 63140 is the 20-insn script wrapper (built as __sc_displayspeech); the 494-insn body at 61164 is the real function"
+  },
+  {
+   "name": "AreCharObjColliding",
+   "start": "67368",
+   "end": "68383",
+   "target_insns": 304,
+   "object_insns": 306,
+   "first_diff": {
+    "target": {
+     "addr": 67371,
+     "text": "sub    esp,0x24",
+     "norm": "sub esp,0x24"
+    },
+    "object": {
+     "addr": 60095,
+     "text": "sub    esp,0x2c",
+     "norm": "sub esp,0x2c"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "LoseInventory",
+   "start": "69624",
+   "end": "69784",
+   "target_insns": 46,
+   "object_insns": 36,
+   "first_diff": {
+    "target": {
+     "addr": 69627,
+     "text": "push   ebx",
+     "norm": "push ebx"
+    },
+    "object": {
+     "addr": 63283,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "run_event_block",
+   "start": "70196",
+   "end": "72309",
+   "target_insns": 577,
+   "object_insns": 490,
+   "first_diff": {
+    "target": {
+     "addr": 70199,
+     "text": "sub    esp,0xc",
+     "norm": "sub esp,0xc"
+    },
+    "object": {
+     "addr": 63803,
+     "text": "sub    esp,0x8",
+     "norm": "sub esp,0x8"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "is_pos_in_sprite",
+   "start": "72392",
+   "end": "72712",
+   "target_insns": 101,
+   "object_insns": 98,
+   "first_diff": {
+    "target": {
+     "addr": 72560,
+     "text": "cmp    DWORD PTR [ebp+0x1c],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x1c],0x0"
+    },
+    "object": {
+     "addr": 65852,
+     "text": "cmp    BYTE PTR ds:0x1ea1d,0x0",
+     "norm": "cmp BYTE PTR ds:G,0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "check_click_on_object",
+   "start": "72724",
+   "end": "73185",
+   "target_insns": 122,
+   "object_insns": 121,
+   "first_diff": {
+    "target": {
+     "addr": 72863,
+     "text": "push   0x0",
+     "norm": "push 0x0"
+    },
+    "object": {
+     "addr": 66143,
+     "text": "mov    eax,DWORD PTR [ebp-0x4]",
+     "norm": "mov eax,DWORD PTR [ebp-0x4]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "RemoveWalkableArea",
+   "start": "77020",
+   "end": "77084",
+   "target_insns": 20,
+   "object_insns": 16,
+   "first_diff": {
+    "target": {
+     "addr": 77027,
+     "text": "setle  dl",
+     "norm": "setle dl"
+    },
+    "object": {
+     "addr": 25679,
+     "text": "jle    645c <_RemoveWalkableArea__Fi+0x14>",
+     "norm": "jle T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "RestoreWalkableArea",
+   "start": "77148",
+   "end": "77212",
+   "target_insns": 20,
+   "object_insns": 16,
+   "first_diff": {
+    "target": {
+     "addr": 77155,
+     "text": "setle  dl",
+     "norm": "setle dl"
+    },
+    "object": {
+     "addr": 25795,
+     "text": "jle    64d0 <_RestoreWalkableArea__Fi+0x14>",
+     "norm": "jle T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetMusicMasterVolume",
+   "start": "77744",
+   "end": "77804",
+   "target_insns": 21,
+   "object_insns": 16,
+   "first_diff": {
+    "target": {
+     "addr": 77747,
+     "text": "push   ebx",
+     "norm": "push ebx"
+    },
+    "object": {
+     "addr": 71335,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetSoundVolume",
+   "start": "77860",
+   "end": "77916",
+   "target_insns": 20,
+   "object_insns": 17,
+   "first_diff": {
+    "target": {
+     "addr": 77863,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 71439,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "FileReadInt",
+   "start": "79320",
+   "end": "79377",
+   "target_insns": 20,
+   "object_insns": 22,
+   "first_diff": {
+    "target": {
+     "addr": 79323,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 72259,
+     "text": "sub    esp,0x4",
+     "norm": "sub esp,0x4"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "InterfaceOn",
+   "start": "79416",
+   "end": "79665",
+   "target_insns": 72,
+   "object_insns": 34,
+   "first_diff": {
+    "target": {
+     "addr": 79419,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 72363,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "InterfaceOff",
+   "start": "79704",
+   "end": "79953",
+   "target_insns": 72,
+   "object_insns": 34,
+   "first_diff": {
+    "target": {
+     "addr": 79707,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 72531,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetLabelText",
+   "start": "80152",
+   "end": "80447",
+   "target_insns": 91,
+   "object_insns": 82,
+   "first_diff": {
+    "target": {
+     "addr": 80155,
+     "text": "sub    esp,0x4",
+     "norm": "sub esp,0x4"
+    },
+    "object": {
+     "addr": 75831,
+     "text": "push   ebx",
+     "norm": "push ebx"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "NewRoomEx",
+   "start": "80704",
+   "end": "80783",
+   "target_insns": 25,
+   "object_insns": 33,
+   "first_diff": {
+    "target": {
+     "addr": 80713,
+     "text": "mov    edx,DWORD PTR [ebp+0x10]",
+     "norm": "mov edx,DWORD PTR [ebp+0x10]"
+    },
+    "object": {
+     "addr": 72897,
+     "text": "cmp    DWORD PTR [ebp+0xc],0x13f",
+     "norm": "cmp DWORD PTR [ebp+0xc],0x13f"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "ShakeScreen",
+   "start": "81480",
+   "end": "81675",
+   "target_insns": 66,
+   "object_insns": 65,
+   "first_diff": {
+    "target": {
+     "addr": 81577,
+     "text": "mov    edx,eax",
+     "norm": "mov edx,eax"
+    },
+    "object": {
+     "addr": 73981,
+     "text": "and    eax,0x1",
+     "norm": "and eax,0x1"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "GetLocationName",
+   "start": "82024",
+   "end": "83215",
+   "target_insns": 339,
+   "object_insns": 239,
+   "first_diff": {
+    "target": {
+     "addr": 82030,
+     "text": "push   esi",
+     "norm": "push esi"
+    },
+    "object": {
+     "addr": 74242,
+     "text": "cmp    DWORD PTR ds:0x2a600,0x0",
+     "norm": "cmp DWORD PTR ds:G,0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "FaceLocation",
+   "start": "84008",
+   "end": "84270",
+   "target_insns": 79,
+   "object_insns": 77,
+   "first_diff": {
+    "target": {
+     "addr": 84237,
+     "text": "jmp    0x14917",
+     "norm": "jmp T"
+    },
+    "object": {
+     "addr": 76521,
+     "text": "mov    eax,DWORD PTR [ebp-0x4]",
+     "norm": "mov eax,DWORD PTR [ebp-0x4]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "do_conversation",
+   "start": "90676",
+   "end": "92104",
+   "target_insns": 413,
+   "object_insns": 399,
+   "first_diff": {
+    "target": {
+     "addr": 91093,
+     "text": "movsx  eax,BYTE PTR ds:0xbde79",
+     "norm": "movsx eax,BYTE PTR ds:G"
+    },
+    "object": {
+     "addr": 82261,
+     "text": "movsx  edx,BYTE PTR ds:0x1ea15",
+     "norm": "movsx edx,BYTE PTR ds:G"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "mainloop",
+   "start": "104592",
+   "end": "105224",
+   "target_insns": 156,
+   "object_insns": 155,
+   "first_diff": {
+    "target": {
+     "addr": 104757,
+     "text": "mov    DWORD PTR ds:0xc9a34,0xffffffff",
+     "norm": "mov DWORD PTR ds:G,0xffffffff"
+    },
+    "object": {
+     "addr": 96141,
+     "text": "call   88cc <_check_controls__Fv>",
+     "norm": "call T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "draw_box",
+   "start": "138376",
+   "end": "139109",
+   "target_insns": 200,
+   "object_insns": 200,
+   "first_diff": {
+    "target": {
+     "addr": 138559,
+     "text": "push   0x21c6c",
+     "norm": "push T"
+    },
+    "object": {
+     "addr": 187,
+     "text": "push   0x15ac",
+     "norm": "push G"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "setupmain",
+   "start": "142216",
+   "end": "143942",
+   "target_insns": 466,
+   "object_insns": 466,
+   "first_diff": {
+    "target": {
+     "addr": 143288,
+     "text": "push   0x9",
+     "norm": "push 0x9"
+    },
+    "object": {
+     "addr": 4892,
+     "text": "push   0x8",
+     "norm": "push 0x8"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "GetLanguageString",
+   "start": "146004",
+   "end": "146085",
+   "target_insns": 28,
+   "object_insns": 28,
+   "first_diff": {
+    "target": {
+     "addr": 146031,
+     "text": "je     0x23a84",
+     "norm": "je T"
+    },
+    "object": {
+     "addr": 77271,
+     "text": "jne    12dec <_GetLanguageString__FiPc+0x30>",
+     "norm": "jne T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "clibfilesize",
+   "start": "151092",
+   "end": "151241",
+   "target_insns": 41,
+   "object_insns": 41,
+   "first_diff": {
+    "target": {
+     "addr": 151205,
+     "text": "mov    ecx,DWORD PTR [eax+edx*1+0x328]",
+     "norm": "mov ecx,DWORD PTR [eax+edx*1+0x328]"
+    },
+    "object": {
+     "addr": 897,
+     "text": "mov    ecx,DWORD PTR [eax+edx*1+0x148]",
+     "norm": "mov ecx,DWORD PTR [eax+edx*1+0x148]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "cliboffset",
+   "start": "151244",
+   "end": "151413",
+   "target_insns": 45,
+   "object_insns": 45,
+   "first_diff": {
+    "target": {
+     "addr": 151373,
+     "text": "mov    eax,DWORD PTR [eax+edx*1+0x328]",
+     "norm": "mov eax,DWORD PTR [eax+edx*1+0x328]"
+    },
+    "object": {
+     "addr": 1065,
+     "text": "mov    eax,DWORD PTR [eax+edx*1+0x148]",
+     "norm": "mov eax,DWORD PTR [eax+edx*1+0x148]"
+    }
+   },
+   "note": ""
+  }
+ ]
+}

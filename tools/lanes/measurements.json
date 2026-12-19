@@ -1,0 +1,210 @@
+{
+ "actions_fallback": {
+  "conclusion": "success",
+  "dispatch_http": 204,
+  "dispatched": "worker-lane.yml@pre250",
+  "note": "repo has 0 secrets -> drafting skipped; no engine-objs-ags206 artifact -> sweep skipped",
+  "pushed_branch": "worker/ci",
+  "run_url": "https://github.com/boolforge/ags2_decomp/actions/runs/50488194362",
+  "summary_present": true,
+  "workflow_on_default_branch": "main 460a6f5 (the API only dispatches workflows visible on the default branch)"
+ },
+ "adc_refresh_token": {
+  "error": null,
+  "error_description": "",
+  "expires_in": 3599,
+  "scope": "https://www.googleapis.com/auth/drive",
+  "status": 200
+ },
+ "control_bogus_host": {
+  "body": "URLError: <urlopen error [Errno -2] Name or service not known>",
+  "status": -1
+ },
+ "control_closed_port_http": {
+  "body": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+  "status": -1
+ },
+ "control_closed_port_https_9443": {
+  "result": "open"
+ },
+ "device_code_bogus_exchange": {
+  "error": "invalid_client",
+  "error_description": "This client is not allowed to use the device flow.",
+  "status": 401
+ },
+ "device_code_request": {
+  "error": "invalid_client",
+  "error_description": "Invalid client type.",
+  "expires_in": null,
+  "has_device_code": false,
+  "has_user_code": false,
+  "interval": null,
+  "status": 401,
+  "verification_url": null
+ },
+ "github_boolforge_ags2_decomp_actions_permissions": {
+  "status": 200,
+  "summary": {
+   "allowed_actions": "all",
+   "enabled": true,
+   "sha_pinning_required": false
+  }
+ },
+ "github_boolforge_ags2_decomp_actions_workflows": {
+  "status": 200,
+  "summary": []
+ },
+ "github_boolforge_ags2_decomp_branches_pre250": {
+  "status": 200,
+  "summary": "{'name': 'pre250', 'commit': {'sha': '4dadb7bac76af685ac230fd315f2a9085555a9d7', 'node_id': 'C_kwDOWZgZ3toAKDRkYWRiN2JhYzc2YWY2ODVhYzIzMGZkMzE1ZjJhOTA4NTU1NWE5Z"
+ },
+ "github_boolforge_ags2_decomp_contents_.github_workflows": {
+  "status": 404,
+  "summary": "Not Found"
+ },
+ "github_boolforge_megadaemon_actions_workflows": {
+  "status": 200,
+  "summary": [
+   "ags-sweep",
+   "analisis (CodeQL + Semgrep + Trivy)",
+   "bots",
+   "megadaemon-build",
+   "canal-guardia (the phone must not spam main)",
+   "canal",
+   ".github/workflows/deploy-gemelos.yml",
+   "dump-secrets",
+   "mirror",
+   "megadaemon-port-parasite",
+   "presupuesto",
+   "renovate",
+   "megadaemon-rescate-arm64",
+   "traduccion",
+   "Dependabot Updates",
+   "Dependency Graph"
+  ]
+ },
+ "github_repo_adm244_ags2_decomp": {
+  "default_branch": "main",
+  "permissions": {
+   "admin": false,
+   "maintain": false,
+   "pull": true,
+   "push": false,
+   "triage": false
+  },
+  "private": false,
+  "push": null,
+  "status": 200
+ },
+ "github_repo_boolforge_ags2_decomp": {
+  "default_branch": "main",
+  "permissions": {
+   "admin": true,
+   "maintain": true,
+   "pull": true,
+   "push": true,
+   "triage": true
+  },
+  "private": false,
+  "push": null,
+  "status": 200
+ },
+ "github_repo_boolforge_megadaemon": {
+  "default_branch": "main",
+  "permissions": {
+   "admin": true,
+   "maintain": true,
+   "pull": true,
+   "push": true,
+   "triage": true
+  },
+  "private": false,
+  "push": null,
+  "status": 200
+ },
+ "github_user": {
+  "login": "boolforge",
+  "scopes": null,
+  "status": 200
+ },
+ "google_apikeys_v2_keys": {
+  "error": {
+   "code": 403,
+   "message": "Request had insufficient authentication scopes.",
+   "status": "PERMISSION_DENIED"
+  },
+  "status": 403
+ },
+ "google_cloudresourcemanager_v1_projects": {
+  "error": {
+   "code": 403,
+   "message": "Request had insufficient authentication scopes.",
+   "status": "PERMISSION_DENIED"
+  },
+  "status": 403
+ },
+ "google_compute_v1_projects": {
+  "error": null,
+  "status": 404
+ },
+ "google_drive_v3_files": {
+  "error": null,
+  "status": 200
+ },
+ "google_generativelanguage_models": {
+  "error": {
+   "code": 403,
+   "message": "Request had insufficient authentication scopes.",
+   "status": "PERMISSION_DENIED"
+  },
+  "status": 403
+ },
+ "google_oauth2_userinfo": {
+  "error": "invalid_request",
+  "status": 401
+ },
+ "google_run_v2_services": {
+  "error": {
+   "code": 403,
+   "message": "Request had insufficient authentication scopes.",
+   "status": "PERMISSION_DENIED"
+  },
+  "status": 403
+ },
+ "google_serviceusage_v1_services": {
+  "error": {
+   "code": 403,
+   "message": "Request had insufficient authentication scopes.",
+   "status": "PERMISSION_DENIED"
+  },
+  "status": 403
+ },
+ "url_fly_tokens": {
+  "final_len": 28117,
+  "status": 200
+ },
+ "url_gcp_credentials": {
+  "final_len": 945834,
+  "status": 200
+ },
+ "url_gcp_device_verify": {
+  "final_len": 3519312,
+  "status": 200
+ },
+ "url_gcp_serviceaccounts": {
+  "final_len": 946228,
+  "status": 200
+ },
+ "url_github_actions": {
+  "final_len": 128294,
+  "status": 200
+ },
+ "url_oracle_apikeys": {
+  "final_len": 23327,
+  "status": 200
+ },
+ "url_oracle_tokens": {
+  "final_len": 23327,
+  "status": 200
+ }
+}

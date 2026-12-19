@@ -1,0 +1,11 @@
+base entries 614 -> 614 groups; output entries 660, distinct starts 642
+   exact                    472
+   exact-monotonic          24
+   exact-order              2
+   export-alias             18
+   export-anchor-exact      44
+   export-anchor-fuzzy      6
+   export-boundary          45
+   fuzzy                    49
+unresolved groups 16 (entries 16); export fns 95 covered 95 (confirmed 32 alias 18 boundary 45)
+mislabels dropped 1; homonyms 3; overlaps 0; end_bad 0

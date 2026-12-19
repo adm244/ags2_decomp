@@ -1,0 +1,31 @@
+# 2.06 instruction-matched status — measured 2026-12-19 by tools/sweep206.py
+# (full report: /workspace/work/SWEEP_2.06.md, raw data: /workspace/work/sweep_baseline.json)
+#
+# Engine functions in the built objects: 297
+#   matched   : 281 / 297 = 94.61 %
+#   mismatched:  16
+#   instructions in matched functions: 21649 / 26332 = 82.22 %
+#   matched functions differing only in pad encoding (mov esi,esi vs lea esi,[esi]): 91
+#     (2 of them also place pads in a different gap: INIreaditem, DisplayMessage)
+#
+# The other 317 names of orig/ac_symbols_resolved.txt have no compiled counterpart:
+# 18 type/struct symbols + 299 statically linked libc/djgpp/conio runtime symbols.
+# All-symbol denominator: 281 / 614 = 45.77 %.
+#
+# Mismatching functions (first differing instruction):
+#   printchar            sub esp,0x18 (orig)   vs sub esp,0x14 (built)   [NOTE: table entry 8064 points 16B before the real 2.06 printchar at 0x1f90]
+#   wgettextwidth        imul edx,ds:0xb2eac   vs mov eax,edx
+#   wgettextheight       imul edx,ds:0xb2eac   vs mov eax,edx
+#   wremap               mov [ebp-4],0x0       vs mov [ebp-4],0x1
+#   load_new_room        sub esp,0x4           vs sub esp,0x34           (85 insns vs 1272)
+#   fix_player_sprite    mov [ebp-8],0x0       vs mov [ebp-8],0xffffffff
+#   draw_screen_background mov ds:0xc2394,0x1e vs cmp WORD ds:0x1dc98,0x140
+#   DisplaySpeech        mov eax,[ebp+0x10]    vs cmp [ebp+0xc],0x0
+#   RunDialog            cmp [ebp+0x8],-1      vs mov eax,[ebp+0x8]
+#   mainloop             je 0x18944            vs jne 16d2c
+#   main                 cmp [ebp-0x10],0xfffffffc vs push 0x1721c
+#   draw_box             push T                vs push G                 (char[] in orig .text, in built .data)
+#   setupmain            push 0x9              vs push 0x8
+#   GetLanguageString    je 0x21468            vs jne 1245c
+#   clibfilesize         mov ecx,[eax+edx+0x328] vs [...]+0x148
+#   cliboffset           mov eax,[eax+edx*1+0x328] vs [...]+0x148

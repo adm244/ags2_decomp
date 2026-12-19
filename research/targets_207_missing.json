@@ -1,0 +1,25 @@
+{
+ "version": "2.07",
+ "targets": [
+  {
+   "name": "check_click_on_object",
+   "start": "72724",
+   "end": "73185",
+   "target_insns": 122,
+   "object_insns": 121,
+   "first_diff": {
+    "target": {
+     "addr": 72863,
+     "text": "push   0x0",
+     "norm": "push 0x0"
+    },
+    "object": {
+     "addr": 66143,
+     "text": "mov    eax,DWORD PTR [ebp-0x4]",
+     "norm": "mov eax,DWORD PTR [ebp-0x4]"
+    }
+   },
+   "note": ""
+  }
+ ]
+}

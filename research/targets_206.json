@@ -1,0 +1,155 @@
+{
+ "version": "2.06",
+ "generated_from": "work/sweep_baseline.tsv",
+ "engine_functions": 297,
+ "matched": 281,
+ "mismatched": 16,
+ "insn_total": 26332,
+ "insn_matched": 21649,
+ "targets": [
+  {
+   "name": "printchar",
+   "target_insns": 6,
+   "object_insns": 134,
+   "first_diff": "2",
+   "note": "",
+   "start": "8064",
+   "end": "8469"
+  },
+  {
+   "name": "wgettextwidth",
+   "target_insns": 41,
+   "object_insns": 40,
+   "first_diff": "36",
+   "note": "",
+   "start": "8628",
+   "end": "8760"
+  },
+  {
+   "name": "wgettextheight",
+   "target_insns": 47,
+   "object_insns": 46,
+   "first_diff": "42",
+   "note": "",
+   "start": "8764",
+   "end": "8912"
+  },
+  {
+   "name": "wremap",
+   "target_insns": 117,
+   "object_insns": 117,
+   "first_diff": "4",
+   "note": "",
+   "start": "9180",
+   "end": "9731"
+  },
+  {
+   "name": "load_new_room",
+   "target_insns": 85,
+   "object_insns": 1272,
+   "first_diff": "2",
+   "note": "",
+   "start": "30752",
+   "end": "35452"
+  },
+  {
+   "name": "fix_player_sprite",
+   "target_insns": 97,
+   "object_insns": 97,
+   "first_diff": "5",
+   "note": "",
+   "start": "41804",
+   "end": "42152"
+  },
+  {
+   "name": "draw_screen_background",
+   "target_insns": 1021,
+   "object_insns": 1015,
+   "first_diff": "9",
+   "note": "",
+   "start": "48908",
+   "end": "52666"
+  },
+  {
+   "name": "DisplaySpeech",
+   "target_insns": 476,
+   "object_insns": 427,
+   "first_diff": "6",
+   "note": "",
+   "start": "60608",
+   "end": "62163"
+  },
+  {
+   "name": "RunDialog",
+   "target_insns": 24,
+   "object_insns": 25,
+   "first_diff": "2",
+   "note": "",
+   "start": "81524",
+   "end": "81612"
+  },
+  {
+   "name": "mainloop",
+   "target_insns": 156,
+   "object_insns": 155,
+   "first_diff": "114",
+   "note": "",
+   "start": "100208",
+   "end": "100802"
+  },
+  {
+   "name": "main",
+   "target_insns": 1833,
+   "object_insns": 1824,
+   "first_diff": "328",
+   "note": "",
+   "start": "103676",
+   "end": "112684"
+  },
+  {
+   "name": "draw_box",
+   "target_insns": 200,
+   "object_insns": 200,
+   "first_diff": "56",
+   "note": "",
+   "start": "128620",
+   "end": "129353"
+  },
+  {
+   "name": "setupmain",
+   "target_insns": 466,
+   "object_insns": 466,
+   "first_diff": "278",
+   "note": "",
+   "start": "132460",
+   "end": "134186"
+  },
+  {
+   "name": "GetLanguageString",
+   "target_insns": 28,
+   "object_insns": 28,
+   "first_diff": "9",
+   "note": "",
+   "start": "136248",
+   "end": "136328"
+  },
+  {
+   "name": "clibfilesize",
+   "target_insns": 41,
+   "object_insns": 41,
+   "first_diff": "30",
+   "note": "",
+   "start": "141336",
+   "end": "141485"
+  },
+  {
+   "name": "cliboffset",
+   "target_insns": 45,
+   "object_insns": 45,
+   "first_diff": "32",
+   "note": "",
+   "start": "141488",
+   "end": "141657"
+  }
+ ]
+}

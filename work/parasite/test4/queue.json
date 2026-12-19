@@ -1,0 +1,272 @@
+{
+ "version": "2.06",
+ "coff": "/workspace/ags2_decomp/ags206/orig/ac.coff",
+ "symbols": "/workspace/ags2_decomp/ags206/parasite_manifest.json",
+ "resolver_report": "/workspace/ags2_decomp/ags206/orig/externals_report.json",
+ "ranges": "/workspace/ags2_decomp/ags206/orig/ac_symbols_resolved.txt",
+ "out_dir": "/workspace/work/parasite/test4",
+ "started": "2026-12-19T12:13:05Z",
+ "updated": "2026-12-19T12:13:09Z",
+ "finished": "2026-12-19T12:13:09Z",
+ "elapsed_s": 3.71,
+ "providers": [
+  {
+   "id": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "kind": "gemini",
+   "key_env": "GEMINI_API_KEY",
+   "rpm": 12.0,
+   "burst": 2,
+   "probe": {
+    "ok": true,
+    "status": 200,
+    "latency": 0.78,
+    "error": null,
+    "retry_after": null
+   },
+   "stats": {
+    "requests": 2,
+    "ok": 1,
+    "http_errors": 0,
+    "parse_rejects": 0,
+    "rate_limits": 1
+   },
+   "disabled_reason": "rate-limited for 71211s",
+   "last_error": "HTTP 429: {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai"
+  },
+  {
+   "id": "pollinations-fast",
+   "model": "openai-fast",
+   "kind": "openai",
+   "key_env": null,
+   "rpm": 6.0,
+   "burst": 1,
+   "probe": {
+    "ok": false,
+    "status": 400,
+    "latency": 1.46,
+    "error": "HTTP 400: {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name or alias.\",\"code\":\"BAD_REQUEST\",\"timestamp\":\"2026-12-19T12:13",
+    "retry_after": null
+   },
+   "stats": {
+    "requests": 0,
+    "ok": 0,
+    "http_errors": 0,
+    "parse_rejects": 0,
+    "rate_limits": 0
+   },
+   "disabled_reason": "probe failed: HTTP 400: {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\"",
+   "last_error": null
+  }
+ ],
+ "probe_results": [
+  {
+   "id": "gemini",
+   "status": "ok",
+   "http": 200,
+   "latency_s": 0.78,
+   "error": "",
+   "retry_after": null,
+   "model": "gemini-3.5-flash-lite",
+   "key_env": "GEMINI_API_KEY"
+  },
+  {
+   "id": "pollinations-fast",
+   "status": "failed",
+   "http": 400,
+   "latency_s": 1.46,
+   "error": "HTTP 400: {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid mo",
+   "retry_after": null,
+   "model": "openai-fast",
+   "key_env": null
+  }
+ ],
+ "total_targets": 4,
+ "queue": [
+  {
+   "symbol": "wsetmode",
+   "start": "0x1614",
+   "end": "0x1634",
+   "out_file": "wsetmode.c",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "attempts": 1,
+   "parse_status": "rejected",
+   "rung": 0,
+   "prompt_hash": "6739027fde01f5dba1031e4613e1e3d52990dc6be40c5c5e89435f6c16857b90",
+   "status": "failed",
+   "error": "HTTP 429: {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai",
+   "attempt_log": [
+    {
+     "provider": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "http": 429,
+     "latency_s": 0.23,
+     "ok": false,
+     "error": "HTTP 429: {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai",
+     "retry_after": 71211.0
+    }
+   ],
+   "prompt_bytes": 2764,
+   "call_targets": 1,
+   "data_addresses": 2,
+   "unknown_globals": 2,
+   "source_found": true,
+   "source_version": "2.06"
+  },
+  {
+   "symbol": "wgetmode",
+   "start": "0x1638",
+   "end": "0x1665",
+   "out_file": "wgetmode.c",
+   "provider": null,
+   "model": null,
+   "attempts": 0,
+   "parse_status": null,
+   "rung": 0,
+   "prompt_hash": "53b7dc55992d4d91539e15dadb362767437ab8277f2123cdbd823d848efc7478",
+   "status": "failed",
+   "error": "no provider available",
+   "attempt_log": [],
+   "prompt_bytes": 2839,
+   "call_targets": 1,
+   "data_addresses": 2,
+   "unknown_globals": 2,
+   "source_found": true,
+   "source_version": "2.06"
+  },
+  {
+   "symbol": "wsetscreen",
+   "start": "0x1678",
+   "end": "0x1699",
+   "out_file": "wsetscreen.c",
+   "provider": null,
+   "model": null,
+   "attempts": 0,
+   "parse_status": null,
+   "rung": 0,
+   "prompt_hash": "de787b373d81136f2a5dd1688d7164ea5606094cd6f33875c6a737455aca912f",
+   "status": "failed",
+   "error": "no provider available",
+   "attempt_log": [],
+   "prompt_bytes": 2793,
+   "call_targets": 0,
+   "data_addresses": 2,
+   "unknown_globals": 2,
+   "source_found": true,
+   "source_version": "2.06"
+  },
+  {
+   "symbol": "vga256",
+   "start": "0x15c8",
+   "end": "0x1610",
+   "out_file": "vga256.c",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "attempts": 1,
+   "parse_status": "fenced",
+   "rung": 1,
+   "prompt_hash": "92bca7536abbefb791d644d749bb938570dc3c5b695c9723f8af3ade50fa7f40",
+   "status": "drafted",
+   "error": null,
+   "attempt_log": [
+    {
+     "provider": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "http": 200,
+     "latency_s": 0.96,
+     "ok": true,
+     "error": null,
+     "parse_status": "fenced",
+     "rung": 1
+    }
+   ],
+   "prompt_bytes": 3356,
+   "call_targets": 2,
+   "data_addresses": 4,
+   "unknown_globals": 4,
+   "source_found": true,
+   "source_version": "2.06"
+  }
+ ],
+ "quality": {
+  "drafts_analyzed": 1,
+  "raw_data_address_drafts": 1,
+  "raw_address_of_known_global_drafts": 0,
+  "var_xx_drafts": 0,
+  "invented_identifier_drafts": 1,
+  "invented_call_drafts": 1,
+  "details": [
+   {
+    "symbol": "vga256",
+    "raw_data_addresses": [
+     "0x56474120",
+     "0xc2474",
+     "0xc2478",
+     "0xc247c",
+     "0xd384c"
+    ],
+    "raw_addresses_of_known_globals": [],
+    "var_xx_locals": [],
+    "invented_identifiers": [
+     "_ZN33_unresolved_function_38e30_",
+     "_ZN33_unresolved_function_396c8_"
+    ],
+    "invented_calls": [
+     "_ZN33_unresolved_function_38e30_",
+     "_ZN33_unresolved_function_396c8_"
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "targets": 4,
+  "attempted": 2,
+  "drafted": 1,
+  "failed": 3,
+  "not_attempted": 0,
+  "parsed_fenced": 1,
+  "parsed_bare": 0,
+  "parse_rejected": 1,
+  "providers": [
+   {
+    "id": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "stats": {
+     "requests": 2,
+     "ok": 1,
+     "http_errors": 0,
+     "parse_rejects": 0,
+     "rate_limits": 1
+    },
+    "disabled_reason": "rate-limited for 71211s",
+    "probe": {
+     "ok": true,
+     "status": 200,
+     "latency": 0.78,
+     "error": null,
+     "retry_after": null
+    }
+   },
+   {
+    "id": "pollinations-fast",
+    "model": "openai-fast",
+    "stats": {
+     "requests": 0,
+     "ok": 0,
+     "http_errors": 0,
+     "parse_rejects": 0,
+     "rate_limits": 0
+    },
+    "disabled_reason": "probe failed: HTTP 400: {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\"",
+    "probe": {
+     "ok": false,
+     "status": 400,
+     "latency": 1.46,
+     "error": "HTTP 400: {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name or alias.\",\"code\":\"BAD_REQUEST\",\"timestamp\":\"2026-12-19T12:13",
+     "retry_after": null
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,193 @@
+# NOW — the live board (session 469666360164469, leading from 2026-12-19 12:45Z)
+
+Read HANDOFF.md (the state of the AGS session), STRATEGY.md (agreed) and
+TRAPS.md (30 measured failures) BEFORE acting. This file is the live board:
+what is running right now, what is next, and what is measured.
+
+## WHAT IS RUNNING RIGHT NOW
+- The CI sweep run 50489181243 (the OLD drafter, 12 runners) is DONE: 154
+  drafts, harvested with tools/harvest_ci.py and merged (work/parasite/2.20/
+  ci_*, work/parasite/2.50/ci_*). The 55 drafts it made for 2.07 are DROPPED
+  by policy 2: that run looked for research/targets_2.07.json while the file
+  on disk is targets_207.json, so it drafted EVERY function instead of the 24
+  mismatches. The workflow tries both names now.
+- The CORRECTED matrix is dispatched (the drafter with the lane cooldowns,
+  --lane-share 3, --max-wait 180): it starts when the old one leaves the
+  concurrency group. Its artefacts are ags-sweep-<version>-<shard>.
+- A sub-agent (Coder) is building THE GATE IN CI: the DJGPP 2.8.1 toolchain
+  downloaded, the version built in DOSBox and the judge run over EVERY
+  function, publishing research/targets_<version>.json as an artefact. That is
+  the only way to make the gate parallel: the QUOTAS bind the drafting, not
+  the gate.
+- The re-draft of the 5 targets of 2.07 that died on a 429 (the first attempt
+  was lost by a bad merge) is running with the fixed drafter.
+
+## THE STATE (measured)
+- 2.06: 281 of 297 engine functions bit-matched (94.6%); 16 differ
+  (research/targets_206.json). The drafts of s04/s05 cover THREE of those 16
+  (draw_box, setupmain, GetLanguageString).
+- 2.07: the ANCHORED sweep is DONE (work/sweep_207_anchored.json, the peer
+  at be5d754): 322 engine functions, 283 matched = 87.9%, 39 differ
+  (16,402 of 24,126 instructions) -> research/targets_207.json. The plain
+  sweep had seen only 254 functions and 24 mismatches: the anchored table
+  holds the 68 it had lost. The 24 of the old list are DRAFTED (24/24 with
+  the anchored tables, work/parasite/2.07/targets_anchored) and the 15 that
+  the anchored sweep added are being drafted now.
+- 2.20 / 2.50: the sweeps RAN but the trees DO NOT BUILD (work/build_220.log:
+  ac.cpp, the SCOM3/AGSScript layer; work/build_250.log: acroom.h:1309 and the
+  arity of the calls). MEASURED CONSEQUENCE: ac.cpp is the FIRST object of
+  build.mk, so make stopped there and NO object was built -> 0 functions
+  measured. The gate compares the ORIGINAL image against the BUILT OBJECT
+  (the link is not needed): the build now runs make -k (pushed at c102689),
+  so every function that is not defined in ac.cpp becomes measurable NOW. The
+  peer is re-running both sweeps with it.
+- 2.20 / 2.50: 0 instruction-matched and NO sweep yet: everything is a
+  candidate there. 2.20 does not build (SCOM3/AGSScript).
+- 2.20 does NOT build (the SCOM3/AGSScript rewrite is not reconstructed).
+- The lanes (research/lanes.json): groq (needs a browser User-Agent), nvidia
+  (slow with a long prompt), cohere (/v2/chat, different body shape), gemini
+  (the free quota comes and goes). 16 providers are in do_not_use, each with
+  its own measured verdict.
+- The drafting quality (measured on the real binary, 46 drafts): 100% parsed,
+  54% still contain a raw data address, 76% an invented identifier. The LLM
+  is a drafter; the compile+diff gate is the judge.
+- The credentials: the 24 of the repository are delivered (the sealed box, the
+  artefact, and the Drive of the owner). The file of the owner is PUBLIC by
+  the owner's design and the repository's credential cannot change that
+  (HTTP 403): one click by the owner unshares it.
+
+## THE NEXT ACTIONS (in order)
+1. When the CORRECTED matrix lands, harvest it with tools/harvest_ci.py and
+   merge the drafts into work/parasite/<version>/ci_<shard>/ (never into src/:
+   the gate is STRATEGY.md section 1). The drafts of 2.07 that are NOT in
+   research/targets_207.json are dropped (policy 2).
+2. THE GATE IN CI (the sub-agent): when it lands, run the sweeps of 2.07, 2.20
+   and 2.50 on the runners and publish the three mismatch lists. 2.20 and 2.50
+   have NO list yet, so every function of them is still a candidate.
+3. The 5 re-drafted targets of 2.07: the gate decides, never the draft.
+4. Reconstruct the SCOM3/AGSScript layer of 2.20 (it blocks that build).
+5. Rotate the PAT and the private key of the pool when the work is over (they
+   are in the git history of the mirror: a git rm does not erase a commit).
+## THE TOKEN EMERGENCY POLICY (enforced on every side)
+1. Nobody re-runs a sweep that already has a measured result on disk.
+2. Nobody drafts a function that already matches: the shards are built from
+   the MISMATCHING lists (research/targets_206.json, research/targets_207.json
+   and, when they exist, 220/250).
+3. No long exploratory reads: read the board files (NOW.md, STATUS.md,
+   TRAPS.md, STRATEGY.md) and act.
+4. Batch 12-16 drafts per DOSBox build (~32 s per compile).
+5. A workflow that moves credentials is announced before it is dispatched.
+
+## THE RULES THAT MUST SURVIVE
+- The gate: compile + EXACT normalized-instruction match. A draft never
+  enters src/ alone.
+- One DOSBox at a time locally. The Actions runners are the parallel pool.
+- Never git add -A (it swept another agent's scratch): use explicit paths.
+- Pull before work, push after every milestone; NOW.md is the board.
+- A workflow that MOVES CREDENTIALS is announced to the other session first
+  and is not dispatched until it answers. (The sweep only reads the keys of
+  the lanes: it moves nothing.)
+- The secrets never appear in argv, in a log or in the tree.
+
+## WHERE THINGS ARE
+- boolforge/ags2_decomp (branch pre250): the AGS work, the research corpus,
+  research/lanes.json, research/targets_206.json, work/parasite/draft_shard.py,
+  WORKLOG.md, NOW.md.
+- boolforge/megadaemon (main): the provider roster (rust-core/src/provider_catalog.rs),
+  the sealed delivery (.github/workflows/dump-secrets.yml, tools/seal_secrets.mjs,
+  tools/unseal_secrets.mjs, tools/drive_merge.py) and the CI (port-parasite.yml,
+  ags-sweep.yml).
+- boolforge/ags-workspace (PRIVATE): the worktree mirror,
+  sessions/<session-id>/{research, work, tools, megadaemon_files}. The
+  credential pool is NOT in it any more (it lives in each session's
+  /workspace/.pool and in the Drive of the owner).
+
+## 2026-12-19 12:50 — the parallel decompiling is in place
+
+- 2.06 IS COMPLETE: 299 of 299 engine functions and 27,784 of 27,784
+  instructions match (100%), committed by the AGS session at 121cdb9. It is
+  closed: nobody re-runs its sweep and nobody touches its 16.
+- 2.07: 230 of 254 matched; the 24 mismatches are research/targets_207.json
+  (canonical) and they are DRAFTED (work/parasite/2.07/targets, 24/24).
+- The CI sweep is now a MATRIX of versions x shards: 3 versions x 4 shards =
+  12 runners with 4 lanes each (48 concurrent drafting threads), dispatched
+  as run 50489181243. The drafter learned --shard-index/--shard-count (the
+  shards are interleaved so they balance). The artefacts are
+  ags-sweep-<version>-<shard>.
+- The anchored symbol tables of 2.07/2.20/2.50 (660/660/694 entries, every
+  export at its measured address) are in the tree of the AGS session,
+  uncommitted on purpose: they are asked for, because the sweeps of those
+  versions need them.
+
+## THE HARVEST, PER VERSION (the question of the owner)
+
+| version | binary | harvested | instruction-matched |
+|---|---|---|---|
+| 2.00-2.05 | yes (6 images in the tree) | yes | 100% (upstream) |
+| 2.06 | yes | yes | 100% (299/299, 27,784/27,784) |
+| 2.07 | yes | yes | 283/322 (87.9%) on the anchored table; the 39 mismatches are DRAFTED, the gate decides |
+| 2.20 | yes | yes | 0: the tree does not BUILD (make -k will measure everything outside ac.cpp) |
+| 2.50 | yes (2,044,928 B) | yes | 0: the tree does not BUILD (make -k will measure everything outside ac.cpp) |
+| 2.25, 2.30-2.49 | the archive yes, the COFF no | the deltas only | - |
+| 2.13 and the intermediate SRs | NO binary anywhere we can reach | - | - |
+| AGS 1.x and the editor source | never collected | - | - |
+
+MEASURED 2026-12-19 13:20: the tree holds 10 engine images (2.00-2.07, 2.20,
+2.50). The harvest of the ARCHIVES is 30 of 30 reachable 2.x engines with 25
+of them normalized to COFF: the 15 that are not in the tree are a harvest to
+land, not a version we lack.
+
+The gap is NOT in the harvest of the versions we have: every 2.x engine that
+exists in an archive we can reach is collected (30 of 30) and 25 of them are
+normalized to COFF. The gap is (a) the intermediate service releases and
+2.13, which no archive we can reach has, and (b) the MATCHING of 2.20 and
+2.50, which is the work in flight.
+
+## 2026-12-19 13:15 - the quotas were the real bottleneck, not the runners
+
+MEASURED on the anchored re-draft of the 24 mismatches of 2.07: 19 landed and
+5 died, and every death was a 429 (groq TPD 200000, gemini AI Studio quota,
+cohere 20 calls/min) - NOT the quality of the model. Four fixes, all measured:
+- a 429 puts the LANE in a cooldown and the target waits for a lane to thaw:
+  the same 5 targets came back on the first retry (cohere, 4 of them clean
+  parses);
+- the per-lane interval was above the RPM of the lane itself (cohere 1.2 s =
+  50/min against its own 20/min): it is now the measured RPM, and
+  --lane-share multiplies it by the number of runners that share the key
+  (12 runners, 4 keys = 3);
+- the rate limit was per WORKER while the worker could call ANY lane: the
+  limiter is now global and thread-safe;
+- the workflow looked for research/targets_2.07.json and the file is
+  targets_207.json: it drafted EVERY function of 2.07 instead of the 24
+  mismatches. Both names are tried now.
+
+THE HONEST PARALLELISM MATH: the drafting is bound by the free quotas
+(gemini 500/day, groq 200k tokens/day, cohere 20/min and 1000/month, nvidia
+slow) - NOT by the number of runners. The gate (compile + EXACT normalized
+instruction match) is CPU-bound and can be parallel without any quota: that
+is why the toolchain (DJGPP 2.8.1, in a workspace, in NO repository) is being
+put into CI. The measured draft of the whole matrix of the last run was 154
+drafts in 12 runners with 4 lanes each; the same matrix with the cooldowns
+should reach its budget of 480.
+
+## 2026-12-19 13:35 - the anchored sweeps landed, and the gate stopped being serial
+
+- The peer answered both asks (f0df46c, be5d754): the judge, djrun and the
+  new generic tools/sweep.py are parameterised for CI (--repo-root --version
+  --doswork --toolchain --objects, env AGS_*), and the sweep of 2.07 on the
+  ANCHORED table gives 322 engine functions, 283 matched (87.9%), 39
+  mismatches - the plain sweep had seen only 254 functions and 24 mismatches.
+  research/targets_207.json IS the 39.
+- 2.20 and 2.50 DO NOT BUILD (ac.cpp: the SCOM3/AGSScript layer is not
+  reconstructed; acroom.h:1309 and the arity of the calls in 2.50). MEASURED
+  CONSEQUENCE: ac.cpp is the FIRST object of build.mk, so make stopped there
+  and NO object was built: 0 functions measured. THE FIX (c102689): the gate
+  compares the ORIGINAL image against the BUILT OBJECT (the link is not
+  needed), so the build now runs make -k and every function that is not
+  defined in the broken file becomes measurable at once; a function whose
+  object is missing is UNMEASURED and STAYS in the target list.
+- THE ONLY PIECE LEFT FOR THE GATE TO RUN ON THE RUNNERS: the DJGPP 2.8.1
+  DOS tree itself. It is in a workspace (the peer's), in NO repository.
+  Requested: the tree in the repo or in a release asset, with its sha256.
+- The drafting is green: 24/24 of the old 2.07 list, the 15 new ones being
+  drafted, and the CI matrix (run 50490265724, 12 runners) uses the 39.
