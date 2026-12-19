@@ -17,7 +17,7 @@ It reads the drop box **`/workspace/secrets_in/`** (mode 700; files forced to 60
 
 | lane | state | evidence |
 |---|---|---|
-| **GitHub Actions** (fallback, always works) | **WORKS — use it now** | `GITHUB_TOKEN` = user `boolforge`, admin+push on `boolforge/ags2_decomp` and `megadaemon` (HTTP 200, `permissions.push=true`); Actions enabled (`enabled: true`, `allowed_actions: all`); the fork had 0 workflows and 0 secrets → `worker-lane.yml` is added in this commit |
+| **GitHub Actions** (fallback, always works) | **WORKS — MEASURED end to end** | `GITHUB_TOKEN` = user `boolforge`, admin+push on `boolforge/ags2_decomp` and `megadaemon` (HTTP 200, `permissions.push=true`); Actions enabled (`enabled: true`, `allowed_actions: all`); `provision.sh --lane actions` → dispatch HTTP **204** → run [50488194362](https://github.com/boolforge/ags2_decomp/actions/runs/50488194362) **completed success** → pushed branch `worker/ci` with `work/lanes/ci/SUMMARY.md` (measured; drafts/sweep skipped because the repo has 0 secrets and no objects artifact) |
 | **GCP** (service-account key) | blocked on you: no key file exists | no `gcp_service_account.json` in `secrets_in`; the pooled Google credential is **Drive-scope only** (below) |
 | **Oracle Cloud** (API key) | blocked on you: no account / API key | no `oci_config` / `oci_key.pem`; no `oci` CLI here (the provisioner is REST-only) |
 | **Fly.io** (token) | blocked on you; **not free any more** | no `fly_token`; Fly's own pricing page: the smallest always-on machine is **$2.19 / 30 days** |
