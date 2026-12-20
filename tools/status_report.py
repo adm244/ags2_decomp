@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Generate STATUS.md from the measured JSON files and guard it against drift.
+"""Generate STATUS_MEASURED.md from the measured JSON files and guard it against drift.
 
-Every number in STATUS.md is read from a measured sweep or target JSON file in
+Every number in STATUS_MEASURED.md is read from a measured sweep or target JSON file in
 this repository. The tool discovers every JSON file with sweep or target shape,
 selects one authoritative source per version (a runner-measured gate file wins
 over a local target list, which wins over a local sweep; inside one kind the
 newest measurement wins), renders the per-version table, and verifies the
 arithmetic identities the data supports.
 
-    python3 tools/status_report.py           # regenerate STATUS.md
-    python3 tools/status_report.py --check   # guard STATUS.md and the data
+    python3 tools/status_report.py           # regenerate STATUS_MEASURED.md
+    python3 tools/status_report.py --check   # guard STATUS_MEASURED.md and the data
 
 Only files tracked in git drive the table, so the committed document is
 reproducible from the committed revision. Untracked scratch files are read and
@@ -27,7 +27,7 @@ import sys
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STATUS_PATH = os.path.join(ROOT, "STATUS.md")
+STATUS_PATH = os.path.join(ROOT, "STATUS_MEASURED.md")
 NOT_MEASURED = "\u2014 (not measured)"
 DEFAULT_BIN_ROOT = "/workspace/bin"
 
@@ -1233,12 +1233,12 @@ def first_diff_line(a, b):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="Generate STATUS.md from measured sweep/target JSON, or check it."
+        description="Generate STATUS_MEASURED.md from measured sweep/target JSON, or check it."
     )
     ap.add_argument(
         "--check",
         action="store_true",
-        help="verify the committed STATUS.md and the data without writing",
+        help="verify the committed STATUS_MEASURED.md and the data without writing",
     )
     ap.add_argument(
         "--bin-root",
@@ -1264,7 +1264,7 @@ def main(argv=None):
             )
         if not os.path.isfile(STATUS_PATH):
             problems.append(
-                "STATUS.md is missing: run python3 tools/status_report.py and commit it"
+                "STATUS_MEASURED.md is missing: run python3 tools/status_report.py and commit it"
             )
         else:
             with open(STATUS_PATH, encoding="utf-8") as fh:
@@ -1272,7 +1272,7 @@ def main(argv=None):
             if committed != text:
                 line_no, expected, found = first_diff_line(text, committed)
                 problems.append(
-                    f"STATUS.md differs from the generated report at line {line_no}: "
+                    f"STATUS_MEASURED.md differs from the generated report at line {line_no}: "
                     f"expected {expected!r}, found {found!r}. Run: "
                     "python3 tools/status_report.py"
                 )
@@ -1288,13 +1288,13 @@ def main(argv=None):
             return 1
 
         print(
-            f"OK: STATUS.md is up to date and the data is consistent "
+            f"OK: STATUS_MEASURED.md is up to date and the data is consistent "
             f"({len(VERSION_LABELS)} versions, {measured_n} measured, "
             f"{tracked_n} tracked sweep/target files, {untracked_n} untracked ignored)."
         )
         if analysis["not_hold"]:
             print(
-                "Recorded list-scope findings (documented in STATUS.md, not failures):"
+                "Recorded list-scope findings (documented in STATUS_MEASURED.md, not failures):"
             )
             for n in analysis["not_hold"]:
                 print(
@@ -1317,7 +1317,7 @@ def main(argv=None):
     with open(STATUS_PATH, "w", encoding="utf-8") as fh:
         fh.write(text)
     print(
-        f"wrote STATUS.md ({len(VERSION_LABELS)} versions, {measured_n} measured; "
+        f"wrote STATUS_MEASURED.md ({len(VERSION_LABELS)} versions, {measured_n} measured; "
         f"read {tracked_n} tracked and {untracked_n} untracked sweep/target files)"
     )
     for r in sorted(analysis["untracked"], key=lambda r: r["path"]):
@@ -1325,7 +1325,7 @@ def main(argv=None):
     for r in sorted(analysis["unversioned"], key=lambda r: r["path"]):
         print(f"  unversioned (not used): {r['path']}")
     if analysis["not_hold"]:
-        print("recorded list-scope findings (written into STATUS.md):")
+        print("recorded list-scope findings (written into STATUS_MEASURED.md):")
         for n in analysis["not_hold"]:
             print(
                 f"  - {n['version']} {n['path']}: targets {n['targets']} vs "
