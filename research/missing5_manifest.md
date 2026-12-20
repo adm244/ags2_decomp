@@ -30,6 +30,8 @@ Held before this turn: 29. Held after this turn: 30 (2.11 SR-2 = 2.11.090 was pr
 
 See /workspace/research/version_history.md for the routes tried, the HTTP answers, and the control probes.
 
+Committed as research/version_history.md and research/missing5_manifest.md on boolforge/ags2_decomp branch pre250: ac0b960d18dc3c52e93fc7581c1cb0645c65a58d.
+
 ## Size note
 
 No file over 50 MB was involved in this turn; nothing was skipped for size.

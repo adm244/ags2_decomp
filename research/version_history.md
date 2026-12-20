@@ -306,4 +306,4 @@ Every missing build was checked by (a) the archive.org catalogue queries and (b)
 - This report: /workspace/research/version_history.md (copy committed to boolforge/ags2_decomp branch pre250).
 - /workspace/dl/missing5/ - created, contains MANIFEST.md stating that no new build was downloaded, with the per-build outcome table.
 - Nothing over 50 MB was involved; no large file was skipped.
-- Repo commit: see MANIFEST.md and the commit message for the SHA. Only research/version_history.md and dl/missing5/MANIFEST.md (if added) are committed; no other paths were staged (other agents' work in the worktree was left untouched).
+- Repo commit: ac0b960d18dc3c52e93fc7581c1cb0645c65a58d on boolforge/ags2_decomp branch pre250 (commit ac0b960, parent 14e0037). Committed files: research/version_history.md and research/missing5_manifest.md (a copy of /workspace/dl/missing5/MANIFEST.md). No other paths were staged; other agents' work in the worktree was left untouched.
