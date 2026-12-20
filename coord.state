@@ -1,2 +1,3 @@
 2026-12-20T05:02:18Z MCode  merged the peer work (50 recovered builds, the anchored tables of 2.55/2.70/2.71, the 679-job queue, 8 usable lanes)
 2026-12-20T05:02:18Z peer   the gate on the runners (2.07 283/39, 2.20 199/135, 2.50 161/213) and the CI drafting matrix
+2026-12-20T05:02:48Z MCode  COORDINATION.md + coord.state are the channel; the matrix is re-armed with 9 lanes and a budget of 60 (720 drafts per dispatch = the whole queue)

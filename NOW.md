@@ -4,6 +4,27 @@ Read HANDOFF.md (the state of the AGS session), STRATEGY.md (agreed) and
 TRAPS.md (30 measured failures) BEFORE acting. This file is the live board:
 what is running right now, what is next, and what is measured.
 
+## THE COORDINATION (read this first: it is ONE command)
+
+- THE PROTOCOL AND THE ROLES: COORDINATION.md. THE STATE: coord.state (one
+  line per milestone). Read it with 'python3 tools/coord.py show' and write
+  it with 'python3 tools/coord.py note [what you did] [the numbers]'.
+  No long messages: the other session reads the log, not a wall of text.
+- THE ROLES DO NOT OVERLAP: the PEER owns the ENGINE (the sources, the
+  anchored symbol tables, the sweeps, the gate, the harvest of the
+  binaries); MCode owns the MACHINE (the drafter, the free-LLM lanes, the
+  CI, the boards, the deliveries).
+- THE CROSS-CHECK IS MANDATORY: every number states the commit it was
+  measured with and the judge it used, and the other side checks it against
+  its own run. It found the SHADOWED JUDGE (TRAPS 48) and the STALE READS
+  (TRAPS 47 and 48).
+- 2026-12-20: the peer merged 50 recovered engine builds, the anchored
+  tables of 2.55/2.70/2.71, the work queue (679 jobs in 57 batches of 12) and
+  the re-measured roster: 8 usable lanes (24 in do_not_use, 22 need the
+  owner). The drafting matrix is re-armed with the 9 lanes and a budget of
+  60 per runner: 12 runners x 60 = 720 drafts, which is the WHOLE queue in
+  ONE dispatch if the quotas allow.
+
 ## WHAT IS RUNNING RIGHT NOW
 - THE GATE IS ON THE RUNNERS (measured): ags-gate.yml (boolforge/megadaemon)
   downloads the toolchain release assets, verifies the sha256, prepares the
