@@ -28,6 +28,10 @@ from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATUS_PATH = os.path.join(ROOT, "STATUS_MEASURED.md")
+# The measured build number of every binary we hold. The build number was read
+# out of the binary itself (see research/build_numbers.md); the version label of
+# a directory is only the name we publish.
+BUILD_DATA_PATH = os.path.join(ROOT, "research", "build_numbers.json")
 NOT_MEASURED = "\u2014 (not measured)"
 DEFAULT_BIN_ROOT = "/workspace/bin"
 
@@ -94,6 +98,24 @@ def git_tracked():
     except Exception:
         return None
     return {p.decode("utf-8") for p in out.split(b"\0") if p}
+
+
+def load_build_data():
+    """Return {version label: measured build record} from the committed data.
+
+    research/build_numbers.json holds one record per binary we hold. The build
+    number in it was read out of the binary itself, so the table can state
+    which build a row describes instead of implying a base release.
+    """
+    try:
+        with open(BUILD_DATA_PATH, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except Exception:
+        return {}
+    builds = data.get("version_builds")
+    if not isinstance(builds, dict):
+        return {}
+    return builds
 
 
 def classify(data):
@@ -687,6 +709,18 @@ def binaries_cell(version, bin_root):
     return "yes \u2014 " + ", ".join(exes)
 
 
+def build_cell_for(version, analysis):
+    """The measured build of a version, with the release it belongs to."""
+    rec = (analysis.get("builds") or {}).get(version)
+    if not rec:
+        return NOT_MEASURED
+    build = rec.get("build") or NOT_MEASURED
+    release = rec.get("release")
+    if not release:
+        return build
+    return "%s (%s)" % (build, release)
+
+
 def tree_cell(version):
     tree = TREE_BY_VERSION[version]
     if not tree:
@@ -708,6 +742,7 @@ def tree_cell(version):
 
 def analyze(bin_root):
     tracked = git_tracked()
+    build_data = load_build_data()
     records = discover()
     unversioned = [r for r in records if not r.get("version")]
     versioned = [r for r in records if r.get("version")]
@@ -802,6 +837,7 @@ def analyze(bin_root):
         "not_hold": not_hold,
         "problems": problems,
         "bin_root": bin_root,
+        "builds": build_data,
     }
 
 
@@ -892,6 +928,13 @@ def render(a):
     add("")
     add("## How to read the table")
     add("")
+    add("- **build**: the build number measured out of the binary of that")
+    add("  version, with the release it belongs to. The version column is the")
+    add("  name of the directory we publish; the build column is what the")
+    add("  binary says, read from its `ACI version X.YY.ZZZ` string. The")
+    add("  measurement is in `research/build_numbers.json` and in")
+    add("  `research/build_numbers.md`; a directory named 2.07 holds build")
+    add("  2.07.073, which is 2.07 SR-4, not the base release.")
     add(f"- **binaries**: the executables present in {bt}{a['bin_root']}/<dir>{bt} where")
     add(f"  the report was generated ({bt}{a['bin_root']}{bt} missing -> {bt}{NOT_MEASURED}{bt}).")
     add(f"- **tree**: {bt}yes{bt} when the version has a source tree with {bt}src/{bt} in this")
@@ -919,10 +962,10 @@ def render(a):
     add("## Per-version table")
     add("")
     add(
-        "| Version | binaries | tree | builds | engine fns | matched | mismatched "
-        "| not-in-objects | targets | numbers source | build source |"
+        "| Version | build | binaries | tree | builds | engine fns | matched "
+        "| mismatched | not-in-objects | targets | numbers source | build source |"
     )
-    add("|---|---|---|---|---|---|---|---|---|---|---|")
+    add("|---|---|---|---|---|---|---|---|---|---|---|---|")
 
     build_ev = build_evidence(a["tracked"])
     for label in VERSION_LABELS:
@@ -961,8 +1004,9 @@ def render(a):
             nums = [NOT_MEASURED] * 5
             nsrc = NOT_MEASURED
         add(
-            "| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |"
-            % (label, bcell, tcell, build_cell, *nums, nsrc, build_src)
+            "| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |"
+            % (label, build_cell_for(label, a), bcell, tcell, build_cell, *nums,
+               nsrc, build_src)
         )
     add("")
 
@@ -973,6 +1017,49 @@ def render(a):
     )
     add("")
 
+    add("## Build numbers")
+    add("")
+    add("The version label of a directory is a name we publish; the build")
+    add("number is a measurement taken from the binary itself (the")
+    add("`ACI version X.YY.ZZZ` string of the image). The table below is read")
+    add("from `research/build_numbers.json`, which holds one record per")
+    add("binary we hold, with its sha256 and its compile date.")
+    add("")
+    add("| Version | directory | measured build | release | kind | compiled | sha256 |")
+    add("|---|---|---|---|---|---|---|")
+    builds = a.get("builds") or {}
+    for label in VERSION_LABELS:
+        rec = builds.get(label)
+        if not rec:
+            add(
+                "| %s | %s | %s | %s | %s | %s | %s |"
+                % (
+                    label,
+                    BIN_DIR_BY_VERSION[label],
+                    NOT_MEASURED,
+                    NOT_MEASURED,
+                    NOT_MEASURED,
+                    NOT_MEASURED,
+                    NOT_MEASURED,
+                )
+            )
+            continue
+        add(
+            "| %s | %s | %s | %s | %s | %s | %s |"
+            % (
+                label,
+                rec.get("directory") or NOT_MEASURED,
+                rec.get("build") or NOT_MEASURED,
+                rec.get("release") or NOT_MEASURED,
+                rec.get("kind") or NOT_MEASURED,
+                rec.get("compiled") or NOT_MEASURED,
+                rec.get("sha256") or NOT_MEASURED,
+            )
+        )
+    add("")
+    add("The per-tree `orig/BUILD.md` files carry the same measurement for")
+    add("every tree of this repository.")
+    add("")
     add("## Sources and reconciliation")
     add("")
     add(

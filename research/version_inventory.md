@@ -51,9 +51,15 @@ repositories. No claim here is from memory.
 
 ## 6. Recovered builds — per version, held vs missing (measured 2026-12-20)
 
+Corrected later on 2026-12-20 after the full measurement of every binary we hold
+(`research/build_numbers.md`): the held/missing split below now counts the builds that were
+recovered after this table was first written (2.06 base, 2.11 SR-2, 2.14 SR-3, 2.60 base) and
+names the release each build belongs to.
+
 Ten builds the Drive set lacked were recovered from AGS games archived on archive.org and committed
 under `recovered/` in this repo (provenance, hashes and method: `research/missing_builds.md` §8,
-`recovered/README.md`). Every build number below was read out of the binary itself
+`recovered/README.md`). The directory has grown since that first batch; it holds
+50 build directories today, all measured in `research/build_numbers.md`. Every build number below was read out of the binary itself
 (`ACI version X.YY.ZZZ` + `Compiled on ...`), not from a folder name.
 
 | version | builds held | still missing |
@@ -63,14 +69,14 @@ under `recovered/` in this repo (provenance, hashes and method: `research/missin
 | 2.02 | 2.02.035 (ags-202) | - |
 | 2.03 | 2.03.039 (ags-203) | - |
 | 2.04 | 2.04.042 (ags-204) | - |
-| 2.05 | 2.05.046 (ags-205, SR-2) | the base-2.05 "gap" of §4 is a false gap |
-| 2.06 | 2.06.054 (ags-206) | - |
+| 2.05 | 2.05.046 SR-2 (ags-205) | **2.05 base, 2.05 SR-1** (the base-2.05 "gap" of §4 is a false gap) |
+| 2.06 | 2.06.053 base (recovered), 2.06.054 SR-1 (ags-206) | - |
 | 2.07 | 2.07.064 base (recovered), 2.07.069 SR-2 (recovered), 2.07.070 SR-3 (recovered), 2.07.073 SR-4 (ags207) | **2.07 SR-1** |
-| 2.10 | 2.10.088 (ags-210) | - |
-| 2.11 | 2.11.089 (ags-211) | **2.11 SR-1, 2.11 SR-2** |
+| 2.10 | 2.10.087 base demo engine (recovered), 2.10.088 base DOS engine (ags-210) | - |
+| 2.11 | 2.11.089 base (ags-211), 2.11.090 SR-2 (recovered) | **2.11 SR-1** |
 | 2.12 | 2.12.097 (ags-212) | - |
 | 2.13 | none | **2.13 base + SR-1..SR-3: confirmed absent** (executable-level sweep of 811 archive.org items, 2000-2006) — do not re-hunt |
-| 2.14 | 2.14.110 base (recovered), 2.14.118 SR-4 candidate (recovered, DOS + Win32), 2.14.119 SR-5 (ags-214-sr5) | **2.14 SR-1, SR-2, SR-3** |
+| 2.14 | 2.14.110 base (recovered), 2.14.115 SR-3 (recovered), 2.14.118 SR-4 candidate (recovered, DOS + Win32), 2.14.119 SR-5 (ags-214-sr5) | **2.14 SR-1, SR-2** |
 | 2.15 | 2.15.124 base (recovered), 2.15.130 SR-2 (recovered), 2.15.132 SR-3 (ags-215-sr3) | **2.15 SR-1** |
 | 2.20 | 2.20.154 (ags-22) | - |
 | 2.21 | 2.21.168 (ags-221) | - |
@@ -79,21 +85,25 @@ under `recovered/` in this repo (provenance, hashes and method: `research/missin
 | 2.31 | 2.31.246 (ags-231) | - |
 | 2.4 | 2.40.311 base (recovered), 2.40.321 2.4a (recovered), 2.40.325 2.4b (ags-24b) | - |
 | 2.5 | 2.50.390 base (ags-25), 2.50.395 2.5b candidate (recovered) | **2.5a** |
-| 2.51 | held (ags-251a; exe has no ACI-form string) | - |
-| 2.52 | held (ags-252; exe has no ACI-form string) | - |
+| 2.51 | 2.51.440 (ags-251a; the engine of the 2.51a package; the exe is UPX-packed, so the number is read from the unpacked image) | - |
+| 2.52 | 2.52.455 (ags-252; UPX-packed, read from the unpacked image) | - |
 | 2.53 | 2.53.466 (recovered; the Drive set had no 2.53 folder at all) | - |
-| 2.54 | held (ags-254; exe has no ACI-form string) | - |
-| 2.55 | held (ags-255; exe has no ACI-form string) | - |
+| 2.54 | 2.54.522 (ags-254; UPX-packed, read from the unpacked image) | - |
+| 2.55 | 2.55.560 (ags-255; UPX-packed, read from the unpacked image) | - |
 | 2.56d | 2.56.627 (ags-256d) | - |
-| 2.60 | none held; no 2.60.x build exists in any swept item | **2.60** |
+| 2.60 | 2.60.694 base (recovered) | **2.6 SP1** |
 | 2.61 | 2.61.747 (ags-261) | - |
-| 2.62 | held (ags-262; exe has no ACI-form string) | - |
+| 2.62 | 2.62.772 (ags-262; UPX-packed, read from the unpacked image) | - |
 | 2.7 | 2.70.864 (ags-27) | - |
 | 2.71 | 2.71.894 (ags-271) | - |
 | 2.72 | 2.72.920 (ags-272) | - |
 
-The missing list in full: **2.07 SR-1, 2.11 SR-1, 2.11 SR-2, 2.14 SR-1, 2.14 SR-2, 2.14 SR-3,
-2.15 SR-1, 2.5a, 2.60**, and **2.13 (base + SR-1..SR-3), confirmed absent**.
+The missing list in full: **2.05 base, 2.05 SR-1, 2.07 SR-1, 2.11 SR-1, 2.14 SR-1, 2.14 SR-2,
+2.15 SR-1, 2.5a, 2.6 SP1**, and **2.13 (base + SR-1..SR-3), confirmed absent**.
 
-Counts: 11 distinct recovered builds (12 files: 2.14.118 in DOS and Win32 form), 27,030,633 bytes,
-largest 7,932,669 B (2.50.395) — none over 50 MB, nothing skipped.
+Counts: 50 recovered build directories holding 56 executables (2.14.118 and 2.30.216 in DOS and
+Win32 form), 128,756,026 bytes — none over 50 MB, nothing skipped. The authoritative per-binary
+measurement (build number, compile date, sha256) is `research/build_numbers.md`; the
+machine-readable data is `research/build_numbers.json`. Every build number in the table above was
+read out of the binary itself; the release label (base release or sub-release) is stated next to
+it.

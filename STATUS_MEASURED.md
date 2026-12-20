@@ -25,6 +25,13 @@ reproduced here.
 
 ## How to read the table
 
+- **build**: the build number measured out of the binary of that
+  version, with the release it belongs to. The version column is the
+  name of the directory we publish; the build column is what the
+  binary says, read from its `ACI version X.YY.ZZZ` string. The
+  measurement is in `research/build_numbers.json` and in
+  `research/build_numbers.md`; a directory named 2.07 holds build
+  2.07.073, which is 2.07 SR-4, not the base release.
 - **binaries**: the executables present in `/workspace/bin/<dir>` where
   the report was generated (`/workspace/bin` missing -> `— (not measured)`).
 - **tree**: `yes` when the version has a source tree with `src/` in this
@@ -51,40 +58,84 @@ the table, so this document is reproducible from the committed revision
 
 ## Per-version table
 
-| Version | binaries | tree | builds | engine fns | matched | mismatched | not-in-objects | targets | numbers source | build source |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 2.00 | yes — ac.exe | yes — ags200/src | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.01 | yes — ac.exe | yes — ags201/src | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.02 | yes — ac.exe | yes — ags202/src | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.03 | yes — ac.exe | yes — ags203/src | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.04 | yes — ac.exe | yes — ags204/src | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.05 | yes — ac.exe | yes — ags205/src | yes | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | work/BUILD_NOTES.md |
-| 2.06 | yes — ac.exe | yes — ags206/src | yes — objects built (no build transcript) | 299 | 299 | 0 | 317 | 317 | work/quality/after_206.json | work/quality/after_206.json |
-| 2.07 | yes — ac.exe | yes — ags207/src | yes — objects built (no build transcript) | 322 | 283 | 39 | 338 | 377 | research/targets_gate_207.json | work/sweep_207_anchored.json |
-| 2.10 | yes — ac.exe | yes — ags210/src | yes — objects built (no build transcript) | 309 | 256 | 53 | 349 | 402 | research/targets_210.json | work/sweep_210.json |
-| 2.11 | yes — ac.exe | no | yes — objects built (no build transcript) | 309 | 256 | 53 | 349 | 402 | research/targets_211.json | work/sweep_211.json |
-| 2.12 | yes — ac.exe | no | yes — objects built (no build transcript) | 307 | 249 | 58 | 355 | 413 | research/targets_212.json | work/sweep_212.json |
-| 2.14 SR-5 | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.15 SR-3 | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.20 | yes — acdos.exe, acwin.exe | yes — ags220/src | no — ac.o fails (partial objects built) | 334 | 199 | 135 | 389 | 524 | research/targets_gate_220.json | work/build_220.log |
-| 2.21 | yes — acdos.exe, acwin.exe | no | yes — objects built (no build transcript) | 330 | 188 | 142 | 394 | 536 | research/targets_221.json | work/sweep_221.json |
-| 2.22 | yes — acdos.exe, acwin.exe | no | yes — objects built (no build transcript) | 329 | 176 | 153 | 404 | 557 | research/targets_222.json | work/sweep_222.json |
-| 2.30 | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.31 | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.40b | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.50 | yes — acdos.exe, acwin.exe | yes — ags250/src | no — ac.o fails (partial objects built) | 374 | 161 | 213 | 399 | 612 | research/targets_gate_250.json | work/build_250.log |
-| 2.51a | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.52 | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.54 | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.55 | yes — acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.56d | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.61 | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.62 | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.70 | yes — acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.71 | yes — acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
-| 2.72 | yes — acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| Version | build | binaries | tree | builds | engine fns | matched | mismatched | not-in-objects | targets | numbers source | build source |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2.00 | 2.00.028 (2.00) | yes — ac.exe | yes — ags200/src | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.01 | 2.01.031 (2.01) | yes — ac.exe | yes — ags201/src | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.02 | 2.02.035 (2.02) | yes — ac.exe | yes — ags202/src | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.03 | 2.03.039 (2.03) | yes — ac.exe | yes — ags203/src | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.04 | 2.04.042 (2.04) | yes — ac.exe | yes — ags204/src | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.05 | 2.05.046 (2.05 SR-2) | yes — ac.exe | yes — ags205/src | yes | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | work/BUILD_NOTES.md |
+| 2.06 | 2.06.054 (2.06 SR-1) | yes — ac.exe | yes — ags206/src | yes — objects built (no build transcript) | 299 | 299 | 0 | 317 | 317 | work/quality/after_206.json | work/quality/after_206.json |
+| 2.07 | 2.07.073 (2.07 SR-4) | yes — ac.exe | yes — ags207/src | yes — objects built (no build transcript) | 322 | 283 | 39 | 338 | 377 | research/targets_gate_207.json | work/sweep_207_anchored.json |
+| 2.10 | 2.10.088 (2.10) | yes — ac.exe | yes — ags210/src | yes — objects built (no build transcript) | 309 | 256 | 53 | 349 | 402 | research/targets_210.json | work/sweep_210.json |
+| 2.11 | 2.11.089 (2.11) | yes — ac.exe | no | yes — objects built (no build transcript) | 309 | 256 | 53 | 349 | 402 | research/targets_211.json | work/sweep_211.json |
+| 2.12 | 2.12.097 (2.12) | yes — ac.exe | no | yes — objects built (no build transcript) | 307 | 249 | 58 | 355 | 413 | research/targets_212.json | work/sweep_212.json |
+| 2.14 SR-5 | 2.14.119 (2.14 SR-5) | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.15 SR-3 | 2.15.132 (2.15 SR-3) | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.20 | 2.20.154 (2.20) | yes — acdos.exe, acwin.exe | yes — ags220/src | no — ac.o fails (partial objects built) | 334 | 199 | 135 | 389 | 524 | research/targets_gate_220.json | work/build_220.log |
+| 2.21 | 2.21.168 (2.21) | yes — acdos.exe, acwin.exe | no | yes — objects built (no build transcript) | 330 | 188 | 142 | 394 | 536 | research/targets_221.json | work/sweep_221.json |
+| 2.22 | 2.22.181 (2.22) | yes — acdos.exe, acwin.exe | no | yes — objects built (no build transcript) | 329 | 176 | 153 | 404 | 557 | research/targets_222.json | work/sweep_222.json |
+| 2.30 | 2.30.221 (2.30) | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.31 | 2.31.246 (2.31) | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.40b | 2.40.325 (2.4b) | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.50 | 2.50.390 (2.5) | yes — acdos.exe, acwin.exe | yes — ags250/src | no — ac.o fails (partial objects built) | 374 | 161 | 213 | 399 | 612 | research/targets_gate_250.json | work/build_250.log |
+| 2.51a | 2.51.440 (2.51a) | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.52 | 2.52.455 (2.52) | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.54 | 2.54.522 (2.54) | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.55 | 2.55.560 (2.55) | yes — acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.56d | 2.56.627 (2.56d) | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.61 | 2.61.747 (2.61) | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.62 | 2.62.772 (2.62) | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.70 | 2.70.864 (2.7) | yes — acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.71 | 2.71.894 (2.71) | yes — acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
+| 2.72 | 2.72.920 (2.72) | yes — acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
 
 9 of 30 versions have a tracked measurement.
+
+## Build numbers
+
+The version label of a directory is a name we publish; the build
+number is a measurement taken from the binary itself (the
+`ACI version X.YY.ZZZ` string of the image). The table below is read
+from `research/build_numbers.json`, which holds one record per
+binary we hold, with its sha256 and its compile date.
+
+| Version | directory | measured build | release | kind | compiled | sha256 |
+|---|---|---|---|---|---|---|
+| 2.00 | ags-200x | 2.00.028 | 2.00 | base release | Sep 17 1999 at 15:38:58 | 7349e4b0855fbbbe18789c6ef2df605369e77aae575b6d4965735a51dc58acbf |
+| 2.01 | ags-201 | 2.01.031 | 2.01 | base release | Sep 24 1999 at 15:53:21 | 0583e021475882f87bb687799faf2785322ba15c90b78d6bdeede77bfbf46a57 |
+| 2.02 | ags-202 | 2.02.035 | 2.02 | base release | Oct  2 1999 at 16:49:08 | 8147c8a6d9136416710a771adc3429b913fb03efc99da6e35780a6e09774cd19 |
+| 2.03 | ags-203 | 2.03.039 | 2.03 | base release | Nov 22 1999 at 11:23:35 | 2727891fc5961e8334fe29ccf362bca090dabed8e5be55c5ef8e3314b7e263ab |
+| 2.04 | ags-204 | 2.04.042 | 2.04 | base release | Jan  8 2000 at 20:35:16 | 724177fccfcee247b6457a5db54b3643ef888e6fc0f0dfbabf1b224a91d36aa3 |
+| 2.05 | ags-205 | 2.05.046 | 2.05 SR-2 | sub-release | Feb 17 2000 at 18:30:18 | f8ef30a2ef9fd1575d04b87761139df8db9210a8c403b638be1573f8abbd8d1d |
+| 2.06 | ags-206 | 2.06.054 | 2.06 SR-1 | sub-release | Mar  9 2000 at 13:34:37 | 55ef320bd402e593393b8a57147a2441f50ccf13b89d08c049097e8fa7dab1cc |
+| 2.07 | ags-207 | 2.07.073 | 2.07 SR-4 | sub-release | May 19 2000 at 21:56:55 | 73d23009a2a584873652d2b0236c85f85883d7cfbfdf30c181dbc21edf731af3 |
+| 2.10 | ags-210 | 2.10.088 | 2.10 | base release | Jul 22 2000 at 19:30:11 | 41fe9890c4a21eccbf19e471ac31e8e6ac1bda1b250447deff9c89559275bf0d |
+| 2.11 | ags-211 | 2.11.089 | 2.11 | base release | Jul 23 2000 at 16:59:13 | 52f92f92b60d58c454b815376448b90f939df6b072e6d9a565c5749c0c612ef7 |
+| 2.12 | ags-212 | 2.12.097 | 2.12 | base release | Aug 22 2000 at 18:42:10 | 7045a1d083659e62a8043a38eab3e335abd6816ea1bfdf7eee1b3da41e3c2c52 |
+| 2.14 SR-5 | ags-214-sr5 | 2.14.119 | 2.14 SR-5 | sub-release | Feb 14 2001 at 17:02:48 | 0efde332f779505fce9f788658f4de018b9e8ad00e032b718ca7a9b67a7e7268 |
+| 2.15 SR-3 | ags-215-sr3 | 2.15.132 | 2.15 SR-3 | sub-release | Mar 29 2001 at 17:34:51 | cdd8fc04f46ebd09117c0d0c7406bc99e86be34ad7bb39d13741c6bdde1de0e8 |
+| 2.20 | ags-22 | 2.20.154 | 2.20 | base release | May 27 2001 at 16:25:39 | f9266a7555a22ffc8f24ab32acbd8dda5079c942ba5bcd19655777aed4d72c3d |
+| 2.21 | ags-221 | 2.21.168 | 2.21 | base release | Aug  6 2001 at 23:05:28 | c5e4115feef2220767e11f8c3997729c0574160a3a78acfcce3da4336d9a4766 |
+| 2.22 | ags-222 | 2.22.181 | 2.22 | base release | Dec 13 2001 at 23:11:03 | 5d65c72e5b08f68f843c983ac04e87772e8a2335e83262c3b38c5c32bad0bf61 |
+| 2.30 | ags-23 | 2.30.221 | 2.30 | base release | Jan 25 2002 at 01:12:47 | 6dca0da51ff8e919583e01af829bf0519c86089d21ee6ce932cb06a0d307dc75 |
+| 2.31 | ags-231 | 2.31.246 | 2.31 | base release | Mar 21 2002 at 16:10:57 | 07d697e75c703d71c042cdea4753058e595850e853930db070cfc3fc31b6ff00 |
+| 2.40b | ags-24b | 2.40.325 | 2.4b | sub-release | Jul 21 2002 at 02:14:52 | 242941e53db172866abacadd90a7408cbe22f7fe186d0e692571d30f0a84ed71 |
+| 2.50 | ags-25 | 2.50.390 | 2.5 | base release | Sep 13 2002 at 19:35:33 | 992da2f2fdfa6181d7332b9a9cc93c098769289129c1f52215c50d7b07c04a8b |
+| 2.51a | ags-251a | 2.51.440 | 2.51a | sub-release | Oct 25 2002 at 23:45:02 | 04b95873cc4e49875068d82557b80a8df122228f48a4691766294aa8bb65a716 |
+| 2.52 | ags-252 | 2.52.455 | 2.52 | base release | Nov 24 2002 at 17:18:30 | 1d19c0f9b5dc36edf808404adb1c02827acb2d9c6f92e7877b5a4fd9e22304b6 |
+| 2.54 | ags-254 | 2.54.522 | 2.54 | base release | Mar 17 2003 at 19:48:44 | 7f0e523b82575e978511c4a8c924bd3a6587aea9c204fba22a2e3c12a4ec5265 |
+| 2.55 | ags-255 | 2.55.560 | 2.55 | base release | Jun  1 2003 at 16:07:46 | 3b68b83ad89f332fdac3211a3dcaf7ceb58efb6dca669deb8c63bae1b01f7d70 |
+| 2.56d | ags-256d | 2.56.627 | 2.56d | sub-release | Sep  5 2003 at 17:43:55 | d25a107911f5b00afa2d253710896bbd3490b4dd34b012a82851666de1c61712 |
+| 2.61 | ags-261 | 2.61.747 | 2.61 | base release | May 30 2004 at 17:42:09 | 8bef55eef5df1f002cc092dce80e096d80f1109317d2a42d4a106cb48731bde1 |
+| 2.62 | ags-262 | 2.62.772 | 2.62 | base release | Nov  2 2004 at 19:19:29 | f1a8d6af963d4a30d824f2cdb5123334e8ad9f5125728568fbda41e8ce8ea5c8 |
+| 2.70 | ags-27 | 2.70.864 | 2.7 | base release | May 21 2005 at 18:40:12 | 3b3ae7ae9a85601c0c3cd0ac0588fbf0f7e20e5919739cbc483ca9b1b7ebd5dd |
+| 2.71 | ags-271 | 2.71.894 | 2.71 | base release | Dec 10 2005 at 17:45:07 | c15e80a27b93999d46991152e5311213f9e3c0af1a3a745a7bd49bb09f8bad9d |
+| 2.72 | ags-272 | 2.72.920 | 2.72 | base release | Jul  4 2006 at 19:17:44 | bea7a8554b3124ef58f3df9f20b14d7df115eee5df2dcf60b0e9a8daba5f2a80 |
+
+The per-tree `orig/BUILD.md` files carry the same measurement for
+every tree of this repository.
 
 ## Sources and reconciliation
 
