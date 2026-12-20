@@ -1,4 +1,12 @@
 /*
+ * cdrom32.cpp -- CD-ROM access for the DOS engine: wrapper around the MSCDEX
+ * multiplex interrupt (INT 2Fh, functions 1500h-1510h).
+ *
+ * AGS 2.20.  Reference image: orig/ac.coff; anchored symbols: orig/ac_symbols.txt.
+ * The MSCDEX constants shared with ac.cpp live in cdrom32.h.
+ * The upstream header below is kept verbatim.
+ */
+/*
   DJGPP CD-ROM library (c) 1999 Chris Jones
   Based on MYCDROM real mode MSCDEX interface (c) 1997 Chris Jones
   REQUIRES MSCDEX 2.10 OR HIGHER.
@@ -15,11 +23,8 @@
 #include <go32.h>
 #include <dpmi.h>
 
-// flags returned with cd_getstatus
-#define CDS_DRIVEOPEN    0x0001 // tray is open
-#define CDS_DRIVELOCKED  0x0002 // tray locked shut by software
-#define CDS_AUDIOSUPPORT 0x0010 // supports audio CDs
-#define CDS_DRIVEEMPTY   0x0800 // no CD in drive
+// MSCDEX function numbers and status flags (defined once, in cdrom32.h)
+#include "cdrom32.h"
 
 // function definitions
 int cd_installed();
@@ -45,29 +50,30 @@ int _cd_numdrives = 0;
 int cd_lasterror = 0;
 
 // cd_installed: check if MSCDEX is installed.
-// Returns 0 if not, else number of CD-ROM drives
+// Returns 0 if not, else number of CD-ROM drives.
+// anchor: orig/ac_symbols.txt cd_installed 0x2c588..0x2c5d9.
 int cd_installed()
 {
   if (_go32_info_block.size_of_transfer_buffer < 100)
     return 0;
-  rrr.x.ax = 0x1500;
-  __dpmi_int(0x2f, &rrr);
-  if (rrr.x.ax != 0x15ff)
+  rrr.x.ax = MSCDEX_GET_DRIVES;
+  __dpmi_int(MSCDEX_INTERRUPT, &rrr);
+  if (rrr.x.ax != MSCDEX_GET_DRIVES_SIGNATURE)
     return 0;
   _cd_numdrives = rrr.x.bx;
   return rrr.x.bx;
 }
 
-// cd_getversion: gets the MSCDEX version number
-// Returns major in high byte, minor in low byte
-// eg. 0x020A is v2.10
+// cd_getversion: gets the MSCDEX version number.
+// Returns major in high byte, minor in low byte (0x020A is v2.10).
+// anchor: orig/ac_symbols.txt cd_getversion 0x2c5dc..0x2c621.
 int cd_getversion()
 {
-  rrr.x.ax = 0x150C;
+  rrr.x.ax = MSCDEX_GET_VERSION;
   rrr.x.bx = 0;
-  __dpmi_int(0x2f, &rrr);
+  __dpmi_int(MSCDEX_INTERRUPT, &rrr);
   if (rrr.x.bx == 0)
-    return 0x0100;
+    return MSCDEX_VERSION_1_00;
   return rrr.x.bx;
 }
 
@@ -76,8 +82,8 @@ int cd_getversion()
 // CD-ROMs!). Returns number of drives.
 int cd_getdriveletters(char *buff)
 {
-  rrr.x.ax = 0x150D;
-  SET_TB_ESBX __dpmi_int(0x2f, &rrr);
+  rrr.x.ax = MSCDEX_GET_DRIVE_LETTERS;
+  SET_TB_ESBX __dpmi_int(MSCDEX_INTERRUPT, &rrr);
   dosmemget(__tb, 26, buff);
   return _cd_numdrives;
 }
@@ -128,10 +134,10 @@ CD_IOCTL cdio;
 // Pass the drive number
 void cd_sendrequest(int drivlab, CD_DEVINFO * reqbuf)
 {
-  rrr.x.ax = 0x1510;
+  rrr.x.ax = MSCDEX_SEND_REQUEST;
   rrr.x.cx = drivlab;
   SET_TB_ESBX dosmemput(reqbuf, reqbuf->size, __tb);
-  __dpmi_int(0x2f, &rrr);
+  __dpmi_int(MSCDEX_INTERRUPT, &rrr);
   dosmemget(__tb, reqbuf->size, reqbuf);
   cd_lasterror = reqbuf->status;
 }
@@ -246,7 +252,7 @@ long cd_gettrackaddr(int drivv, int trak)
 int cd_isplayingaudio(int drivv)
 {
   cd_getstatus(drivv);
-  if (cd_lasterror & 0x0200) {
+  if (cd_lasterror & CDS_AUDIO_PLAYING) {
     return 1;                   // playing
   }
   return 0;                     // not playing

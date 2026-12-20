@@ -1,0 +1,33 @@
+{
+ "files": 34,
+ "violations": 4,
+ "by_category": {
+  "duplicate-macro": 4
+ },
+ "findings": [
+  {
+   "category": "duplicate-macro",
+   "path": "ags206/src/cdrom32.cpp",
+   "line": 107,
+   "message": "macro PCKD is also defined at ags206/src/acroom.h:156: keep one definition (shared header) (QUALITY F5)"
+  },
+  {
+   "category": "duplicate-macro",
+   "path": "ags206/src/mousew32.cpp",
+   "line": 27,
+   "message": "macro MAXCURSORS is also defined at ags206/src/mouse32.cpp:32: keep one definition (shared header) (QUALITY F5)"
+  },
+  {
+   "category": "duplicate-macro",
+   "path": "ags220/src/cdrom32.cpp",
+   "line": 107,
+   "message": "macro PCKD is also defined at ags220/src/acroom.h:156: keep one definition (shared header) (QUALITY F5)"
+  },
+  {
+   "category": "duplicate-macro",
+   "path": "ags220/src/mousew32.cpp",
+   "line": 27,
+   "message": "macro MAXCURSORS is also defined at ags220/src/mouse32.cpp:32: keep one definition (shared header) (QUALITY F5)"
+  }
+ ]
+}

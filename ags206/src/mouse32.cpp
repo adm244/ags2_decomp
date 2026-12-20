@@ -66,16 +66,19 @@ struct REGPACK {
 /*#include <dpmi.h>
 __dpmi_regs dprt;*/
 REGS ure;
-void intr(int numm,REGPACK*rrr) {
-  ure.w.ax=rrr->r_ax;
-  ure.w.bx=rrr->r_bx;
-  ure.w.cx=rrr->r_cx;
-  ure.w.dx=rrr->r_dx;
-  int86(numm,&ure,&ure);
-  rrr->r_ax=ure.w.ax;
-  rrr->r_bx=ure.w.bx;
-  rrr->r_cx=ure.w.cx;
-  rrr->r_dx=ure.w.dx;
+// intr: run software interrupt interrupt_number through DJGPP's int86() and
+// copy the 32-bit REGPACK to and from the DOS register block.
+// anchor: orig/ac_symbols_resolved.txt intr 0x30b88..0x30c10.
+void intr(int interrupt_number,REGPACK*registers) {
+  ure.w.ax=registers->r_ax;
+  ure.w.bx=registers->r_bx;
+  ure.w.cx=registers->r_cx;
+  ure.w.dx=registers->r_dx;
+  int86(interrupt_number,&ure,&ure);
+  registers->r_ax=ure.w.ax;
+  registers->r_bx=ure.w.bx;
+  registers->r_cx=ure.w.cx;
+  registers->r_dx=ure.w.dx;
 /*  memcpy(&dprt,&rrr,sizeof(__dpmi_regs));
   __dpmi_int(numm,&dprt);*/
   }
@@ -221,7 +224,7 @@ void mloadwcursor(char*namm) { color dummypal[256];
     wsetcolor(0); wbar(0,0,wwwd,hhht);
     for (b=0;b<hhht;b++) {
       for (f=0;f<wwwd;f++) { wsetcolor(fgetc(ou));
-	wputpixel(f,b);  }
+      wputpixel(f,b);  }
       }
     mousecurs[za]=wnewblock(0,0,wwwd-1,hhht-1);
     }
@@ -325,7 +328,7 @@ void msetgraphpos(int xa,int ya) { //xa-=hotx; ya-=hoty;
     }
   }
 
-void mchangestyle(int nsty,int colo=0x7700) {
+void mchangestyle(int nsty,int colo=L_GREY_) {
   t.r_ax=0x0a;            // nsty is ASCII value of character to change to
   t.r_bx=0;               // colo is 7_00, where _ is color no in hex.
   t.r_cx=colo;

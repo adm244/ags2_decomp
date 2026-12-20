@@ -660,8 +660,10 @@ def normalize_shift1(s):
 
 
 def count_shift1(items):
+    # items is what strip_pads() returns: (original_index, insn) pairs.
     n = 0
-    for it in items:
+    for pair in items:
+        it = pair[1] if isinstance(pair, tuple) else pair
         if SHIFT1.match(collapse(it.get('text', ''))):
             n += 1
     return n

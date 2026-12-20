@@ -25,7 +25,7 @@ SRCS = \
 	ac.cpp \
 	acdialog.cpp \
 	aclang.cpp \
-	Clib32.cpp \
+	clib32.cpp \
 	libamp.cpp \
 	lzw.cpp \
 	mousew32.cpp \

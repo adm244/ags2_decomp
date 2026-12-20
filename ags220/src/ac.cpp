@@ -1,3 +1,13 @@
+/*
+ * ac.cpp -- the AGS engine core: game loop, room and character runtime, the
+ * script exports and the CD player.
+ *
+ * AGS 2.20.  Reference image: orig/ac.coff; anchored symbols:
+ * orig/ac_symbols.txt.  Gate status: STATUS_MEASURED.md.
+ *
+ * Style changes in this file are gate-verified: a change is acceptable only
+ * when tools/judge.py still reports MATCH for the anchored functions.
+ */
 // Version and build numbers
 #define AC_VERSION_TEXT "2.20 "
 #define ACI_VERSION_TEXT "2.20.154"
@@ -70,11 +80,8 @@ extern int  enternumberwindow(char*);
 
 #ifndef WINDOWS_VERSION
 // CD Player functions
-// flags returned with cd_getstatus
-#define CDS_DRIVEOPEN    0x0001  // tray is open
-#define CDS_DRIVELOCKED  0x0002  // tray locked shut by software
-#define CDS_AUDIOSUPPORT 0x0010  // supports audio CDs
-#define CDS_DRIVEEMPTY   0x0800  // no CD in drive
+// MSCDEX function numbers and status flags (defined once, in cdrom32.h)
+#include "cdrom32.h"
 // function definitions
 extern int  cd_installed();
 extern int  cd_getversion();
@@ -1027,11 +1034,12 @@ void processallevents(int numev,EventHappened*evlist) {
 }
 
 // mouse cursor functions:
-// set_mouse_cursor: changes visual appearance to specified cursor
-void set_mouse_cursor(int newcurs) {
-  mousecurs[0]=images[game.mcurs[newcurs].pic];
-  msethotspot(game.mcurs[newcurs].hotx,game.mcurs[newcurs].hoty);
-  cur_cursor=newcurs;
+// set_mouse_cursor: make cursor number cursor_number the on-screen cursor.
+// anchor: orig/ac_symbols.txt set_mouse_cursor 0xa534..0xa5cb.
+void set_mouse_cursor(int cursor_number) {
+  mousecurs[0]=images[game.mcurs[cursor_number].pic];
+  msethotspot(game.mcurs[cursor_number].hotx,game.mcurs[cursor_number].hoty);
+  cur_cursor=cursor_number;
   mouse_frame=0;
   mouse_delay=0;
 }
@@ -1410,13 +1418,16 @@ void printtext(int xx,int yy,int ww, char*text) {
   }
 }
 
+// update_invorder: rebuild play.inv_order[] as the list of inventory items
+// the player currently owns.
+// anchor: orig/ac_symbols.txt update_invorder 0xd468..0xd4d5.
 void update_invorder() {
+  int item;
   play.inv_numorder=0;
-  int ff;
   // Iterate through all inv items, adding them once to the list.
-  for (ff=0;ff<game.numinvitems;ff++) {
-    if (playerchar->inv[ff]>0) {
-      play.inv_order[play.inv_numorder]=ff;
+  for (item=0;item<game.numinvitems;item++) {
+    if (playerchar->inv[item]>0) {
+      play.inv_order[play.inv_numorder]=item;
       play.inv_numorder++;
     }
   }
@@ -4029,7 +4040,7 @@ int CreateTextOverlay(int xx, int yy, int wii, int fontid, int clr, char *texx, 
 void DisableHotspot(int hotspot) {
   if ((hotspot <= 0) || (hotspot > 19))
     quit("!DisableHotspot: invalid hotspot specified");
-  *(char *)((char *)croom + 0x135c + hotspot) = 0;
+  *(char *)((char *)croom + 0x135c + hotspot) = 0;   // measured 0x174e6: mov BYTE PTR [edx+eax*1+0x135c],0
 }
 
 // ---------------------------------------------------------------------------
@@ -4037,7 +4048,7 @@ void DisableHotspot(int hotspot) {
 // ---------------------------------------------------------------------------
 int DisplaySpeechBackground(int charid, char *text) {
   int talkcolour = (game.chars[charid].flags & 0xff000000) >> 24;
-  int ovrl = CreateTextOverlay(0x7530, charid, scrnwid / 2, 1, -talkcolour, text);
+  int ovrl = CreateTextOverlay(0x7530 /*OVR_AUTOPLACE; measured 0x119f8: push 0x7530*/, charid, scrnwid / 2, 1, -talkcolour, text);
   int idx = find_overlay_of_type(ovrl);
   screenover[idx].timeout =
       (strlen(text) / play.text_speed + 1) * frames_per_second;
@@ -4050,7 +4061,7 @@ int DisplaySpeechBackground(int charid, char *text) {
 void EnableHotspot(int hotspot) {
   if ((hotspot <= 0) || (hotspot > 19))
     quit("!EnableHotspot: invalid hotspot specified");
-  *(char *)((char *)croom + 0x135c + hotspot) = 1;
+  *(char *)((char *)croom + 0x135c + hotspot) = 1;   // measured 0x1754e: mov BYTE PTR [edx+eax*1+0x135c],1
 }
 
 // ---------------------------------------------------------------------------
@@ -4251,7 +4262,7 @@ int IsObjectAnimating(int object) {
 // IsSoundPlaying - 0x15230 (NEW in 2.20)
 // ---------------------------------------------------------------------------
 int IsSoundPlaying(void) {
-  if (*(int *)0xc03a4 < 0) return 0;
+  if (*(int *)0xc03a4 < 0) return 0;   // measured 0x15233: cmp DWORD PTR ds:0xc03a4,0
   return audio_clip_is_playing(*(int *)0xc03a4) >= 0;
 }
 
@@ -4455,7 +4466,7 @@ void SaveGameSlot(int slot, char *descript) {
   fwrite(&palette[0], sizeof(int), 0x100, f);
   for (int i = 0; i < game.numdialog; i++)
     fwrite(&dialog[i].optionflags[0], sizeof(int), MAXTOPICOPTIONS, f);
-  putw(*(int *)0xc0298, f); putw(*(int *)0xc029c, f); putw(*(int *)0xc02a0, f);
+  putw(*(int *)0xc0298, f); putw(*(int *)0xc029c, f); putw(*(int *)0xc02a0, f);   /* measured 0x1c7f4/0x1c806/0x1c818: mov eax,ds:0xc0298 / 0xc029c / 0xc02a0 */
   putw(pause_count, f);
   putw(0x131158, f);                         /* ??? (see 3.4.47) */
   save_guis(f);                              /* 2.20: save_guis (0x683c) */
@@ -4732,7 +4743,7 @@ void SetVoiceMode(int newmod) {
 // ---------------------------------------------------------------------------
 void SetWalkBehindBase(int area, int baseline) {
   if ((area <= 0) || (area > 14)) quit("!SetWalkBehindBase: invalid walk-behind area specified");
-  *(short *)((char *)croom + 0x1370 + area * 2) = (short)baseline;
+  *(short *)((char *)croom + 0x1370 + area * 2) = (short)baseline;   // measured 0x175ce: mov WORD PTR [edx+eax*1+0x1370],cx
 }
 
 // ---------------------------------------------------------------------------
@@ -5079,7 +5090,7 @@ int init_cd_player()
   use_cdplayer=0;
   numcddrives=cd_installed();
   if (numcddrives==0) return -1;
-  if (cd_getversion()<0x020A) return -2;
+  if (cd_getversion()<MSCDEX_MIN_VERSION) return -2;
   cd_getdriveletters(cd_driveletters);
   cddrive=cd_driveletters[0];
   use_cdplayer=1;

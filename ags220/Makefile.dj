@@ -24,7 +24,7 @@ SRCS = \
 	aclang.cpp \
 	acsetup.cpp \
 	cdrom32.cpp \
-	Clib32.cpp \
+	clib32.cpp \
 	lzw.cpp \
 	mouse32.cpp \
 	routefnd.cpp \

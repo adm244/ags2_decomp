@@ -1,3 +1,9 @@
+/*
+ * acruntim.h -- runtime structures shared with the script engine and the
+ * save-game format (RoomObject, RoomStatus, ScriptMouse, ScriptSystem, ...).
+ *
+ * AGS 2.06.  Reference image: orig/ac.coff.
+ */
 #ifndef __ACRUNTIME_H
 #define __ACRUNTIME_H
 

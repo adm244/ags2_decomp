@@ -1,3 +1,9 @@
+/*
+ * acdialog.cpp -- the CSCI on-screen dialog system (windows, buttons, list
+ * boxes, text boxes) and the standard save / load / quit dialogs.
+ *
+ * AGS 2.20.  Reference image: orig/ac.coff.
+ */
 // DIALOG SYSTEM STUFF below
 #include <cstdio>
 #define WGT2ALLEGRO_NOFUNCTIONS
@@ -540,14 +546,17 @@ struct MyTextBox:public NewControl
   }
 };
 
-#define MAXCONTROLS 20
+#define MAX_DIALOG_CONTROLS 20   // the dialog system's own limit (acroom.h MAXCONTROLS is the 60-entry interface table)
 #define MAXSCREENWINDOWS 5
-NewControl *vobjs[MAXCONTROLS];
+NewControl *vobjs[MAX_DIALOG_CONTROLS];
 OnScreenWindow oswi[MAXSCREENWINDOWS];
 
+// CSCIGetVersion: the version of the CSCI dialog API this dialog system
+// implements.  anchor: 2.00 orig/ac_symbols.txt CSCIGetVersion 0x17d94..0x17da1.
+#define CSCI_API_VERSION 0x0100   // spec: CSCI dialog API version 1.00
 int CSCIGetVersion()
 {
-  return 0x0100;
+  return CSCI_API_VERSION;
 }
 
 void multiply_up(int *x1, int *y1, int *x2, int *y2)
@@ -604,7 +613,7 @@ int controlid = 0;
 int checkcontrols()
 {
   smcode = 0;
-  for (int kk = 0; kk < MAXCONTROLS; kk++) {
+  for (int kk = 0; kk < MAX_DIALOG_CONTROLS; kk++) {
     if (vobjs[kk] != NULL) {
       if (vobjs[kk]->mouseisinarea()) {
         controlid = kk;
@@ -617,7 +626,7 @@ int checkcontrols()
 
 int finddefaultcontrol(int flagmask)
 {
-  for (int ff = 0; ff < MAXCONTROLS; ff++) {
+  for (int ff = 0; ff < MAX_DIALOG_CONTROLS; ff++) {
     if (vobjs[ff] == NULL)
       continue;
    
@@ -634,7 +643,7 @@ int finddefaultcontrol(int flagmask)
 int CSCIWaitMessage(CSCIMessage * cscim)
 {
   wtexttransparent(TEXTFG);
-  for (int uu = 0; uu < MAXCONTROLS; uu++) {
+  for (int uu = 0; uu < MAX_DIALOG_CONTROLS; uu++) {
     if (vobjs[uu] != NULL) {
       domouse(2);
       vobjs[uu]->drawifneeded();
@@ -694,7 +703,7 @@ int CSCICreateControl(int typeandflags, int xx, int yy, int wii, int hii, char *
 {
   multiply_up(&xx, &yy, &wii, &hii);
   int usec = -1;
-  for (int hh = 1; hh < MAXCONTROLS; hh++) {
+  for (int hh = 1; hh < MAX_DIALOG_CONTROLS; hh++) {
     if (vobjs[hh] == NULL) {
       usec = hh;
       break;

@@ -92,6 +92,7 @@ extern "C"
 
   int wgetmode()
   {
+    // spec: BIOS INT 10h AH=0Fh, get the current video mode
     r.x.ax = 0x0f00;
     int86(0x10, &r, &r);
     return r.h.al;
@@ -484,16 +485,21 @@ extern "C"
   }
 
   // library file functions
+  // stub: fallback file layer when USE_CLIB is not defined (no CLIB archive).
   void readheader()
   {
   }
 
+  // stub: fallback file layer when USE_CLIB is not defined; the contract it
+  // stands in for is written in the body.
   void findfile(char *filnam)
   {
     // should set lfpos = offset of file and set lresult = 1
     // or set lresult = 0 on failure (and exit with message)
   }
 
+  // stub: fallback file layer when USE_CLIB is not defined; always reports
+  // "not the right file".
   int checkpassword(char *passw)
   {
     return 0;                   // 0 = incorrect   ! = 0 correct

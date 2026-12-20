@@ -1,3 +1,9 @@
+/*
+ * acroom.h -- the room model: room, walkable-area and hotspot data, the room
+ * status kept in save games, and the room file version (11).
+ *
+ * AGS 2.20.  Reference image: orig/ac.coff.
+ */
 #ifndef __CROOM_H
 #define __CROOM_H
 #ifndef CROOM_NOFUNCTIONS

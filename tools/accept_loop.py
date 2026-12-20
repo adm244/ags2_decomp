@@ -147,7 +147,7 @@ def find_function_span(t, name):
 
 
 FILE_ORDER = ['ac.cpp', 'wgt2allg.h', 'acroom.h', 'compress.cpp', 'acdialog.cpp',
-              'acsetup.cpp', 'aclang.cpp', 'cdrom32.cpp', 'Clib32.cpp', 'lzw.cpp',
+              'acsetup.cpp', 'aclang.cpp', 'cdrom32.cpp', 'clib32.cpp', 'lzw.cpp',
               'mouse32.cpp', 'mousew32.cpp', 'routefnd.cpp', 'scriptrt.cpp',
               'acruntim.h']
 

@@ -1,3 +1,9 @@
+/*
+ * acsetup.cpp -- the text-mode setup program: the configuration screen and
+ * its menu, drawn through the WGT text-mode interface.
+ *
+ * AGS 2.20.  Reference image: orig/ac.coff.
+ */
 #include <allegro.h>
 #include <conio.h>
 #include <stdlib.h>

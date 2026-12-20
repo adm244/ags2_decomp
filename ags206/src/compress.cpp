@@ -1,3 +1,9 @@
+/*
+ * compress.cpp -- the run-length screen compression (cpackbitl, cunpackbitl,
+ * csavecompressed) used by the room and screen savers.
+ *
+ * AGS 2.06.  Reference image: orig/ac.coff.
+ */
 #include <stdio.h>
 // #include <alloc.h>
 #include <stdlib.h>

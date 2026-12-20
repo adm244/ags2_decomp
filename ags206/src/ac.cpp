@@ -1,3 +1,13 @@
+/*
+ * ac.cpp -- the AGS engine core: game loop, room and character runtime, the
+ * script exports and the CD player.
+ *
+ * AGS 2.06.  Reference image: orig/ac.coff; anchored symbols:
+ * orig/ac_symbols_resolved.txt.  Gate status: STATUS_MEASURED.md.
+ *
+ * Style changes in this file are gate-verified: a change is acceptable only
+ * when tools/judge.py still reports MATCH for the anchored functions.
+ */
 // Version and build numbers
 #define AC_VERSION_TEXT "2.06 "
 #define ACI_VERSION_TEXT "2.06.054"
@@ -70,11 +80,8 @@ extern int  enternumberwindow(char*);
 
 #ifndef WINDOWS_VERSION
 // CD Player functions
-// flags returned with cd_getstatus
-#define CDS_DRIVEOPEN    0x0001  // tray is open
-#define CDS_DRIVELOCKED  0x0002  // tray locked shut by software
-#define CDS_AUDIOSUPPORT 0x0010  // supports audio CDs
-#define CDS_DRIVEEMPTY   0x0800  // no CD in drive
+// MSCDEX function numbers and status flags (defined once, in cdrom32.h)
+#include "cdrom32.h"
 // function definitions
 extern int  cd_installed();
 extern int  cd_getversion();
@@ -996,11 +1003,12 @@ void processallevents(int numev,EventHappened*evlist) {
 }
 
 // mouse cursor functions:
-// set_mouse_cursor: changes visual appearance to specified cursor
-void set_mouse_cursor(int newcurs) {
-  mousecurs[0]=images[game.mcurs[newcurs].pic];
-  msethotspot(game.mcurs[newcurs].hotx,game.mcurs[newcurs].hoty);
-  cur_cursor=newcurs;
+// set_mouse_cursor: make cursor number cursor_number the on-screen cursor.
+// anchor: orig/ac_symbols_resolved.txt set_mouse_cursor 0x94c4..0x955b.
+void set_mouse_cursor(int cursor_number) {
+  mousecurs[0]=images[game.mcurs[cursor_number].pic];
+  msethotspot(game.mcurs[cursor_number].hotx,game.mcurs[cursor_number].hoty);
+  cur_cursor=cursor_number;
   mouse_frame=0;
   mouse_delay=0;
 }
@@ -1379,13 +1387,16 @@ void printtext(int xx,int yy,int ww, char*text) {
   }
 }
 
+// update_invorder: rebuild play.inv_order[] as the list of inventory items
+// the player currently owns.
+// anchor: orig/ac_symbols_resolved.txt update_invorder 0xb2b8..0xb325.
 void update_invorder() {
+  int item;
   play.inv_numorder=0;
-  int ff;
   // Iterate through all inv items, adding them once to the list.
-  for (ff=0;ff<game.numinvitems;ff++) {
-    if (playerchar->inv[ff]>0) {
-      play.inv_order[play.inv_numorder]=ff;
+  for (item=0;item<game.numinvitems;item++) {
+    if (playerchar->inv[item]>0) {
+      play.inv_order[play.inv_numorder]=item;
       play.inv_numorder++;
     }
   }
@@ -4041,7 +4052,7 @@ int init_cd_player()
   use_cdplayer=0;
   numcddrives=cd_installed();
   if (numcddrives==0) return -1;
-  if (cd_getversion()<0x020A) return -2;
+  if (cd_getversion()<MSCDEX_MIN_VERSION) return -2;
   cd_getdriveletters(cd_driveletters);
   cddrive=cd_driveletters[0];
   use_cdplayer=1;

@@ -370,3 +370,30 @@ evidence; never delete one.
       There is no DOS/DJGPP image, and the anchored pipeline + 2.50 base are
       DJGPP-COFF, so no transfer was attempted.
 
+
+52. MEASURED 2026-12-20 (style-only changes under the gate; the declaration order
+    of locals is not a freedom the original compiler left us):
+    - Swapping two locals inside one declaration statement breaks the match.
+      ags206/src/ac.cpp fix_player_sprite (orig 0xa34c..0xa4a8, 97 insns):
+      'int want_horiz=1,useloop=0;' -> 'int useloop=0,want_horiz=1;' rebuilds to
+      the same 97 instructions but the first difference is at normalized
+      instruction 4: original 'mov DWORD PTR [ebp-0x4],0x1' / 'mov DWORD PTR
+      [ebp-0x8],0x0' (0xa353/0xa35a), built 'mov DWORD PTR [ebp-0x4],0x0' /
+      'mov DWORD PTR [ebp-0x8],0x1' (0x8d03/0x8d0a); 7 differing regions in
+      total. The stack slot follows the declaration order. Reverted.
+    - Free (measured, same tree): renaming a local or a parameter
+      (update_invorder ff -> item, set_mouse_cursor newcurs -> cursor_number,
+      mouse32 intr numm/rrr -> interrupt_number/registers), moving a
+      declaration to the top of the same block, replacing an integer literal
+      by a #define/const of the same value (MSCDEX 0x1500/0x15ff/0x150C/0x150D/
+      0x1510/0x0100/0x0200, L_GREY_ 0x7700, CSCI_API_VERSION 0x0100), renaming
+      a macro of the same value (MAXCONTROLS -> MAX_DIALOG_CONTROLS in
+      acdialog.cpp), comment-only edits (headers, stub comments, provenance
+      comments), one tab -> spaces, and moving a #define block from ac.cpp and
+      cdrom32.cpp into the new cdrom32.h. After the edits: 2.06 299/299 match
+      and 27,784/27,784 instructions, 2.20 199 match / 135 mismatch and
+      6,866/18,065 instructions - identical per-symbol verdicts before and
+      after (work/quality/QUALITY_MEASURE.md).
+    - Consequence for contributors: a "cleaner" declaration order is a
+      mismatch, not a style preference. Keep the order the source has, or
+      justify every reorder with the gate.

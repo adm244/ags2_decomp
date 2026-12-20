@@ -1,3 +1,9 @@
+/*
+ * aclang.cpp -- the language-text table (the TRA file of translated strings)
+ * behind get_language_text() and init_language_text().
+ *
+ * AGS 2.06.  Reference image: orig/ac.coff.
+ */
 #include <conio.h>
 #include <stdio.h>
 #include <stdlib.h>

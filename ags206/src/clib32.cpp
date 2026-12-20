@@ -1,3 +1,9 @@
+/*
+ * clib32.cpp -- the CLIB data-file library (CLIB32 v1.1): the packed
+ * resource archive the engine reads instead of loose files.
+ *
+ * AGS 2.06.  Reference image: orig/ac.coff.
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

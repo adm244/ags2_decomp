@@ -1,4 +1,4 @@
-// TODO - need to define mlist
+// mls[60] (the MoveList array) is defined in ac.cpp; this file only uses it.
 /*
   PathFinder v2.00 (AC2 customized version)
   (c) 1998-99 Chris Jones
