@@ -16,7 +16,7 @@ on:
         description: 'AGS version to sweep/draft'
         default: '2.06'
       max_drafts:
-        description: 'drafts per shard'
+        description: 'drafts per shard (maximum 40)'
         default: '40'
 permissions:
   contents: write
@@ -32,24 +32,40 @@ jobs:
       WORKER_VERSION: ${{ inputs.version }}
       WORKER_MAX_DRAFTS: ${{ inputs.max_drafts }}
       WORKER_REPO: ${{ github.workspace }}
-      GITHUB_TOKEN: ${{ github.token }}
-      MEGADAEMON_LLM_GROQ: ${{ secrets.MEGADAEMON_LLM_GROQ }}
-      MEGADAEMON_LLM_COHERE: ${{ secrets.MEGADAEMON_LLM_COHERE }}
-      MEGADAEMON_LLM_GEMINI: ${{ secrets.MEGADAEMON_LLM_GEMINI }}
-      MEGADAEMON_LLM_NVIDIA: ${{ secrets.MEGADAEMON_LLM_NVIDIA }}
     steps:
       - name: checkout pre250
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: pre250
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
+      - name: validate the requested worker scope
+        run: |
+          set -euo pipefail
+          [[ "$WORKER_LANE" =~ ^[A-Za-z0-9._-]+$ ]] || {
+            echo "Invalid lane name"
+            exit 2
+          }
+          [[ "$WORKER_MAX_DRAFTS" =~ ^[1-9][0-9]*$ ]] || {
+            echo "max_drafts must be a positive integer"
+            exit 2
+          }
+          (( WORKER_MAX_DRAFTS <= 40 )) || {
+            echo "max_drafts must not exceed 40"
+            exit 2
+          }
       - name: binutils (objdump) for the sweep
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq binutils >/dev/null
           objdump --version | head -1
       - name: the worker (sweep + externals + drafts, then push worker/<lane>)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MEGADAEMON_LLM_GROQ: ${{ secrets.MEGADAEMON_LLM_GROQ }}
+          MEGADAEMON_LLM_COHERE: ${{ secrets.MEGADAEMON_LLM_COHERE }}
+          MEGADAEMON_LLM_GEMINI: ${{ secrets.MEGADAEMON_LLM_GEMINI }}
+          MEGADAEMON_LLM_NVIDIA: ${{ secrets.MEGADAEMON_LLM_NVIDIA }}
         run: bash tools/lanes/worker_run.sh

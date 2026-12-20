@@ -1328,6 +1328,11 @@ def main(argv=None):
         help="verify the committed STATUS_MEASURED.md and the data without writing",
     )
     ap.add_argument(
+        "--check-data-only",
+        action="store_true",
+        help="verify measured JSON consistency without requiring local engine binaries or comparing the rendered document",
+    )
+    ap.add_argument(
         "--bin-root",
         default=DEFAULT_BIN_ROOT,
         help="directory holding the per-version engine binaries (default %(default)s)",
@@ -1341,6 +1346,22 @@ def main(argv=None):
     tracked_n = sum(1 for r in analysis["records"] if r["tracked"])
     untracked_n = sum(1 for r in analysis["records"] if not r["tracked"])
     measured_n = len(analysis["chosen"])
+
+    if args.check_data_only:
+        if problems:
+            for p in problems:
+                print("FAIL: " + p, file=sys.stderr)
+            print(
+                f"checked {tracked_n} tracked and {untracked_n} untracked sweep/target "
+                f"files; {measured_n} versions measured",
+                file=sys.stderr,
+            )
+            return 1
+        print(
+            f"OK: measured data is consistent ({len(VERSION_LABELS)} versions, "
+            f"{measured_n} measured, {tracked_n} tracked sweep/target files)."
+        )
+        return 0
 
     if args.check:
         if not os.path.isdir(args.bin_root):

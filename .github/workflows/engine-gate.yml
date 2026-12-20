@@ -1,0 +1,60 @@
+name: engine-gate
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  gate:
+    name: 2.06 exact instruction gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      AGS_REPO_ROOT: ${{ github.workspace }}
+      AGS_VERSION: '2.06'
+      AGS_DOSWORK: /tmp/doswork
+      AGS_TOOLCHAIN: /opt/djgpp
+      AGS_DOSBOX: /opt/dosbox-staging-linux-x86_64-0.83.1-8888e/dosbox
+      LD_LIBRARY_PATH: /opt/dosbox-staging-linux-x86_64-0.83.1-8888e/lib
+      SDL_VIDEODRIVER: dummy
+      SDL_AUDIODRIVER: dummy
+    steps:
+      - name: Checkout the requested commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install checksum-pinned DJGPP and DOSBox assets
+        run: |
+          set -euo pipefail
+          mkdir -p /opt /tmp/dl
+          cd /tmp/dl
+          curl -fSsL -o tc.tar.gz https://github.com/boolforge/ags2_decomp/releases/download/toolchain-djgpp281/djgpp281-toolchain.tar.gz
+          curl -fSsL -o dosbox.tar.xz https://github.com/boolforge/ags2_decomp/releases/download/toolchain-djgpp281/dosbox-staging-0.83.1-linux-x86_64.tar.xz
+          echo '3f4e3fca62fa8c1bbb76f6df475e0e44a0a67a7c67143ce410be8c5a8549edf5  tc.tar.gz' | sha256sum -c -
+          echo '3c7c925e28a5c88ae9f9f1a315ad07d91176b135fbe5f6f240eeee148ed176b0  dosbox.tar.xz' | sha256sum -c -
+          tar xzf tc.tar.gz -C /opt
+          tar xJf dosbox.tar.xz -C /opt
+          test -x "$AGS_TOOLCHAIN/bin/gcc"
+          test -x "$AGS_DOSBOX"
+
+      - name: Prepare the DOS build tree
+        run: python3 tools/ci_tree.py --version "$AGS_VERSION" --doswork "$AGS_DOSWORK" --toolchain "$AGS_TOOLCHAIN"
+
+      - name: Build, sweep, and enforce the measured 299/299 baseline
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          python3 tools/sweep.py --version "$AGS_VERSION" --build \
+            --json work/sweep_gate_206.json --tsv work/sweep_gate_206.tsv \
+            --version-name "$AGS_VERSION"
+          python3 tools/check_gate_report.py work/sweep_gate_206.json \
+            --expected-matches 299 --require-zero-mismatches
+
+      - name: Preserve build and match evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ags-gate-206-${{ github.run_id }}
+          path: |
+            work/sweep_gate_206.json
+            work/sweep_gate_206.tsv
+          if-no-files-found: warn
+          retention-days: 14

@@ -894,7 +894,8 @@ def call_provider(prov, prompt, timeout=120):
         'User-Agent': 'Mozilla/5.0 (compatible; ags2-decomp/1.0)',
     }
     if prov.kind == 'gemini':
-        url = '%s/%s:generateContent?key=%s' % (prov.url, prov.model, prov.key)
+        url = '%s/%s:generateContent' % (prov.url, prov.model)
+        headers['x-goog-api-key'] = prov.key
         payload = {
             'contents': [{'parts': [{'text': prompt}]}],
             'generationConfig': {'temperature': 0.1, 'maxOutputTokens': 4096},

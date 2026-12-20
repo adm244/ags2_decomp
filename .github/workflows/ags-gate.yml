@@ -1,70 +1,14 @@
 name: ags-gate
 on:
+  schedule:
+    - cron: '17 4 * * *'
   workflow_dispatch:
-    inputs:
-      version:
-        description: 'The engine tree to judge (2.07, 2.20, 2.50)'
-        default: '2.20'
 permissions:
   contents: read
 concurrency:
-  group: ags-gate
+  group: ags-gate-206
   cancel-in-progress: false
 jobs:
   gate:
-    name: 'gate ${{ inputs.version }}'
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    env:
-      AGS_REPO_ROOT: ${{ github.workspace }}
-      AGS_VERSION: ${{ inputs.version }}
-      AGS_DOSWORK: /tmp/doswork
-      AGS_TOOLCHAIN: /opt/djgpp
-      AGS_DOSBOX: /opt/dosbox-staging-linux-x86_64-0.83.1-8888e/dosbox
-      LD_LIBRARY_PATH: /opt/dosbox-staging-linux-x86_64-0.83.1-8888e/lib
-      SDL_VIDEODRIVER: dummy
-      SDL_AUDIODRIVER: dummy
-    steps:
-      - name: 'the repository (public, branch pre250)'
-        uses: actions/checkout@v4
-        with:
-          ref: pre250
-
-      - name: 'the toolchain (DJGPP 2.8.1 + DOSBox-Staging 0.83.1, release assets)'
-        run: |
-          set -euo pipefail
-          mkdir -p /opt /tmp/dl
-          cd /tmp/dl
-          curl -sSL -o tc.tar.gz https://github.com/boolforge/ags2_decomp/releases/download/toolchain-djgpp281/djgpp281-toolchain.tar.gz
-          curl -sSL -o dosbox.tar.xz https://github.com/boolforge/ags2_decomp/releases/download/toolchain-djgpp281/dosbox-staging-0.83.1-linux-x86_64.tar.xz
-          echo '3f4e3fca62fa8c1bbb76f6df475e0e44a0a67a7c67143ce410be8c5a8549edf5  tc.tar.gz' | sha256sum -c -
-          echo '3c7c925e28a5c88ae9f9f1a315ad07d91176b135fbe5f6f240eeee148ed176b0  dosbox.tar.xz' | sha256sum -c -
-          tar xzf tc.tar.gz -C /opt
-          tar xJf dosbox.tar.xz -C /opt
-          ls /opt
-          ls /opt/djgpp/bin | head -5
-
-      - name: 'the DOS tree of the version'
-        run: python3 tools/ci_tree.py --version "$AGS_VERSION" --doswork "$AGS_DOSWORK" --toolchain "$AGS_TOOLCHAIN"
-
-      - name: 'the build and the sweep (the gate)'
-        run: |
-          set -euo pipefail
-          python3 tools/sweep.py --version "$AGS_VERSION" --build \
-            --json work/sweep_gate.json --tsv work/sweep_gate.tsv \
-            --targets research/targets_gate.json --version-name "$AGS_VERSION"
-          echo '=== the summary ==='
-          tail -20 work/sweep_gate.tsv
-          python3 -c "import json;d=json.load(open('research/targets_gate.json'));print('targets',len(d.get('targets',[])));print('matched',d.get('matched'),'mismatched',d.get('mismatched'));print('counts',d.get('counts'))"
-
-      - name: 'the result (always uploaded)'
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ags-gate-${{ inputs.version }}
-          path: |
-            work/sweep_gate.json
-            work/sweep_gate.tsv
-            research/targets_gate.json
-          if-no-files-found: warn
-          retention-days: 14
+    name: 2.06 exact instruction gate
+    uses: ./.github/workflows/engine-gate.yml

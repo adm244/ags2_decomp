@@ -1,0 +1,80 @@
+name: scheduled-drafts
+on:
+  schedule:
+    - cron: '31 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: scheduled-drafts
+  cancel-in-progress: false
+jobs:
+  draft:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout the default branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Select one eligible, bounded 2.06 task
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          python3 - "$RUN_NUMBER" research/work_queue.json "$RUNNER_TEMP/eligible-symbol.txt" <<'PY'
+          import json
+          import sys
+
+          run_number = int(sys.argv[1])
+          with open(sys.argv[2], encoding="utf-8") as source:
+              queue = json.load(source)["queue"]
+          eligible = [
+              item for item in queue
+              if item.get("version") == "2.06"
+              and item.get("reason") == "mismatch"
+              and item.get("gate") == "ok"
+          ][:40]
+          if not eligible:
+              raise SystemExit("No eligible 2.06 mismatch tasks remain in the measured queue")
+          selected = eligible[(run_number - 1) % len(eligible)]
+          with open(sys.argv[3], "w", encoding="utf-8") as output:
+              output.write(
+                  f'{selected["name"]};{selected["start"]};{selected["end"]}\n'
+              )
+          print(f'Selected {selected["version"]}:{selected["name"]} from {len(eligible)} eligible tasks')
+          PY
+
+      - name: Draft one candidate using only configured providers
+        id: drafting
+        env:
+          MEGADAEMON_LLM_GROQ: ${{ secrets.MEGADAEMON_LLM_GROQ }}
+          MEGADAEMON_LLM_GEMINI: ${{ secrets.MEGADAEMON_LLM_GEMINI }}
+          MEGADAEMON_LLM_NVIDIA: ${{ secrets.MEGADAEMON_LLM_NVIDIA }}
+        run: |
+          set -euo pipefail
+          providers=""
+          [[ -n "$MEGADAEMON_LLM_GROQ" ]] && providers="${providers:+$providers,}groq"
+          [[ -n "$MEGADAEMON_LLM_GEMINI" ]] && providers="${providers:+$providers,}gemini"
+          [[ -n "$MEGADAEMON_LLM_NVIDIA" ]] && providers="${providers:+$providers,}nvidia"
+          if [[ -z "$providers" ]]; then
+            echo "No provider key is configured; refusing to run a zero-provider draft."
+            exit 1
+          fi
+          python3 tools/parasite_bulk.py \
+            --repo "$GITHUB_WORKSPACE" \
+            --version 2.06 \
+            --symbols "$RUNNER_TEMP/eligible-symbol.txt" \
+            --out "$RUNNER_TEMP/drafts" \
+            --limit 1 --workers 1 --budget 900 \
+            --max-attempts 1 --timeout 90 \
+            --providers "$providers" --no-probe
+
+      - name: Store advisory drafts for review
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: scheduled-drafts-${{ github.run_id }}
+          path: ${{ runner.temp }}/drafts/
+          if-no-files-found: warn
+          retention-days: 14

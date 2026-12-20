@@ -1,0 +1,132 @@
+name: repo-ci
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  detect:
+    name: detect applicable gates
+    runs-on: ubuntu-latest
+    outputs:
+      engine_206_changed: ${{ steps.changed.outputs.engine_206_changed }}
+    steps:
+      - name: Checkout with history for change detection
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Check changed-file whitespace
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            git diff --check "$BASE_SHA...$GITHUB_SHA"
+          elif [[ "$GITHUB_EVENT_NAME" == "push" && "$BASE_SHA" != "0000000000000000000000000000000000000000" ]]; then
+            git diff --check "$BASE_SHA" "$GITHUB_SHA"
+          else
+            git diff --check
+          fi
+
+      - name: Detect changes that require the DOSBox baseline
+        id: changed
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" || -z "$BASE_SHA" ]]; then
+            echo "engine_206_changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            changed_files="$(git diff --name-only "$BASE_SHA...$GITHUB_SHA")"
+          else
+            changed_files="$(git diff --name-only "$BASE_SHA" "$GITHUB_SHA")"
+          fi
+          if grep -Eq '^(ags206/(src|deps|orig)/|tools/(djrun|judge|sweep|ci_tree|check_gate_report)\.py$|\.github/workflows/(engine-gate|repo-ci|ags-gate)\.yml$)' <<< "$changed_files"; then
+            echo "engine_206_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "engine_206_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  syntax:
+    name: Python and shell syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Compile tracked Python files
+        run: |
+          set -euo pipefail
+          git ls-files -z '*.py' | xargs -0 -r -n 1 python3 -m py_compile
+
+      - name: Check tracked shell scripts
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            bash -n "$file"
+          done < <(git ls-files -z '*.sh')
+
+  unit-tests:
+    name: focused pipeline tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Run pipeline guard tests
+        run: python3 -m unittest discover -s tests -v
+
+  measured-data:
+    name: measured report consistency
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Validate measured report data
+        run: python3 tools/status_report.py --check-data-only
+      - name: Guard the recorded 2.06 exact-match baseline
+        run: |
+          python3 tools/check_gate_report.py work/sweep_final_verify.json \
+            --expected-matches 299 --require-zero-mismatches
+
+  engine-gate:
+    name: exact DOSBox instruction gate
+    needs: detect
+    if: needs.detect.outputs.engine_206_changed == 'true'
+    uses: ./.github/workflows/engine-gate.yml
+
+  required:
+    name: required
+    if: always()
+    needs:
+      - detect
+      - syntax
+      - unit-tests
+      - measured-data
+      - engine-gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail unless every applicable gate passed
+        env:
+          DETECT_RESULT: ${{ needs.detect.result }}
+          SYNTAX_RESULT: ${{ needs.syntax.result }}
+          TEST_RESULT: ${{ needs['unit-tests'].result }}
+          DATA_RESULT: ${{ needs['measured-data'].result }}
+          ENGINE_RESULT: ${{ needs['engine-gate'].result }}
+        run: |
+          set -euo pipefail
+          for result in "$DETECT_RESULT" "$SYNTAX_RESULT" "$TEST_RESULT" "$DATA_RESULT"; do
+            test "$result" = success || {
+              echo "A required validation job failed or was cancelled: $result"
+              exit 1
+            }
+          done
+          test "$ENGINE_RESULT" = success -o "$ENGINE_RESULT" = skipped || {
+            echo "Applicable DOSBox gate failed or was cancelled: $ENGINE_RESULT"
+            exit 1
+          }

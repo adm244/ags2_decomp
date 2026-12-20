@@ -83,3 +83,9 @@ GNU `objdump` has issues disassembling Windows COFF files, so for Windows versio
 Refer to `orig/ac_symbols.txt` (or `orig/acwin_symbols.txt`) file for the list of all functions that can be matched. This list is obtained through reverse-engineering and exporting tagged functions from Ghidra. Symbols file contains virtual memory addreses (VMAs). To convert to file offset, subtract section VMA and add section file offset.
 
 For information regarding instruction matching and GCC2 specific patterns refer to [GCC2_NOTES](./docs/GCC2_NOTES.md).
+
+## Continuous integration
+
+See [CI and bounded drafting](./docs/CI.md) for pull-request checks, the nightly
+2.06 DOSBox instruction gate, scheduled draft limits, and the auto-merge safety
+boundary.
