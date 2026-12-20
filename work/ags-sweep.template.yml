@@ -1,0 +1,428 @@
+# Full-tree match sweep of one AGS version tree, built with the real
+# DJGPP 2.01 + GCC 2.81 + binutils 2.7 DOS toolchain inside headless
+# DOSBox-Staging 0.83.1 on a GitHub Actions runner.
+#
+# WHY THIS LIVES IN ACTIONS: in the dev sandbox only ONE DOSBox may run at a
+# time, so builds and sweeps are serial.  Every runner is its own machine, so
+# dispatching several versions runs one runner per version in parallel.
+#
+# NO CREDENTIALS: the repository is public (plain https clone), the sweep
+# compares COFF objects and never links an engine, and every archive fetched
+# here is public and pinned by sha256.  No secret is referenced or printed.
+#
+# WHAT THE RUNNER DOWNLOADS (cold cache, 49.4 MB decimal / 47.1 MiB):
+#   dosbox-staging-linux-x86_64-v0.83.1.tar.xz   29,267,356 B
+#   djgpp201_scitech.exe (SciTech DJGPP 2.01 installer) 14,155,167 B
+#   djdev201.zip / bnu27b.zip / gcc281b.zip / fil316b.zip / mlp107b.zip / csdpmi3b.zip
+#   lmop/exwise master tarball (unpacks the SciTech installer)   95,488 B
+# The C++ half of the toolchain (cc1plus.exe, libstdcxx.a, libgpp.a, gxx.exe,
+# GNU make 3.76.1, 309 lang/cxx headers) comes from the SciTech installer:
+# gpp281b.zip / lgp2811b.zip are 404 on the historical mirror.  The installer
+# is built into the cache ONCE; later dispatches restore ~93 MB from cache.
+#
+# THE LIBRARIES ARE NOT NEEDED: the sweep compares relocatable COFF objects
+# (src/*.O) against orig/ac.coff, so the engine is compiled object-only and
+# the 2.05 dependency archives (liballeg.a, libamp.a, libjgmod.a, libseer.a)
+# are neither built nor linked.  Measured: the sweep verdicts with and
+# without those archives are identical (TSV byte-for-byte equal).
+
+name: ags-sweep
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'AGS version(s) to build and sweep, comma separated (206 or 206,207,220,250)'
+        required: false
+        default: '206'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ags-sweep-${{ github.ref_name }}-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: 'plan the version matrix'
+    runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.parse.outputs.versions }}
+    steps:
+      - id: parse
+        name: 'parse the version input into a JSON matrix'
+        env:
+          IN_VERSIONS: ${{ inputs.version }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          raw = os.environ.get('IN_VERSIONS') or '206'
+          out = []
+          for tok in re.split(r'[,\s]+', raw.strip()):
+              tok = tok.strip().lower()
+              if not tok:
+                  continue
+              if tok.startswith('ags'):
+                  tok = tok[3:]
+              digits = re.sub(r'[^0-9]', '', tok)
+              if not digits:
+                  continue
+              if digits not in out:
+                  out.append(digits)
+          if not out:
+              out = ['206']
+          print('versions=' + json.dumps(out))
+          PY
+
+  sweep:
+    name: 'sweep ${{ matrix.version }}'
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ${{ fromJSON(needs.plan.outputs.versions) }}
+    env:
+      AGS_VERSION: ${{ matrix.version }}
+      AGS_VER: ags${{ matrix.version }}
+    steps:
+      - name: 'preflight: unzip, gcc, binutils objdump, git, python3'
+        run: |
+          set -euo pipefail
+          missing=0
+          for b in unzip gcc objdump nm git curl python3; do
+            if ! command -v "$b" >/dev/null 2>&1; then missing=1; fi
+          done
+          if [ "$missing" = 1 ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq unzip gcc binutils curl git python3
+          fi
+          unzip -v | head -1
+          gcc --version | head -1
+          objdump --version | head -1
+
+      - name: 'cache the DOS toolchain and DOSBox-Staging'
+        id: tcache
+        uses: actions/cache@v4
+        with:
+          path: |
+            toolchain/djgpp
+            toolchain/dosbox
+          key: ags-toolchain-djgpp201-gcc281-bnu27-dosbox0831-v1
+
+      - name: 'install the DJGPP 2.01 + GCC 2.81 + binutils 2.7 toolchain and DOSBox-Staging 0.83.1'
+        if: steps.tcache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          ROOT="$GITHUB_WORKSPACE"
+          DL="$ROOT/dl"
+          mkdir -p "$DL" "$ROOT/toolchain/djgpp" "$ROOT/toolchain/dosbox"
+          cd "$DL"
+          curl -fsSL --retry 3 --retry-delay 2 -o djdev201.zip 'http://egle.lanet.lv/ftp/mirror/x2ftp/msdos/programming/djgpp/v2/old/djdev201.zip'
+          curl -fsSL --retry 3 --retry-delay 2 -o bnu27b.zip 'http://egle.lanet.lv/ftp/mirror/x2ftp/msdos/programming/djgpp/v2gnu/bnu27b.zip'
+          curl -fsSL --retry 3 --retry-delay 2 -o fil316b.zip 'http://egle.lanet.lv/ftp/mirror/x2ftp/msdos/programming/djgpp/v2gnu/fil316b.zip'
+          curl -fsSL --retry 3 --retry-delay 2 -o mlp107b.zip 'http://egle.lanet.lv/ftp/mirror/x2ftp/msdos/programming/djgpp/v2misc/mlp107b.zip'
+          curl -fsSL --retry 3 --retry-delay 2 -o csdpmi3b.zip 'http://egle.lanet.lv/ftp/mirror/x2ftp/msdos/programming/djgpp/v2misc/csdpmi3b.zip'
+          curl -fsSL --retry 3 --retry-delay 2 -o gcc281b.zip 'https://personalpages.surrey.ac.uk/r.bowden/C/dos-gcc/gcc281b.zip'
+          curl -fsSL --retry 3 --retry-delay 2 -o djgpp201_scitech.exe 'http://egle.lanet.lv/ftp/mirror/x2ftp/msdos/programming/scitech/djgpp.exe'
+          curl -fsSL --retry 3 --retry-delay 2 -o dosbox-staging.tar.xz 'https://github.com/dosbox-staging/dosbox-staging/releases/download/v0.83.1/dosbox-staging-linux-x86_64-v0.83.1.tar.xz'
+          sha256sum -c <<'SUMS'
+          478162f216d84a9e92a2ab7cff6bbb58c4d853ad375d445971333d927176be00  djdev201.zip
+          8b84740a0021f28791b82c4de809041dd5d808bb376584b1c12404775cb1fd4d  bnu27b.zip
+          14cecb717519445d24206b86fae5e51fbbf7e7c4cc8ae6d9b8ffedcd3b945d8d  fil316b.zip
+          3e1794b01954bd39c9e32ff7b4f3c2facf0a53d78729194a27a1e5a0a70d6359  mlp107b.zip
+          e1dae4feb639ebf3384501de35eaeef1478d1f8f91286dfd803d8422d8452432  csdpmi3b.zip
+          945434da88c164194bae34aa6bab152ba096eb513c9b3aa964f41f2306b05d76  gcc281b.zip
+          259592288c10c8c69c8a3255f6a9e3ec8d18d90f631616a7b0535ac14301c214  djgpp201_scitech.exe
+          3c7c925e28a5c88ae9f9f1a315ad07d91176b135fbe5f6f240eeee148ed176b0  dosbox-staging.tar.xz
+          SUMS
+          tar -xJf dosbox-staging.tar.xz -C "$ROOT/toolchain/dosbox" --strip-components=1
+          cd "$ROOT/toolchain/djgpp"
+          for z in djdev201 bnu27b fil316b mlp107b csdpmi3b gcc281b; do
+            unzip -q -o "$DL/$z.zip"
+          done
+          mkdir -p "$ROOT/exwise-src"
+          cd "$ROOT/exwise-src"
+          curl -fsSL --retry 3 --retry-delay 2 -o exwise.tar.gz 'https://github.com/lmop/exwise/archive/refs/heads/master.tar.gz'
+          echo "f12c458d0a1af42c7e4fe0cf0ce1acaa443ba9408568570f48965a0018151051  exwise.tar.gz" | sha256sum -c -
+          tar -xzf exwise.tar.gz
+          gcc -O2 -DFUNZIP -DUNIX -o exwise exwise-master/src/exwise.c exwise-master/src/crc32.c exwise-master/src/crypt.c exwise-master/src/globals.c exwise-master/src/inflate.c exwise-master/src/ttyio.c
+          mkdir -p "$ROOT/toolchain/scitech"
+          cd "$ROOT/toolchain/scitech"
+          cp "$DL/djgpp201_scitech.exe" djgpp.exe
+          "$ROOT/exwise-src/exwise" djgpp.exe > exwise.log 2>&1
+          cat > "$ROOT/ags_toolchain_manifest.tsv" <<'MANIFEST'
+@@MANIFEST@@
+          MANIFEST
+          python3 - <<'PY'
+          import hashlib, os, shutil, sys
+          root = os.environ['GITHUB_WORKSPACE']
+          ext = os.path.join(root, 'toolchain', 'scitech')
+          dst = os.path.join(root, 'toolchain', 'djgpp')
+          n = 0
+          with open(os.path.join(root, 'ags_toolchain_manifest.tsv'), encoding='utf-8') as fh:
+              for line in fh:
+                  line = line.rstrip('\n')
+                  if not line.strip():
+                      continue
+                  path, srcname, want = line.split('\t')
+                  sp = os.path.join(ext, srcname)
+                  got = hashlib.md5(open(sp, 'rb').read()).hexdigest()
+                  if got != want:
+                      sys.exit('manifest md5 mismatch: %s <- %s (%s != %s)' % (path, srcname, got, want))
+                  dp = os.path.join(dst, path)
+                  parent = os.path.dirname(dp)
+                  if parent:
+                      os.makedirs(parent, exist_ok=True)
+                  shutil.copyfile(sp, dp)
+                  n += 1
+          print('installed %d files from the SciTech installer' % n)
+          PY
+          cp "$ROOT/toolchain/djgpp/bin/gxx.exe" "$ROOT/toolchain/djgpp/bin/g++.exe"
+          cp "$ROOT/toolchain/djgpp/bin/gcc.exe" "$ROOT/toolchain/djgpp/bin/cc.exe"
+          cd "$ROOT/toolchain/djgpp"
+          sha256sum -c <<'KEYS'
+          aa8f165d510ee76cd00ee2a84841434577e9ba814d88755f421bf9fc98145242  bin/g++.exe
+          b631a1b62b044b2d3a9455559050cfe645d90e9d16ae2fcadcc1348e79a7e262  bin/gcc.exe
+          6146333d47a0ca534c93119bdbd45f49b87eb087d55723cc1f1b62337d8192ba  bin/make.exe
+          792dd22402b3021906098bf318246b95b1f9ca4916581a75bd316f1daa30ebd4  bin/as.exe
+          2770ec917e37f9b169ebce8297f52d476aaeffa6c5d07407885034d30405492a  bin/ld.exe
+          98852f19f4262b18fa8056404db83f918295f7e1cb75f16f149939939f90a782  lib/libstdcxx.a
+          387957c9b83b48213423eff886f7e71fff04661f7b33c40f22bd1e6eb4aaf12b  lib/libgpp.a
+          4b2205336925576393bb657fe279886a22a91c051e034364ef7021d5c2dfe7a8  lib/gcc-lib/djgpp/2.81/cc1plus.exe
+          b23326586c37423e0da5ddec379906041bac25c626132418c87b50c7e457ad37  lib/gcc-lib/djgpp/2.81/cc1.exe
+          e8af41780c2116a9f10de61e721761e2d567a70ed58f97b9e8ed722efc0bc0c9  djgpp.env
+          KEYS
+          rm -rf "$ROOT/toolchain/scitech" "$ROOT/exwise-src" "$DL"
+          du -sh "$ROOT/toolchain/djgpp" "$ROOT/toolchain/dosbox"
+
+      - name: 'verify the toolchain on disk'
+        run: |
+          set -euo pipefail
+          test -x "$GITHUB_WORKSPACE/toolchain/dosbox/dosbox"
+          test -f "$GITHUB_WORKSPACE/toolchain/djgpp/bin/g++.exe"
+          test -f "$GITHUB_WORKSPACE/toolchain/djgpp/bin/gcc.exe"
+          test -f "$GITHUB_WORKSPACE/toolchain/djgpp/lib/gcc-lib/djgpp/2.81/cc1plus.exe"
+          test -f "$GITHUB_WORKSPACE/toolchain/djgpp/lib/libstdcxx.a"
+          ls -l "$GITHUB_WORKSPACE/toolchain/djgpp/bin/g++.exe" "$GITHUB_WORKSPACE/toolchain/djgpp/bin/make.exe"
+
+      - name: 'write the sweep tools (judge + sweep) into ci_tools'
+        run: |
+          set -euo pipefail
+          mkdir -p ci_tools
+          cat > ci_tools/judge.py <<'JUDGE_PY'
+@@JUDGE@@
+          JUDGE_PY
+          cat > ci_tools/sweep.py <<'SWEEP_PY'
+@@SWEEP@@
+          SWEEP_PY
+          cat > ci_tools/dosrun.py <<'DOSRUN_PY'
+@@DOSRUN@@
+          DOSRUN_PY
+          python3 -m py_compile ci_tools/judge.py ci_tools/sweep.py ci_tools/dosrun.py
+          wc -l ci_tools/*.py
+
+      - name: 'checkout boolforge/ags2_decomp at branch pre250 (public, no credentials)'
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch pre250 https://github.com/boolforge/ags2_decomp.git repo
+          echo "AGS_REPO_COMMIT=$(git -C repo rev-parse HEAD)" >> "$GITHUB_ENV"
+          git -C repo rev-parse HEAD
+          test -d "repo/$AGS_VER"
+          test -f "repo/$AGS_VER/orig/ac.coff"
+          ls "repo/$AGS_VER/orig"
+
+      - name: 'prepare the DOS build tree (d: /ags) and the .bat files'
+        run: |
+          python3 - <<'PY'
+          import os, shutil
+          root = os.environ['GITHUB_WORKSPACE']
+          ver = os.environ['AGS_VER']
+          work = os.path.join(root, 'doswork')
+          tree = os.path.join(work, 'ags')
+          os.makedirs(os.path.join(work, 'tmp'), exist_ok=True)
+          if os.path.isdir(tree):
+              shutil.rmtree(tree)
+          shutil.copytree(os.path.join(root, 'repo', ver), tree)
+          def w(rel, text):
+              p = os.path.join(work, rel)
+              with open(p, 'w', newline='') as fh:
+                  fh.write(text.replace('\r\n', '\n').replace('\n', '\r\n'))
+          RUN2 = """#include <stdio.h>
+          #include <stdlib.h>
+          #include <process.h>
+          #include <fcntl.h>
+          #include <unistd.h>
+          #include <errno.h>
+
+          int main(int argc, char **argv)
+          {
+            int fd, rc, sav1, sav2;
+            if (argc < 3) { fprintf(stderr, "usage: run2 logfile prog args...\\n"); return 2; }
+            fd = open(argv[1], O_WRONLY|O_CREAT|O_TRUNC, 0644);
+            if (fd < 0) { perror("run2: open"); return 2; }
+            fflush(stdout); fflush(stderr);
+            sav1 = dup(1); sav2 = dup(2);
+            dup2(fd, 1); dup2(fd, 2);
+            rc = spawnvp(P_WAIT, argv[2], argv + 2);
+            dup2(sav1, 1); dup2(sav2, 2);
+            close(sav1); close(sav2); close(fd);
+            printf("run2: status=%d errno=%d prog=%s\\n", rc, errno, argv[2]);
+            return 0;
+          }
+          """
+          BUILD_MK = """CXX = g++
+          CC = gcc
+          INC = -I. -I../deps/allegro -I../deps/libamp/src -I../deps/jgmod/src -I../deps/seer
+          OBJS = ac.o acdialog.o aclang.o acsetup.o cdrom32.o clib32.o lzw.o mouse32.o routefnd.o scriptrt.o
+
+          all: $(OBJS)
+
+          %.o: %.cpp
+          \t$(CXX) -c $(INC) -o $@ $<
+          """
+          BOOT_BAT = """@echo off
+          set PATH=d:\\;c:\\djgpp\\bin;%PATH%
+          set DJGPP=c:\\djgpp\\djgpp.env
+          set TMPDIR=d:\\tmp
+          d:
+          cd d:\\
+          gcc -o d:\\run2.exe d:\\run2.c
+          echo boot_attempted > d:\\bootdone.txt
+          exit
+          """
+          ENG_BAT = """@echo off
+          set PATH=d:\\;c:\\djgpp\\bin;%PATH%
+          set DJGPP=c:\\djgpp\\djgpp.env
+          set TMPDIR=d:\\tmp
+          d:
+          cd d:\\ags\\src
+          run2 d:\\m_eng.log make -f ..\\build.mk
+          echo done > d:\\engdone.txt
+          exit
+          """
+          w('run2.c', RUN2)
+          w('build.mk', BUILD_MK)
+          w('boot.bat', BOOT_BAT)
+          w('eng.bat', ENG_BAT)
+          print('copied', os.path.join(root, 'repo', ver), '->', tree)
+          print('src files:', len(os.listdir(os.path.join(tree, 'src'))))
+          PY
+
+      - name: 'bootstrap RUN2.EXE inside headless DOSBox'
+        run: |
+          set -euo pipefail
+          python3 ci_tools/dosrun.py "$GITHUB_WORKSPACE/doswork" "$GITHUB_WORKSPACE/toolchain" boot.bat bootdone.txt 300
+          python3 - <<'PY'
+          import os, sys
+          work = os.path.join(os.environ['GITHUB_WORKSPACE'], 'doswork')
+          hit = None
+          for f in os.listdir(work):
+              if f.lower() == 'run2.exe':
+                  hit = f
+          if not hit:
+              sys.exit('RUN2.EXE was not produced (see dosbox_out.log)')
+          p = os.path.join(work, hit)
+          print('RUN2.EXE', os.path.getsize(p), 'bytes')
+          if os.path.getsize(p) < 1000:
+              sys.exit('RUN2.EXE is suspiciously small')
+          PY
+
+      - name: 'compile the 10 engine sources to COFF objects inside headless DOSBox'
+        run: |
+          set -euo pipefail
+          python3 ci_tools/dosrun.py "$GITHUB_WORKSPACE/doswork" "$GITHUB_WORKSPACE/toolchain" eng.bat engdone.txt 1500
+
+      - name: 'verify the objects and show the build log'
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          root = os.environ['GITHUB_WORKSPACE']
+          work = os.path.join(root, 'doswork')
+          src = os.path.join(work, 'ags', 'src')
+          names = ['ac.o', 'acdialog.o', 'aclang.o', 'acsetup.o', 'cdrom32.o', 'clib32.o', 'lzw.o', 'mouse32.o', 'routefnd.o', 'scriptrt.o']
+          on = {f.lower(): f for f in os.listdir(src)}
+          missing = [n for n in names if n not in on]
+          for n in names:
+              if n in on:
+                  p = os.path.join(src, on[n])
+                  print('%-12s %d bytes' % (on[n], os.path.getsize(p)))
+          log = ''
+          for f in os.listdir(work):
+              if f.lower() == 'm_eng.log':
+                  log = open(os.path.join(work, f), errors='replace').read()
+          print('--- m_eng.log (%d bytes) ---' % len(log))
+          print(log[-4000:])
+          if missing:
+              sys.exit('missing objects after make: %s' % ', '.join(missing))
+          PY
+
+      - name: 'full-tree sweep against the matching original ac.coff'
+        run: |
+          set -euo pipefail
+          V="$AGS_VERSION"
+          mkdir -p out
+          ORIG="$GITHUB_WORKSPACE/repo/$AGS_VER/orig/ac.coff"
+          if [ -f "$GITHUB_WORKSPACE/repo/$AGS_VER/orig/ac_symbols_resolved.txt" ]; then
+            SYMS="$GITHUB_WORKSPACE/repo/$AGS_VER/orig/ac_symbols_resolved.txt"
+          else
+            SYMS="$GITHUB_WORKSPACE/repo/$AGS_VER/orig/ac_symbols.txt"
+          fi
+          test -f "$ORIG"
+          test -f "$SYMS"
+          export AGS_REPO="$GITHUB_WORKSPACE/repo"
+          export AGS_ORIG="$ORIG"
+          export AGS_SYMBOLS="$SYMS"
+          export AGS_EXTRA_SYMBOLS=""
+          export AGS_BUILD_TREE="$GITHUB_WORKSPACE/doswork/ags"
+          export AGS_DOSWORK="$GITHUB_WORKSPACE/doswork"
+          export AGS_ARCHIVE_CACHE="$GITHUB_WORKSPACE/doswork/judge_archive_syms.json"
+          echo "version=$V orig=$ORIG symbols=$SYMS"
+          python3 ci_tools/sweep.py --json "out/sweep-$V.json" --tsv "out/sweep-$V.tsv" --quiet | tee "out/sweep-$V.log"
+          python3 - <<'PY'
+          import json, os, sys
+          root = os.environ['GITHUB_WORKSPACE']
+          v = os.environ['AGS_VERSION']
+          work = os.path.join(root, 'doswork')
+          out = os.path.join(root, 'out')
+          for f in os.listdir(work):
+              if f.lower() in ('m_eng.log', 'dosbox_out.log'):
+                  data = open(os.path.join(work, f), 'rb').read()
+                  open(os.path.join(out, 'build-%s-%s' % (v, f.lower())), 'wb').write(data)
+          tsv = os.path.join(out, 'sweep-%s.tsv' % v)
+          if not os.path.exists(tsv):
+              sys.exit('no TSV produced: ' + tsv)
+          meta = {
+              'version': v,
+              'ver_dir': os.environ['AGS_VER'],
+              'repo_commit': os.environ.get('AGS_REPO_COMMIT', ''),
+              'orig': os.path.basename(os.environ['AGS_ORIG']),
+              'symbols': os.path.basename(os.environ['AGS_SYMBOLS']),
+              'objects': sorted(f for f in os.listdir(os.path.join(work, 'ags', 'src')) if f.lower().endswith('.o')),
+          }
+          json.dump(meta, open(os.path.join(out, 'sweep-%s.meta.json' % v), 'w'), indent=1)
+          rows = sum(1 for _ in open(tsv, encoding='utf-8', errors='replace'))
+          print('sweep-%s.tsv rows=%d' % (v, rows))
+          summary = os.environ.get('GITHUB_STEP_SUMMARY')
+          if summary:
+              log = open(os.path.join(out, 'sweep-%s.log' % v), errors='replace').read().splitlines()
+              with open(summary, 'a', encoding='utf-8') as fh:
+                  fh.write('## sweep-%s\n\n' % v)
+                  fh.write('commit: %s\n\n' % meta['repo_commit'])
+                  fh.write('```\n' + '\n'.join(log[-12:]) + '\n```\n\n')
+                  fh.write('TSV rows: %d\n' % rows)
+          PY
+
+      - name: 'upload the sweep artifact'
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sweep-${{ matrix.version }}
+          path: out
+          if-no-files-found: error
+          retention-days: 30
