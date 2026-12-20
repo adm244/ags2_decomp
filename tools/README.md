@@ -8,7 +8,9 @@
 * **The sweep**: `sweep.py` (and `sweep206.py`, `sweep207.py`) runs the full
   tree of a version through the judge and writes the per-symbol verdicts.
 * **Traps**: `TRAPS.md` is the measured failure log - read it before acting.
-* **Per-version status**: `../STATUS_MEASURED.md` and `../work/README.md`.
+* **Per-version status**: `../STATUS.md` is generated from the measured JSON by
+  `status_report.py` (`python3 tools/status_report.py --check` guards it against
+  drift); `../STATUS_MEASURED.md` and `../work/README.md` carry the long-form audit.
 * **Research outputs**: `../research/README.md` (export chain, deltas, hidden bodies).
 * **Deduplication and accept loop**: `accept_loop.py`, `second_pass.py`,
   `resolve_externals.py`, `parasite.py` / `parasite_bulk.py`.
