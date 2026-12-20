@@ -81,6 +81,17 @@ jobs:
             bash -n "$file"
           done < <(git ls-files -z '*.sh')
 
+  workflow-lint:
+    name: GitHub Actions workflow lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Validate workflow syntax and expressions
+        uses: rhysd/actionlint@914e7df21a07ef503a81201c76d2b11c789d3fca # v1.7.12
+
   unit-tests:
     name: focused pipeline tests
     runs-on: ubuntu-latest
@@ -115,6 +126,7 @@ jobs:
     needs:
       - detect
       - syntax
+      - workflow-lint
       - unit-tests
       - measured-data
       - engine-gate
@@ -124,12 +136,13 @@ jobs:
         env:
           DETECT_RESULT: ${{ needs.detect.result }}
           SYNTAX_RESULT: ${{ needs.syntax.result }}
+          WORKFLOW_RESULT: ${{ needs.workflow-lint.result }}
           TEST_RESULT: ${{ needs['unit-tests'].result }}
           DATA_RESULT: ${{ needs['measured-data'].result }}
           ENGINE_RESULT: ${{ needs['engine-gate'].result }}
         run: |
           set -euo pipefail
-          for result in "$DETECT_RESULT" "$SYNTAX_RESULT" "$TEST_RESULT" "$DATA_RESULT"; do
+          for result in "$DETECT_RESULT" "$SYNTAX_RESULT" "$WORKFLOW_RESULT" "$TEST_RESULT" "$DATA_RESULT"; do
             test "$result" = success || {
               echo "A required validation job failed or was cancelled: $result"
               exit 1

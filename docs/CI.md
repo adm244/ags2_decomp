@@ -4,10 +4,11 @@
 
 `.github/workflows/repo-ci.yml` runs for pull requests and pushes to `main`.
 The stable aggregate check is **`repo-ci / required`**. It requires the static
-checks, focused pipeline tests, measured-data consistency validation, and—when
-the 2.06 sources, dependencies, symbols, or gate tools change—the exact DOSBox
-instruction gate. These checks run as independent Actions jobs; the aggregate
-job fails unless each applicable job succeeds.
+checks, actionlint workflow validation, focused pipeline tests, measured-data
+consistency validation, and—when the 2.06 sources, dependencies, symbols, or
+gate tools change—the exact DOSBox instruction gate. These checks run as
+independent Actions jobs; the aggregate job fails unless each applicable job
+succeeds.
 
 The separate manual `worker-lane` workflow still publishes only to
 `worker/<lane>`, with a 40-draft cap. Its provider secrets are available only
