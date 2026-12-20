@@ -385,35 +385,6 @@ TWO DRAFTER FIXES THAT THE ADDITIVE ENTRIES NEEDED:
   (MEASURED: GameStruct appears twice in the list of 2.20: the two drafts
   were overwriting each other silently). The file is GameStruct@146880.c and
   GameStruct@147016.c.
-## 2026-12-20 — STATUS REFRESH: the authoritative per-version table (all 30 versions)
-
-- REWROTE `/workspace/STATUS.md` — and the fork's twin `STATUS_MEASURED.md` (same bytes) — as the
-  authoritative table for all 30 versions in `/workspace/bin`: binaries, tree, builds, engine
-  functions, matched, mismatched, not-in-objects, targets, what is missing, and the source file
-  of every number. Every value was re-read from the JSON on disk; every cell without a measured
-  value is written `— (not measured)`.
-- CURRENT MEASURED STATE: **2.06 CLOSED** — 299/299 engine functions, 27,784/27,784 instructions
-  (`work/sweep_final.json`, re-confirmed by `work/sweep_final_verify.json`). **2.07** — 322 / 283 /
-  39, 16,402 of 24,126 instructions, 338 not-in-objects. **2.20** — 334 / 199 / 135, 6,866 of
-  18,065, 389 not-in-objects, 524 targets. **2.50** — 374 / 160 / 214, 4,707 of 20,812, 399
-  not-in-objects, 613 targets (79 `*_body`).
-- TOTALS: 7 fully decompiled (2.00–2.05 per the upstream table, not re-measured here, plus 2.06
-  measured), 3 partially (2.07, 2.20, 2.50), 0 at zero, 20 untouched (binaries only, no tree).
-- CONTRADICTIONS RECORDED, NOT SMOOTHED: `research/targets_gate_220.json` says 198/136 while
-  `research/targets_220.json` says 199/135 (the gate file is older, it predates commit `32891c6`);
-  2.50 is 160/214 on disk — 161/213 is only the TRAPS 48 post-fix expectation, no such sweep is
-  on disk; `research/targets_250.json` holds 613 targets, not 612;
-  `research/targets_206.json` still holds the old 281/16 list and is stale;
-  `work/sweep_final.json` predates the TRAPS 48 judge fix (the fold only adds accepted encodings,
-  so 299/299 stands, but no post-fix re-run is on disk).
-- NOT MEASURED: 2.00–2.05 (upstream claims 100%), builds of 2.00–2.04, and all 20 binary-only
-  versions. Extra builds recovered from archived games: 2.07.064/.069/.070, 2.14.110, 2.14.118
-  (candidate), 2.15.124, 2.15.130, 2.40.311, 2.40.321, 2.50.395, 2.53.466
-  (`research/missing_builds.md`, files in `/workspace/dl/missing2/`); 2.13 absent after an
-  811-item (340 + 471) executable-level sweep.
-- OPEN: `ac.o` does not compile in 2.20 or 2.50; 63 (2.20) and 78 (2.50) hidden bodies have no
-  built object; `draw_text_centre` (2.50) needs a post-TRAPS-48 re-run.
-
 ## 2026-12-19 14:30 - the shift1 class is ALMOST EMPTY, and the stale judge was shadowing five tools
 
 MEASURED (the peer, research/shift1_class.json, c251421): the one-bit shift
@@ -457,3 +428,34 @@ already a match is a wasted draft.
 THREE INDEPENDENT MEASUREMENTS AGREE: the peer locally with the repo judge,
 the CI runner with the repo judge, and the pre-additive state with the stale
 judge (which is the only one that differs, and only by draw_text_centre).
+
+## 2026-12-20 — STATUS REFRESH: the authoritative per-version table (all 30 versions)
+
+- REWROTE `/workspace/STATUS.md` — and the fork's twin `STATUS_MEASURED.md` (same bytes) — as the
+  authoritative table for all 30 versions in `/workspace/bin`: binaries, tree, builds, engine
+  functions, matched, mismatched, not-in-objects, targets, what is missing, and the source file
+  of every number. Every value was re-read from the JSON on disk; every cell without a measured
+  value is written `— (not measured)`.
+- CURRENT MEASURED STATE (read after merging `1c8aece`, the runner-measured lists taken with the
+  repo judge): **2.06 CLOSED** — 299/299 engine functions, 27,784/27,784 instructions
+  (`work/sweep_final.json`, re-confirmed by `work/sweep_final_verify.json`). **2.07** — 322 / 283 /
+  39, 16,402 of 24,126 instructions, 338 not-in-objects. **2.20** — 334 / 199 / 135, 6,866 of
+  18,065, 389 not-in-objects, 524 targets; local and runner gate now agree. **2.50** — 374 / 161 /
+  213, 4,729 of 20,812, 399 not-in-objects, 612 targets (79 `*_body`) in
+  `research/targets_gate_250.json`; `research/targets_250.json` is one sweep behind (160 / 214,
+  4,707 of 20,812, 613 targets) because `draw_text_centre` is a match under the folded judge.
+- TOTALS: 7 fully decompiled (2.00–2.05 per the upstream table, not re-measured here, plus 2.06
+  measured), 3 partially (2.07, 2.20, 2.50), 0 at zero, 20 untouched (binaries only, no tree).
+- CONTRADICTIONS RECORDED, NOT SMOOTHED: `research/targets_gate_220.json` read 198/136 before the
+  merge and `research/targets_220.json` 199/135 (the gate file predated commit `32891c6`); after
+  `1c8aece` both say 199/135. `research/targets_250.json` is still 160/214 and 613 targets while
+  the runner list is 161/213 and 612. `research/targets_206.json` still holds the old 281/16 list
+  and is stale. `work/sweep_final.json` predates the TRAPS 48 judge fix (the fold only adds
+  accepted encodings, so 299/299 stands, but no post-fix re-run of 2.06 is on disk).
+- NOT MEASURED: 2.00–2.05 (upstream claims 100%), builds of 2.00–2.04, and all 20 binary-only
+  versions. Extra builds recovered from archived games: 2.07.064/.069/.070, 2.14.110, 2.14.118
+  (candidate), 2.15.124, 2.15.130, 2.40.311, 2.40.321, 2.50.395, 2.53.466
+  (`research/missing_builds.md`, `recovered/`, files in `/workspace/dl/missing2/`); 2.13 absent
+  after an 811-item (340 + 471) executable-level sweep.
+- OPEN: `ac.o` does not compile in 2.20 or 2.50; 63 (2.20) and 78 (2.50) hidden bodies have no
+  built object; the 39 mismatches of 2.07, 135 of 2.20 and 213 of 2.50 are undrafted into `src/`.
