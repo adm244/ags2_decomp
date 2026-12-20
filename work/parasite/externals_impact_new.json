@@ -1,0 +1,42 @@
+{
+ "2.10": {
+  "targets": 402,
+  "syms": 640,
+  "funcs_with_unresolved_external": 103,
+  "unresolved_call_sites": 276,
+  "distinct_unresolved_targets": 99,
+  "pct": 25.6
+ },
+ "2.11": {
+  "targets": 402,
+  "syms": 640,
+  "funcs_with_unresolved_external": 103,
+  "unresolved_call_sites": 275,
+  "distinct_unresolved_targets": 98,
+  "pct": 25.6
+ },
+ "2.12": {
+  "targets": 413,
+  "syms": 644,
+  "funcs_with_unresolved_external": 114,
+  "unresolved_call_sites": 308,
+  "distinct_unresolved_targets": 110,
+  "pct": 27.6
+ },
+ "2.21": {
+  "targets": 536,
+  "syms": 706,
+  "funcs_with_unresolved_external": 104,
+  "unresolved_call_sites": 311,
+  "distinct_unresolved_targets": 143,
+  "pct": 19.4
+ },
+ "2.22": {
+  "targets": 557,
+  "syms": 715,
+  "funcs_with_unresolved_external": 120,
+  "unresolved_call_sites": 306,
+  "distinct_unresolved_targets": 141,
+  "pct": 21.5
+ }
+}

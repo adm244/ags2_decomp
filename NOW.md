@@ -142,16 +142,27 @@ what is running right now, what is next, and what is measured.
 
 ## THE HARVEST, PER VERSION (the question of the owner)
 
-| version | binary | harvested | instruction-matched |
-|---|---|---|---|
-| 2.00-2.05 | yes (6 images in the tree) | yes | 100% (upstream) |
-| 2.06 | yes | yes | 100% (299/299, 27,784/27,784) |
-| 2.07 | yes | yes | 283/322 (87.9%) on the anchored table; the 39 mismatches are DRAFTED, the gate decides |
-| 2.20 | yes | yes | 0: the tree does not BUILD (make -k will measure everything outside ac.cpp) |
-| 2.50 | yes (2,044,928 B) | yes | 0: the tree does not BUILD (make -k will measure everything outside ac.cpp) |
-| 2.25, 2.30-2.49 | the archive yes, the COFF no | the deltas only | - |
-| 2.13 and the intermediate SRs | NO binary anywhere we can reach | - | - |
-| AGS 1.x and the editor source | never collected | - | - |
+| version | measured build | binary | harvested | instruction-matched (measured) |
+|---|---|---|---|---|
+| 2.00 | 2.00.028 | yes | yes | 100% (upstream, not re-measured here) |
+| 2.01 | 2.01.031 | yes | yes | 100% (upstream) |
+| 2.02 | 2.02.035 | yes | yes | 100% (upstream) |
+| 2.03 | 2.03.039 | yes | yes | 100% (upstream) |
+| 2.04 | 2.04.042 | yes | yes | 100% (upstream) |
+| 2.05 | 2.05.046 SR-2 | yes | yes | 100% (upstream) |
+| 2.06 | 2.06.054 SR-1 | yes | yes | 299/299 (27,784/27,784) = 100% - MEASURED BEFORE the TRAPS 48 judge fix: the fold can only turn a mismatch into a match and 2.06 has none left, so it stands, but it is ONE JUDGE BEHIND |
+| 2.06.053 | 2.06.053 base | yes (recovered/) | yes | a DIFFERENT binary: a candidate for its own pass |
+| 2.07 | 2.07.073 SR-4 | yes | yes | 283/322 (87.9%) on the anchored table; the 39 mismatches are DRAFTED, the gate decides |
+| 2.10 | 2.10.088 | yes | yes | 256/309 (82.8%) (the peer, bd5e633) |
+| 2.11 | 2.11.089 | yes | yes | 256/309 (82.8%) |
+| 2.12 | 2.12.097 | yes | yes | 249/307 (81.1%) |
+| 2.20 | 2.20.154 | yes | yes | 199/334 (59.6%) |
+| 2.21 | 2.21.168 | yes | yes | 188/330 (57.0%) |
+| 2.22 | 2.22.181 | yes | yes | 176/329 (53.5%) |
+| 2.50 | 2.50.390 | yes (2,044,928 B) | yes | 161/374 (43.0%) |
+| 2.25, 2.30-2.49 | - | the archive yes, the COFF no | the deltas only | - |
+| 2.13 and the intermediate SRs | - | NO binary anywhere we can reach | - | - |
+| AGS 1.x and the editor source | - | never collected | - | - |
 
 MEASURED 2026-12-19 13:20: the tree holds 10 engine images (2.00-2.07, 2.20,
 2.50). The harvest of the ARCHIVES is 30 of 30 reachable 2.x engines with 25
@@ -480,3 +491,72 @@ judge (which is the only one that differs, and only by draw_text_centre).
   after an 811-item (340 + 471) executable-level sweep.
 - OPEN: `ac.o` does not compile in 2.20 or 2.50; 63 (2.20) and 78 (2.50) hidden bodies have no
   built object; the 39 mismatches of 2.07, 135 of 2.20 and 213 of 2.50 are undrafted into `src/`.
+
+
+## 2026-12-20 05:40Z - THE FIVE NEW VERSIONS ARE IN THE DRAFTER, AND EVERY LANE WAS MEASURED WITH THE REAL PROMPT
+
+- THE DRAFTER KNOWS FIVE VERSIONS MORE. The trees of 2.10, 2.11, 2.12, 2.21
+  and 2.22 (ags210/211/212/221/222, each with orig/ac.coff and
+  ac_symbols.txt) and their measured lists (research/targets_2XX.json, the
+  peer, pre250 bd5e633) were in the tree, but '--version 2.10' died with
+  'unknown version'. MEASURED HERE: play = the export gs_globals - 0x14
+  (2.10 0xcf0a4, 2.11 0xcf0a4, 2.12 0xcf8a4, 2.21 0xc30fc, 2.22 0xc9d50),
+  the rule the existing versions already use (2.07 0xcbc7c, 2.20 0xc52ac,
+  2.50 0x18d820). The drafter now drafts 2.10 end to end: MEASURED 4/4 of
+  the first four mismatches, both lanes, the C parsed.
+- THE MATRIX COVERS THE EIGHT VERSIONS THAT HAVE A MEASURED MISMATCH LIST:
+  2.07, 2.10, 2.11, 2.12, 2.20, 2.21, 2.22, 2.50, 2 shards each = 16
+  runners, 45 drafts per runner = 720 per dispatch, max-parallel 12.
+- THE QUOTA IS THE CEILING, SO THE DRAFTER ONLY DRAFTS WHAT THE GATE CAN
+  JUDGE TODAY: '--status mismatch' keeps the unmeasured ones out (2,639 of
+  them: the objects of ac.cpp do not build) and '--max-insns 400' leaves the
+  46 giants out (> 400 instructions; the median target is 40-100).
+- MEASURED LANE BY LANE WITH THE REAL PROMPT (9884 chars, the first
+  mismatch of 2.10): only 2 of the 9 lanes answered with C. cerebras and
+  nvidia are REASONING models: they spent the WHOLE completion budget on
+  reasoning (4096/4096, 8192/8192 and 16384/16384 tokens) and returned NO
+  content - with 'reasoning_effort': 'none' they answer in 0.4 s (cerebras,
+  1370 chars) and 9 s (nvidia, 1716 chars). The alias 'openai-fast' of
+  pollinations points to a model that does not exist (HTTP 400): the alias
+  'openai' works. groq's limit is 8000 tokens per MINUTE and the prompt is
+  4570, so its completion budget is 2048. cohere's trial key has spent its
+  1000 calls per month, openrouter wants 10 credits, minimax's token plan is
+  exhausted, zai is overloaded. A lane that returns no content is now a
+  failure of the LANE (it cools down), not of the target.
+- THE SHARE OF THE RUNNERS WAS WRONG BY A FACTOR OF SIX: every runner uses
+  every lane (one thread per lane), so the aggregate rate of a lane is
+  runners / (interval x SHARE) and it stays inside the limit only when
+  SHARE >= the number of runners. It was 2 for 12 runners. It is now the
+  input 'share' (12), and the keyless lane is not multiplied (its limit is
+  per network and every runner has its own IP).
+- THE EXTERNALS OF THE FIVE NEW VERSIONS ARE NOT RESOLVED YET: MEASURED,
+  19-28% of their targets call an address that is not in the anchored table
+  (work/parasite/externals_impact_new.json). The report of the base version
+  does NOT transfer by address: MEASURED, 0 of the 337 external targets of
+  2.20 land on a target of 2.21 (the callee moves independently of its
+  caller), so the resolution has to be a signature match (the way
+  tools/resolve_externals.py does it).
+
+## THE TWO ANSWERS (2026-12-20, every number with its source)
+
+THE EFFICIENCY: the gate is CPU-bound and it scales with the runners; the
+drafting is bound by the free quotas and it does NOT. MEASURED now: of the
+9 lanes only 2 answer with C at this moment, so the honest capacity of ONE
+dispatch is the quota of gemini (500 calls/day), of cerebras (the fastest:
+0.4 s per draft), of groq (8000 tokens/minute = ~1.7 calls/minute with the
+real prompt), of nvidia (9-33 s per draft), of zai (overloaded from time to
+time) and of pollinations (saturated from time to time, 45 s per network).
+More runners do not multiply the drafts: they multiply the 429s. That is why
+the share is now the number of runners and why the matrix drafts only what
+the gate can judge. The measured yield of the last two matrices was 106
+drafts kept of 360 attempted (the rest dropped by policy 2).
+
+THE HARVEST: every 2.x engine that exists in an archive we can reach is
+collected (30 of 30) and 25 of them are normalized to COFF. The gap is NOT
+the harvest of the versions we have: it is (a) the intermediate service
+releases and 2.13, which no archive we can reach has, and (b) the MATCHING
+of the versions whose tree does not build yet. The label truth (the build
+number is read out of the binary itself, research/build_numbers.md):
+2.00.028, 2.01.031, 2.02.035, 2.03.039, 2.04.042, 2.05.046 SR-2, 2.06.054
+SR-1 (and 2.06.053, a DIFFERENT binary, in recovered/), 2.07.073 SR-4,
+2.10.088, 2.11.089, 2.12.097, 2.20.154, 2.21.168, 2.22.181, 2.50.390.

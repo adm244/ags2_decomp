@@ -203,3 +203,25 @@ NOT VERIFIED
   exactly with the local sweep of the peer with the repo judge. The matrix
   takes them first, so the canonical list being one sweep behind (the
   draw_text_centre, which is a match now) costs no draft.
+
+- 2026-12-20 05:40Z: the DRAFTER knows five versions more (2.10, 2.11, 2.12,
+  2.21, 2.22: the trees and the measured lists of the peer, pre250 bd5e633;
+  play = the export gs_globals - 0x14, MEASURED on the anchored tables) and
+  the MATRIX covers the eight versions that have a measured mismatch list
+  (16 runners, 45 drafts each, 720 per dispatch). Three quota fixes, all
+  measured with the real prompt:
+  - cerebras and nvidia are REASONING models: they spent the whole
+    completion budget on reasoning and returned NO content. With
+    'reasoning_effort': 'none' they answer in 0.4 s and 9 s. The alias
+    'openai-fast' of pollinations points to a model that does not exist (400)
+    and 'openai' works. groq's completion budget is 2048 (its 8000
+    tokens/minute and a 4570-token prompt). A lane with no content is now a
+    failure of the LANE, not of the target.
+  - the SHARE of the runners was 2 for 12 runners: every runner uses every
+    lane, so the share must be the number of runners. It is an input now.
+  - the drafter only drafts what the gate can judge today (--status
+    mismatch, --max-insns 400): the quota is the ceiling.
+  The externals of the five new versions are NOT resolved yet (19-28% of
+  their targets call an address outside the anchored table) and the report
+  of the base version does not transfer by address (0 of 337 land on a
+  target of 2.21): it has to be a signature match.

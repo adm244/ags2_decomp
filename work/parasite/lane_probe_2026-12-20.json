@@ -1,0 +1,56 @@
+{
+ "groq": {
+  "status": "FAIL",
+  "seconds": 0.1,
+  "body_chars": 0,
+  "note": "HTTP 413 {\"error\":{\"message\":\"Request too large for model `o"
+ },
+ "nvidia": {
+  "status": "FAIL",
+  "seconds": 51.4,
+  "body_chars": 0,
+  "note": "200"
+ },
+ "cohere": {
+  "status": "FAIL",
+  "seconds": 0.1,
+  "body_chars": 0,
+  "note": "HTTP 429 {\"id\":\"32138501-7115-425c-9ca8-c4b450dc2fcc\",\"messa"
+ },
+ "gemini": {
+  "status": "OK",
+  "seconds": 1.9,
+  "body_chars": 1522,
+  "note": ""
+ },
+ "cerebras": {
+  "status": "OK",
+  "seconds": 0.4,
+  "body_chars": 1370,
+  "note": ""
+ },
+ "openrouter": {
+  "status": "FAIL",
+  "seconds": 0.1,
+  "body_chars": 0,
+  "note": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-mode"
+ },
+ "minimax": {
+  "status": "FAIL",
+  "seconds": 0.3,
+  "body_chars": 0,
+  "note": "HTTP 429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\","
+ },
+ "zai": {
+  "status": "FAIL",
+  "seconds": 0.3,
+  "body_chars": 0,
+  "note": "HTTP 429 {\"error\":{\"code\":\"1305\",\"message\":\"The service may "
+ },
+ "pollinations": {
+  "status": "FAIL",
+  "seconds": 1.0,
+  "body_chars": 0,
+  "note": "HTTP 400 {\"success\":false,\"error\":{\"message\":\"Invalid model "
+ }
+}

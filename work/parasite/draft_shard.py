@@ -52,7 +52,34 @@ VERSIONS = {
     '2.50': {'image': 'ags250/orig/ac.coff', 'symbols': 'ags250/orig/ac_symbols.txt', 'report': 'ags250/orig/ac_symbols_report.json',
              'externals': 'work/parasite/2.50/externals_report.json', 'prev_src': 'ags220/src',
              'play': 0x18d820, 'game': None},
+    # THE FIVE VERSIONS MEASURED BY THE PEER (pre250 bd5e633: the sweeps of
+    # 2.10/2.11/2.12 scaffolded from 2.07 and of 2.21/2.22 from 2.20):
+    # 2.10 256/309, 2.11 256/309, 2.12 249/307, 2.21 188/330, 2.22 176/329
+    # engine functions matched. MEASURED HERE: play = the export gs_globals
+    # (the address of GameState.globalvars[0]) - 0x14, the rule the existing
+    # versions use (2.07 0xcbc7c, 2.20 0xc52ac and 2.50 0x18d820 all equal
+    # their gs_globals - 0x14). The externals report does not exist for these
+    # versions yet; the drafter tolerates it and the unresolved calls are
+    # MEASURED at 19-28% of the targets (work/parasite/externals_impact_new.json).
+    '2.10': {'image': 'ags210/orig/ac.coff', 'symbols': 'ags210/orig/ac_symbols.txt', 'report': 'ags210/orig/ac_symbols_report.json',
+             'externals': 'work/parasite/2.10/externals_report.json', 'prev_src': 'ags207/src',
+             'play': 0xcf0a4, 'game': None},
+    '2.11': {'image': 'ags211/orig/ac.coff', 'symbols': 'ags211/orig/ac_symbols.txt', 'report': 'ags211/orig/ac_symbols_report.json',
+             'externals': 'work/parasite/2.11/externals_report.json', 'prev_src': 'ags210/src',
+             'play': 0xcf0a4, 'game': None},
+    '2.12': {'image': 'ags212/orig/ac.coff', 'symbols': 'ags212/orig/ac_symbols.txt', 'report': 'ags212/orig/ac_symbols_report.json',
+             'externals': 'work/parasite/2.12/externals_report.json', 'prev_src': 'ags211/src',
+             'play': 0xcf8a4, 'game': None},
+    '2.21': {'image': 'ags221/orig/ac.coff', 'symbols': 'ags221/orig/ac_symbols.txt', 'report': 'ags221/orig/ac_symbols_report.json',
+             'externals': 'work/parasite/2.21/externals_report.json', 'prev_src': 'ags220/src',
+             'play': 0xc30fc, 'game': None},
+    '2.22': {'image': 'ags222/orig/ac.coff', 'symbols': 'ags222/orig/ac_symbols.txt', 'report': 'ags222/orig/ac_symbols_report.json',
+             'externals': 'work/parasite/2.22/externals_report.json', 'prev_src': 'ags221/src',
+             'play': 0xc9d50, 'game': None},
 }
+
+# the order of the versions (the lane rotation is computed from it)
+VERSION_ORDER = ['2.06', '2.07', '2.10', '2.11', '2.12', '2.20', '2.21', '2.22', '2.50']
 
 VERSION = '2.06'
 IMAGE = ''
@@ -72,10 +99,21 @@ POOL = os.environ.get('WS_POOL_JSON', '/workspace/.pool/credentials.json')
 # rate stays inside the limit. MEASURED: the old cohere 1.2 s (50/min) was
 # above its own 20/min and every call answered 429.
 LANES = {
+    # MEASURED 2026-12-20: groq's limit is 8000 tokens per MINUTE and the
+    # prompt of a real target is 4570 tokens, so the completion budget has to
+    # be 2048 (a request of 6618 tokens) or the lane answers 413/429.
+    # 'reasoning_effort': 'none' is NOT accepted by groq (400: it wants low,
+    # medium or high); 'low' is the smallest it accepts (not measured: the
+    # TPM window was saturated when it was tried).
     'groq':    {'url': 'https://api.groq.com/openai/v1/chat/completions', 'model': 'openai/gpt-oss-120b',
-                'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_GROQ', 'min_interval': 2.0},
+                'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_GROQ', 'min_interval': 2.0,
+                'max_tokens': 2048, 'extra': {'reasoning_effort': 'low'}},
+    # MEASURED 2026-12-20: without 'reasoning_effort': 'none' this model
+    # spends the whole completion budget on reasoning and returns NO content
+    # (34.9 s wasted per attempt). With it: 33.4 s and a 11740-char draft.
     'nvidia':  {'url': 'https://integrate.api.nvidia.com/v1/chat/completions', 'model': 'nvidia/nemotron-3.5-lightning-30b-a3b',
-                'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_NVIDIA', 'min_interval': 1.5},
+                'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_NVIDIA', 'min_interval': 1.5,
+                'max_tokens': 4096, 'extra': {'reasoning_effort': 'none'}},
     'cohere':  {'url': 'https://api.cohere.com/v2/chat', 'model': 'command-a-03-2025',
                 'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_COHERE', 'min_interval': 3.0},
     'gemini':  {'url': 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
@@ -84,8 +122,14 @@ LANES = {
     # MEASURED 2026-12-20 (research/free_lanes.md): the lanes below answered HTTP 200
     # with generated text. cohere is kept for the monthly reset but is out of the
     # default list (its 1,000 calls/month Trial cap is spent).
+    # MEASURED 2026-12-20: cerebras serves only REASONING models and, with
+    # the real prompt, they spent the WHOLE completion budget on reasoning
+    # (4096/4096, 8192/8192 and 16384/16384 reasoning tokens) and returned NO
+    # content: the lane produced ZERO drafts. With 'reasoning_effort': 'none'
+    # the same model returns the C in 0.5 s (1379 chars, reasoning 0).
     'cerebras': {'url': 'https://api.cerebras.ai/v1/chat/completions', 'model': 'qwen-3.8-27b',
-                 'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_CEREBRAS', 'min_interval': 0.7},
+                 'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_CEREBRAS', 'min_interval': 0.7,
+                 'extra': {'reasoning_effort': 'none'}},
     'openrouter': {'url': 'https://openrouter.ai/api/v1/chat/completions',
                    'model': 'nvidia/nemotron-3.5-lightning:free',
                    'hdr': 'Bearer', 'key': 'OPENROUTER_API_KEY', 'min_interval': 3.0},
@@ -94,7 +138,10 @@ LANES = {
     'zai':     {'url': 'https://api.z.ai/api/paas/v4/chat/completions', 'model': 'glm-4.7-flash',
                 'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_ZAI', 'min_interval': 5.0},
     # keyless: 1 reply every 45 s per network, so it is a last-resort lane
-    'pollinations': {'url': 'https://text.pollinations.ai/openai', 'model': 'openai-fast',
+    # MEASURED 2026-12-20: the alias 'openai-fast' resolves to
+    # 'openai/gpt-6-luna:classic', which does not exist (HTTP 400). The alias
+    # 'openai' answers in 0.4 s.
+    'pollinations': {'url': 'https://text.pollinations.ai/openai', 'model': 'openai',
                      'hdr': '', 'key': '', 'keyless': True, 'min_interval': 46.0},
 }
 
@@ -123,6 +170,10 @@ def quota_reason(detail):
         return 65, 'the per-minute rate limit'
     if 'quota' in d:
         return 3600, 'the plan quota'
+    if 'usage limit' in d or 'token plan' in d or 'plan usage' in d:
+        return 3600, 'the plan usage limit'
+    if 'add 10 credits' in d:
+        return 86400, 'the daily free limit of the provider (it needs credits)'
     return 60, 'a rate limit'
 
 
@@ -146,7 +197,14 @@ def cooling(lane):
 
 def lane_wait(lane):
     """the global per-lane rate limit: ANY thread that calls this lane waits."""
-    gap = LANES[lane]['min_interval'] * max(1, SHARE)
+    # MEASURED 2026-12-20: EVERY runner uses EVERY lane (one thread per
+    # lane), so the share of the runners multiplies the interval of a KEYED
+    # lane: with N runners the aggregate rate to a lane is
+    # N / (interval * SHARE) and it stays inside the lane's own limit only
+    # when SHARE >= N. A KEYLESS lane (pollinations) is limited per NETWORK
+    # (every runner has its own IP), so it is NOT multiplied.
+    factor = 1 if LANES[lane].get('keyless') else max(1, SHARE)
+    gap = LANES[lane]['min_interval'] * factor
     with COOLDOWN_LOCK:
         lock = LANE_LOCKS.setdefault(lane, threading.Lock())
     with lock:
@@ -462,7 +520,8 @@ def post(lane, prompt, timeout=120):
     else:
         payload = {'model': spec['model'],
                    'messages': [{'role': 'user', 'content': prompt}],
-                   'max_tokens': 4096, 'temperature': 0.1}
+                   'max_tokens': spec.get('max_tokens', 4096), 'temperature': 0.1}
+        payload.update(spec.get('extra', {}))
         headers = {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key, 'User-Agent': UA}
     data = json.dumps(payload).encode()
     t0 = time.time()
@@ -473,7 +532,13 @@ def post(lane, prompt, timeout=120):
         if lane == 'gemini':
             text = ''.join(p.get('text', '') for p in j['candidates'][0]['content']['parts'])
         elif 'choices' in j:
-            text = j['choices'][0]['message']['content']
+            text = j['choices'][0]['message'].get('content')
+            if not text:
+                # MEASURED 2026-12-20: a reasoning model can spend the WHOLE
+                # completion budget on reasoning and return no content at all.
+                # It is a failure of the LANE, not of the target.
+                note_quota(lane, 'the model returned no content')
+                return None, time.time() - t0, 'NO CONTENT'
         else:
             msg = j.get('message') or {}
             cont = msg.get('content')
@@ -486,6 +551,10 @@ def post(lane, prompt, timeout=120):
         detail = e.read().decode('utf-8', 'replace')[:200]
         if e.code == 429:
             note_quota(lane, detail)
+        elif e.code in (503, 502, 504):
+            # MEASURED 2026-12-20: the keyless endpoint answers 503 ("the
+            # Classic API is at its limit") when it is saturated.
+            note_quota(lane, 'the endpoint is saturated')
         return None, time.time() - t0, 'HTTP %s %s' % (e.code, detail)
     except Exception as e:
         return None, time.time() - t0, repr(e)[:160]
@@ -601,6 +670,14 @@ def main():
                     help='how many runners share each lane (the interval is multiplied)')
     ap.add_argument('--lane-offset', type=int, default=-1,
                     help='rotate the lanes so that every shard starts on a different one')
+    ap.add_argument('--max-insns', type=int, default=400,
+                    help='the targets bigger than this are NOT drafted (the quota '
+                         'is better spent on the small ones; MEASURED: the median '
+                         'target is 40-100 instructions)')
+    ap.add_argument('--status', default='all', choices=['all', 'mismatch'],
+                    help='mismatch drafts ONLY the functions the gate can judge '
+                         'today (the entries with a first_diff); all also drafts '
+                         'the unmeasured ones (the object of their file is missing)')
     a = ap.parse_args()
     select_version(a.version)
 
@@ -608,7 +685,7 @@ def main():
     SHARE = max(1, a.lane_share)
     lanes = [l for l in a.lanes.split(',') if l in LANES]
     if a.lane_offset < 0 and lanes:
-        vidx = ['2.06', '2.07', '2.20', '2.50'].index(VERSION)
+        vidx = VERSION_ORDER.index(VERSION)
         a.lane_offset = (vidx * max(1, a.shard_count) + a.shard_index) % len(lanes)
     if lanes and a.lane_offset:
         k = a.lane_offset % len(lanes)
@@ -619,10 +696,24 @@ def main():
         data = json.load(open(a.targets))
         items = []
         skipped = []
+        unmeasured = []
+        too_big = []
         for t in data['targets']:
             name = t['name']
             if name in UNRESOLVED_NAMES:
                 skipped.append(name)
+                continue
+            # THE QUOTA IS THE CEILING: only the functions the gate can judge
+            # TODAY are drafted. An entry with a first_diff is a MISMATCH (the
+            # object exists and the instructions differ); an entry without one
+            # is UNMEASURED (the object of its file does not build yet, e.g.
+            # ac.cpp in 2.20/2.50) and its draft cannot be judged until that
+            # build is fixed.
+            if a.status == 'mismatch' and not t.get('first_diff'):
+                unmeasured.append(name)
+                continue
+            if a.max_insns and t.get('target_insns') and int(t['target_insns']) > a.max_insns:
+                too_big.append(name)
                 continue
             # THE RANGE OF THE LIST IS THE MEASURED ONE (the anchored sweep
             # knows the exact function). The symbol table is only a fallback.
@@ -650,6 +741,12 @@ def main():
         if skipped:
             print('::notice::the base name of these is NOT re-established (they are not drafted):'
                   ' '.join(skipped))
+        if unmeasured:
+            print('::notice::%d entries are UNMEASURED (no object yet): they are not drafted'
+                  ' in this status' % len(unmeasured))
+        if too_big:
+            print('::notice::%d entries are TOO BIG (> %d instructions): they are not drafted'
+                  % (len(too_big), a.max_insns))
         label = os.path.basename(a.targets).replace('.json', '')
     elif a.all:
         items = [{'name': n, 'start': st, 'end': en} for st, (n, en) in sorted(SYMS.items())
