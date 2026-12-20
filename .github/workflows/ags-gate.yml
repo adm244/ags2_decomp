@@ -45,17 +45,17 @@ jobs:
           ls /opt/djgpp/bin | head -5
 
       - name: 'the DOS tree of the version'
-        run: python3 tools/ci_tree.py --version '${{ inputs.version }}' --doswork '$AGS_DOSWORK' --toolchain '$AGS_TOOLCHAIN'
+        run: python3 tools/ci_tree.py --version "$AGS_VERSION" --doswork "$AGS_DOSWORK" --toolchain "$AGS_TOOLCHAIN"
 
       - name: 'the build and the sweep (the gate)'
         run: |
-          set -uo pipefail
-          python3 tools/sweep.py --version '${{ inputs.version }}' --build \\
-            --json work/sweep_gate.json --tsv work/sweep_gate.tsv \\
-            --targets research/targets_gate.json --version-name '${{ inputs.version }}' || true
+          set -euo pipefail
+          python3 tools/sweep.py --version "$AGS_VERSION" --build \
+            --json work/sweep_gate.json --tsv work/sweep_gate.tsv \
+            --targets research/targets_gate.json --version-name "$AGS_VERSION"
           echo '=== the summary ==='
-          tail -20 work/sweep_gate.tsv || true
-          python3 -c "import json;d=json.load(open('research/targets_gate.json'));print('targets',len(d.get('targets',[])));print('matched',d.get('matched'),'mismatched',d.get('mismatched'));print('counts',d.get('counts'))" || true
+          tail -20 work/sweep_gate.tsv
+          python3 -c "import json;d=json.load(open('research/targets_gate.json'));print('targets',len(d.get('targets',[])));print('matched',d.get('matched'),'mismatched',d.get('mismatched'));print('counts',d.get('counts'))"
 
       - name: 'the result (always uploaded)'
         if: always()
