@@ -52,7 +52,7 @@ PROVIDER_ROWS = [
      ('GEMINI_API_KEY', 'MEGADAEMON_LLM_GEMINI'), 12.0, 2, 2),
     ('pollinations-fast', 'openai',
      'https://text.pollinations.ai/openai',
-     'openai-fast', None, 1.3, 1, 1),
+     'openai', None, 1.3, 1, 1),  # TRAPS 57: openai-fast returns HTTP 400
     ('pollinations-gen', 'openai',
      'https://gen.pollinations.ai/v1/chat/completions',
      'community/scriptsnsenses-sys/gpt-6-luna:free', None, 6.0, 1, 2),
@@ -888,7 +888,11 @@ class Provider:
 
 def call_provider(prov, prompt, timeout=120):
     """Return dict {ok, status, text, error, retry_after}."""
-    headers = {'Content-Type': 'application/json'}
+    headers = {
+        'Content-Type': 'application/json',
+        # STRATEGY.md sec 6: groq rejects urllib's default UA (Cloudflare 403 / 1010).
+        'User-Agent': 'Mozilla/5.0 (compatible; ags2-decomp/1.0)',
+    }
     if prov.kind == 'gemini':
         url = '%s/%s:generateContent?key=%s' % (prov.url, prov.model, prov.key)
         payload = {
@@ -896,12 +900,16 @@ def call_provider(prov, prompt, timeout=120):
             'generationConfig': {'temperature': 0.1, 'maxOutputTokens': 4096},
         }
     else:
+        max_tokens = 2048 if prov.id == 'groq' else 4096  # TRAPS 57: groq 8000 TPM cap
         payload = {
             'model': prov.model,
             'messages': [{'role': 'user', 'content': prompt}],
             'temperature': 0.1,
-            'max_tokens': 4096,
+            'max_tokens': max_tokens,
         }
+        # TRAPS 57: cerebras/nvidia burn the whole budget on reasoning unless disabled.
+        if prov.id in ('cerebras', 'nvidia'):
+            payload['reasoning_effort'] = 'none'
         url = prov.url
         if prov.key:
             headers['Authorization'] = 'Bearer ' + prov.key

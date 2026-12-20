@@ -356,6 +356,8 @@ extern "C"
   }
 
   // text output stuff
+  // 2.07: measured 0xb54ac (initialised to 1), scales font output/metrics.
+  int wtext_multiply = 1;
   int texttrans = 0;
   int textbgcol = 0;
   void wtextbackground(int coll)
@@ -408,7 +410,7 @@ extern "C"
       tabaddr = (short *)&foon[tabaddr[texx[dd]]];      // use table to find character
       totlen += tabaddr[0];
     }
-    return totlen;
+    return totlen * wtext_multiply;  // measured 0x222b: imul edx,[0xb54ac]
   }
 
   int wgettextheight(char *texx, wgtfont foon) {
@@ -424,7 +426,7 @@ extern "C"
       if (tabaddr[1] > highest)
         highest = tabaddr[1];
     }
-    return highest;
+    return highest * wtext_multiply;  // measured 0x22c3: imul edx,[0xb54ac]
   }
 
   void wouttextxy(int xxx, int yyy, wgtfont fonn, char *texx)
@@ -463,7 +465,8 @@ extern "C"
     int jj;
     unsigned char color_mapped_table[256];
 
-    for (jj = 1; jj < 256; jj++)
+    // 2.07: measured 0x23e6: loop begins at 0 (not 1).
+    for (jj = 0; jj < 256; jj++)
       color_mapped_table[jj] = bestfit_color(pal2, pal1[jj].r, pal1[jj].g, pal1[jj].b);
 
     if (__wremap_keep_transparent > 0)

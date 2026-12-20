@@ -7,7 +7,9 @@
 char clib32copyright[] = "CLIB32 v1.1 (c) 1995,1996,1998 Chris Jones";
 char lib_file_name[80] = " ";
 char clbuff[20];
-#define MAX_FILES 80
+// 2.07: measured clibfilesize (0x24ea5) / cliboffset (0x24f4d) index filesizes
+// at +0x328; filenames starts at +0x8 -> (0x328 - 0x8) / 4 = 200 entries.
+#define MAX_FILES 200
 
 struct CLIBFile {
   short numfiles;

@@ -29,7 +29,7 @@ PROVIDERS = [
      'https://generativelanguage.googleapis.com/v1beta/models',
      'gemini-3.5-flash-lite', 'MEGADAEMON_LLM_GEMINI', None),
     ('pollinations-fast', 'openai', 'https://text.pollinations.ai/openai',
-     'openai-fast', None, None),
+     'openai', None, None),  # TRAPS 57: openai-fast returns HTTP 400
     ('pollinations-gen', 'openai', 'https://gen.pollinations.ai/v1',
      'community/scriptsnsenses-sys/gpt-6-luna:free', None, None),
     ('openrouter', 'openai', 'https://openrouter.ai/api/v1',
@@ -179,18 +179,37 @@ def extract_code(text):
 
 # ---------------------------------------------------------------- calling
 def call_openai(base, model, key, prompt):
-    url = base.rstrip('/') + '/chat/completions'
+    base_clean = base.rstrip('/')
+    # text.pollinations.ai/openai accepts chat completions directly without /chat/completions.
+    if 'text.pollinations.ai/openai' in base_clean:
+        url = base_clean
+    else:
+        url = base_clean + '/chat/completions'
     payload = {'model': model,
                'messages': [{'role': 'user', 'content': prompt}],
                'temperature': 0.1, 'max_tokens': 2048}
-    headers = {'Content-Type': 'application/json'}
+    # TRAPS 57: cerebras/nvidia burn the whole budget on reasoning unless disabled.
+    if 'cerebras.ai' in base_clean or 'integrate.api.nvidia.com' in base_clean:
+        payload['reasoning_effort'] = 'none'
+    headers = {
+        'Content-Type': 'application/json',
+        # STRATEGY.md sec 6: groq rejects urllib's default UA (Cloudflare 403 / 1010).
+        'User-Agent': 'Mozilla/5.0 (compatible; ags2-decomp/1.0)',
+    }
     if key:
         headers['Authorization'] = 'Bearer ' + key
     req = urllib.request.Request(url, data=json.dumps(payload).encode(),
                                  headers=headers)
     with urllib.request.urlopen(req, timeout=120) as r:
         body = json.loads(r.read().decode('utf-8', 'replace'))
-    return body['choices'][0]['message']['content']
+    choices = body.get('choices') or []
+    if not choices:
+        raise RuntimeError('no choices in response')
+    msg = choices[0].get('message') or {}
+    content = msg.get('content')
+    if not content:
+        raise RuntimeError('empty content in response (reasoning budget exhausted?)')
+    return content
 
 
 def call_gemini(base, model, key, prompt):

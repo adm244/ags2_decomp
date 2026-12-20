@@ -69,13 +69,13 @@ the table, so this document is reproducible from the committed revision
 | 2.06 | 2.06.054 (2.06 SR-1) | yes — ac.exe | yes — ags206/src | yes — objects built (no build transcript) | 299 | 299 | 0 | 317 | 317 | work/quality/after_206.json | work/quality/after_206.json |
 | 2.07 | 2.07.073 (2.07 SR-4) | yes — ac.exe | yes — ags207/src | yes — objects built (no build transcript) | 322 | 283 | 39 | 338 | 377 | research/targets_gate_207.json | work/sweep_207_anchored.json |
 | 2.10 | 2.10.088 (2.10) | yes — ac.exe | yes — ags210/src | yes — objects built (no build transcript) | 309 | 256 | 53 | 349 | 402 | research/targets_210.json | work/sweep_210.json |
-| 2.11 | 2.11.089 (2.11) | yes — ac.exe | no | yes — objects built (no build transcript) | 309 | 256 | 53 | 349 | 402 | research/targets_211.json | work/sweep_211.json |
-| 2.12 | 2.12.097 (2.12) | yes — ac.exe | no | yes — objects built (no build transcript) | 307 | 249 | 58 | 355 | 413 | research/targets_212.json | work/sweep_212.json |
+| 2.11 | 2.11.089 (2.11) | yes — ac.exe | yes — ags211/src | yes — objects built (no build transcript) | 309 | 256 | 53 | 349 | 402 | research/targets_211.json | work/sweep_211.json |
+| 2.12 | 2.12.097 (2.12) | yes — ac.exe | yes — ags212/src | yes — objects built (no build transcript) | 307 | 249 | 58 | 355 | 413 | research/targets_212.json | work/sweep_212.json |
 | 2.14 SR-5 | 2.14.119 (2.14 SR-5) | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
 | 2.15 SR-3 | 2.15.132 (2.15 SR-3) | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
 | 2.20 | 2.20.154 (2.20) | yes — acdos.exe, acwin.exe | yes — ags220/src | no — ac.o fails (partial objects built) | 334 | 199 | 135 | 389 | 524 | research/targets_gate_220.json | work/build_220.log |
-| 2.21 | 2.21.168 (2.21) | yes — acdos.exe, acwin.exe | no | yes — objects built (no build transcript) | 330 | 188 | 142 | 394 | 536 | research/targets_221.json | work/sweep_221.json |
-| 2.22 | 2.22.181 (2.22) | yes — acdos.exe, acwin.exe | no | yes — objects built (no build transcript) | 329 | 176 | 153 | 404 | 557 | research/targets_222.json | work/sweep_222.json |
+| 2.21 | 2.21.168 (2.21) | yes — acdos.exe, acwin.exe | yes — ags221/src | yes — objects built (no build transcript) | 330 | 188 | 142 | 394 | 536 | research/targets_221.json | work/sweep_221.json |
+| 2.22 | 2.22.181 (2.22) | yes — acdos.exe, acwin.exe | yes — ags222/src | yes — objects built (no build transcript) | 329 | 176 | 153 | 404 | 557 | research/targets_222.json | work/sweep_222.json |
 | 2.30 | 2.30.221 (2.30) | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
 | 2.31 | 2.31.246 (2.31) | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |
 | 2.40b | 2.40.325 (2.4b) | yes — acdos.exe, acwin.exe | no | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) | — (not measured) |

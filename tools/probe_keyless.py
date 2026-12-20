@@ -16,7 +16,7 @@ CASES = [
      'qwen3.6-35b-a3b'),
     ('ovhcloud-gpt-oss-120b', 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
      'gpt-oss-120b'),
-    ('pollinations-free', 'https://text.pollinations.ai/openai', 'openai-fast'),
+    ('pollinations-free', 'https://text.pollinations.ai/openai', 'openai'),  # TRAPS 57
     ('pollinations-gen', 'https://gen.pollinations.ai/v1/chat/completions',
      'community/scriptsnsenses-sys/gpt-6-luna:free'),
 ]

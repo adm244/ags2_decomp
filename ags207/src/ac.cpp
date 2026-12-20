@@ -701,14 +701,14 @@ void redo_walkable_areas() {
 }
 
 void RemoveWalkableArea(int areanum) {
-  if ((areanum<1) || (areanum>15))
+  if ((areanum<1) | (areanum>15))
     quit("!RemoveWalkableArea: invalid area number specified (1-15).");
   play.walkable_areas_on[areanum]=0;
   redo_walkable_areas();
 }
 
 void RestoreWalkableArea(int areanum) {
-  if ((areanum<1) || (areanum>15))
+  if ((areanum<1) | (areanum>15))
     quit("!RestoreWalkableArea: invalid area number specified (1-15).");
   play.walkable_areas_on[areanum]=1;
   redo_walkable_areas();
@@ -1076,32 +1076,37 @@ void set_cursor_mode(int newmode) {
   set_default_cursor();
 }
 
+// 2.07: measured 0x9dc8..0x9f1e: scans guis[] button controls (GOBJ_BUTTON = 1,
+// leftclick == IBACT_SETMODE at +0x74, lclickdata == modd at +0x7c).
 void enable_cursor_mode(int modd) {
   game.mcurs[modd].flags&=~MCF_DISABLED;
-  // now search the interfaces for related buttons to re-enable
   int uu,ww;
-  int mod=modd | (IBACT_SETMODE << 16);
-  for (uu=0;uu<game.numiface;uu++) {
-    for (ww=0;ww<game.iface[uu].numbuttons;ww++) {
-      if ((game.iface[uu].button[ww].leftclick)!=mod) continue;
-      game.iface[uu].button[ww].flags|=IBFLG_ENABLED;
-      }
+  for (uu=0;uu<game.numguis;uu++) {
+    for (ww=0;ww<guis[uu].numcontrols;ww++) {
+      if ((guis[uu].controltype[ww] >> 16) != GOBJ_BUTTON) continue;
+      GUIButton *butt=(GUIButton*)guis[uu].controls[ww];
+      if (butt->leftclick != IBACT_SETMODE) continue;
+      if (butt->lclickdata != modd) continue;
+      butt->flags &= ~GUIF_DISABLED;
     }
   }
+}
 
+// 2.07: measured 0x9f20..0xa08c: sets GUIF_DISABLED (0x04) on matching buttons.
 void disable_cursor_mode(int modd) {
   game.mcurs[modd].flags|=MCF_DISABLED;
-  // now search the interfaces for related buttons to kill
   int uu,ww;
-  int mod=modd | (IBACT_SETMODE << 16);
-  for (uu=0;uu<game.numiface;uu++) {
-    for (ww=0;ww<game.iface[uu].numbuttons;ww++) {
-      if ((game.iface[uu].button[ww].leftclick)!=mod) continue;
-      game.iface[uu].button[ww].flags&=~IBFLG_ENABLED;
-      }
+  for (uu=0;uu<game.numguis;uu++) {
+    for (ww=0;ww<guis[uu].numcontrols;ww++) {
+      if ((guis[uu].controltype[ww] >> 16) != GOBJ_BUTTON) continue;
+      GUIButton *butt=(GUIButton*)guis[uu].controls[ww];
+      if (butt->leftclick != IBACT_SETMODE) continue;
+      if (butt->lclickdata != modd) continue;
+      butt->flags |= GUIF_DISABLED;
     }
-  if (cur_mode==modd) find_next_enabled_cursor(modd);
   }
+  if (cur_mode==modd) find_next_enabled_cursor(modd);
+}
 
 void remove_popup_interface(int ifacenum) {
   ifacepopped=-1;
@@ -1237,7 +1242,7 @@ void check_controls() {
 
 MoveList mls[60];
 int fix_player_sprite(MoveList*cmls) {
-  int want_horiz=1,useloop=-1;
+  int want_horiz=1,useloop=0;  // measured 0xac77/0xac7e: 1, 0
   if (abs(fixtoi(cmls->ypermove[cmls->onstage]))>abs(fixtoi(cmls->xpermove[cmls->onstage])))
     want_horiz=0;
   if ((want_horiz==1) & (fixtoi(cmls->xpermove[cmls->onstage])>0))
@@ -2448,11 +2453,11 @@ void add_inventory(int inum) {
 }
 
 void LoseInventory(int what) {
-  if ((what<0) || (what>99))
+  if ((what<0) | (what>99))
     quit("!LoseInventory: invalid inventory number");
   if (playerchar->inv[what]>0)
     playerchar->inv[what]--;
-  if ((playerchar->activeinv==what) && (playerchar->inv[what]<1))
+  if ((what==playerchar->activeinv) & (playerchar->inv[what]<=0))
     playerchar->activeinv=-1;
   update_invorder();
 }
@@ -2883,14 +2888,14 @@ void SetMusicVolume(int newvol) {
 }
 
 void SetMusicMasterVolume(int newvol) {
-  if ((newvol<0) || (newvol>100))
-    quit("!SetSoundVolume: invalid volume - must be from 0-100");
+  if ((newvol<0) | (newvol>100))
+    quit("!SetSoundVolume: invalid volume - must be from 0-100");  // verbatim
   play.music_master_volume=newvol+60;
   update_music_volume();
 }
 
 void SetSoundVolume(int newvol) {
-  if ((newvol<0) || (newvol>255))
+  if ((newvol<0) | (newvol>255))
     quit("!SetSoundVolume: invalid volume - must be from 0-255");
   set_volume(newvol,-1);
 }
@@ -2921,55 +2926,44 @@ FILE* FileOpen(const char*fnmm, const char* mode) {
 void FileClose(FILE*hha) {
   fclose(hha);
   }
-// 2.07 writes integers in script files as THREE little-endian bytes instead of
-// putw()/getw() (measured helpers 0xa3568 / 0xa3738).
-int write_int3(int vv, FILE *hh) {
-  char *buffy=(char *)&vv;
-  for (int i=0;i<3;i++) fputc(buffy[i],hh);
-  return ferror(hh);
-  }
-int read_int3(FILE *hh) {
-  int toret=0;
-  char *buffy=(char *)&toret;
-  for (int i=0;i<3;i++) buffy[i]=(char)fgetc(hh);
-  if (feof(hh)) return -1;
-  return toret;
-  }
 void FileWrite(FILE*haa, const char *towrite) {
-  write_int3(strlen(towrite)+1,haa);
+  putw(strlen(towrite)+1,haa);  // measured 0x134d1: call putw
   fwrite(towrite,strlen(towrite)+1,1,haa);
-  }
+}
 void FileRead(FILE*haa,char*toread) {
-  int lle=read_int3(haa);
-  if ((lle>=200) | (lle<1)) quit("!FileRead: file was not written by FileWrite");
+  int lle=getw(haa);  // measured 0x13536: call getw
+  if ((lle>199) | (lle<=0)) quit("!FileRead: file was not written by FileWrite");
   fread(toread,lle,1,haa);
-  }
+}
 void FileWriteInt(FILE*haa,int into) {
   fputc('I',haa);
-  write_int3(into,haa);
+  putw(into,haa);  // measured 0x135a1: call putw
 }
 int FileReadInt(FILE*haa) {
-  int chkk=fgetc(haa);
-  if (chkk!='I') quit("!FileReadInt: File read back in wrong order");
-  return read_int3(haa);
+  if (fgetc(haa)!='I') quit("!FileReadInt: File read back in wrong order");
+  return getw(haa);  // measured 0x135ff: call getw
 }
 
+// 2.07: measured 0x13638..0x13731: 0-based guis[] index, modal/mousey popup handling.
 void InterfaceOn(int ifn) {
-  if (ifn<1)
-    quit("!InterfaceOn: invalid interface specified");
-  ifn--;
-  game.iface[ifn].on=1;
+  if ((ifn<0) | (ifn>=game.numguis))
+    quit("!InterfaceOn: invalid GUI specified");
+  if (guis[ifn].on==1) return;
+  guis[ifn].on=1;
   // modal interface
-  if (game.iface[ifn].popup==POPUP_SCRIPT) game_paused++;
+  if (guis[ifn].popup==POPUP_SCRIPT) game_paused++;
+  else if (guis[ifn].popup==POPUP_MOUSEY) guis[ifn].on=0;
 }
 
+// 2.07: measured 0x13758..0x13851: 0-based guis[] index, modal/mousey popup handling.
 void InterfaceOff(int ifn) {
-  if (ifn<1)
-    quit("!InterfaceOff: invalid interface specified");
-  ifn--;
-  game.iface[ifn].on=0;
+  if ((ifn<0) | (ifn>=game.numguis))
+    quit("!InterfaceOff: invalid GUI specified");
+  if (guis[ifn].on==0) return;
+  guis[ifn].on=0;
   // modal interface
-  if (game.iface[ifn].popup==POPUP_SCRIPT) game_paused--;
+  if (guis[ifn].popup==POPUP_SCRIPT) game_paused--;
+  else if (guis[ifn].popup==POPUP_MOUSEY) guis[ifn].on=-1;
 }
 
 int IsGamePaused() {
@@ -2996,8 +2990,8 @@ void NewRoom(int nrnum) {
 }
 
 void NewRoomEx(int nrnum,int newx,int newy) {
-  if ((newx<0) | (newx>=320) | (newy<0) | (newy>=200))
-    quit("!NewRoomEx: invalid co-ordinates specified");
+  if ((newx<0) | (newy<0))
+    quit("!NewRoomEx: invalid co-ordinates specified (x/y was <0)");
   new_room_pos=0;
   playerchar->x=newx;
   playerchar->y=newy;
@@ -3050,9 +3044,9 @@ void ShakeScreen(int amount) {
   abuf=screen;
   block tty=wnewblock(0,0,scrnwid-1,scrnhit-1);
   for (int hh=0;hh<40;hh++) {
-    rest(50);
-    if (hh&1) wputblock(0,amount,tty,0);
-    else wputblock(0,0,tty,0);
+    delay(50);  // measured 0x13e9e: call delay
+    if ((hh % 2)==0) wputblock(0,0,tty,0);  // measured 0x13ea6: mov edx,eax; and edx,1
+    else wputblock(0,amount,tty,0);
   }
   wputblock(0,0,tty,0);
   destroy_bitmap(tty);
@@ -3194,6 +3188,7 @@ void FaceLocation(int cha,int xx,int yy) {
   else if ((wanthoriz==1) && (diffrx<0)) useloop=1;
   else if (diffry>0) useloop=0;
   else if (diffry<0) useloop=3;
+  else useloop=0;  // measured 0x14910: mov dword ptr [ebp-0x10], 0
   chap->loop=useloop;
   chap->frame=0;
 }

@@ -14,6 +14,10 @@
 * **Research outputs**: `../research/README.md` (export chain, deltas, hidden bodies).
 * **Deduplication and accept loop**: `accept_loop.py`, `second_pass.py`,
   `resolve_externals.py`, `parasite.py` / `parasite_bulk.py`.
+* **DOSBox-free COFF disassembler**: `disasm_coff.py` wraps `llvm-objdump`
+  on a temporary pruned copy of `<version>/orig/ac.coff` (never mutates
+  originals), annotates calls and `.data` strings, flags duplicate symbols
+  (`--duplicates`), and diffs normalized instructions across versions (`--diff`).
 * **CI / fleet**: `ci_tree.py`, `harvest_ci.py`, `merge_ci.py`, `lanes/`
   (`build_queue.py`, `queue_runner.py`, `gate_draft.py`, `provision_all.sh`,
   `install_megadaemon.sh`, `fleet/`).

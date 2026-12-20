@@ -261,7 +261,8 @@ int digi_drivers[DIGIDRVNO]={
   DIGI_AUDIODRIVE
 };
 
-#define MIDIDRVNO 8
+// 2.07: measured setupmain 0x22fb8 pushes 9 options; 0xd67c0[8] / 0xd67e4[8].
+#define MIDIDRVNO 9
 char*midi_options[MIDIDRVNO]={
   "Autodetect music card",
   "No music",
@@ -270,7 +271,8 @@ char*midi_options[MIDIDRVNO]={
   "Sound Blaster Pro-II/SB16",
   "Sound Blaster AWE32",
   "SB MIDI out",
-  "General MIDI (SB Live!/MPU-401)"
+  "General MIDI (SB Live!/MPU-401)",
+  "Software wavetable synth"
 };
 int midi_drivers[MIDIDRVNO]={
   MIDI_AUTODETECT,
@@ -280,7 +282,8 @@ int midi_drivers[MIDIDRVNO]={
   MIDI_OPL3,
   MIDI_AWE32,
   MIDI_SB_OUT,
-  MIDI_MPU
+  MIDI_MPU,
+  MIDI_DIGMID
 };
 
 #define RESOPTNO 3

@@ -273,12 +273,25 @@ struct InterfaceElement {
 // buffer sits at control_object + 0x20. The identifiers are provisional and
 // the rest of the record is not reconstructed yet (see README.md).
 #define MAX_GUI_CONTROLS 30
+#define GOBJ_BUTTON      1
+#define GUIF_DISABLED    0x04
 struct GUIMain {
-  char          unknown_000[0x3c];
+  char          unknown_000[0x3c];                // +0x000 (unreconstructed header)
   int           numcontrols;                      // +0x3c
-  char          unknown_040[0x54];
+  int           popup;                            // +0x40 (measured 0x136d5/0x13701)
+  char          unknown_044[0x4c];                // +0x044 (unreconstructed middle)
+  int           on;                               // +0x90 (measured 0x13680/0x13725/0x13845)
   void         *controls[MAX_GUI_CONTROLS];       // +0x94
   int           controltype[MAX_GUI_CONTROLS];    // +0x10c
+};
+// 2.07: minimal measured fields of GUIButton from enable_cursor_mode (0x9dc8)
+// and disable_cursor_mode (0x9f20).
+struct GUIButton {
+  int           flags;                            // +0x00 (GUIF_DISABLED = 0x04)
+  char          unknown_004[0x70];                // +0x004 (unreconstructed button fields)
+  int           leftclick;                        // +0x74 (IBACT_SETMODE = 1)
+  int           rightclick;                       // +0x78
+  int           lclickdata;                       // +0x7c (cursor mode id)
 };
 /*struct InterfaceStyle {
   int  playareax1,playareay1,playareax2,playareay2; // where the game takes place

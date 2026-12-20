@@ -2921,37 +2921,22 @@ FILE* FileOpen(const char*fnmm, const char* mode) {
 void FileClose(FILE*hha) {
   fclose(hha);
   }
-// 2.07 writes integers in script files as THREE little-endian bytes instead of
-// putw()/getw() (measured helpers 0xa3568 / 0xa3738).
-int write_int3(int vv, FILE *hh) {
-  char *buffy=(char *)&vv;
-  for (int i=0;i<3;i++) fputc(buffy[i],hh);
-  return ferror(hh);
-  }
-int read_int3(FILE *hh) {
-  int toret=0;
-  char *buffy=(char *)&toret;
-  for (int i=0;i<3;i++) buffy[i]=(char)fgetc(hh);
-  if (feof(hh)) return -1;
-  return toret;
-  }
 void FileWrite(FILE*haa, const char *towrite) {
-  write_int3(strlen(towrite)+1,haa);
+  putw(strlen(towrite)+1,haa);
   fwrite(towrite,strlen(towrite)+1,1,haa);
-  }
+}
 void FileRead(FILE*haa,char*toread) {
-  int lle=read_int3(haa);
-  if ((lle>=200) | (lle<1)) quit("!FileRead: file was not written by FileWrite");
+  int lle=getw(haa);
+  if ((lle>199) | (lle<=0)) quit("!FileRead: file was not written by FileWrite");
   fread(toread,lle,1,haa);
-  }
+}
 void FileWriteInt(FILE*haa,int into) {
   fputc('I',haa);
-  write_int3(into,haa);
+  putw(into,haa);
 }
 int FileReadInt(FILE*haa) {
-  int chkk=fgetc(haa);
-  if (chkk!='I') quit("!FileReadInt: File read back in wrong order");
-  return read_int3(haa);
+  if (fgetc(haa)!='I') quit("!FileReadInt: File read back in wrong order");
+  return getw(haa);
 }
 
 void InterfaceOn(int ifn) {
