@@ -1,67 +1,248 @@
 {
- "measured": "2026-12-19 with the real keys (session 469666360164469); the throughput is the drafting of the real binary, not a ping",
+ "measured": "2026-12-20 with the real keys (session probes in scratch/free/probe*.json); every lane below returned HTTP 200 with generated text from at least one model. Tiers move: the 2026-12-19 roster is superseded (research/free_lanes.md keeps the per-provider evidence).",
  "usable": [
   {
    "id": "groq",
    "model": "openai/gpt-oss-120b",
-   "latency_s": 0.17,
+   "models_answering": [
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b"
+   ],
+   "latency_s": 0.3,
    "key_env": "MEGADAEMON_LLM_GROQ",
-   "note": "Cloudflare blocks the default User-Agent of urllib with 'error code: 1010' (HTTP 403). With a browser UA it answers 200. ALWAYS send a browser User-Agent on this lane.",
-   "drafting_s": 1.7
+   "limits": "measured headers: x-ratelimit-limit-requests 100, limit-tokens 8000 (reset-requests 7h12m at probe time); docs 10 RPM / 100 RPD / 8K TPM PER MODEL. 4/4 calls at 1 s spacing answered 200.",
+   "system_prompt": "yes (system role answered, model obeyed: BANANA)",
+   "note": "Cloudflare blocks the default User-Agent of urllib with 'error code: 1010' (HTTP 403). With a browser UA it answers 200. ALWAYS send a browser User-Agent on this lane. openai/gpt-oss-20b and qwen/qwen3.8-27b are additional free models; qwen/qwen3.8-27b answers without reasoning (fastest).",
+   "drafting_s": 1.7,
+   "status_measured": "200"
   },
   {
-   "id": "nvidia",
-   "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-   "latency_s": 0.22,
-   "key_env": "MEGADAEMON_LLM_NVIDIA",
-   "note": "answers 200 but with a LONG prompt it takes 30-70 s per draft (the generation is long). meta/llama-3.1-8b-instruct is 410 (EOL).",
-   "drafting_s": 45
+   "id": "cerebras",
+   "model": "qwen-3.8-27b",
+   "models_answering": [
+    "qwen-3.8-27b",
+    "gpt-oss-120b",
+    "inkling-2-small"
+   ],
+   "latency_s": 0.2,
+   "key_env": "MEGADAEMON_LLM_CEREBRAS",
+   "limits": "measured headers: 450 RPM / 150,000 TPM / 648,000 RPD on this key (the public pricing page says 60 RPM / 2,000 RPD with a card-gated $5 promotional credit, so trust the header for the tier actually attached). 4/4 at 1 s spacing answered 200.",
+   "system_prompt": "yes (gpt-oss-120b and qwen-3.8-27b honoured BANANA)",
+   "note": "REVIVED 2026-12-20: the key lists only 3 models and all chat ones answered. llama-3.3-70b is 404 (model does not exist). gpt-oss-120b and inkling-2-small are reasoning models: give them >= 1024 max_tokens or the answer arrives empty.",
+   "drafting_s": null,
+   "status_measured": "200"
   },
   {
-   "id": "cohere",
-   "model": "command-a-03-2025",
-   "latency_s": 0.26,
-   "key_env": "MEGADAEMON_LLM_COHERE",
-   "note": "the endpoint is /v2/chat (NOT /v2/chat/completions, which answers 405) and the answer is {message:{content:[{type:text,text:...}]}}, NOT {choices:[...]}. Trial tier: 1,000 calls/month.",
-   "drafting_s": 1.5
+   "id": "openrouter",
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "models_answering": [
+    "nvidia/nemotron-3.5-lightning:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "recursive/flint-v1.1:free",
+    "~recursive/flint-latest:free"
+   ],
+   "latency_s": 0.9,
+   "key_env": "OPENROUTER_API_KEY",
+   "alt_key_env": "MEGADAEMON_LLM_OPENROUTER",
+   "limits": "docs: 20 RPM for :free models; 50 RPD when < $10 credits purchased (1000 RPD with >= $10). 4/4 at 1 s spacing answered 200. The two pool keys are different and both answered 200.",
+   "system_prompt": "yes (recursive/flint-v1.1:free obeyed BANANA; the nemotron :free models accept the system role but reason before answering, so give them >= 512 max_tokens)",
+   "note": "REVIVED 2026-12-20: the 2026-12-19 429 free-models-per-day no longer blocks the key. OpenRouter still marks many :free models rate-limited upstream per call (z-ai/glm-5.3:free, google/gemma-4-*:free and liquid/lfm-3-1.7b:free returned 429 'temporarily rate-limited' while the five above answered 200).",
+   "drafting_s": null,
+   "status_measured": "200"
   },
   {
    "id": "gemini",
-   "model": "gemini-3.5-flash-lite",
-   "latency_s": 0.38,
+   "model": "gemini-3.1-flash-lite",
+   "models_answering": [
+    "gemini-3.1-flash-lite"
+   ],
+   "latency_s": 0.5,
    "key_env": "MEGADAEMON_LLM_GEMINI",
-   "note": "429 'You exceeded your current quota' since the CI job burned it (AI Studio: 15 RPM / 500 RPD). It recovers after a while; the other three lanes do not need it.",
-   "drafting_s": 0.65
+   "limits": "AI Studio free tier: 15 RPM / 500 RPD per model (measured earlier, research/parasite_recipe.md). Measured 2026-12-20: gemini-3.5-flash-lite 200 once then 429 'You exceeded your current quota'; gemini-flash-lite-latest 429; gemini-2.5-flash-lite 404 (no longer available to new users); gemma-4-31b-it 503; gemini-3.1-flash-lite 200 in 3 of 3 calls.",
+   "system_prompt": "yes (systemInstruction obeyed: BANANA)",
+   "note": "MODEL CHANGED: gemini-3.5-flash-lite is quota-spent, gemini-3.1-flash-lite is the id that answers 200 today. At 15 RPM / 500 RPD per model it is a top-up lane, not the bulk.",
+   "drafting_s": 0.65,
+   "status_measured": "200"
   },
   {
    "id": "minimax",
    "model": "MiniMax-M3.1-Flash",
-   "latency_s": 0.48,
+   "models_answering": [
+    "MiniMax-M3.1-Flash"
+   ],
+   "latency_s": 0.55,
    "key_env": "MEGADAEMON_LLM_MINIMAX",
-   "note": "PAID tier: the key works, the credits are the owner's",
-   "drafting_s": null
+   "limits": "no rate headers; 4/4 at 1 s spacing answered 200.",
+   "system_prompt": "yes (BANANA)",
+   "note": "PAID tier: the key answers 200 and the credits are the owner's. Keep it as the paid fallback, not a free lane.",
+   "drafting_s": null,
+   "status_measured": "200"
+  },
+  {
+   "id": "nvidia",
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "models_answering": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "latency_s": 0.6,
+   "key_env": "MEGADAEMON_LLM_NVIDIA",
+   "limits": "no rate headers; 3 of 4 calls at 1 s spacing answered 200 (one 429, transient).",
+   "system_prompt": "yes (BANANA with max_tokens 1024; needs >= 512 tokens for the reasoning pass)",
+   "note": "answers 200 but with a LONG prompt it takes 30-70 s per draft (the generation is long). 2026-12-20: the model returns content only after a reasoning pass (388-3993 reasoning chars); with max_tokens < 512 the content comes back empty. meta/llama-3.1-8b-instruct is 410 (EOL); google/gemma-3-12b-it is 404 on this account.",
+   "drafting_s": 45,
+   "status_measured": "200"
+  },
+  {
+   "id": "zai",
+   "model": "glm-4.7-flash",
+   "models_answering": [
+    "glm-4.7-flash"
+   ],
+   "latency_s": 1.2,
+   "key_env": "MEGADAEMON_LLM_ZAI",
+   "limits": "no rate headers; 4/4 at 1 s spacing answered 200 in one window, then 429 code 1305 'temporarily overloaded' on two subsequent calls.",
+   "system_prompt": "accepted (HTTP 200 with system role) but the content came back empty in the overloaded window; retry",
+   "note": "FLAKY: HTTP 200 / 429 code 1305 alternate. glm-4.7-flash is the only free model; glm-4.7, glm-4.5-air and glm-5-turbo answer 429 code 1113 'Insufficient balance'.",
+   "drafting_s": null,
+   "status_measured": "200"
+  },
+  {
+   "id": "pollinations",
+   "model": "openai-fast",
+   "models_answering": [
+    "openai-fast"
+   ],
+   "latency_s": 0.6,
+   "key_env": null,
+   "auth": "keyless",
+   "endpoint": "https://text.pollinations.ai/openai",
+   "limits": "keyless anonymous tier: 1 reply every 45 seconds per network (402 FREE_LIMIT message). The catalog (GET https://text.pollinations.ai/models) lists only openai-fast with tier \"anonymous\"; aliases listed: openai, gpt-oss, gpt-oss-20b, ovh-reasoning (openai and gpt-oss answered 200, gpt-oss-20b answered 400).",
+   "system_prompt": "not confirmed: every system-role call landed in the 400 \"Invalid model or alias\" window; use user-only",
+   "note": "KEYLESS and free. Needs a \"model\" field in the POST body. FLAKY: HTTP 200 and 400 {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\"...\"}} alternate per call (200 at 01:5x, six 400s in a row from 02:14 to 02:17 UTC). Only one request per 45 s per network, so it is a last-resort lane. gen.pollinations.ai/v1/chat/completions needs a key (401).",
+   "drafting_s": null,
+   "status_measured": "200"
   }
  ],
  "do_not_use": {
-  "openrouter": "429 free-models-per-day, needs 10 credits",
-  "chutes": "402 quota+balance exhausted (the key lists 25 models)",
+  "cohere": "429: Trial key 1000 API calls/month exhausted (message says to keep the Trial key or upgrade); re-check after the monthly reset",
+  "chutes": "402 quota + balance $0.0 (the key lists 25 models)",
   "deepinfra": "402 positive balance needed",
   "deepseek": "402 insufficient balance (prepaid, no free tier)",
-  "huggingface": "402 purchase pre-paid credits",
-  "mistral": "402 subscription needed (the key lists 51 models)",
-  "sambanova": "402 balance_units 0",
-  "cerebras": "the id changed: the key lists only gpt-oss-120b, inkling-2-small, qwen-3.8-27b",
-  "novita": "403 NOT_ENOUGH_BALANCE",
-  "perplexity": "the id is dead (Sonar is now the Agent API)",
-  "hyperbolic": "403 Cloudflare 1010",
-  "zai": "429 transient (code 1305)",
-  "modelscope": "401 the key is rejected",
-  "qwencloud": "401 the key is rejected",
-  "siliconflow": "401 the token is invalid",
-  "stepfun": "401 the key is rejected"
+  "huggingface": "401 'Invalid username or password' on /v1 AND on https://huggingface.co/api/whoami-v2 (the token is dead, not just empty credit)",
+  "mistral": "402 'You need a subscription to access this API' on mistral-small-latest, open-mistral-nemo, ministral-8b-latest, codestral-latest",
+  "sambanova": "402 PAYMENT_METHOD_REQUIRED",
+  "novita": "403 not enough balance (headers show 50 RPM limit)",
+  "perplexity": "403 Sonar moved to the Agent API (/v1/responses)",
+  "hyperbolic": "401 'Could not validate credentials'; the model is decommissioned (404)",
+  "modelscope": "401 'Authentication failed' (token rejected)",
+  "qwencloud": "401 invalid_api_key (key rejected)",
+  "siliconflow": "401 'Token is invalid'",
+  "stepfun": "401 'Incorrect API key provided'",
+  "ovhcloud": "keyless 429 'API rate limit exceeded' (retry-after 1029432 s); the model list is valid (33 ids) but the anonymous quota is spent",
+  "airforce": "keyless 401 'Missing Authorization' on the free-tier models and 402 on glm-5.3; needs a key (free signup)",
+  "pollinations_gen": "401 a valid API key is required",
+  "llm7": "401 missing_api_key (the gateway now requires a key)",
+  "together": "401 Missing API key (no key in the pool)",
+  "fireworks": "404 Model not found / not deployed without auth (no key in the pool)",
+  "cloudflare-workers-ai": "401 Authentication error with a dummy account id (no account id or token in the pool)",
+  "github-models": "NOT AN LLM: models.github.ai answers 200 text/plain \"OK\\r\\n\" for ANY model id (even bogus/does-not-exist) and for every path, so it is a sandbox stub, not an inference endpoint",
+  "groq-keyless": "401 Invalid API Key without a key (expected)",
+  "gemini-keyless": "403 Permission denied on the service without a key (expected)"
+ },
+ "needs_the_owner": {
+  "together": {
+   "signup": "https://api.together.ai/",
+   "free_tier": "pricing page lists a free model (Ternary Bonsai 27B); no free-credit amount stated"
+  },
+  "fireworks": {
+   "signup": "https://app.fireworks.ai/signup",
+   "free_tier": "prepaid credits only; no free inference credit listed"
+  },
+  "cloudflare-workers-ai": {
+   "signup": "https://dash.cloudflare.com/sign-up",
+   "free_tier": "10,000 Neurons/day on the Workers Free plan, no card stated"
+  },
+  "api.airforce": {
+   "signup": "https://api.airforce/signup/",
+   "free_tier": "$0/month: 1 RPM, 1,000 requests/day, free-tier models listed in /v1/models"
+  },
+  "pollinations_gen": {
+   "signup": "https://enter.pollinations.ai/keys",
+   "free_tier": "free per_user_rpm 20 models listed at /models?free=true; the classic text endpoint stays keyless at 1 reply/45 s"
+  },
+  "huggingface": {
+   "signup": "https://huggingface.co/settings/tokens",
+   "free_tier": "the pooled token is dead (401 whoami); a new token is needed, and the task says free credits were removed 2026-10-15"
+  },
+  "mistral": {
+   "signup": "https://console.mistral.ai",
+   "free_tier": "no free API allowance; API returns 402 until prepaid credits or a plan are enabled"
+  },
+  "sambanova": {
+   "signup": "https://cloud.sambanova.ai/plans/billing",
+   "free_tier": "402 PAYMENT_METHOD_REQUIRED - a payment method is required before any call"
+  },
+  "cohere": {
+   "signup": "https://dashboard.cohere.com/api-keys",
+   "free_tier": "Trial key = 1,000 API calls/month; the monthly cap is exhausted until reset"
+  },
+  "chutes": {
+   "signup": "https://chutes.ai",
+   "free_tier": "needs balance (402 quota exceeded and balance $0.0)"
+  },
+  "deepinfra": {
+   "signup": "https://deepinfra.com/dash",
+   "free_tier": "needs a positive balance (402)"
+  },
+  "deepseek": {
+   "signup": "https://platform.deepseek.com",
+   "free_tier": "prepaid only, no free tier (402)"
+  },
+  "novita": {
+   "signup": "https://novita.ai/billing",
+   "free_tier": "needs balance (403 NOT_ENOUGH_BALANCE)"
+  },
+  "siliconflow": {
+   "signup": "https://cloud.siliconflow.cn",
+   "free_tier": "the key is rejected (401)"
+  },
+  "modelscope": {
+   "signup": "https://modelscope.cn",
+   "free_tier": "the token is rejected (401)"
+  },
+  "qwencloud": {
+   "signup": "https://bailian.console.aliyun.com",
+   "free_tier": "the key is rejected (401)"
+  },
+  "stepfun": {
+   "signup": "https://platform.stepfun.com",
+   "free_tier": "the key is rejected (401)"
+  },
+  "hyperbolic": {
+   "signup": "https://app.hyperbolic.xyz",
+   "free_tier": "the key is rejected (401) and the model is decommissioned (404)"
+  },
+  "perplexity": {
+   "signup": "https://www.perplexity.ai/account/api",
+   "free_tier": "Sonar moved to the Agent API (/v1/responses); the pooled key answers 403 on /v1/chat/completions"
+  },
+  "ovhcloud": {
+   "signup": "https://endpoints.ai.cloud.ovh.net",
+   "free_tier": "the keyless endpoint answers 429 'API rate limit exceeded' (retry-after 1029432 s)"
+  },
+  "llm7": {
+   "signup": "https://llm7.io",
+   "free_tier": "the gateway answers 401 missing_api_key; a key is required now"
+  },
+  "minimax": {
+   "signup": "https://platform.minimax.io",
+   "free_tier": "PAID (the key in the pool works; the credits are the owner's)"
+  }
  },
  "load": "bash tools/ws_credentials.sh   # materialises /workspace/.pool (mode 600); it never prints a value",
- "drafting_harness": "work/parasite/draft_shard.py (session 469666360164469): 4 lanes in parallel, one thread per lane, the resolver-informed prompt, the results under work/parasite/2.06/<shard>/",
+ "drafting_harness": "work/parasite/draft_shard.py (session 469666360164469): one thread per lane, the resolver-informed prompt, the results under work/parasite/<version>/<shard>/",
  "parser_ladder": [
   "rung 1: one fenced c block",
   "rung 2: no fence, but the body of the function is extracted from the first '{' after the signature",

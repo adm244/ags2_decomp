@@ -79,8 +79,23 @@ LANES = {
     'cohere':  {'url': 'https://api.cohere.com/v2/chat', 'model': 'command-a-03-2025',
                 'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_COHERE', 'min_interval': 3.0},
     'gemini':  {'url': 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
-                'model': 'gemini-3.5-flash-lite', 'hdr': 'x-goog-api-key', 'key': 'MEGADAEMON_LLM_GEMINI',
+                'model': 'gemini-3.1-flash-lite', 'hdr': 'x-goog-api-key', 'key': 'MEGADAEMON_LLM_GEMINI',
                 'min_interval': 4.0},
+    # MEASURED 2026-12-20 (research/free_lanes.md): the lanes below answered HTTP 200
+    # with generated text. cohere is kept for the monthly reset but is out of the
+    # default list (its 1,000 calls/month Trial cap is spent).
+    'cerebras': {'url': 'https://api.cerebras.ai/v1/chat/completions', 'model': 'qwen-3.8-27b',
+                 'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_CEREBRAS', 'min_interval': 0.7},
+    'openrouter': {'url': 'https://openrouter.ai/api/v1/chat/completions',
+                   'model': 'nvidia/nemotron-3.5-lightning:free',
+                   'hdr': 'Bearer', 'key': 'OPENROUTER_API_KEY', 'min_interval': 3.0},
+    'minimax': {'url': 'https://api.minimax.io/v1/chat/completions', 'model': 'MiniMax-M3.1-Flash',
+                'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_MINIMAX', 'min_interval': 2.0},
+    'zai':     {'url': 'https://api.z.ai/api/paas/v4/chat/completions', 'model': 'glm-4.7-flash',
+                'hdr': 'Bearer', 'key': 'MEGADAEMON_LLM_ZAI', 'min_interval': 5.0},
+    # keyless: 1 reply every 45 s per network, so it is a last-resort lane
+    'pollinations': {'url': 'https://text.pollinations.ai/openai', 'model': 'openai-fast',
+                     'hdr': '', 'key': '', 'keyless': True, 'min_interval': 46.0},
 }
 
 # ---- the quota state -------------------------------------------------------
@@ -431,7 +446,7 @@ def build_prompt(fn, start, end, lines, callees, datasyms, prev):
 def post(lane, prompt, timeout=120):
     spec = LANES[lane]
     key = key_of(lane)
-    if not key:
+    if not key and not spec.get('keyless'):
         return None, 0.0, 'NO KEY'
     lane_wait(lane)
     url = spec['url'].format(model=spec['model'])
@@ -439,6 +454,11 @@ def post(lane, prompt, timeout=120):
         payload = {'contents': [{'parts': [{'text': prompt}]}],
                    'generationConfig': {'temperature': 0.1, 'maxOutputTokens': 4096}}
         headers = {'Content-Type': 'application/json', 'x-goog-api-key': key, 'User-Agent': UA}
+    elif spec.get('keyless'):
+        payload = {'model': spec['model'],
+                   'messages': [{'role': 'user', 'content': prompt}],
+                   'max_tokens': 4096, 'temperature': 0.1}
+        headers = {'Content-Type': 'application/json', 'User-Agent': UA}
     else:
         payload = {'model': spec['model'],
                    'messages': [{'role': 'user', 'content': prompt}],
@@ -572,7 +592,7 @@ def main():
     ap.add_argument('--all', action='store_true', help='draft the functions of the symbol list of the version (no target list yet)')
     ap.add_argument('--shard-index', type=int, default=0, help='this shard of the list (the shards are interleaved)')
     ap.add_argument('--shard-count', type=int, default=1, help='the number of shards')
-    ap.add_argument('--lanes', default='groq,nvidia,cohere,gemini')
+    ap.add_argument('--lanes', default='groq,cerebras,openrouter,gemini,minimax,nvidia,zai')
     ap.add_argument('--out', default='')
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--max-wait', type=int, default=120,
