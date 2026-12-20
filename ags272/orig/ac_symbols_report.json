@@ -2,7 +2,7 @@
  "version": "2.72",
  "status": "not done",
  "bin_dir": "bin/ags-272",
- "reason": "Only a native MSVC Windows PE exists (unpacked_pe/ags-272__acwin.exe, image base 0x400000, not UPX, MSVC marker) - not a DJGPP COFF image; no DOS image exists and the anchored transfer pipeline/2.50 base are DJGPP-COFF. Not attempted; no table written.",
+ "reason": "There is no COFF image and no DOS engine for 2.72: the only image is the non-UPX MSVC Win32 PE (bin/ags-272/acwin.exe = unpacked_pe/ags-272__acwin.exe, 1368064 bytes, 0 COFF headers anywhere in the file), so the DJGPP-COFF anchored transfer pipeline has no image to work on; no symbol table was written from a Windows PE.",
  "symbols_file": null,
  "counts": {
   "entries": 0,
@@ -12,5 +12,19 @@
   "transferred_fuzzy": 0,
   "not_reestablished_base_entries": 0
  },
- "note": "no ac_symbols.txt written: there is no unpackable image for this version"
+ "measured_on_pe": {
+  "md5": "b33d6ae85a541cfe7e8b366a926ecf48",
+  "image_base": "0x400000",
+  "scAdd_External_Symbol": "0x461e20",
+  "cluster": {
+   "start": "0x44e220",
+   "end": "0x45153b",
+   "stride": 18
+  },
+  "registrations_total": 852,
+  "registrations_functions": 846,
+  "registrations_objects": 6,
+  "note": "the export-registration cluster is measurable on the PE (names byte-present), but that is a Win32-PE measurement, not the DJGPP anchored table; recorded in research/pe_win32_unpack.md"
+ },
+ "note": "no ac_symbols.txt written: there is no COFF/DJGPP image for this version"
 }

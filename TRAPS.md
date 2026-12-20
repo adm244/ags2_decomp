@@ -425,3 +425,39 @@ evidence; never delete one.
       sys.path loop inserts _HERE last, so it ends first) - verified with sweep.J.__file__.
     - Target files named research/targets_210.json, targets_211.json, targets_212.json,
       targets_221.json, targets_222.json; raw sweeps work/sweep_210.json ... work/sweep_222.json.
+
+53. MEASURED 2026-12-20 (UPX 5.3.1 unpack of 2.55/2.70/2.71 from the official GitHub release):
+    - The release asset exists: `curl -I` on
+      https://github.com/upx/upx/releases/download/v5.3.1/upx-5.3.1-amd64_linux.tar.xz -> HTTP 302
+      to release-assets.githubusercontent.com, and the GitHub API lists the asset at 676336 bytes.
+      Control probe on a closed port of the same hosts (https://github.com:9/, https://api.github.com:1/)
+      fails with curl exit 28 (SSL connection timeout) - a bare TCP connect is not evidence (TRAPS 6).
+    - Downloaded archive sha256 a559745c9de96101f77cab4a71c396556181b748fcade73e51cc5a6268dcecad;
+      static upx 5.3.1 x86-64 binary (sha256 8cdbad936829094c42bec43270e94449e2e45c0dea9b263bb539b23fe63af1e1)
+      installed at /workspace/toolchain/upx/upx.
+    - `upx -d` unpacked all three: 501760->1134592 (2.55), 551936->1245184 (2.70), 564224->1298432 (2.71);
+      4 sane sections (.text .rdata .data .rsrc) and the build string is present in each (2.55.560, 2.70.864,
+      2.71.894; older build strings 2.55.559/2.55.553/2.70.856 sit inside the same images).
+    - The unpacked images are Win32 PEs (MSVC, KERNEL32/USER32 imports, image base 0x400000), NOT DJGPP COFF:
+      tools/extract_coff.py finds no COFF header anywhere in the file. The COFF workflow of tools/symtransfer cannot
+      be fed by them (this closes TRAPS 51 for 2.55/2.70/2.71 only).
+54. MEASURED 2026-12-20 (unpacked MSVC PEs: only the export chain carries names; the DJGPP sequence evidence does not exist):
+    - The 55 89 e5 end rule does not hold here: 81/100/261 byte hits in the whole .text of 2.55/2.70/2.71 and none at
+      export starts. Measured function starts are 8b 44 24, 56 8b 74, 8b 4c 24; 55 8b ec covers 438/2555 call targets
+      in 2.55. Most functions have no frame pointer.
+    - Exact normalised-instruction matching against the DJGPP base: 0/779 groups (2.54 -> 2.55), 0/572 (2.62 -> 2.70),
+      1/572 (2.62 -> 2.71: my_fade_out_body_61b7c, 7-insn argument wrapper); export-anchor body similarity mostly 0.0-0.4.
+      Non-export base names are therefore not re-established: 483 (2.55), 217 (2.70), 216 (2.71), left out.
+    - The export registration chain IS measurable on the PE (0 bad names): 2.55 295 regs/289 fn (scAdd 0x43b549),
+      2.70 701/695 (0x45c370), 2.71 774/768 (0x45dfb0); 2.70/2.71 carry C++ names (Character::AddInventory^2) with
+      25/39 addresses shared by 31/46 alias names. All base export names are present (277/277, 355/355, 355/355).
+    - Boundary rule used (recorded in the three reports): next anchor = next address in the resynchronised anchor set
+      (measured export starts + direct-call targets), end = last ret before it; 287/289, 682/695, 757/768 ends land on
+      a ret, the rest are jmp thunks ended at their last non-padding instruction.
+    - Tables: ags255 308 entries/289 starts, ags270 714/664, ags271 788/723; every export anchored at its measured
+      address. Addresses are PE virtual addresses (image base 0x400000). research/pe_win32_unpack.md.
+55. MEASURED 2026-12-20 (2.72 has no COFF image and no DOS engine):
+    - Only image is the non-UPX MSVC Win32 PE bin/ags-272/acwin.exe = unpacked_pe/ags-272__acwin.exe (1368064 bytes,
+      md5 b33d6ae85a541cfe7e8b366a926ecf48, no UPX! marker, 0 COFF headers anywhere). Its PE export cluster is
+      measurable (scAdd 0x461e20, 852 registrations: 846 functions, 6 objects) but that is a Win32-PE measurement,
+      not the DJGPP anchored table. No ac_symbols.txt written; ags272/orig/ac_symbols_report.json records this.
