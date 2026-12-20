@@ -1,0 +1,5227 @@
+{
+ "version": "2.21",
+ "generated_from": "work/sweep_gate.json",
+ "engine_functions": 330,
+ "matched": 188,
+ "mismatched": 142,
+ "insn_total": 17155,
+ "insn_matched": 6637,
+ "counts": {
+  "match": 188,
+  "mismatch": 142,
+  "not_in_objects": 394
+ },
+ "targets": [
+  {
+   "name": "wloadsprites",
+   "start": "6496",
+   "end": "7165",
+   "target_insns": 195,
+   "object_insns": 188,
+   "first_diff": {
+    "target": {
+     "addr": 6499,
+     "text": "sub    esp,0x34",
+     "norm": "sub esp,0x34"
+    },
+    "object": {
+     "addr": 979,
+     "text": "sub    esp,0x30",
+     "norm": "sub esp,0x30"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "wsavesprites",
+   "start": "7284",
+   "end": "7825",
+   "target_insns": 172,
+   "object_insns": 159,
+   "first_diff": {
+    "target": {
+     "addr": 7287,
+     "text": "sub    esp,0x18",
+     "norm": "sub esp,0x18"
+    },
+    "object": {
+     "addr": 1739,
+     "text": "sub    esp,0x14",
+     "norm": "sub esp,0x14"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "printchar",
+   "start": "8152",
+   "end": "8694",
+   "target_insns": 180,
+   "object_insns": 134,
+   "first_diff": {
+    "target": {
+     "addr": 8155,
+     "text": "sub    esp,0x18",
+     "norm": "sub esp,0x18"
+    },
+    "object": {
+     "addr": 2547,
+     "text": "sub    esp,0x14",
+     "norm": "sub esp,0x14"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "wgettextwidth",
+   "start": "8696",
+   "end": "8829",
+   "target_insns": 41,
+   "object_insns": 40,
+   "first_diff": {
+    "target": {
+     "addr": 8815,
+     "text": "imul   edx,DWORD PTR ds:0xa3eb4",
+     "norm": "imul edx,DWORD PTR ds:G"
+    },
+    "object": {
+     "addr": 3063,
+     "text": "mov    eax,edx",
+     "norm": "mov eax,edx"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "wgettextheight",
+   "start": "8832",
+   "end": "8981",
+   "target_insns": 47,
+   "object_insns": 46,
+   "first_diff": {
+    "target": {
+     "addr": 8967,
+     "text": "imul   edx,DWORD PTR ds:0xa3eb4",
+     "norm": "imul edx,DWORD PTR ds:G"
+    },
+    "object": {
+     "addr": 3207,
+     "text": "mov    eax,edx",
+     "norm": "mov eax,edx"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "wremap",
+   "start": "9528",
+   "end": "10079",
+   "target_insns": 117,
+   "object_insns": 117,
+   "first_diff": {
+    "target": {
+     "addr": 9538,
+     "text": "mov    DWORD PTR [ebp-0x4],0x0",
+     "norm": "mov DWORD PTR [ebp-0x4],0x0"
+    },
+    "object": {
+     "addr": 3490,
+     "text": "mov    DWORD PTR [ebp-0x4],0x1",
+     "norm": "mov DWORD PTR [ebp-0x4],0x1"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "loadcompressed_allegro",
+   "start": "13900",
+   "end": "14109",
+   "target_insns": 72,
+   "object_insns": 78,
+   "first_diff": {
+    "target": {
+     "addr": 13906,
+     "text": "mov    eax,DWORD PTR [ebp+0xc]",
+     "norm": "mov eax,DWORD PTR [ebp+0xc]"
+    },
+    "object": {
+     "addr": 7426,
+     "text": "push   0x0",
+     "norm": "push 0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "INIreaditem",
+   "start": "24428",
+   "end": "25584",
+   "target_insns": 354,
+   "object_insns": 348,
+   "first_diff": {
+    "target": {
+     "addr": 24431,
+     "text": "sub    esp,0x6c",
+     "norm": "sub esp,0x6c"
+    },
+    "object": {
+     "addr": 20931,
+     "text": "sub    esp,0x1c",
+     "norm": "sub esp,0x1c"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "UpdatePalette",
+   "start": "27704",
+   "end": "27730",
+   "target_insns": 10,
+   "object_insns": 12,
+   "first_diff": {
+    "target": {
+     "addr": 27729,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 103697,
+     "text": "jmp    19518 <_UpdatePalette__Fv+0x20>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "write_screen",
+   "start": "28396",
+   "end": "28420",
+   "target_insns": 11,
+   "object_insns": 13,
+   "first_diff": {
+    "target": {
+     "addr": 28399,
+     "text": "push   0x0",
+     "norm": "push 0x0"
+    },
+    "object": {
+     "addr": 22659,
+     "text": "mov    eax,ds:0x0",
+     "norm": "mov eax,ds:G"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "RestoreGameSlot",
+   "start": "28544",
+   "end": "28587",
+   "target_insns": 15,
+   "object_insns": 18,
+   "first_diff": {
+    "target": {
+     "addr": 28561,
+     "text": "mov    edx,DWORD PTR [ebp+0x8]",
+     "norm": "mov edx,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 97101,
+     "text": "add    eax,0xc",
+     "norm": "add eax,0xc"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "GetSaveSlotDescription",
+   "start": "28604",
+   "end": "28661",
+   "target_insns": 21,
+   "object_insns": 21,
+   "first_diff": {
+    "target": {
+     "addr": 28629,
+     "text": "mov    eax,0x1",
+     "norm": "mov eax,0x1"
+    },
+    "object": {
+     "addr": 94061,
+     "text": "push   0x16f46",
+     "norm": "push T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "restore_game_dialog",
+   "start": "28696",
+   "end": "28826",
+   "target_insns": 36,
+   "object_insns": 27,
+   "first_diff": {
+    "target": {
+     "addr": 28702,
+     "text": "cmp    BYTE PTR ds:0xad96e,0x1",
+     "norm": "cmp BYTE PTR ds:G,0x1"
+    },
+    "object": {
+     "addr": 22850,
+     "text": "cmp    DWORD PTR ds:0x2f050,0x0",
+     "norm": "cmp DWORD PTR ds:G,0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "save_game_dialog",
+   "start": "28828",
+   "end": "28892",
+   "target_insns": 19,
+   "object_insns": 16,
+   "first_diff": {
+    "target": {
+     "addr": 28834,
+     "text": "cmp    BYTE PTR ds:0xad96e,0x1",
+     "norm": "cmp BYTE PTR ds:G,0x1"
+    },
+    "object": {
+     "addr": 22942,
+     "text": "call   58cc <_setup_for_dialog__Fv>",
+     "norm": "call T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "FadeOut",
+   "start": "31804",
+   "end": "32395",
+   "target_insns": 174,
+   "object_insns": 10,
+   "first_diff": {
+    "target": {
+     "addr": 31807,
+     "text": "sub    esp,0x20",
+     "norm": "sub esp,0x20"
+    },
+    "object": {
+     "addr": 24731,
+     "text": "push   0xff",
+     "norm": "push 0xff"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "fix_bitmap_size",
+   "start": "32456",
+   "end": "32681",
+   "target_insns": 86,
+   "object_insns": 92,
+   "first_diff": {
+    "target": {
+     "addr": 32467,
+     "text": "mov    DWORD PTR [ebp-0x4],edx",
+     "norm": "mov DWORD PTR [ebp-0x4],edx"
+    },
+    "object": {
+     "addr": 24799,
+     "text": "cmp    DWORD PTR ds:0x2f1a0,edx",
+     "norm": "cmp DWORD PTR ds:G,edx"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "new_room",
+   "start": "39612",
+   "end": "39647",
+   "target_insns": 14,
+   "object_insns": 11,
+   "first_diff": {
+    "target": {
+     "addr": 39615,
+     "text": "push   0x8",
+     "norm": "push 0x8"
+    },
+    "object": {
+     "addr": 30207,
+     "text": "call   61d0 <_save_room_data_segment__Fv>",
+     "norm": "call T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "set_mouse_cursor",
+   "start": "42964",
+   "end": "43115",
+   "target_insns": 38,
+   "object_insns": 38,
+   "first_diff": {
+    "target": {
+     "addr": 42988,
+     "text": "mov    edx,DWORD PTR [edx+eax*1+0x2544]",
+     "norm": "mov edx,DWORD PTR [edx+eax*1+0x2544]"
+    },
+    "object": {
+     "addr": 32480,
+     "text": "mov    edx,DWORD PTR [edx+eax*1+0x708]",
+     "norm": "mov edx,DWORD PTR [edx+eax*1+0x708]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "find_next_enabled_cursor",
+   "start": "43136",
+   "end": "43281",
+   "target_insns": 45,
+   "object_insns": 45,
+   "first_diff": {
+    "target": {
+     "addr": 43169,
+     "text": "mov    dl,BYTE PTR [edx+eax*1+0x2558]",
+     "norm": "mov dl,BYTE PTR [edx+eax*1+0x2558]"
+    },
+    "object": {
+     "addr": 32661,
+     "text": "mov    dl,BYTE PTR [edx+eax*1+0x71c]",
+     "norm": "mov dl,BYTE PTR [edx+eax*1+0x71c]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "set_cursor_mode",
+   "start": "43284",
+   "end": "43399",
+   "target_insns": 36,
+   "object_insns": 22,
+   "first_diff": {
+    "target": {
+     "addr": 43308,
+     "text": "mov    dl,BYTE PTR [edx+eax*1+0x2558]",
+     "norm": "mov dl,BYTE PTR [edx+eax*1+0x2558]"
+    },
+    "object": {
+     "addr": 32800,
+     "text": "mov    dl,BYTE PTR [edx+eax*1+0x71c]",
+     "norm": "mov dl,BYTE PTR [edx+eax*1+0x71c]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetInvItemPic",
+   "start": "43452",
+   "end": "43572",
+   "target_insns": 36,
+   "object_insns": 37,
+   "first_diff": {
+    "target": {
+     "addr": 43489,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 100813,
+     "text": "mov    edx,DWORD PTR [ebp+0x8]",
+     "norm": "mov edx,DWORD PTR [ebp+0x8]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "enable_cursor_mode",
+   "start": "43576",
+   "end": "43918",
+   "target_insns": 100,
+   "object_insns": 112,
+   "first_diff": {
+    "target": {
+     "addr": 43582,
+     "text": "push   esi",
+     "norm": "push esi"
+    },
+    "object": {
+     "addr": 32850,
+     "text": "push   edi",
+     "norm": "push edi"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "disable_cursor_mode",
+   "start": "43920",
+   "end": "44284",
+   "target_insns": 107,
+   "object_insns": 119,
+   "first_diff": {
+    "target": {
+     "addr": 43926,
+     "text": "push   esi",
+     "norm": "push esi"
+    },
+    "object": {
+     "addr": 33242,
+     "text": "push   edi",
+     "norm": "push edi"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetActiveInventory",
+   "start": "45240",
+   "end": "45399",
+   "target_insns": 46,
+   "object_insns": 44,
+   "first_diff": {
+    "target": {
+     "addr": 45292,
+     "text": "setle  dl",
+     "norm": "setle dl"
+    },
+    "object": {
+     "addr": 98832,
+     "text": "jle    1821c <_SetActiveInventory__Fi+0x40>",
+     "norm": "jle T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "update_invorder",
+   "start": "55548",
+   "end": "55657",
+   "target_insns": 26,
+   "object_insns": 26,
+   "first_diff": {
+    "target": {
+     "addr": 55635,
+     "text": "mov    WORD PTR [eax+edx*1+0x2b4],cx",
+     "norm": "mov WORD PTR [eax+edx*1+0x2b4],cx"
+    },
+    "object": {
+     "addr": 39875,
+     "text": "mov    WORD PTR [eax+edx*1+0x2ac],cx",
+     "norm": "mov WORD PTR [eax+edx*1+0x2ac],cx"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "poll_mp3",
+   "start": "68796",
+   "end": "68873",
+   "target_insns": 17,
+   "object_insns": 11,
+   "first_diff": {
+    "target": {
+     "addr": 68834,
+     "text": "mov    eax,ds:0xbe1b8",
+     "norm": "mov eax,ds:G"
+    },
+    "object": {
+     "addr": 50926,
+     "text": "leave",
+     "norm": "leave"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "RemoveOverlay",
+   "start": "72960",
+   "end": "73007",
+   "target_insns": 17,
+   "object_insns": 19,
+   "first_diff": {
+    "target": {
+     "addr": 73006,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 96566,
+     "text": "jmp    1793c <_RemoveOverlay__Fi+0x34>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "CreateTextOverlay",
+   "start": "73220",
+   "end": "73493",
+   "target_insns": 89,
+   "object_insns": 85,
+   "first_diff": {
+    "target": {
+     "addr": 73223,
+     "text": "sub    esp,0x1fc",
+     "norm": "sub esp,0x1fc"
+    },
+    "object": {
+     "addr": 91827,
+     "text": "sub    esp,0x204",
+     "norm": "sub esp,0x204"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetTextOverlay",
+   "start": "73548",
+   "end": "73668",
+   "target_insns": 40,
+   "object_insns": 42,
+   "first_diff": {
+    "target": {
+     "addr": 73551,
+     "text": "sub    esp,0x1f8",
+     "norm": "sub esp,0x1f8"
+    },
+    "object": {
+     "addr": 102891,
+     "text": "sub    esp,0x200",
+     "norm": "sub esp,0x200"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "MoveOverlay",
+   "start": "73712",
+   "end": "73839",
+   "target_insns": 37,
+   "object_insns": 39,
+   "first_diff": {
+    "target": {
+     "addr": 73838,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 96354,
+     "text": "jmp    17868 <_MoveOverlay__Fiii+0x84>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "DisplaySpeechBackground",
+   "start": "73840",
+   "end": "74028",
+   "target_insns": 68,
+   "object_insns": 71,
+   "first_diff": {
+    "target": {
+     "addr": 73843,
+     "text": "sub    esp,0x4",
+     "norm": "sub esp,0x4"
+    },
+    "object": {
+     "addr": 92195,
+     "text": "sub    esp,0xc",
+     "norm": "sub esp,0xc"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "DisplayAt",
+   "start": "74032",
+   "end": "74246",
+   "target_insns": 73,
+   "object_insns": 73,
+   "first_diff": {
+    "target": {
+     "addr": 74035,
+     "text": "sub    esp,0x1f8",
+     "norm": "sub esp,0x1f8"
+    },
+    "object": {
+     "addr": 54291,
+     "text": "sub    esp,0x130",
+     "norm": "sub esp,0x130"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetVoiceMode",
+   "start": "74740",
+   "end": "74801",
+   "target_insns": 20,
+   "object_insns": 18,
+   "first_diff": {
+    "target": {
+     "addr": 74743,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 103075,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetGlobalInt",
+   "start": "78376",
+   "end": "78442",
+   "target_insns": 21,
+   "object_insns": 21,
+   "first_diff": {
+    "target": {
+     "addr": 78434,
+     "text": "mov    DWORD PTR [eax+edx*1+0x11c],ecx",
+     "norm": "mov DWORD PTR [eax+edx*1+0x11c],ecx"
+    },
+    "object": {
+     "addr": 90166,
+     "text": "mov    DWORD PTR [eax+edx*1+0x114],ecx",
+     "norm": "mov DWORD PTR [eax+edx*1+0x114],ecx"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "GetGlobalInt",
+   "start": "78472",
+   "end": "78541",
+   "target_insns": 22,
+   "object_insns": 22,
+   "first_diff": {
+    "target": {
+     "addr": 78527,
+     "text": "mov    ecx,DWORD PTR [eax+edx*1+0x11c]",
+     "norm": "mov ecx,DWORD PTR [eax+edx*1+0x11c]"
+    },
+    "object": {
+     "addr": 90259,
+     "text": "mov    ecx,DWORD PTR [eax+edx*1+0x114]",
+     "norm": "mov ecx,DWORD PTR [eax+edx*1+0x114]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetScreenTransition",
+   "start": "78588",
+   "end": "78630",
+   "target_insns": 14,
+   "object_insns": 16,
+   "first_diff": {
+    "target": {
+     "addr": 78629,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 102057,
+     "text": "jmp    18eb0 <_SetScreenTransition__Fi+0x30>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetSkipSpeech",
+   "start": "78688",
+   "end": "78730",
+   "target_insns": 14,
+   "object_insns": 16,
+   "first_diff": {
+    "target": {
+     "addr": 78697,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x3",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x3"
+    },
+    "object": {
+     "addr": 102129,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x2",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x2"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "Display",
+   "start": "78732",
+   "end": "78880",
+   "target_insns": 49,
+   "object_insns": 49,
+   "first_diff": {
+    "target": {
+     "addr": 78735,
+     "text": "sub    esp,0x1f8",
+     "norm": "sub esp,0x1f8"
+    },
+    "object": {
+     "addr": 55963,
+     "text": "sub    esp,0x158",
+     "norm": "sub esp,0x158"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "DisplaySpeech",
+   "start": "78928",
+   "end": "78984",
+   "target_insns": 20,
+   "object_insns": 427,
+   "first_diff": {
+    "target": {
+     "addr": 78931,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    },
+    "object": {
+     "addr": 54507,
+     "text": "sub    esp,0x34",
+     "norm": "sub esp,0x34"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "DisplayMessage",
+   "start": "79844",
+   "end": "80337",
+   "target_insns": 113,
+   "object_insns": 87,
+   "first_diff": {
+    "target": {
+     "addr": 79847,
+     "text": "sub    esp,0x164",
+     "norm": "sub esp,0x164"
+    },
+    "object": {
+     "addr": 56311,
+     "text": "sub    esp,0x4",
+     "norm": "sub esp,0x4"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetObjectView",
+   "start": "80980",
+   "end": "81279",
+   "target_insns": 87,
+   "object_insns": 73,
+   "first_diff": {
+    "target": {
+     "addr": 81046,
+     "text": "mov    edx,eax",
+     "norm": "mov edx,eax"
+    },
+    "object": {
+     "addr": 57382,
+     "text": "mov    ecx,eax",
+     "norm": "mov ecx,eax"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetObjectFrame",
+   "start": "81416",
+   "end": "81796",
+   "target_insns": 115,
+   "object_insns": 120,
+   "first_diff": {
+    "target": {
+     "addr": 81551,
+     "text": "mov    edx,eax",
+     "norm": "mov edx,eax"
+    },
+    "object": {
+     "addr": 57871,
+     "text": "mov    ecx,eax",
+     "norm": "mov ecx,eax"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetObjectTransparency",
+   "start": "81920",
+   "end": "82168",
+   "target_insns": 82,
+   "object_insns": 84,
+   "first_diff": {
+    "target": {
+     "addr": 82161,
+     "text": "lea    esp,[ebp-0x14]",
+     "norm": "lea esp,[ebp-0x14]"
+    },
+    "object": {
+     "addr": 101953,
+     "text": "jmp    18e48 <_SetObjectTransparency__Fii+0xf8>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetCharacterTransparency",
+   "start": "82288",
+   "end": "82556",
+   "target_insns": 87,
+   "object_insns": 75,
+   "first_diff": {
+    "target": {
+     "addr": 82291,
+     "text": "sub    esp,0x8",
+     "norm": "sub esp,0x8"
+    },
+    "object": {
+     "addr": 100203,
+     "text": "sub    esp,0xc",
+     "norm": "sub esp,0xc"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "AnimateObject",
+   "start": "83256",
+   "end": "83634",
+   "target_insns": 116,
+   "object_insns": 125,
+   "first_diff": {
+    "target": {
+     "addr": 83268,
+     "text": "mov    edx,eax",
+     "norm": "mov edx,eax"
+    },
+    "object": {
+     "addr": 58536,
+     "text": "mov    ecx,eax",
+     "norm": "mov ecx,eax"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "MergeObject",
+   "start": "83744",
+   "end": "84055",
+   "target_insns": 89,
+   "object_insns": 95,
+   "first_diff": {
+    "target": {
+     "addr": 83821,
+     "text": "mov    eax,DWORD PTR [eax+edx*1+0x3a08]",
+     "norm": "mov eax,DWORD PTR [eax+edx*1+0x3a08]"
+    },
+    "object": {
+     "addr": 95369,
+     "text": "mov    eax,DWORD PTR [eax+edx*1+0x387c]",
+     "norm": "mov eax,DWORD PTR [eax+edx*1+0x387c]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "ObjectOff",
+   "start": "84096",
+   "end": "84175",
+   "target_insns": 26,
+   "object_insns": 20,
+   "first_diff": {
+    "target": {
+     "addr": 84133,
+     "text": "mov    edx,eax",
+     "norm": "mov edx,eax"
+    },
+    "object": {
+     "addr": 59057,
+     "text": "mov    ecx,eax",
+     "norm": "mov ecx,eax"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "ObjectOn",
+   "start": "84212",
+   "end": "84291",
+   "target_insns": 26,
+   "object_insns": 20,
+   "first_diff": {
+    "target": {
+     "addr": 84249,
+     "text": "mov    edx,eax",
+     "norm": "mov edx,eax"
+    },
+    "object": {
+     "addr": 59161,
+     "text": "mov    ecx,eax",
+     "norm": "mov ecx,eax"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetObjectGraphic",
+   "start": "84336",
+   "end": "84416",
+   "target_insns": 26,
+   "object_insns": 28,
+   "first_diff": {
+    "target": {
+     "addr": 84373,
+     "text": "mov    edx,eax",
+     "norm": "mov edx,eax"
+    },
+    "object": {
+     "addr": 59273,
+     "text": "mov    ecx,eax",
+     "norm": "mov ecx,eax"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "AreObjectsColliding",
+   "start": "84576",
+   "end": "85343",
+   "target_insns": 232,
+   "object_insns": 262,
+   "first_diff": {
+    "target": {
+     "addr": 84579,
+     "text": "sub    esp,0x1c",
+     "norm": "sub esp,0x1c"
+    },
+    "object": {
+     "addr": 60487,
+     "text": "sub    esp,0x24",
+     "norm": "sub esp,0x24"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "AreCharObjColliding",
+   "start": "85428",
+   "end": "86383",
+   "target_insns": 291,
+   "object_insns": 306,
+   "first_diff": {
+    "target": {
+     "addr": 85431,
+     "text": "sub    esp,0x24",
+     "norm": "sub esp,0x24"
+    },
+    "object": {
+     "addr": 59427,
+     "text": "sub    esp,0x2c",
+     "norm": "sub esp,0x2c"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "AreCharactersColliding",
+   "start": "86464",
+   "end": "87207",
+   "target_insns": 221,
+   "object_insns": 220,
+   "first_diff": {
+    "target": {
+     "addr": 86558,
+     "text": "mov    DWORD PTR [ebp-0xc],edi",
+     "norm": "mov DWORD PTR [ebp-0xc],edi"
+    },
+    "object": {
+     "addr": 90634,
+     "text": "mov    DWORD PTR [ebp-0x4],edi",
+     "norm": "mov DWORD PTR [ebp-0x4],edi"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "Wait",
+   "start": "87208",
+   "end": "87243",
+   "target_insns": 11,
+   "object_insns": 10,
+   "first_diff": {
+    "target": {
+     "addr": 87214,
+     "text": "mov    ds:0xc320c,ax",
+     "norm": "mov ds:G,ax"
+    },
+    "object": {
+     "addr": 89854,
+     "text": "mov    ds:0x2f2bc,eax",
+     "norm": "mov ds:G,eax"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "StringToInt",
+   "start": "87304",
+   "end": "87329",
+   "target_insns": 11,
+   "object_insns": 13,
+   "first_diff": {
+    "target": {
+     "addr": 87328,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 103660,
+     "text": "jmp    194f4 <_StringToInt__FPc+0x20>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "GetTime",
+   "start": "87368",
+   "end": "87497",
+   "target_insns": 43,
+   "object_insns": 51,
+   "first_diff": {
+    "target": {
+     "addr": 87398,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x1",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x1"
+    },
+    "object": {
+     "addr": 94414,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "play_flc_file",
+   "start": "88024",
+   "end": "88589",
+   "target_insns": 149,
+   "object_insns": 108,
+   "first_diff": {
+    "target": {
+     "addr": 88185,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 61857,
+     "text": "push   0xf0a4",
+     "norm": "push T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "IsSoundPlaying",
+   "start": "88744",
+   "end": "88793",
+   "target_insns": 18,
+   "object_insns": 20,
+   "first_diff": {
+    "target": {
+     "addr": 88754,
+     "text": "jl     0x15ad4",
+     "norm": "jl T"
+    },
+    "object": {
+     "addr": 94926,
+     "text": "jge    172d4 <_IsSoundPlaying__Fv+0x10>",
+     "norm": "jge T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "play_audio_clip_by_index",
+   "start": "88820",
+   "end": "89047",
+   "target_insns": 66,
+   "object_insns": 56,
+   "first_diff": {
+    "target": {
+     "addr": 88880,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    },
+    "object": {
+     "addr": 62340,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "add_inventory",
+   "start": "89088",
+   "end": "89249",
+   "target_insns": 43,
+   "object_insns": 21,
+   "first_diff": {
+    "target": {
+     "addr": 89091,
+     "text": "sub    esp,0x4",
+     "norm": "sub esp,0x4"
+    },
+    "object": {
+     "addr": 62507,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "LoseInventory",
+   "start": "89292",
+   "end": "89648",
+   "target_insns": 92,
+   "object_insns": 44,
+   "first_diff": {
+    "target": {
+     "addr": 89295,
+     "text": "sub    esp,0x8",
+     "norm": "sub esp,0x8"
+    },
+    "object": {
+     "addr": 95019,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "RunDialog",
+   "start": "89692",
+   "end": "89773",
+   "target_insns": 26,
+   "object_insns": 25,
+   "first_diff": {
+    "target": {
+     "addr": 89744,
+     "text": "mov    eax,ds:0xbe068",
+     "norm": "mov eax,ds:G"
+    },
+    "object": {
+     "addr": 62668,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "run_event_block",
+   "start": "90068",
+   "end": "92449",
+   "target_insns": 652,
+   "object_insns": 492,
+   "first_diff": {
+    "target": {
+     "addr": 90071,
+     "text": "sub    esp,0xc",
+     "norm": "sub esp,0xc"
+    },
+    "object": {
+     "addr": 62959,
+     "text": "sub    esp,0x8",
+     "norm": "sub esp,0x8"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "GetObjectAt",
+   "start": "92824",
+   "end": "93181",
+   "target_insns": 110,
+   "object_insns": 111,
+   "first_diff": {
+    "target": {
+     "addr": 92827,
+     "text": "sub    esp,0x18",
+     "norm": "sub esp,0x18"
+    },
+    "object": {
+     "addr": 93391,
+     "text": "sub    esp,0x1c",
+     "norm": "sub esp,0x1c"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "check_click_on_character",
+   "start": "94540",
+   "end": "94801",
+   "target_insns": 77,
+   "object_insns": 77,
+   "first_diff": {
+    "target": {
+     "addr": 94732,
+     "text": "add    eax,0xb3088",
+     "norm": "add eax,G"
+    },
+    "object": {
+     "addr": 66604,
+     "text": "add    eax,DWORD PTR ds:0x22ce8",
+     "norm": "add eax,DWORD PTR ds:G"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "GetObjectX",
+   "start": "94840",
+   "end": "94901",
+   "target_insns": 21,
+   "object_insns": 22,
+   "first_diff": {
+    "target": {
+     "addr": 94877,
+     "text": "mov    edx,eax",
+     "norm": "mov edx,eax"
+    },
+    "object": {
+     "addr": 93877,
+     "text": "mov    ecx,eax",
+     "norm": "mov ecx,eax"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "GetObjectY",
+   "start": "94940",
+   "end": "95001",
+   "target_insns": 21,
+   "object_insns": 22,
+   "first_diff": {
+    "target": {
+     "addr": 94977,
+     "text": "mov    edx,eax",
+     "norm": "mov edx,eax"
+    },
+    "object": {
+     "addr": 93985,
+     "text": "mov    ecx,eax",
+     "norm": "mov ecx,eax"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "IsObjectAnimating",
+   "start": "95044",
+   "end": "95113",
+   "target_insns": 23,
+   "object_insns": 26,
+   "first_diff": {
+    "target": {
+     "addr": 95081,
+     "text": "mov    edx,eax",
+     "norm": "mov edx,eax"
+    },
+    "object": {
+     "addr": 94865,
+     "text": "mov    ecx,eax",
+     "norm": "mov ecx,eax"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "ProcessClick",
+   "start": "95884",
+   "end": "96503",
+   "target_insns": 175,
+   "object_insns": 175,
+   "first_diff": {
+    "target": {
+     "addr": 95957,
+     "text": "call   0xfa60",
+     "norm": "call T"
+    },
+    "object": {
+     "addr": 67401,
+     "text": "mov    eax,ds:0x1e430",
+     "norm": "mov eax,ds:G"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "RemoveWalkableArea",
+   "start": "97624",
+   "end": "97688",
+   "target_insns": 20,
+   "object_insns": 18,
+   "first_diff": {
+    "target": {
+     "addr": 97631,
+     "text": "setle  dl",
+     "norm": "setle dl"
+    },
+    "object": {
+     "addr": 96643,
+     "text": "jle    17990 <_RemoveWalkableArea__Fi+0x14>",
+     "norm": "jle T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "RestoreWalkableArea",
+   "start": "97752",
+   "end": "97816",
+   "target_insns": 20,
+   "object_insns": 18,
+   "first_diff": {
+    "target": {
+     "addr": 97759,
+     "text": "setle  dl",
+     "norm": "setle dl"
+    },
+    "object": {
+     "addr": 96767,
+     "text": "jle    17a0c <_RestoreWalkableArea__Fi+0x14>",
+     "norm": "jle T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "DisableHotspot",
+   "start": "97860",
+   "end": "97919",
+   "target_insns": 19,
+   "object_insns": 17,
+   "first_diff": {
+    "target": {
+     "addr": 97867,
+     "text": "setle  dl",
+     "norm": "setle dl"
+    },
+    "object": {
+     "addr": 92143,
+     "text": "jle    167fc <_DisableHotspot__Fi+0x14>",
+     "norm": "jle T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "EnableHotspot",
+   "start": "97964",
+   "end": "98023",
+   "target_insns": 19,
+   "object_insns": 17,
+   "first_diff": {
+    "target": {
+     "addr": 97971,
+     "text": "setle  dl",
+     "norm": "setle dl"
+    },
+    "object": {
+     "addr": 92443,
+     "text": "jle    16928 <_EnableHotspot__Fi+0x14>",
+     "norm": "jle T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetWalkBehindBase",
+   "start": "98080",
+   "end": "98151",
+   "target_insns": 22,
+   "object_insns": 21,
+   "first_diff": {
+    "target": {
+     "addr": 98087,
+     "text": "setle  dl",
+     "norm": "setle dl"
+    },
+    "object": {
+     "addr": 103195,
+     "text": "jle    19328 <_SetWalkBehindBase__Fii+0x14>",
+     "norm": "jle T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "FlipScreen",
+   "start": "98188",
+   "end": "98236",
+   "target_insns": 17,
+   "object_insns": 14,
+   "first_diff": {
+    "target": {
+     "addr": 98191,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 92731,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "stopmusic",
+   "start": "98240",
+   "end": "98417",
+   "target_insns": 38,
+   "object_insns": 37,
+   "first_diff": {
+    "target": {
+     "addr": 98310,
+     "text": "mov    DWORD PTR ds:0xbe1f4,0xffffffff",
+     "norm": "mov DWORD PTR ds:G,0xffffffff"
+    },
+    "object": {
+     "addr": 69222,
+     "text": "cmp    DWORD PTR ds:0x2ef78,0x0",
+     "norm": "cmp DWORD PTR ds:G,0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "IsMusicPlaying",
+   "start": "98420",
+   "end": "98549",
+   "target_insns": 36,
+   "object_insns": 35,
+   "first_diff": {
+    "target": {
+     "addr": 98449,
+     "text": "mov    eax,ds:0xfe360",
+     "norm": "mov eax,ds:G"
+    },
+    "object": {
+     "addr": 94681,
+     "text": "cmp    DWORD PTR ds:0xfadc0,0x0",
+     "norm": "cmp DWORD PTR ds:G,0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SeekMODPattern",
+   "start": "98552",
+   "end": "98588",
+   "target_insns": 13,
+   "object_insns": 13,
+   "first_diff": {
+    "target": {
+     "addr": 98571,
+     "text": "test   eax,eax",
+     "norm": "test eax,eax"
+    },
+    "object": {
+     "addr": 98649,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetMusicVolume",
+   "start": "98848",
+   "end": "98896",
+   "target_insns": 15,
+   "object_insns": 17,
+   "first_diff": {
+    "target": {
+     "addr": 98895,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 101575,
+     "text": "jmp    18cd0 <_SetMusicVolume__Fi+0x38>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetMusicMasterVolume",
+   "start": "98956",
+   "end": "99016",
+   "target_insns": 21,
+   "object_insns": 18,
+   "first_diff": {
+    "target": {
+     "addr": 98959,
+     "text": "push   ebx",
+     "norm": "push ebx"
+    },
+    "object": {
+     "addr": 101387,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetSoundVolume",
+   "start": "99072",
+   "end": "99151",
+   "target_insns": 26,
+   "object_insns": 19,
+   "first_diff": {
+    "target": {
+     "addr": 99075,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 102547,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetMusicRepeat",
+   "start": "99172",
+   "end": "99184",
+   "target_insns": 6,
+   "object_insns": 8,
+   "first_diff": {
+    "target": {
+     "addr": 99183,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 101455,
+     "text": "jmp    18c58 <_SetMusicRepeat__Fi+0x14>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetPlayerCharacter",
+   "start": "100052",
+   "end": "100173",
+   "target_insns": 38,
+   "object_insns": 35,
+   "first_diff": {
+    "target": {
+     "addr": 100055,
+     "text": "sub    esp,0x4",
+     "norm": "sub esp,0x4"
+    },
+    "object": {
+     "addr": 70259,
+     "text": "push   ebx",
+     "norm": "push ebx"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "FollowCharacterEx",
+   "start": "100220",
+   "end": "100365",
+   "target_insns": 51,
+   "object_insns": 43,
+   "first_diff": {
+    "target": {
+     "addr": 100223,
+     "text": "push   esi",
+     "norm": "push esi"
+    },
+    "object": {
+     "addr": 92823,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetCharacterIdle",
+   "start": "100440",
+   "end": "100563",
+   "target_insns": 43,
+   "object_insns": 37,
+   "first_diff": {
+    "target": {
+     "addr": 100443,
+     "text": "push   ebx",
+     "norm": "push ebx"
+    },
+    "object": {
+     "addr": 99707,
+     "text": "sub    esp,0x4",
+     "norm": "sub esp,0x4"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "InputBox",
+   "start": "100640",
+   "end": "100670",
+   "target_insns": 12,
+   "object_insns": 14,
+   "first_diff": {
+    "target": {
+     "addr": 100669,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 94641,
+     "text": "jmp    171b8 <_InputBox__FPcT0+0x24>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "FileReadInt",
+   "start": "101012",
+   "end": "101069",
+   "target_insns": 20,
+   "object_insns": 22,
+   "first_diff": {
+    "target": {
+     "addr": 101015,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 92539,
+     "text": "sub    esp,0x4",
+     "norm": "sub esp,0x4"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "InterfaceOn",
+   "start": "101164",
+   "end": "101413",
+   "target_insns": 72,
+   "object_insns": 32,
+   "first_diff": {
+    "target": {
+     "addr": 101167,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 70743,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "InterfaceOff",
+   "start": "101452",
+   "end": "101737",
+   "target_insns": 83,
+   "object_insns": 32,
+   "first_diff": {
+    "target": {
+     "addr": 101455,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 70891,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetGUIPosition",
+   "start": "101840",
+   "end": "102031",
+   "target_insns": 58,
+   "object_insns": 51,
+   "first_diff": {
+    "target": {
+     "addr": 101843,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 100547,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "PauseGame",
+   "start": "102060",
+   "end": "102070",
+   "target_insns": 5,
+   "object_insns": 7,
+   "first_diff": {
+    "target": {
+     "addr": 102069,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 96373,
+     "text": "jmp    1787c <_PauseGame__Fv+0x10>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "UnPauseGame",
+   "start": "102072",
+   "end": "102082",
+   "target_insns": 5,
+   "object_insns": 7,
+   "first_diff": {
+    "target": {
+     "addr": 102081,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 96393,
+     "text": "jmp    17890 <_UnPauseGame__Fv+0x10>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetLabelText",
+   "start": "102232",
+   "end": "102520",
+   "target_insns": 91,
+   "object_insns": 84,
+   "first_diff": {
+    "target": {
+     "addr": 102235,
+     "text": "sub    esp,0x4",
+     "norm": "sub esp,0x4"
+    },
+    "object": {
+     "addr": 101055,
+     "text": "push   ebx",
+     "norm": "push ebx"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetSliderValue",
+   "start": "102608",
+   "end": "102825",
+   "target_insns": 71,
+   "object_insns": 75,
+   "first_diff": {
+    "target": {
+     "addr": 102615,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 102267,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "GetSliderValue",
+   "start": "102916",
+   "end": "103096",
+   "target_insns": 58,
+   "object_insns": 53,
+   "first_diff": {
+    "target": {
+     "addr": 102919,
+     "text": "sub    esp,0x4",
+     "norm": "sub esp,0x4"
+    },
+    "object": {
+     "addr": 94187,
+     "text": "push   ebx",
+     "norm": "push ebx"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetButtonPic",
+   "start": "103252",
+   "end": "103643",
+   "target_insns": 126,
+   "object_insns": 129,
+   "first_diff": {
+    "target": {
+     "addr": 103259,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 99099,
+     "text": "cmp    DWORD PTR [ebp+0x8],0x0",
+     "norm": "cmp DWORD PTR [ebp+0x8],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "NewRoom",
+   "start": "103812",
+   "end": "104021",
+   "target_insns": 60,
+   "object_insns": 27,
+   "first_diff": {
+    "target": {
+     "addr": 103815,
+     "text": "push   ebx",
+     "norm": "push ebx"
+    },
+    "object": {
+     "addr": 71075,
+     "text": "cmp    DWORD PTR ds:0x2f050,0x0",
+     "norm": "cmp DWORD PTR ds:G,0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "NewRoomEx",
+   "start": "104024",
+   "end": "104072",
+   "target_insns": 15,
+   "object_insns": 33,
+   "first_diff": {
+    "target": {
+     "addr": 104027,
+     "text": "mov    DWORD PTR ds:0xbe154,0x0",
+     "norm": "mov DWORD PTR ds:G,0x0"
+    },
+    "object": {
+     "addr": 71207,
+     "text": "mov    eax,DWORD PTR [ebp+0xc]",
+     "norm": "mov eax,DWORD PTR [ebp+0xc]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "ResetRoom",
+   "start": "104144",
+   "end": "104485",
+   "target_insns": 98,
+   "object_insns": 55,
+   "first_diff": {
+    "target": {
+     "addr": 104147,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 96895,
+     "text": "sub    esp,0x4",
+     "norm": "sub esp,0x4"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "StopDialog",
+   "start": "104732",
+   "end": "104768",
+   "target_insns": 10,
+   "object_insns": 12,
+   "first_diff": {
+    "target": {
+     "addr": 104735,
+     "text": "cmp    DWORD PTR ds:0xc35cc,0x0",
+     "norm": "cmp DWORD PTR ds:G,0x0"
+    },
+    "object": {
+     "addr": 103503,
+     "text": "cmp    BYTE PTR ds:0x2f618,0x0",
+     "norm": "cmp BYTE PTR ds:G,0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "ShakeScreen",
+   "start": "105420",
+   "end": "105615",
+   "target_insns": 66,
+   "object_insns": 67,
+   "first_diff": {
+    "target": {
+     "addr": 105517,
+     "text": "mov    edx,eax",
+     "norm": "mov edx,eax"
+    },
+    "object": {
+     "addr": 103361,
+     "text": "and    eax,0x1",
+     "norm": "and eax,0x1"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "__Rand",
+   "start": "105756",
+   "end": "105789",
+   "target_insns": 14,
+   "object_insns": 17,
+   "first_diff": {
+    "target": {
+     "addr": 105762,
+     "text": "inc    DWORD PTR [ebp+0x8]",
+     "norm": "inc DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 72158,
+     "text": "push   ebx",
+     "norm": "push ebx"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "GetHotspotAt",
+   "start": "105912",
+   "end": "106037",
+   "target_insns": 42,
+   "object_insns": 36,
+   "first_diff": {
+    "target": {
+     "addr": 105961,
+     "text": "setge  dl",
+     "norm": "setge dl"
+    },
+    "object": {
+     "addr": 93085,
+     "text": "jge    16bbc <_GetHotspotAt__Fii+0x50>",
+     "norm": "jge T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "GetLocationType",
+   "start": "106040",
+   "end": "106293",
+   "target_insns": 79,
+   "object_insns": 73,
+   "first_diff": {
+    "target": {
+     "addr": 106106,
+     "text": "setge  dl",
+     "norm": "setge dl"
+    },
+    "object": {
+     "addr": 93214,
+     "text": "jge    16c3c <_GetLocationType__Fii+0x60>",
+     "norm": "jge T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "GetLocationName",
+   "start": "106296",
+   "end": "107237",
+   "target_insns": 276,
+   "object_insns": 239,
+   "first_diff": {
+    "target": {
+     "addr": 106299,
+     "text": "sub    esp,0x8",
+     "norm": "sub esp,0x8"
+    },
+    "object": {
+     "addr": 72323,
+     "text": "sub    esp,0x10",
+     "norm": "sub esp,0x10"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "GetInvName",
+   "start": "107284",
+   "end": "107369",
+   "target_insns": 29,
+   "object_insns": 29,
+   "first_diff": {
+    "target": {
+     "addr": 107328,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 73244,
+     "text": "mov    edx,DWORD PTR [ebp+0x8]",
+     "norm": "mov edx,DWORD PTR [ebp+0x8]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "MoveCharacterDirect",
+   "start": "107404",
+   "end": "107432",
+   "target_insns": 14,
+   "object_insns": 16,
+   "first_diff": {
+    "target": {
+     "addr": 107431,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 95787,
+     "text": "jmp    17634 <_MoveCharacterDirect__Fiii+0x24>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "MoveCharacterStraight",
+   "start": "107552",
+   "end": "107769",
+   "target_insns": 73,
+   "object_insns": 75,
+   "first_diff": {
+    "target": {
+     "addr": 107768,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 96132,
+     "text": "jmp    1778c <_MoveCharacterStraight__Fiii+0xe0>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "MoveObjectDirect",
+   "start": "107804",
+   "end": "107834",
+   "target_insns": 15,
+   "object_insns": 17,
+   "first_diff": {
+    "target": {
+     "addr": 107833,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 96173,
+     "text": "jmp    177b4 <_MoveObjectDirect__Fiiii+0x24>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetCharacterSpeed",
+   "start": "107988",
+   "end": "108131",
+   "target_insns": 46,
+   "object_insns": 42,
+   "first_diff": {
+    "target": {
+     "addr": 107991,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 99947,
+     "text": "sub    esp,0x4",
+     "norm": "sub esp,0x4"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetTalkingColor",
+   "start": "108212",
+   "end": "108423",
+   "target_insns": 71,
+   "object_insns": 49,
+   "first_diff": {
+    "target": {
+     "addr": 108215,
+     "text": "sub    esp,0x4",
+     "norm": "sub esp,0x4"
+    },
+    "object": {
+     "addr": 102687,
+     "text": "push   esi",
+     "norm": "push esi"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetCharacterView",
+   "start": "108472",
+   "end": "108672",
+   "target_insns": 62,
+   "object_insns": 42,
+   "first_diff": {
+    "target": {
+     "addr": 108478,
+     "text": "push   esi",
+     "norm": "push esi"
+    },
+    "object": {
+     "addr": 73426,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "ReleaseCharacterView",
+   "start": "108724",
+   "end": "109021",
+   "target_insns": 97,
+   "object_insns": 35,
+   "first_diff": {
+    "target": {
+     "addr": 108727,
+     "text": "push   edi",
+     "norm": "push edi"
+    },
+    "object": {
+     "addr": 73611,
+     "text": "push   esi",
+     "norm": "push esi"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "ChangeCharacterView",
+   "start": "109072",
+   "end": "109256",
+   "target_insns": 58,
+   "object_insns": 55,
+   "first_diff": {
+    "target": {
+     "addr": 109078,
+     "text": "push   esi",
+     "norm": "push esi"
+    },
+    "object": {
+     "addr": 91434,
+     "text": "push   ebx",
+     "norm": "push ebx"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetCharacterClickable",
+   "start": "109312",
+   "end": "109466",
+   "target_insns": 54,
+   "object_insns": 37,
+   "first_diff": {
+    "target": {
+     "addr": 109315,
+     "text": "push   esi",
+     "norm": "push esi"
+    },
+    "object": {
+     "addr": 99547,
+     "text": "sub    esp,0x4",
+     "norm": "sub esp,0x4"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "FaceLocation",
+   "start": "109512",
+   "end": "109774",
+   "target_insns": 79,
+   "object_insns": 77,
+   "first_diff": {
+    "target": {
+     "addr": 109741,
+     "text": "jmp    0x1acb7",
+     "norm": "jmp T"
+    },
+    "object": {
+     "addr": 73977,
+     "text": "mov    eax,DWORD PTR [ebp-0x4]",
+     "norm": "mov eax,DWORD PTR [ebp-0x4]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "MoveCharacterToObject",
+   "start": "110052",
+   "end": "110156",
+   "target_insns": 39,
+   "object_insns": 41,
+   "first_diff": {
+    "target": {
+     "addr": 110062,
+     "text": "mov    edx,eax",
+     "norm": "mov edx,eax"
+    },
+    "object": {
+     "addr": 74286,
+     "text": "mov    ecx,eax",
+     "norm": "mov ecx,eax"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "MoveCharacterToHotspot",
+   "start": "110200",
+   "end": "110370",
+   "target_insns": 50,
+   "object_insns": 50,
+   "first_diff": {
+    "target": {
+     "addr": 110250,
+     "text": "cmp    WORD PTR [eax+edx*1+0x23c4],0x0",
+     "norm": "cmp WORD PTR [eax+edx*1+0x23c4],0x0"
+    },
+    "object": {
+     "addr": 74494,
+     "text": "cmp    WORD PTR [eax+edx*1+0x225c],0x0",
+     "norm": "cmp WORD PTR [eax+edx*1+0x225c],0x0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "MoveCharacterBlocking",
+   "start": "110372",
+   "end": "110462",
+   "target_insns": 36,
+   "object_insns": 38,
+   "first_diff": {
+    "target": {
+     "addr": 110461,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 95749,
+     "text": "jmp    1760c <_MoveCharacterBlocking__Fiiii+0x60>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SetViewport",
+   "start": "110632",
+   "end": "110675",
+   "target_insns": 11,
+   "object_insns": 13,
+   "first_diff": {
+    "target": {
+     "addr": 110674,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 96470,
+     "text": "jmp    178dc <_SetViewport__Fii+0x30>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "ReleaseViewport",
+   "start": "110676",
+   "end": "110689",
+   "target_insns": 5,
+   "object_insns": 7,
+   "first_diff": {
+    "target": {
+     "addr": 110688,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 96416,
+     "text": "jmp    178a8 <_ReleaseViewport__Fv+0x14>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "GetViewportX",
+   "start": "110692",
+   "end": "110725",
+   "target_insns": 13,
+   "object_insns": 15,
+   "first_diff": {
+    "target": {
+     "addr": 110724,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 94556,
+     "text": "jmp    17164 <_GetViewportX__Fv+0x28>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "GetViewportY",
+   "start": "110728",
+   "end": "110761",
+   "target_insns": 13,
+   "object_insns": 15,
+   "first_diff": {
+    "target": {
+     "addr": 110760,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 94600,
+     "text": "jmp    17190 <_GetViewportY__Fv+0x28>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "_sc_strcat",
+   "start": "112472",
+   "end": "112571",
+   "target_insns": 35,
+   "object_insns": 40,
+   "first_diff": {
+    "target": {
+     "addr": 112475,
+     "text": "sub    esp,0x4",
+     "norm": "sub esp,0x4"
+    },
+    "object": {
+     "addr": 75931,
+     "text": "sub    esp,0x8",
+     "norm": "sub esp,0x8"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "StrFormat",
+   "start": "112628",
+   "end": "112726",
+   "target_insns": 32,
+   "object_insns": 27,
+   "first_diff": {
+    "target": {
+     "addr": 112637,
+     "text": "mov    eax,DWORD PTR [ebp+0x8]",
+     "norm": "mov eax,DWORD PTR [ebp+0x8]"
+    },
+    "object": {
+     "addr": 103553,
+     "text": "lea    eax,[ebp+0x10]",
+     "norm": "lea eax,[ebp+0x10]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "get_graph_variable",
+   "start": "112728",
+   "end": "112800",
+   "target_insns": 22,
+   "object_insns": 22,
+   "first_diff": {
+    "target": {
+     "addr": 112756,
+     "text": "mov    edx,DWORD PTR [edx+eax*1+0x14]",
+     "norm": "mov edx,DWORD PTR [edx+eax*1+0x14]"
+    },
+    "object": {
+     "addr": 76080,
+     "text": "mov    edx,DWORD PTR [edx+eax*1+0x114]",
+     "norm": "mov edx,DWORD PTR [edx+eax*1+0x114]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "set_graph_variable",
+   "start": "112804",
+   "end": "112869",
+   "target_insns": 19,
+   "object_insns": 19,
+   "first_diff": {
+    "target": {
+     "addr": 112834,
+     "text": "mov    DWORD PTR [eax+edx*1+0x14],ecx",
+     "norm": "mov DWORD PTR [eax+edx*1+0x14],ecx"
+    },
+    "object": {
+     "addr": 76162,
+     "text": "mov    DWORD PTR [eax+edx*1+0x114],ecx",
+     "norm": "mov DWORD PTR [eax+edx*1+0x114],ecx"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "run_graph_script",
+   "start": "115740",
+   "end": "116090",
+   "target_insns": 99,
+   "object_insns": 95,
+   "first_diff": {
+    "target": {
+     "addr": 115743,
+     "text": "sub    esp,0xa0",
+     "norm": "sub esp,0xa0"
+    },
+    "object": {
+     "addr": 78347,
+     "text": "sub    esp,0x3c",
+     "norm": "sub esp,0x3c"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "SaveGameSlot",
+   "start": "118848",
+   "end": "120356",
+   "target_insns": 455,
+   "object_insns": 458,
+   "first_diff": {
+    "target": {
+     "addr": 118851,
+     "text": "sub    esp,0x28",
+     "norm": "sub esp,0x28"
+    },
+    "object": {
+     "addr": 97139,
+     "text": "sub    esp,0x30",
+     "norm": "sub esp,0x30"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "sc_invscreen",
+   "start": "128800",
+   "end": "128816",
+   "target_insns": 6,
+   "object_insns": 5,
+   "first_diff": {
+    "target": {
+     "addr": 128803,
+     "text": "mov    eax,ds:0xbe068",
+     "norm": "mov eax,ds:G"
+    },
+    "object": {
+     "addr": 89835,
+     "text": "mov    DWORD PTR ds:0x2f048,0x1",
+     "norm": "mov DWORD PTR ds:G,0x1"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "check_write_access",
+   "start": "135300",
+   "end": "135469",
+   "target_insns": 52,
+   "object_insns": 54,
+   "first_diff": {
+    "target": {
+     "addr": 135468,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 109668,
+     "text": "jmp    1ac6c <_check_write_access__Fv+0xb0>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "do_main_cycle",
+   "start": "135920",
+   "end": "135969",
+   "target_insns": 17,
+   "object_insns": 19,
+   "first_diff": {
+    "target": {
+     "addr": 135968,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 110128,
+     "text": "jmp    1ae38 <_do_main_cycle__Fii+0x38>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "init_cd_player",
+   "start": "135972",
+   "end": "136081",
+   "target_insns": 24,
+   "object_insns": 26,
+   "first_diff": {
+    "target": {
+     "addr": 136080,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 110248,
+     "text": "jmp    1aeb0 <_init_cd_player__Fv+0x74>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "__my_wbutt",
+   "start": "161500",
+   "end": "161596",
+   "target_insns": 38,
+   "object_insns": 34,
+   "first_diff": {
+    "target": {
+     "addr": 161503,
+     "text": "push   0x7",
+     "norm": "push 0x7"
+    },
+    "object": {
+     "addr": 3,
+     "text": "mov    BYTE PTR ds:0x0,0x7",
+     "norm": "mov BYTE PTR ds:G,0x7"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "loadgamedialog",
+   "start": "165360",
+   "end": "165964",
+   "target_insns": 189,
+   "object_insns": 190,
+   "first_diff": {
+    "target": {
+     "addr": 165363,
+     "text": "sub    esp,0x34",
+     "norm": "sub esp,0x34"
+    },
+    "object": {
+     "addr": 3867,
+     "text": "sub    esp,0x30",
+     "norm": "sub esp,0x30"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "savegamedialog",
+   "start": "166352",
+   "end": "168167",
+   "target_insns": 507,
+   "object_insns": 503,
+   "first_diff": {
+    "target": {
+     "addr": 167985,
+     "text": "push   0x0",
+     "norm": "push 0x0"
+    },
+    "object": {
+     "addr": 6437,
+     "text": "push   0x3126",
+     "norm": "push G"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "draw_box",
+   "start": "175000",
+   "end": "175733",
+   "target_insns": 200,
+   "object_insns": 200,
+   "first_diff": {
+    "target": {
+     "addr": 175183,
+     "text": "push   0x2ab7c",
+     "norm": "push T"
+    },
+    "object": {
+     "addr": 187,
+     "text": "push   0x15ac",
+     "norm": "push G"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "setupmain",
+   "start": "178840",
+   "end": "180566",
+   "target_insns": 466,
+   "object_insns": 466,
+   "first_diff": {
+    "target": {
+     "addr": 179912,
+     "text": "push   0x9",
+     "norm": "push 0x9"
+    },
+    "object": {
+     "addr": 4892,
+     "text": "push   0x8",
+     "norm": "push 0x8"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "GetLanguageString",
+   "start": "182628",
+   "end": "182709",
+   "target_insns": 28,
+   "object_insns": 28,
+   "first_diff": {
+    "target": {
+     "addr": 182655,
+     "text": "je     0x2c994",
+     "norm": "je T"
+    },
+    "object": {
+     "addr": 74727,
+     "text": "jne    123fc <_GetLanguageString__FiPc+0x30>",
+     "norm": "jne T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "mgetgraphpos",
+   "start": "259080",
+   "end": "259509",
+   "target_insns": 116,
+   "object_insns": 96,
+   "first_diff": {
+    "target": {
+     "addr": 259258,
+     "text": "cmp    DWORD PTR ds:0xbe240,0xf0",
+     "norm": "cmp DWORD PTR ds:G,0xf0"
+    },
+    "object": {
+     "addr": 354,
+     "text": "cmp    DWORD PTR ds:0x0,0x1e0",
+     "norm": "cmp DWORD PTR ds:G,0x1e0"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "msetgraphpos",
+   "start": "261356",
+   "end": "261808",
+   "target_insns": 122,
+   "object_insns": 101,
+   "first_diff": {
+    "target": {
+     "addr": 261594,
+     "text": "cmp    DWORD PTR ds:0xbe240,0xf0",
+     "norm": "cmp DWORD PTR ds:G,0xf0"
+    },
+    "object": {
+     "addr": 2618,
+     "text": "cmp    DWORD PTR ds:0x0,0x190",
+     "norm": "cmp DWORD PTR ds:G,0x190"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "__find_route",
+   "start": "265892",
+   "end": "266257",
+   "target_insns": 108,
+   "object_insns": 99,
+   "first_diff": {
+    "target": {
+     "addr": 265904,
+     "text": "movsx  edx,WORD PTR [eax]",
+     "norm": "movsx edx,WORD PTR [eax]"
+    },
+    "object": {
+     "addr": 1896,
+     "text": "mov    edx,DWORD PTR [eax]",
+     "norm": "mov edx,DWORD PTR [eax]"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "run_setup",
+   "start": "603660",
+   "end": "603669",
+   "target_insns": 5,
+   "object_insns": 7,
+   "first_diff": {
+    "target": {
+     "addr": 603668,
+     "text": "leave",
+     "norm": "leave"
+    },
+    "object": {
+     "addr": 109688,
+     "text": "jmp    1ac80 <_run_setup__Fv+0x10>",
+     "norm": "jmp T"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "__my_wbutt_body_24cc",
+   "start": "9420",
+   "end": "9441",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "RestartGame",
+   "start": "27596",
+   "end": "27702",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "RestoreGameDialog",
+   "start": "28696",
+   "end": "28826",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SaveGameDialog",
+   "start": "28828",
+   "end": "28892",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "CallGlobalScript_body",
+   "start": "30496",
+   "end": "30581",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "RemoveOverlay_body",
+   "start": "31044",
+   "end": "31129",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "CaptureScreen_body_78a0",
+   "start": "31164",
+   "end": "31457",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "FadeIn_body",
+   "start": "32396",
+   "end": "32453",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "new_room_body_7e64",
+   "start": "32684",
+   "end": "33188",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "RemoveWalkableArea_body",
+   "start": "33192",
+   "end": "33373",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SetAreaLightLevel",
+   "start": "33536",
+   "end": "33629",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "new_room_body_8158",
+   "start": "33696",
+   "end": "39565",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "new_room_body_97f4",
+   "start": "39572",
+   "end": "39611",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "processallevents_body",
+   "start": "41316",
+   "end": "42615",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SetCursorMode_body",
+   "start": "42756",
+   "end": "42963",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SetMouseCursor",
+   "start": "42964",
+   "end": "43115",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SetDefaultCursor",
+   "start": "43116",
+   "end": "43134",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SetCursorMode",
+   "start": "43284",
+   "end": "43399",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "EnableCursorMode",
+   "start": "43576",
+   "end": "43918",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "DisableCursorMode",
+   "start": "43920",
+   "end": "44284",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "RestartGame_body_fb30",
+   "start": "66044",
+   "end": "66635",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "PlaySpeech",
+   "start": "74684",
+   "end": "74688",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "IsVoxAvailable",
+   "start": "74804",
+   "end": "74829",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "GetObjectGraphic",
+   "start": "84464",
+   "end": "84525",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "WaitKey",
+   "start": "87244",
+   "end": "87301",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "PlayFlic",
+   "start": "88024",
+   "end": "88589",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "PlaySound",
+   "start": "88820",
+   "end": "89047",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "AddInventory",
+   "start": "89088",
+   "end": "89249",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "MoveObject_body",
+   "start": "95196",
+   "end": "95457",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "MoveCharacter_body",
+   "start": "95528",
+   "end": "95882",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SetMusicVolume_body",
+   "start": "98592",
+   "end": "98786",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "PlayMusic",
+   "start": "99284",
+   "end": "99999",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SetRestartPoint",
+   "start": "104508",
+   "end": "104530",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "Random",
+   "start": "105756",
+   "end": "105789",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "Debug",
+   "start": "111100",
+   "end": "111698",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "CDAudio",
+   "start": "111732",
+   "end": "112153",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SetTimer",
+   "start": "112188",
+   "end": "112249",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "IsTimerExpired",
+   "start": "112288",
+   "end": "112389",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "StrCat",
+   "start": "112472",
+   "end": "112571",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "StrCopy",
+   "start": "112572",
+   "end": "112627",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "strcpy",
+   "start": "112572",
+   "end": "112627",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "RunDialog_body",
+   "start": "116972",
+   "end": "118640",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "RestartGame_body_1cb60",
+   "start": "120684",
+   "end": "123761",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "invscreen_body",
+   "start": "123800",
+   "end": "128733",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "InventoryScreen",
+   "start": "128800",
+   "end": "128816",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SetInvDimensions",
+   "start": "128820",
+   "end": "128850",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "do_main_cycle_body",
+   "start": "135552",
+   "end": "135917",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "GameStruct",
+   "start": "150836",
+   "end": "150971",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "GameStruct",
+   "start": "150972",
+   "end": "150996",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "GameSetup",
+   "start": "151624",
+   "end": "151685",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "RoomStatus",
+   "start": "151688",
+   "end": "151733",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "MouseCursor",
+   "start": "154692",
+   "end": "154737",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "roomstruct",
+   "start": "154740",
+   "end": "155231",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "InterfaceElement",
+   "start": "155232",
+   "end": "155324",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "PolyPoints",
+   "start": "155328",
+   "end": "155349",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "FullAnimation",
+   "start": "155352",
+   "end": "155431",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "AnimationStruct",
+   "start": "155432",
+   "end": "155465",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "sprstruc",
+   "start": "155468",
+   "end": "155485",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "InputBox_body",
+   "start": "165968",
+   "end": "166251",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "MyTextBox",
+   "start": "168896",
+   "end": "169011",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "MyLabel",
+   "start": "169012",
+   "end": "169107",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "MyListBox",
+   "start": "169108",
+   "end": "169271",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "PushButton",
+   "start": "169272",
+   "end": "169375",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "NewControl",
+   "start": "169560",
+   "end": "169589",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "GetLanguageString_body_29818",
+   "start": "173968",
+   "end": "174479",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "GetLanguageString_body_2b840",
+   "start": "182200",
+   "end": "182432",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "poll_mp3_body_2bbe8",
+   "start": "183136",
+   "end": "183884",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "poll_mp3_body_2c4f4",
+   "start": "185452",
+   "end": "185589",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "GetLanguageString_body_2c580",
+   "start": "185592",
+   "end": "185596",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "CD_IOCTL",
+   "start": "186848",
+   "end": "186881",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "CD_DEVINFO",
+   "start": "186884",
+   "end": "186905",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "GetLanguageString_body_32a48",
+   "start": "211392",
+   "end": "211673",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "GetLanguageString_body_32b64",
+   "start": "211676",
+   "end": "211700",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "lzwexpand_to_mem_body",
+   "start": "235512",
+   "end": "235914",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "vga256_body_46abc",
+   "start": "293476",
+   "end": "294421",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "vga256_body_47354",
+   "start": "295676",
+   "end": "296723",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "CaptureScreen_body_482b4",
+   "start": "299612",
+   "end": "299634",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "wfreesprites_body",
+   "start": "299636",
+   "end": "299804",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "wputblock_body",
+   "start": "308168",
+   "end": "309285",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "can_see_from_body",
+   "start": "320872",
+   "end": "321660",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "UpdatePalette_body",
+   "start": "325928",
+   "end": "326109",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "my_fade_out_body",
+   "start": "326140",
+   "end": "326159",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__my_wbutt_body_4f04c",
+   "start": "327668",
+   "end": "327830",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "set_game_speed_body",
+   "start": "330184",
+   "end": "330394",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SetSoundVolume_body",
+   "start": "349968",
+   "end": "350148",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "play_sound_body_54820",
+   "start": "350152",
+   "end": "350239",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "play_sound_body_5494c",
+   "start": "350452",
+   "end": "350531",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "play_sound_body_5499c",
+   "start": "350532",
+   "end": "350680",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "IsSoundPlaying_body",
+   "start": "351284",
+   "end": "351325",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SaveScreenShot_body",
+   "start": "375936",
+   "end": "376037",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "stopmusic_body_5e024",
+   "start": "389068",
+   "end": "389162",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "stopmusic_body_5e0b8",
+   "start": "389216",
+   "end": "389228",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "stopmusic_body_88a34",
+   "start": "550988",
+   "end": "551438",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "SeekMODPattern_body",
+   "start": "552480",
+   "end": "552539",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "stopmusic_body_89044",
+   "start": "552540",
+   "end": "552663",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "stopmusic_body_890c0",
+   "start": "552664",
+   "end": "552669",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "xfree",
+   "start": "586824",
+   "end": "586841",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_npxsetup",
+   "start": "595648",
+   "end": "595989",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "setup_core_selector",
+   "start": "596044",
+   "end": "596096",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "setup_screens",
+   "start": "596100",
+   "end": "596213",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "setup_go32_info_block",
+   "start": "596216",
+   "end": "596354",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "setup_environment",
+   "start": "596356",
+   "end": "596694",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__djgpp_hw_exception",
+   "start": "597680",
+   "end": "597739",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "fread",
+   "start": "598676",
+   "end": "598973",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "fclose",
+   "start": "598976",
+   "end": "599147",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "feof",
+   "start": "599148",
+   "end": "599161",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "fseek",
+   "start": "599164",
+   "end": "599403",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "fwrite",
+   "start": "599404",
+   "end": "599933",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "StrComp",
+   "start": "599936",
+   "end": "599975",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "strcmp",
+   "start": "599936",
+   "end": "599975",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "fileno",
+   "start": "599976",
+   "end": "599995",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "malloc",
+   "start": "600004",
+   "end": "600220",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "morecore",
+   "start": "600224",
+   "end": "600325",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "free",
+   "start": "600328",
+   "end": "600373",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "realloc",
+   "start": "600376",
+   "end": "600566",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "StrLen",
+   "start": "600568",
+   "end": "600601",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "strlen",
+   "start": "600568",
+   "end": "600601",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "vsprintf",
+   "start": "600604",
+   "end": "600658",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "fputstring_body",
+   "start": "600660",
+   "end": "600786",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "fopen",
+   "start": "600788",
+   "end": "601098",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "ftell",
+   "start": "601100",
+   "end": "601194",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "fgetstring_body",
+   "start": "601196",
+   "end": "601312",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "ferror",
+   "start": "601316",
+   "end": "601331",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "putw",
+   "start": "601332",
+   "end": "601385",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "memcpy",
+   "start": "601396",
+   "end": "601421",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "getw",
+   "start": "601424",
+   "end": "601484",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "memset",
+   "start": "601488",
+   "end": "601548",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "sprintf",
+   "start": "601552",
+   "end": "601605",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "GetSaveSlotDescription_body",
+   "start": "601608",
+   "end": "601644",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "printf",
+   "start": "601648",
+   "end": "601687",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "exit",
+   "start": "601688",
+   "end": "601786",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "INIreadint_body",
+   "start": "601840",
+   "end": "601856",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "fprintf",
+   "start": "601860",
+   "end": "601989",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "puttext",
+   "start": "601992",
+   "end": "602106",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "gettext",
+   "start": "602108",
+   "end": "602222",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "gotoxy",
+   "start": "602224",
+   "end": "602284",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "wherex",
+   "start": "602288",
+   "end": "602325",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "textcolor",
+   "start": "602552",
+   "end": "602584",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "textbackground",
+   "start": "602588",
+   "end": "602623",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_setcursortype",
+   "start": "602704",
+   "end": "602752",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "setcursor",
+   "start": "602756",
+   "end": "602785",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "fillrow",
+   "start": "602932",
+   "end": "603033",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "clrscr",
+   "start": "603036",
+   "end": "603220",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "putch",
+   "start": "603224",
+   "end": "603499",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "getche",
+   "start": "603500",
+   "end": "603534",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "getch",
+   "start": "603536",
+   "end": "603590",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "ungetch",
+   "start": "603592",
+   "end": "603630",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_conio_kbhit",
+   "start": "603632",
+   "end": "603658",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "delline",
+   "start": "603860",
+   "end": "604047",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "cputs",
+   "start": "604144",
+   "end": "604601",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "cprintf",
+   "start": "604604",
+   "end": "604653",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_gettextinfo",
+   "start": "604932",
+   "end": "605034",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "gettextinfo",
+   "start": "605036",
+   "end": "605077",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "getvideomode",
+   "start": "605080",
+   "end": "605117",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "bell",
+   "start": "605120",
+   "end": "605146",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "get_screenattrib",
+   "start": "605148",
+   "end": "605180",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "set_scan_lines_and_font",
+   "start": "605372",
+   "end": "605464",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "maybe_create_8x10_font",
+   "start": "605468",
+   "end": "605677",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "load_8x10_font",
+   "start": "605680",
+   "end": "605749",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "set_scan_lines_and_8x10_font",
+   "start": "605752",
+   "end": "605827",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "gppconio_init",
+   "start": "606252",
+   "end": "606383",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "rand",
+   "start": "606400",
+   "end": "606515",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "srand",
+   "start": "606516",
+   "end": "606537",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "strcat",
+   "start": "606540",
+   "end": "606584",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "calloc",
+   "start": "606604",
+   "end": "606648",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "strncpy",
+   "start": "606652",
+   "end": "606711",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "strncmp",
+   "start": "606712",
+   "end": "606771",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "gettime",
+   "start": "606772",
+   "end": "606824",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "strstr",
+   "start": "606880",
+   "end": "606971",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "strnicmp",
+   "start": "606972",
+   "end": "607058",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "delay",
+   "start": "607060",
+   "end": "607146",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "time",
+   "start": "607148",
+   "end": "607196",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_dos_getdiskfree",
+   "start": "607200",
+   "end": "607314",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "atexit",
+   "start": "607316",
+   "end": "607369",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_go32_dpmi_lock_data",
+   "start": "607372",
+   "end": "607459",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_go32_dpmi_lock_code",
+   "start": "607460",
+   "end": "607547",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_go32_dpmi_chain_protected_mode_interrupt_vector_with_stack",
+   "start": "607548",
+   "end": "608044",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_go32_dpmi_allocate_iret_wrapper_with_stack",
+   "start": "608068",
+   "end": "608488",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "fgets",
+   "start": "608556",
+   "end": "608772",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "sscanf",
+   "start": "608776",
+   "end": "608842",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "getenv",
+   "start": "608844",
+   "end": "608934",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_int",
+   "start": "608936",
+   "end": "609062",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "strchr",
+   "start": "609080",
+   "end": "609121",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_get_volume_info",
+   "start": "609124",
+   "end": "609551",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_use_lfn",
+   "start": "609556",
+   "end": "609830",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "strncat",
+   "start": "609832",
+   "end": "609892",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__get_current_directory",
+   "start": "609896",
+   "end": "610085",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_fixpath",
+   "start": "610088",
+   "end": "610807",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "memmove",
+   "start": "610808",
+   "end": "610845",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "try",
+   "start": "610872",
+   "end": "611004",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "tmpnam",
+   "start": "611024",
+   "end": "611257",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "getw_body",
+   "start": "611276",
+   "end": "611392",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "pow",
+   "start": "611478",
+   "end": "611577",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "sin",
+   "start": "611612",
+   "end": "611631",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_get_dos_version",
+   "start": "611812",
+   "end": "612076",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "itox",
+   "start": "612080",
+   "end": "612154",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "show_call_frame",
+   "start": "612364",
+   "end": "612514",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "dump_selector",
+   "start": "612800",
+   "end": "612966",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "do_faulting_finish_message",
+   "start": "613140",
+   "end": "613930",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "signal",
+   "start": "613936",
+   "end": "613995",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "raise",
+   "start": "614132",
+   "end": "614343",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__djgpp_exception_toggle",
+   "start": "614500",
+   "end": "614765",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__djgpp_exception_setup",
+   "start": "614768",
+   "end": "615065",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__djgpp_set_ctrl_c",
+   "start": "615068",
+   "end": "615115",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_exit",
+   "start": "615116",
+   "end": "615155",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_write",
+   "start": "615160",
+   "end": "615393",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "fmod",
+   "start": "615396",
+   "end": "615426",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "strtol",
+   "start": "615428",
+   "end": "615809",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "strpbrk",
+   "start": "615812",
+   "end": "615877",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_go32_dpmi_allocate_real_mode_callback_retf_with_stack",
+   "start": "615896",
+   "end": "616223",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_go32_dpmi_allocate_real_mode_callback_iret_with_stack",
+   "start": "616244",
+   "end": "616575",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_go32_dpmi_free_real_mode_callback",
+   "start": "616596",
+   "end": "616646",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_get_protected_mode_interrupt_vector",
+   "start": "616648",
+   "end": "616691",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_set_protected_mode_interrupt_vector",
+   "start": "616692",
+   "end": "616735",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_allocate_dos_memory",
+   "start": "616736",
+   "end": "616792",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_physical_address_mapping",
+   "start": "616796",
+   "end": "616861",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_lock_linear_region",
+   "start": "616864",
+   "end": "616918",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_free_physical_address_mapping",
+   "start": "616920",
+   "end": "616962",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_allocate_ldt_descriptors",
+   "start": "616964",
+   "end": "616997",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_set_segment_base_address",
+   "start": "617000",
+   "end": "617042",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_set_segment_limit",
+   "start": "617044",
+   "end": "617086",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_free_ldt_descriptor",
+   "start": "617088",
+   "end": "617122",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_get_segment_base_address",
+   "start": "617124",
+   "end": "617167",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_unlock_linear_region",
+   "start": "617168",
+   "end": "617222",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__djgpp_nearptr_enable",
+   "start": "617224",
+   "end": "617318",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__djgpp_nearptr_disable",
+   "start": "617320",
+   "end": "617400",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "strtok",
+   "start": "617404",
+   "end": "617535",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_free_dos_memory",
+   "start": "617536",
+   "end": "617568",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_shell_command",
+   "start": "617660",
+   "end": "618340",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "plainsystem",
+   "start": "618372",
+   "end": "619031",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "check_for",
+   "start": "619032",
+   "end": "619096",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "system1",
+   "start": "619204",
+   "end": "619636",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__unquote",
+   "start": "619640",
+   "end": "619760",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "get_sym",
+   "start": "619768",
+   "end": "620111",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "remove",
+   "start": "622336",
+   "end": "622520",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "init_stack",
+   "start": "622524",
+   "end": "622683",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "push_dir",
+   "start": "622684",
+   "end": "622924",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "pop_dir",
+   "start": "622928",
+   "end": "622969",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "is_parent",
+   "start": "622972",
+   "end": "623060",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_dos_setfileattr",
+   "start": "624276",
+   "end": "624374",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_simulate_real_mode_procedure_retf",
+   "start": "624376",
+   "end": "624433",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_simulate_real_mode_interrupt",
+   "start": "624436",
+   "end": "624491",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_get_free_memory_information",
+   "start": "624492",
+   "end": "624526",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "fflush",
+   "start": "624532",
+   "end": "624659",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "gethostname",
+   "start": "624680",
+   "end": "624849",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "log10",
+   "start": "624852",
+   "end": "624860",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "random",
+   "start": "625672",
+   "end": "625808",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_set_coprocessor_emulation",
+   "start": "625812",
+   "end": "625850",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_detect_80387",
+   "start": "625852",
+   "end": "625926",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_control87",
+   "start": "625928",
+   "end": "625965",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_dxe_load",
+   "start": "625968",
+   "end": "626160",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "longjmp",
+   "start": "626164",
+   "end": "626276",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_get_version",
+   "start": "626280",
+   "end": "626334",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__movedata",
+   "start": "626336",
+   "end": "626376",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__putenv",
+   "start": "626380",
+   "end": "626991",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "c1xmalloc",
+   "start": "627024",
+   "end": "627065",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "far_strlen",
+   "start": "627068",
+   "end": "627097",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "atohex",
+   "start": "627100",
+   "end": "627148",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "new_arg",
+   "start": "627152",
+   "end": "627181",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "delete_arg",
+   "start": "627184",
+   "end": "627284",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "new_arglist",
+   "start": "627288",
+   "end": "627340",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "delete_arglist",
+   "start": "627344",
+   "end": "627399",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "parse_arg",
+   "start": "627412",
+   "end": "627618",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "parse_bytes",
+   "start": "627620",
+   "end": "627808",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "count_args",
+   "start": "627812",
+   "end": "627899",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "fill_args",
+   "start": "627900",
+   "end": "628063",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "expand_response_files",
+   "start": "628064",
+   "end": "628246",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "expand_wildcards",
+   "start": "628248",
+   "end": "628326",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__crt0_setup_arguments",
+   "start": "628328",
+   "end": "629560",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__main",
+   "start": "630976",
+   "end": "631040",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "cd_sendrequest_body",
+   "start": "631044",
+   "end": "631075",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "cd_getdriveletters_body",
+   "start": "631076",
+   "end": "631107",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__file_handle_set",
+   "start": "631300",
+   "end": "631484",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_filbuf",
+   "start": "631492",
+   "end": "631868",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__lseek",
+   "start": "631888",
+   "end": "631985",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_flsbuf",
+   "start": "631988",
+   "end": "632290",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "roundl",
+   "start": "637760",
+   "end": "638069",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "exponentl",
+   "start": "638072",
+   "end": "638276",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "isspeciall",
+   "start": "638288",
+   "end": "638373",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__alloc_file",
+   "start": "638380",
+   "end": "638540",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__open",
+   "start": "638544",
+   "end": "638757",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "putw_body",
+   "start": "638760",
+   "end": "638886",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dj_movedata",
+   "start": "638888",
+   "end": "638927",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__setmode",
+   "start": "638984",
+   "end": "639211",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__stricmp",
+   "start": "639212",
+   "end": "639290",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "ScreenSetCursor",
+   "start": "639292",
+   "end": "639330",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "ScreenGetCursor",
+   "start": "639332",
+   "end": "639383",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "ScreenPutChar",
+   "start": "639384",
+   "end": "639485",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "kbhit",
+   "start": "639488",
+   "end": "639567",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_doscan",
+   "start": "639568",
+   "end": "639596",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_instr",
+   "start": "641416",
+   "end": "641677",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_getccl",
+   "start": "641680",
+   "end": "641884",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "ScreenCols",
+   "start": "641888",
+   "end": "641915",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "ScreenRows",
+   "start": "641916",
+   "end": "641943",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "ScreenMode",
+   "start": "641944",
+   "end": "641970",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__findfirst",
+   "start": "641980",
+   "end": "642481",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__findnext",
+   "start": "642484",
+   "end": "642921",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__gettimeofday",
+   "start": "642924",
+   "end": "643139",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_get_real_mode_interrupt_vector",
+   "start": "643140",
+   "end": "643184",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_set_real_mode_interrupt_vector",
+   "start": "643188",
+   "end": "643232",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_get_processor_exception_handler_vector",
+   "start": "643236",
+   "end": "643279",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_set_processor_exception_handler_vector",
+   "start": "643280",
+   "end": "643323",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_allocate_real_mode_callback",
+   "start": "643324",
+   "end": "643388",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_free_real_mode_callback",
+   "start": "643392",
+   "end": "643431",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dpmi_get_segment_limit",
+   "start": "643432",
+   "end": "643449",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_dos_getdrive",
+   "start": "643452",
+   "end": "643488",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_preserve_fncase",
+   "start": "643500",
+   "end": "643552",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "msdos_toupper_fname",
+   "start": "643556",
+   "end": "643587",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_lfn_gen_short_fname",
+   "start": "643588",
+   "end": "643891",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__access",
+   "start": "643892",
+   "end": "644099",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__read",
+   "start": "644100",
+   "end": "644265",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__write",
+   "start": "644268",
+   "end": "644600",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__FSEXT_set_function",
+   "start": "644752",
+   "end": "644901",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__FSEXT_get_function",
+   "start": "644904",
+   "end": "644973",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__doserr_to_errno",
+   "start": "644976",
+   "end": "645006",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "strtod",
+   "start": "645032",
+   "end": "645419",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "talloc",
+   "start": "645420",
+   "end": "645440",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "check_talloc",
+   "start": "645444",
+   "end": "645483",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "direct_exec_tail",
+   "start": "645484",
+   "end": "647054",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_dos_exec",
+   "start": "647056",
+   "end": "647114",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "list_member",
+   "start": "647188",
+   "end": "647280",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "direct_exec",
+   "start": "647328",
+   "end": "647767",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "go32_exec",
+   "start": "647824",
+   "end": "649573",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dosexec_command_exec",
+   "start": "649616",
+   "end": "650349",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "script_exec",
+   "start": "650368",
+   "end": "651064",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dosexec_find_on_path",
+   "start": "651112",
+   "end": "651720",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__spawnve",
+   "start": "651724",
+   "end": "652176",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "fputs",
+   "start": "652180",
+   "end": "652459",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "strerror",
+   "start": "652476",
+   "end": "652666",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__fsync",
+   "start": "652668",
+   "end": "652764",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__chdir",
+   "start": "652768",
+   "end": "652976",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__getcwd",
+   "start": "652980",
+   "end": "653506",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dup",
+   "start": "653508",
+   "end": "653596",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__dup2",
+   "start": "653600",
+   "end": "653722",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__isatty",
+   "start": "653724",
+   "end": "653778",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_chmod",
+   "start": "653780",
+   "end": "653917",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__mkdir",
+   "start": "653920",
+   "end": "654068",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_rename",
+   "start": "654092",
+   "end": "654784",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__getdisk",
+   "start": "654788",
+   "end": "654814",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_truename",
+   "start": "654816",
+   "end": "655320",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "strrchr",
+   "start": "655324",
+   "end": "655361",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__file_tree_walk",
+   "start": "655372",
+   "end": "655809",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_dos_setfileattr_body",
+   "start": "655812",
+   "end": "655826",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_put_path2",
+   "start": "655856",
+   "end": "656050",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_open",
+   "start": "656052",
+   "end": "656268",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_read",
+   "start": "656272",
+   "end": "656493",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_close",
+   "start": "656496",
+   "end": "656592",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__crt0_glob_function",
+   "start": "656596",
+   "end": "656631",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "memchr",
+   "start": "656636",
+   "end": "656681",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__modfl",
+   "start": "656696",
+   "end": "656739",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__file_exists",
+   "start": "656740",
+   "end": "656786",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_creat",
+   "start": "656788",
+   "end": "657002",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_fwalk",
+   "start": "657004",
+   "end": "657067",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "detzcode",
+   "start": "657188",
+   "end": "657221",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "settzname",
+   "start": "657224",
+   "end": "657365",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "tzdir",
+   "start": "657392",
+   "end": "657522",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "tzload",
+   "start": "657552",
+   "end": "658523",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "getzname",
+   "start": "658628",
+   "end": "658672",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "getnum",
+   "start": "658676",
+   "end": "658777",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "getsecs",
+   "start": "658780",
+   "end": "658918",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "getoffset",
+   "start": "658920",
+   "end": "659002",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "getrule",
+   "start": "659004",
+   "end": "659197",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "transtime",
+   "start": "659200",
+   "end": "659715",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "tzparse",
+   "start": "659716",
+   "end": "660865",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "gmtload",
+   "start": "660868",
+   "end": "660910",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__tzset",
+   "start": "660916",
+   "end": "661093",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "tzsetwall",
+   "start": "661096",
+   "end": "661147",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "localsub",
+   "start": "661148",
+   "end": "661351",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "gmtsub",
+   "start": "661380",
+   "end": "661465",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "timesub",
+   "start": "661496",
+   "end": "661992",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "asctime",
+   "start": "662084",
+   "end": "662153",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "normalize",
+   "start": "662176",
+   "end": "662272",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "tmcomp",
+   "start": "662276",
+   "end": "662330",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "time2",
+   "start": "662332",
+   "end": "663043",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "time1",
+   "start": "663044",
+   "end": "663342",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "mktime",
+   "start": "663344",
+   "end": "663363",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_get_magic",
+   "start": "663364",
+   "end": "663820",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_is_executable",
+   "start": "663824",
+   "end": "664133",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__crlf2nl",
+   "start": "664136",
+   "end": "664182",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__sync",
+   "start": "664184",
+   "end": "664216",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__FSEXT_call_open_handlers",
+   "start": "664352",
+   "end": "664415",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "msdos_tolower_fname",
+   "start": "664416",
+   "end": "664436",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "add",
+   "start": "664440",
+   "end": "664578",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "glob_dirs",
+   "start": "664584",
+   "end": "665089",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "glob2",
+   "start": "665096",
+   "end": "666591",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__glob",
+   "start": "666612",
+   "end": "667059",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_strtold",
+   "start": "667092",
+   "end": "667499",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_file_time_stamp",
+   "start": "667500",
+   "end": "667607",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "_invent_inode",
+   "start": "667700",
+   "end": "668088",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "find_slash",
+   "start": "668092",
+   "end": "668129",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "rangematch",
+   "start": "668132",
+   "end": "668344",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "__fnmatch",
+   "start": "668352",
+   "end": "668841",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "qst",
+   "start": "668844",
+   "end": "669278",
+   "note": "unmeasured: the object is missing ()"
+  },
+  {
+   "name": "qsort",
+   "start": "669280",
+   "end": "669571",
+   "note": "unmeasured: the object is missing ()"
+  }
+ ],
+ "provenance": {
+  "measured_by": "the gate on the GitHub runners (ags-gate.yml)",
+  "run": "50585272923",
+  "artifact": "ags-gate-2.21",
+  "judge": "tools/judge.py OF THE REPOSITORY (with the shift1 fold)",
+  "repository": "boolforge/ags2_decomp"
+ }
+}

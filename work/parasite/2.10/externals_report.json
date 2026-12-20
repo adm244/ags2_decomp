@@ -1,0 +1,3493 @@
+{
+ "version": "2.10",
+ "base_version": "2.07",
+ "method": "the signature of the callee is matched between the base and the target image with the normalisation of tools/symtransfer.py (the addresses of the callees move independently of their callers, so an address transfer does not work: MEASURED, 0 of 337)",
+ "stats": {
+  "too_short": 6,
+  "not_in_the_base_image": 52,
+  "transferred": 348,
+  "no_match": 4
+ },
+ "targets": [
+  {
+   "target": 13556,
+   "resolved_name": "loadcompressed_allegro",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 13140,
+   "base_version": "2.07",
+   "base_confidence": 0.91
+  },
+  {
+   "target": 33028,
+   "resolved_name": "save_room_data_segment",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 32280,
+   "base_version": "2.07",
+   "base_confidence": 0.786
+  },
+  {
+   "target": 33648,
+   "resolved_name": "load_new_room",
+   "confidence": 0.925,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 32900,
+   "base_version": "2.07",
+   "base_confidence": 0.846
+  },
+  {
+   "target": 42308,
+   "resolved_name": "offset_over_inv",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 41468,
+   "base_version": "2.07",
+   "base_confidence": 0.985
+  },
+  {
+   "target": 48704,
+   "resolved_name": "update_invorder",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 47808,
+   "base_version": "2.07",
+   "base_confidence": 0.962
+  },
+  {
+   "target": 49672,
+   "resolved_name": "clear_sprite_list",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 48540,
+   "base_version": "2.07",
+   "base_confidence": 0.2
+  },
+  {
+   "target": 54836,
+   "resolved_name": "update_screen",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 53316,
+   "base_version": "2.07",
+   "base_confidence": 0.807
+  },
+  {
+   "target": 56996,
+   "resolved_name": "load_game_file",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 55200,
+   "base_version": "2.07",
+   "base_confidence": 0.834
+  },
+  {
+   "target": 62952,
+   "resolved_name": "DisplaySpeech",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 61164,
+   "base_version": "2.07",
+   "base_confidence": 0.822
+  },
+  {
+   "target": 73644,
+   "resolved_name": "run_event_block",
+   "confidence": 0.95,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 70196,
+   "base_version": "2.07",
+   "base_confidence": 0.961
+  },
+  {
+   "target": 75880,
+   "resolved_name": "is_pos_in_sprite",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 72392,
+   "base_version": "2.07",
+   "base_confidence": 0.969
+  },
+  {
+   "target": 81140,
+   "resolved_name": "stopmusic",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 77216,
+   "base_version": "2.07",
+   "base_confidence": 0.724
+  },
+  {
+   "target": 94552,
+   "resolved_name": "fget_long",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 89520,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 97356,
+   "resolved_name": "save_game",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 92316,
+   "base_version": "2.07",
+   "base_confidence": 0.984
+  },
+  {
+   "target": 101128,
+   "resolved_name": "__actual_invscreen",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 96136,
+   "base_version": "2.07",
+   "base_confidence": 0.998
+  },
+  {
+   "target": 109948,
+   "resolved_name": "mainloop",
+   "confidence": 0.975,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 104592,
+   "base_version": "2.07",
+   "base_confidence": 0.894
+  },
+  {
+   "target": 124216,
+   "resolved_name": "GameStruct",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 117752,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 127452,
+   "resolved_name": "roomstruct",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 120964,
+   "base_version": "2.07",
+   "base_confidence": 0.792
+  },
+  {
+   "target": 128260,
+   "resolved_name": "fixtof",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 121764,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128296,
+   "resolved_name": "fixtoi",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 121800,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128336,
+   "resolved_name": "_getpixel",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 121840,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128396,
+   "resolved_name": "_putpixel",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 121900,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128452,
+   "resolved_name": "bmp_read_line",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 121956,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128492,
+   "resolved_name": "bmp_write_line",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 121996,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128532,
+   "resolved_name": "clear_to_color",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 122036,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128724,
+   "resolved_name": "draw_sprite",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 122072,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128816,
+   "resolved_name": "rectfill",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 122164,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128876,
+   "resolved_name": "line",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 122224,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128936,
+   "resolved_name": "hline",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 122284,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128992,
+   "resolved_name": "putpixel",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 122340,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 129044,
+   "resolved_name": "getpixel",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 122392,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128816,
+   "resolved_name": "rectfill",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 132980,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128876,
+   "resolved_name": "line",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 137164,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 10088,
+   "resolved_name": "readheader",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 148968,
+   "base_version": "2.07",
+   "base_confidence": 0.2
+  },
+  {
+   "target": 128296,
+   "resolved_name": "fixtoi",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 218200,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128336,
+   "resolved_name": "_getpixel",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 218260,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128396,
+   "resolved_name": "_putpixel",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 218320,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128452,
+   "resolved_name": "bmp_read_line",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 218376,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 128492,
+   "resolved_name": "bmp_write_line",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 218416,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 129044,
+   "resolved_name": "getpixel",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 218456,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 94552,
+   "resolved_name": "fget_long",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 218644,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 514772,
+   "resolved_name": "execve",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 501640,
+   "base_version": "2.07",
+   "base_confidence": 0.296
+  },
+  {
+   "target": 514772,
+   "resolved_name": "execve",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 501780,
+   "base_version": "2.07",
+   "base_confidence": 0.296
+  },
+  {
+   "target": 667656,
+   "resolved_name": "xfree",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 654524,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 667736,
+   "resolved_name": "getpagesize",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 654604,
+   "base_version": "2.07",
+   "base_confidence": 0.5
+  },
+  {
+   "target": 676876,
+   "resolved_name": "setup_core_selector",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 663744,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 676932,
+   "resolved_name": "setup_screens",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 663800,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 677048,
+   "resolved_name": "setup_go32_info_block",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 663916,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 677188,
+   "resolved_name": "setup_environment",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 664056,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 677528,
+   "resolved_name": "__crt1_startup",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 664396,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 678512,
+   "resolved_name": "__djgpp_hw_exception",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 665380,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 679508,
+   "resolved_name": "fread",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 666376,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 679808,
+   "resolved_name": "fclose",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 666676,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 679980,
+   "resolved_name": "feof",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 666848,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 679996,
+   "resolved_name": "fseek",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 666864,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 680236,
+   "resolved_name": "fwrite",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 667104,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 680808,
+   "resolved_name": "fileno",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 667676,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 680828,
+   "resolved_name": "_bcopy",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 667696,
+   "base_version": "2.07",
+   "base_confidence": 0.004
+  },
+  {
+   "target": 680836,
+   "resolved_name": "malloc",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 667704,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 681056,
+   "resolved_name": "morecore",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 667924,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 681160,
+   "resolved_name": "free",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 668028,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 681208,
+   "resolved_name": "realloc",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 668076,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 681436,
+   "resolved_name": "vsprintf",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 668304,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 681492,
+   "resolved_name": "fputc",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 668360,
+   "base_version": "2.07",
+   "base_confidence": 0.5
+  },
+  {
+   "target": 681620,
+   "resolved_name": "fopen",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 668488,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 681932,
+   "resolved_name": "ftell",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 668800,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 682028,
+   "resolved_name": "fgetc",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 668896,
+   "base_version": "2.07",
+   "base_confidence": 0.5
+  },
+  {
+   "target": 682148,
+   "resolved_name": "ferror",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 669016,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 682164,
+   "resolved_name": "putw",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 669032,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 682220,
+   "resolved_name": "_bcopy",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 669088,
+   "base_version": "2.07",
+   "base_confidence": 0.004
+  },
+  {
+   "target": 682228,
+   "resolved_name": "memcpy",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 669096,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 682320,
+   "resolved_name": "memset",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 669124,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 682384,
+   "resolved_name": "sprintf",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 669188,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 682480,
+   "resolved_name": "printf",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 669284,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 682520,
+   "resolved_name": "exit",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 669324,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 682624,
+   "resolved_name": "strlwr",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 669428,
+   "base_version": "2.07",
+   "base_confidence": 0.5
+  },
+  {
+   "target": 682664,
+   "resolved_name": "_bcopy",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 669468,
+   "base_version": "2.07",
+   "base_confidence": 0.004
+  },
+  {
+   "target": 682672,
+   "resolved_name": "atoi",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 669476,
+   "base_version": "2.07",
+   "base_confidence": 0.5
+  },
+  {
+   "target": 682256,
+   "resolved_name": "getw",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 669496,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 682692,
+   "resolved_name": "puttext",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 669560,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 682808,
+   "resolved_name": "gettext",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 669676,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 682924,
+   "resolved_name": "gotoxy",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 669792,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 682988,
+   "resolved_name": "wherex",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 669856,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 683252,
+   "resolved_name": "textcolor",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 670120,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 683288,
+   "resolved_name": "textbackground",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 670156,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 683404,
+   "resolved_name": "_setcursortype",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 670272,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 683456,
+   "resolved_name": "setcursor",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 670324,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 667184,
+   "resolved_name": "chsize",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 670356,
+   "base_version": "2.07",
+   "base_confidence": 0.333
+  },
+  {
+   "target": 683632,
+   "resolved_name": "fillrow",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 670500,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 683736,
+   "resolved_name": "clrscr",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 670604,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 683924,
+   "resolved_name": "putch",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 670792,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 684200,
+   "resolved_name": "getche",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 671068,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 684236,
+   "resolved_name": "getch",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 671104,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 684292,
+   "resolved_name": "ungetch",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 671160,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 684332,
+   "resolved_name": "_conio_kbhit",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 671200,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 684560,
+   "resolved_name": "delline",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 671428,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 684844,
+   "resolved_name": "cputs",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 671712,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 685304,
+   "resolved_name": "cprintf",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 672172,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 685632,
+   "resolved_name": "_gettextinfo",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 672500,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 685736,
+   "resolved_name": "gettextinfo",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 672604,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 685780,
+   "resolved_name": "getvideomode",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 672648,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 685820,
+   "resolved_name": "bell",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 672688,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 685848,
+   "resolved_name": "get_screenattrib",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 672716,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 686072,
+   "resolved_name": "set_scan_lines_and_font",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 672940,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 686168,
+   "resolved_name": "maybe_create_8x10_font",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 673036,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 686380,
+   "resolved_name": "load_8x10_font",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 673248,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 686452,
+   "resolved_name": "set_scan_lines_and_8x10_font",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 673320,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 686952,
+   "resolved_name": "gppconio_init",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 673820,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 687084,
+   "resolved_name": "abs",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 673952,
+   "base_version": "2.07",
+   "base_confidence": 0.5
+  },
+  {
+   "target": 687100,
+   "resolved_name": "strcat",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 673968,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 687148,
+   "resolved_name": "_bcopy",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 674016,
+   "base_version": "2.07",
+   "base_confidence": 0.004
+  },
+  {
+   "target": 687156,
+   "resolved_name": "_bcopy",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 674024,
+   "base_version": "2.07",
+   "base_confidence": 0.004
+  },
+  {
+   "target": 687164,
+   "resolved_name": "calloc",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 674032,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 687272,
+   "resolved_name": "strstr",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 674080,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 687364,
+   "resolved_name": "strnicmp",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 674172,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 687452,
+   "resolved_name": "delay",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 674260,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 687540,
+   "resolved_name": "rand",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 674348,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 687656,
+   "resolved_name": "srand",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 674464,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 687680,
+   "resolved_name": "strncpy",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 674488,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 687740,
+   "resolved_name": "gettime",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 674548,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 687796,
+   "resolved_name": "_dos_getdiskfree",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 674604,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 687912,
+   "resolved_name": "atexit",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 674720,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 687968,
+   "resolved_name": "time",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 674776,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 688020,
+   "resolved_name": "_go32_dpmi_lock_data",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 674828,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 688108,
+   "resolved_name": "_go32_dpmi_lock_code",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 674916,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 688196,
+   "resolved_name": "_go32_dpmi_chain_protected_mode_interrupt_vector_with_stack",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 675004,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 688716,
+   "resolved_name": "_go32_dpmi_allocate_iret_wrapper_with_stack",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 675524,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 689204,
+   "resolved_name": "fgets",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 676012,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 689424,
+   "resolved_name": "sscanf",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 676232,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 689492,
+   "resolved_name": "getenv",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 676300,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 689584,
+   "resolved_name": "fprintf",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 676392,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 689716,
+   "resolved_name": "__dpmi_int",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 676524,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 687212,
+   "resolved_name": "strncmp",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 676668,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 689860,
+   "resolved_name": "_get_volume_info",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 676728,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 690568,
+   "resolved_name": "strncat",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 677436,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 690632,
+   "resolved_name": "__get_current_directory",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 677500,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 690824,
+   "resolved_name": "_fixpath",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 677692,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 691544,
+   "resolved_name": "memmove",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 678412,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 691584,
+   "resolved_name": "strchr",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 678452,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 691628,
+   "resolved_name": "_bcopy",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 678496,
+   "base_version": "2.07",
+   "base_confidence": 0.004
+  },
+  {
+   "target": 691636,
+   "resolved_name": "_bcopy",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 678504,
+   "base_version": "2.07",
+   "base_confidence": 0.004
+  },
+  {
+   "target": 691644,
+   "resolved_name": "_bcopy",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 678512,
+   "base_version": "2.07",
+   "base_confidence": 0.004
+  },
+  {
+   "target": 691652,
+   "resolved_name": "try",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 678520,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 692040,
+   "resolved_name": "_bcopy",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 678908,
+   "base_version": "2.07",
+   "base_confidence": 0.004
+  },
+  {
+   "target": 692048,
+   "resolved_name": "_bcopy",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 678916,
+   "base_version": "2.07",
+   "base_confidence": 0.004
+  },
+  {
+   "target": 682028,
+   "resolved_name": "fgetc",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 678924,
+   "base_version": "2.07",
+   "base_confidence": 0.5
+  },
+  {
+   "target": 692184,
+   "resolved_name": "__pow2",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 679052,
+   "base_version": "2.07",
+   "base_confidence": 0.824
+  },
+  {
+   "target": 692240,
+   "resolved_name": "pow",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 679108,
+   "base_version": "2.07",
+   "base_confidence": 0.857
+  },
+  {
+   "target": 692258,
+   "resolved_name": "pow",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 679126,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 692368,
+   "resolved_name": "sin",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 679236,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 692836,
+   "resolved_name": "itox",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 679704,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 693120,
+   "resolved_name": "show_call_frame",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 679988,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 693556,
+   "resolved_name": "dump_selector",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 680424,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 694692,
+   "resolved_name": "signal",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 681560,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 694888,
+   "resolved_name": "raise",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 681756,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 695256,
+   "resolved_name": "__djgpp_exception_toggle",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 682124,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 695524,
+   "resolved_name": "__djgpp_exception_setup",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 682392,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 695824,
+   "resolved_name": "__djgpp_set_ctrl_c",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 682692,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 695872,
+   "resolved_name": "_exit",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 682740,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 695916,
+   "resolved_name": "_write",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 682784,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 696152,
+   "resolved_name": "fmod",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 683020,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 696184,
+   "resolved_name": "strtol",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 683052,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 696568,
+   "resolved_name": "strpbrk",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 683436,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 696636,
+   "resolved_name": "atof",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 683504,
+   "base_version": "2.07",
+   "base_confidence": 0.333
+  },
+  {
+   "target": 696652,
+   "resolved_name": "_go32_dpmi_allocate_real_mode_callback_retf_with_stack",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 683520,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 688696,
+   "resolved_name": "_go32_dpmi_chain_protected_mode_interrupt_vector",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 683848,
+   "base_version": "2.07",
+   "base_confidence": 0.333
+  },
+  {
+   "target": 697000,
+   "resolved_name": "_go32_dpmi_allocate_real_mode_callback_iret_with_stack",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 683868,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 697352,
+   "resolved_name": "_go32_dpmi_free_real_mode_callback",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 684220,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 697404,
+   "resolved_name": "__dpmi_get_protected_mode_interrupt_vector",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 684272,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 697448,
+   "resolved_name": "__dpmi_set_protected_mode_interrupt_vector",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 684316,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 697492,
+   "resolved_name": "__dpmi_allocate_dos_memory",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 684360,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 697552,
+   "resolved_name": "__dpmi_physical_address_mapping",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 684420,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 697620,
+   "resolved_name": "__dpmi_lock_linear_region",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 684488,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 697676,
+   "resolved_name": "__dpmi_free_physical_address_mapping",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 684544,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 697720,
+   "resolved_name": "__dpmi_allocate_ldt_descriptors",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 684588,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 697756,
+   "resolved_name": "__dpmi_set_segment_base_address",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 684624,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 697800,
+   "resolved_name": "__dpmi_set_segment_limit",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 684668,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 697844,
+   "resolved_name": "__dpmi_free_ldt_descriptor",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 684712,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 697880,
+   "resolved_name": "__dpmi_get_segment_base_address",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 684748,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 697924,
+   "resolved_name": "__dpmi_unlock_linear_region",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 684792,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 697980,
+   "resolved_name": "__djgpp_nearptr_enable",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 684848,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 698076,
+   "resolved_name": "__djgpp_nearptr_disable",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 684944,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 698160,
+   "resolved_name": "strtok",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 685028,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 698292,
+   "resolved_name": "__dpmi_free_dos_memory",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 685160,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 698328,
+   "resolved_name": "abort",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 685196,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 699152,
+   "resolved_name": "plainsystem",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 686020,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 699812,
+   "resolved_name": "check_for",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 686680,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 700420,
+   "resolved_name": "__unquote",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 687288,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 703116,
+   "resolved_name": "remove",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 689984,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 703304,
+   "resolved_name": "init_stack",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 690172,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 703464,
+   "resolved_name": "push_dir",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 690332,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 703708,
+   "resolved_name": "pop_dir",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 690576,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 703752,
+   "resolved_name": "is_parent",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 690620,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 705056,
+   "resolved_name": "_dos_setfileattr",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 691924,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 705156,
+   "resolved_name": "__dpmi_simulate_real_mode_procedure_retf",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 692024,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 705216,
+   "resolved_name": "__dpmi_simulate_real_mode_interrupt",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 692084,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 705272,
+   "resolved_name": "__dpmi_get_free_memory_information",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 692140,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 705312,
+   "resolved_name": "fflush",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 692180,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 705440,
+   "resolved_name": "_bcopy",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 692308,
+   "base_version": "2.07",
+   "base_confidence": 0.004
+  },
+  {
+   "target": 705632,
+   "resolved_name": "log10",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 692500,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 705644,
+   "resolved_name": "init_dirent_table",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 692512,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 706088,
+   "resolved_name": "get_inode_from_sda",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 692956,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 708308,
+   "resolved_name": "stat",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 695176,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 708504,
+   "resolved_name": "longjmp",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 695372,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 708620,
+   "resolved_name": "strdup",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 695488,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 708696,
+   "resolved_name": "strtoul",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 695564,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 709040,
+   "resolved_name": "itoa",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 695908,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 709244,
+   "resolved_name": "strtod",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 696112,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 709632,
+   "resolved_name": "setjmp",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 696500,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 710528,
+   "resolved_name": "random",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 697396,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 710668,
+   "resolved_name": "__dpmi_set_coprocessor_emulation",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 697536,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 710708,
+   "resolved_name": "_detect_80387",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 697576,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 710784,
+   "resolved_name": "_control87",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 697652,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 710824,
+   "resolved_name": "_dxe_load",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 697692,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 711020,
+   "resolved_name": "__dpmi_get_version",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 697888,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 711076,
+   "resolved_name": "__movedata",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 697944,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 711120,
+   "resolved_name": "__putenv",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 697988,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 711808,
+   "resolved_name": "far_strlen",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 698676,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 711840,
+   "resolved_name": "atohex",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 698708,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 711892,
+   "resolved_name": "new_arg",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 698760,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 711924,
+   "resolved_name": "delete_arg",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 698792,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 712028,
+   "resolved_name": "new_arglist",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 698896,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 712084,
+   "resolved_name": "delete_arglist",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 698952,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 712360,
+   "resolved_name": "parse_bytes",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 699228,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 712552,
+   "resolved_name": "count_args",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 699420,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 712640,
+   "resolved_name": "fill_args",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 699508,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 712804,
+   "resolved_name": "expand_response_files",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 699672,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 712988,
+   "resolved_name": "expand_wildcards",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 699856,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 713068,
+   "resolved_name": "__crt0_setup_arguments",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 699936,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 715716,
+   "resolved_name": "__main",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 702584,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 715784,
+   "resolved_name": "__dosmemput",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 702652,
+   "base_version": "2.07",
+   "base_confidence": 0.25
+  },
+  {
+   "target": 715816,
+   "resolved_name": "__dosmemget",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 702684,
+   "base_version": "2.07",
+   "base_confidence": 0.25
+  },
+  {
+   "target": 715871,
+   "resolved_name": "_int86",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 702739,
+   "base_version": "2.07",
+   "base_confidence": 0.967
+  },
+  {
+   "target": 716040,
+   "resolved_name": "__file_handle_set",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 702908,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 716232,
+   "resolved_name": "_filbuf",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 703100,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 684372,
+   "resolved_name": "cfree",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 703480,
+   "base_version": "2.07",
+   "base_confidence": 0.25
+  },
+  {
+   "target": 716628,
+   "resolved_name": "__lseek",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 703496,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 716728,
+   "resolved_name": "_flsbuf",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 703596,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 720604,
+   "resolved_name": "cvtl",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 707472,
+   "base_version": "2.07",
+   "base_confidence": 0.853
+  },
+  {
+   "target": 722500,
+   "resolved_name": "roundl",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 709368,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 722812,
+   "resolved_name": "exponentl",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 709680,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 723120,
+   "resolved_name": "__alloc_file",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 709988,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 723284,
+   "resolved_name": "__open",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 710152,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 681492,
+   "resolved_name": "fputc",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 710368,
+   "base_version": "2.07",
+   "base_confidence": 0.5
+  },
+  {
+   "target": 723628,
+   "resolved_name": "__dj_movedata",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 710496,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 723720,
+   "resolved_name": "__setmode",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 710588,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 723948,
+   "resolved_name": "__stricmp",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 710816,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 724028,
+   "resolved_name": "ScreenSetCursor",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 710896,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 724068,
+   "resolved_name": "ScreenGetCursor",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 710936,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 724120,
+   "resolved_name": "ScreenPutChar",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 710988,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 724224,
+   "resolved_name": "kbhit",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 711092,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 724304,
+   "resolved_name": "_doscan",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 711172,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 726152,
+   "resolved_name": "_instr",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 713020,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 726416,
+   "resolved_name": "_getccl",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 713284,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 726624,
+   "resolved_name": "ScreenCols",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 713492,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 726652,
+   "resolved_name": "ScreenRows",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 713520,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 726680,
+   "resolved_name": "ScreenMode",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 713548,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 727220,
+   "resolved_name": "__findnext",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 714088,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 727660,
+   "resolved_name": "__gettimeofday",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 714528,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 727876,
+   "resolved_name": "__dpmi_get_real_mode_interrupt_vector",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 714744,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 727924,
+   "resolved_name": "__dpmi_set_real_mode_interrupt_vector",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 714792,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 727972,
+   "resolved_name": "__dpmi_get_processor_exception_handler_vector",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 714840,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 728016,
+   "resolved_name": "__dpmi_set_processor_exception_handler_vector",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 714884,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 728060,
+   "resolved_name": "__dpmi_allocate_real_mode_callback",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 714928,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 728128,
+   "resolved_name": "__dpmi_free_real_mode_callback",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 714996,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 728168,
+   "resolved_name": "__dpmi_get_segment_limit",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 715036,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 728188,
+   "resolved_name": "_dos_getdrive",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 715056,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 728292,
+   "resolved_name": "msdos_toupper_fname",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 715160,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 728324,
+   "resolved_name": "_lfn_gen_short_fname",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 715192,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 728628,
+   "resolved_name": "__access",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 715496,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 728836,
+   "resolved_name": "__read",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 715704,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 729004,
+   "resolved_name": "__write",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 715872,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 729488,
+   "resolved_name": "__FSEXT_set_function",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 716356,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 729640,
+   "resolved_name": "__FSEXT_get_function",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 716508,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 729712,
+   "resolved_name": "__doserr_to_errno",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 716580,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 729744,
+   "resolved_name": "talloc",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 716612,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 729768,
+   "resolved_name": "check_talloc",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 716636,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 729808,
+   "resolved_name": "direct_exec_tail",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 716676,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 731380,
+   "resolved_name": "_dos_exec",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 718248,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 731608,
+   "resolved_name": "_is_unixy_shell",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 718476,
+   "base_version": "2.07",
+   "base_confidence": 0.5
+  },
+  {
+   "target": 731608,
+   "resolved_name": "_is_unixy_shell",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 718496,
+   "base_version": "2.07",
+   "base_confidence": 0.5
+  },
+  {
+   "target": 732148,
+   "resolved_name": "go32_exec",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 719016,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 734692,
+   "resolved_name": "script_exec",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 721560,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 736048,
+   "resolved_name": "__spawnve",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 722916,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 736504,
+   "resolved_name": "fputs",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 723372,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 736800,
+   "resolved_name": "strerror",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 723668,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 736992,
+   "resolved_name": "__fsync",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 723860,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 737092,
+   "resolved_name": "__chdir",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 723960,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 737304,
+   "resolved_name": "__getcwd",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 724172,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 737832,
+   "resolved_name": "__dup",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 724700,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 737924,
+   "resolved_name": "__dup2",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 724792,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 738048,
+   "resolved_name": "__isatty",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 724916,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 738104,
+   "resolved_name": "_chmod",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 724972,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 738244,
+   "resolved_name": "__mkdir",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 725112,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 738416,
+   "resolved_name": "_rename",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 725284,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 739112,
+   "resolved_name": "__getdisk",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 725980,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 739140,
+   "resolved_name": "_truename",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 726008,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 739648,
+   "resolved_name": "strrchr",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 726516,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 739696,
+   "resolved_name": "__file_tree_walk",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 726564,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 696636,
+   "resolved_name": "atof",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 727004,
+   "base_version": "2.07",
+   "base_confidence": 0.333
+  },
+  {
+   "target": 740376,
+   "resolved_name": "_file_time_stamp",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 727244,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 740576,
+   "resolved_name": "_invent_inode",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 727444,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 740968,
+   "resolved_name": "getegid",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 727836,
+   "base_version": "2.07",
+   "base_confidence": 0.25
+  },
+  {
+   "target": 740968,
+   "resolved_name": "getegid",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 727848,
+   "base_version": "2.07",
+   "base_confidence": 0.25
+  },
+  {
+   "target": 740992,
+   "resolved_name": "_is_remote_drive",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 727860,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 741144,
+   "resolved_name": "_get_magic",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 728012,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 741604,
+   "resolved_name": "_is_executable",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 728472,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 741916,
+   "resolved_name": "memchr",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 728784,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 741964,
+   "resolved_name": "_open",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 728832,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 742184,
+   "resolved_name": "_read",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 729052,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 742408,
+   "resolved_name": "_close",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 729276,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 742508,
+   "resolved_name": "__crt0_glob_function",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 729376,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 667736,
+   "resolved_name": "getpagesize",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 729416,
+   "base_version": "2.07",
+   "base_confidence": 0.5
+  },
+  {
+   "target": 742560,
+   "resolved_name": "__modfl",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 729428,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 742604,
+   "resolved_name": "__file_exists",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 729472,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 742652,
+   "resolved_name": "_creat",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 729520,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 742868,
+   "resolved_name": "_fwalk",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 729736,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 696636,
+   "resolved_name": "atof",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 729900,
+   "base_version": "2.07",
+   "base_confidence": 0.333
+  },
+  {
+   "target": 743088,
+   "resolved_name": "settzname",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 729956,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 743416,
+   "resolved_name": "tzload",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 730284,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 744540,
+   "resolved_name": "getnum",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 731408,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 744644,
+   "resolved_name": "getsecs",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 731512,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 744784,
+   "resolved_name": "getoffset",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 731652,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 744868,
+   "resolved_name": "getrule",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 731736,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 745064,
+   "resolved_name": "transtime",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 731932,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 745580,
+   "resolved_name": "tzparse",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 732448,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 746732,
+   "resolved_name": "gmtload",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 733600,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 746960,
+   "resolved_name": "tzsetwall",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 733828,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 747012,
+   "resolved_name": "localsub",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 733880,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 747216,
+   "resolved_name": "localtime",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 734084,
+   "base_version": "2.07",
+   "base_confidence": 0.5
+  },
+  {
+   "target": 747244,
+   "resolved_name": "gmtsub",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 734112,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 747360,
+   "resolved_name": "timesub",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 734228,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 748040,
+   "resolved_name": "normalize",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 734908,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 748140,
+   "resolved_name": "tmcomp",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 735008,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 748196,
+   "resolved_name": "time2",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 735064,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 748908,
+   "resolved_name": "time1",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 735776,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 749208,
+   "resolved_name": "mktime",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 736076,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 749228,
+   "resolved_name": "__crlf2nl",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 736096,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 749276,
+   "resolved_name": "__sync",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 736144,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 749444,
+   "resolved_name": "__FSEXT_call_open_handlers",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 736312,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 749508,
+   "resolved_name": "msdos_tolower_fname",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 736376,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 749532,
+   "resolved_name": "add",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 736400,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 749676,
+   "resolved_name": "glob_dirs",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 736544,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 751704,
+   "resolved_name": "__glob",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 738572,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 752592,
+   "resolved_name": "find_slash",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 739460,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 752632,
+   "resolved_name": "rangematch",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 739500,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 753344,
+   "resolved_name": "qst",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 740212,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  },
+  {
+   "target": 753780,
+   "resolved_name": "qsort",
+   "confidence": 1.0,
+   "status": "transferred",
+   "method": "the signature of the callee, normalised like symtransfer",
+   "base_target": 740648,
+   "base_version": "2.07",
+   "base_confidence": 1.0
+  }
+ ]
+}
