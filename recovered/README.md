@@ -16,6 +16,15 @@ string plainly. The editor/game exe of the same build unpack to byte-identical i
 
 ## Builds held here
 
+Correction, 2026-12-20: this directory has grown since the first recovery batch
+described below. It now holds **50 build directories with 56 executables**
+(128,756,026 bytes), not the 12 files of the first batch. The authoritative
+per-binary measurement — build number, compile date, sha256 and the release each
+build belongs to — is `research/build_numbers.md` (data:
+`research/build_numbers.json`), and it lists every file of this directory.
+The table below is the first recovery batch, with the provenance of each file.
+
+
 | file | build | compiled | bytes | sha256 | source |
 |---|---|---|---|---|---|
 | `recovered/2.07.064/ac.exe` | 2.07.064 | Apr 24 2000 at 22:17:34 | 969728 | `aee7b3837a4fa778eafc12a8f896123f52bf77ec86beb9bc6189825342995471` | adventure-game.zip → AC.EXE (DJP 1.07 → LZO1X unpacked) |
@@ -31,7 +40,9 @@ string plainly. The editor/game exe of the same build unpack to byte-identical i
 | `recovered/2.50.395/isn.exe` | 2.50.395 | Sep 22 2002 at 13:17:51 | 7932669 | `8ad7e209f36c622122a2c033d9a076d67d5e7746c4b2ca45f37c789db551b270` | isn-kill.zip → ISN.exe (raw PE, no wrapper) |
 | `recovered/2.53.466/MAGS.exe` | 2.53.466 | Dec 17 2002 at 21:03:18 | 6489870 | `3feef96b6a204d35bd29630aa95d8a53ec11cdae2731de9d8b859c32cd7b9735` | a-xmas-eve-tale.zip → MAGS.exe (raw PE, no wrapper) |
 
-Total 27,030,633 bytes (12 files, 11 distinct builds). Nothing here is over 50 MB, so nothing was skipped.
+Total 27,030,633 bytes (12 files, 11 distinct builds) for this first batch. The directory as a
+whole now holds 56 executables in 50 build directories, 128,756,026 bytes; nothing in it is over
+50 MB, so nothing was skipped. The full measurement is `research/build_numbers.md`.
 
 Notes:
 - 2.14.118 is a candidate for **2.14 SR-4**: the compile date (2001-02-08) sits one day after the

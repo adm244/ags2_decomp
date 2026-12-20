@@ -10,6 +10,10 @@ All probes below were run on 2026-12-20 unless stated otherwise.
 - We held 29 of the 43 at the start of this turn. A parallel sweep produced 2.11.090 (2.11 SR-2) during this turn, so coverage is now 30 of 43.
 - NEW builds downloaded by this turn: 0.
 - Still missing: 13 (2.05 base, 2.05 SR-1, 2.06 base, 2.07 SR-1, 2.11 SR-1, 2.13 base, 2.13 SR-1, 2.13 SR-2, 2.13 SR-3, 2.14 SR-1, 2.14 SR-2, 2.14 SR-3, 2.15 SR-1). Or 14 if the parallel 2.11.090 find is not counted.
+- Correction, later on 2026-12-20: 2.14 SR-3 was recovered after this report was written, as
+  build 2.14.115 (compiled Feb 4 2001 at 14:45:57, the published SR-3 date), held under
+  `recovered/2.14.115/`. The list below counts it as missing; it is not missing any more.
+  The authoritative build number of every binary we hold is `research/build_numbers.md`.
 - 2.13 is confirmed to exist officially (base on 2000-11-28 plus SR-1, SR-2, SR-3). The earlier claim that 2.13 was absent after the 811-item executable sweep is a coverage statement about that sweep, not proof of non-existence. No 2.13 executable appeared among the 196 game executables that sweep actually unpacked, and no 2.13 archive exists on archive.org or in the AGS Archives mirror.
 - Root cause for the remaining 13: these builds were never carried by AGS Archives (proved by the AGS Archives torrent inventory and the 30 archive.org ags-v2 items), they are absent from archive.org search, and the only known copies were on the original AGS site and mirrors that are now dead, with the Wayback Machine unreachable from this sandbox today (Google translate proxy returns its captcha/429 page for any web.archive.org target).
 
@@ -57,7 +61,7 @@ Dates are as published (S1; S2 corroborates every date shown). "File" is the nam
 | 25 | 2.14 | 2001-01-01 | ags_214.zip | 2.14.110 | yes (recovered) |
 | 26 | 2.14 SR-1 | 2001-01-27 | no file name listed | not measured | NO |
 | 27 | 2.14 SR-2 | 2001-02-01 | ags_214_sr2.zip | not measured | NO |
-| 28 | 2.14 SR-3 | 2001-02-04 | ags_214_sr3.zip | not measured | NO |
+| 28 | 2.14 SR-3 | 2001-02-04 | ags_214_sr3.zip | 2.14.115 (compiled 2001-02-04) | yes (recovered after this report was written; the compile date is the published SR-3 date) |
 | 29 | 2.14 SR-4 | 2001-02-07 | ags_214_sr4.zip | 2.14.118 (compiled 2001-02-08) | yes (recovered; one-day compile-date offset, label is a candidate) |
 | 30 | 2.14 SR-5 | 2001-02-14 | ags_214_sr5.zip | 2.14.119 | yes |
 | 31 | 2.15 | 2001-02-22 | ags_215.zip | 2.15.124 | yes (recovered) |
@@ -202,10 +206,11 @@ Held before this turn: 29 of 43. Missing before this turn: 14.
 10. 2.13 SR-3 (2000-12-23)
 11. 2.14 SR-1 (2001-01-27)
 12. 2.14 SR-2 (2001-02-01)
-13. 2.14 SR-3 (2001-02-04)
+13. 2.14 SR-3 (2001-02-04) - RECOVERED after this report was written, as build 2.14.115 (compiled Feb 4 2001 14:45:57), held under `recovered/2.14.115/`.
 14. 2.15 SR-1 (2001-02-28)
 
-After the parallel recovery of 2.11 SR-2, 13 remain missing. Note that three of them (2.05 base, 2.06 base, 2.11 SR-1) were not on the owner's original known-missing list; they were added by this diff.
+After the parallel recovery of 2.11 SR-2, 13 remain missing (12 after the later recovery of
+2.14 SR-3). Note that three of them (2.05 base, 2.06 base, 2.11 SR-1) were not on the owner's original known-missing list; they were added by this diff.
 
 ### 2.4 On the "2.13 absent" claim
 
@@ -288,7 +293,7 @@ Every missing build was checked by (a) the archive.org catalogue queries and (b)
 | 2.13 SR-3 | no | no | 404/000 | {} | still missing |
 | 2.14 SR-1 | no | no | 404/000 | {} | still missing |
 | 2.14 SR-2 | no (ags-v2_1_4 is SR-5) | no | 404/000 | {} | still missing |
-| 2.14 SR-3 | no | no | 404/000 | {} | still missing |
+| 2.14 SR-3 | no | no | 404/000 | {} | recovered later the same day as 2.14.115 |
 | 2.15 SR-1 | no (ags-v2_1_5 is SR-3) | no | 404/000 | {} | still missing |
 
 "404/000" means: 404 on agagames/planetgargoyle/adventuregamestudio.co.uk, 200-with-parked-page on agsarchives.com, and connection failure on adventurestockpile. "{}" is what the availability API returns for "no snapshot"; a 429 entry means the Google translate hop was rate-limited at the time.
