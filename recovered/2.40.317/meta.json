@@ -1,0 +1,17 @@
+{
+ "build": "2.40.317",
+ "compiled": [
+  "Jul 11 2002 at 22:33:52[Ru"
+ ],
+ "source_member": "Compiled/town.exe",
+ "archive": "losttape.zip",
+ "archive_sha256": "01913cdf5281d24765330058bf52c389b1c0ab9cf247cf4294ffbaea9ba4c7f7",
+ "canonical": "https://archive.org/download/the-lost-tape/losttape.zip",
+ "mirror_url": "https://dn711403.ca.archive.org/0/items/the-lost-tape/losttape.zip",
+ "saved_as": "/workspace/dl/missing3/2.40.317/town.exe",
+ "saved_kind": "raw",
+ "raw_size": 1492822,
+ "raw_sha256": "cedb5169aff9a226fc717aa3980953648bfcb1095a84b47b16d2b9d7e31f82b3",
+ "saved_size": 1492822,
+ "saved_sha256": "cedb5169aff9a226fc717aa3980953648bfcb1095a84b47b16d2b9d7e31f82b3"
+}

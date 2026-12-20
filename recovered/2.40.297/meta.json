@@ -1,0 +1,17 @@
+{
+ "build": "2.40.297",
+ "compiled": [
+  "Jun 23 2002 at 23:56:00[Ru"
+ ],
+ "source_member": "sq2vgademo.exe",
+ "archive": "Tierra_Space_Quest_2_demo.zip",
+ "archive_sha256": "e45d1d0cff8acb1023de30dbc562f68e41bcecfb724ffa5363beed0d22df2761",
+ "canonical": "https://archive.org/download/tierra-space-quest-2-demo/Tierra_Space_Quest_2_demo.zip",
+ "mirror_url": "https://dn711105.ca.archive.org/0/items/tierra-space-quest-2-demo/Tierra_Space_Quest_2_demo.zip",
+ "saved_as": "/workspace/dl/missing3/2.40.297/sq2vgademo.exe",
+ "saved_kind": "raw",
+ "raw_size": 4007953,
+ "raw_sha256": "b4d4e30a3a5bfd730d6225af4118b511d6fc65fd6081dd56912799b23f12c38c",
+ "saved_size": 4007953,
+ "saved_sha256": "b4d4e30a3a5bfd730d6225af4118b511d6fc65fd6081dd56912799b23f12c38c"
+}

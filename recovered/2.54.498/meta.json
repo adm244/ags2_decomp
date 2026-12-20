@@ -1,0 +1,17 @@
+{
+ "build": "2.54.498",
+ "compiled": [
+  "Feb 16 2003 at 20:10:44"
+ ],
+ "source_member": "RQ2.exe",
+ "archive": "RQ2.zip",
+ "drive_path": "RQ2.zip",
+ "drive_id": "15XrIkGUrVK5N8_mVzFCSvtraFeORukpw",
+ "archive_sha256": "ae957ee76b83b6c5f0d89994ad44eaecb9f1ed2c9c3fd937881f0d94b967e315",
+ "saved_as": "/workspace/dl/missing6/2.54.498/rq2.exe",
+ "saved_kind": "raw",
+ "raw_size": 4192097,
+ "raw_sha256": "1c408a7dc05047a5467011379ee0b888569710e4994ccaeaebd20559a8c9b1af",
+ "saved_size": 4192097,
+ "saved_sha256": "1c408a7dc05047a5467011379ee0b888569710e4994ccaeaebd20559a8c9b1af"
+}

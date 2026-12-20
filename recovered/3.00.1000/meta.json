@@ -1,0 +1,15 @@
+{
+ "build": "3.00.1000",
+ "compiled": [],
+ "source_member": "Wisp.exe",
+ "archive": "Wisp.zip",
+ "drive_path": "Wisp.zip",
+ "drive_id": "1Ltwfx4gEmBt20LcSqXL6b15dDJ2CDpp-",
+ "archive_sha256": "5f4f0b9c6af23d1d66c5aed08e53826f3123ff4c203305146438c1214481bde5",
+ "saved_as": "/workspace/dl/missing6/3.00.1000/wisp.exe",
+ "saved_kind": "raw",
+ "raw_size": 2090032,
+ "raw_sha256": "5449df46253cb9e6c5e7165ca920ab6d6a9f1ea1bc04d462396e23e0ad28e9f0",
+ "saved_size": 2090032,
+ "saved_sha256": "5449df46253cb9e6c5e7165ca920ab6d6a9f1ea1bc04d462396e23e0ad28e9f0"
+}

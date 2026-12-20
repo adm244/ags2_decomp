@@ -1,0 +1,17 @@
+{
+ "build": "2.72.915",
+ "compiled": [
+  "May 13 2006 at 23:02:19"
+ ],
+ "source_member": "asl.exe",
+ "archive": "ASL.zip",
+ "drive_path": "ASL.zip",
+ "drive_id": "1Npi1kYYJ6odqRXx5ToMsGoSyQzQBbZmI",
+ "archive_sha256": "2e14ce9928073c60fa477043c233a78b4a0bbbf05cf0bbbd8737bf670a57f21f",
+ "saved_as": "/workspace/dl/missing6/2.72.915/asl.exe",
+ "saved_kind": "raw",
+ "raw_size": 2749868,
+ "raw_sha256": "a67dbad6182853e00d9f7bdedda7fd0b37c0a11b91ed42b278f9a865cfa5078a",
+ "saved_size": 2749868,
+ "saved_sha256": "a67dbad6182853e00d9f7bdedda7fd0b37c0a11b91ed42b278f9a865cfa5078a"
+}

@@ -1,0 +1,15 @@
+{
+ "build": "3.12.1074",
+ "compiled": [],
+ "source_member": "Cellar.exe",
+ "archive": "Entrapped.zip",
+ "drive_path": "Entrapped.zip",
+ "drive_id": "1LqopvkGjrITjdGA09MVyNpH9ydTiGV4g",
+ "archive_sha256": "556910af6871bb3497e219b8a213b41e770ca9f13497f51a984bab12ffbdad3b",
+ "saved_as": "/workspace/dl/missing6/3.12.1074/cellar.exe",
+ "saved_kind": "raw",
+ "raw_size": 4644055,
+ "raw_sha256": "54d62416ddeb546a925336122092041d51eae643eeade3c804404b6e3ba840ea",
+ "saved_size": 4644055,
+ "saved_sha256": "54d62416ddeb546a925336122092041d51eae643eeade3c804404b6e3ba840ea"
+}

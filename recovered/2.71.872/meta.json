@@ -1,0 +1,17 @@
+{
+ "build": "2.71.872",
+ "compiled": [
+  "Jul 17 2005 at 12:46:53"
+ ],
+ "source_member": "the_wrong_game/Thewronggame.exe",
+ "archive": "the_wrong_game.rar",
+ "drive_path": "the_wrong_game.rar",
+ "drive_id": "1CKCqyJkioQPfteu_zFCf0OQe7pM-u0LY",
+ "archive_sha256": "f2fc8ceea8885ef5c9c89d04e4c05ff445e5fb050d980e1a52a6430f1bbbe111",
+ "saved_as": "/workspace/dl/missing6/2.71.872/thewronggame.exe",
+ "saved_kind": "raw",
+ "raw_size": 1496064,
+ "raw_sha256": "275d375914f4d8634df4b2bf3a230827ac38fa0272510038162c0fe49698e601",
+ "saved_size": 1496064,
+ "saved_sha256": "275d375914f4d8634df4b2bf3a230827ac38fa0272510038162c0fe49698e601"
+}
