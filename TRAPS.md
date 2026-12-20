@@ -320,3 +320,53 @@ evidence; never delete one.
     no cross-form 1-bit sar/shr pair at all. Counts in research/shift1_class.json.
     Fix when measuring: import the repo's judge before sweep, or remove
     '/workspace/tools' from sweep.py's sys.path loop.
+
+49. MEASURED 2026-12-20 (export anchors for the 16 new versions 2.10-2.62; research/export_chain.json extended):
+    - The anchored pipeline needs export anchors per target image. scAdd_External_Symbol
+      is the most frequent `push imm32; push imm32; call rel32` target in .text and
+      setup_script_exports is its largest contiguous cluster (stride 0x12). Measured:
+      2.10 111 regs/106 fn (scAdd 0x74e4c), 2.11 111/106 (0x74e58), 2.12 117/112
+      (0x75788), 2.14 141/136 (0x83d44), 2.15 152/147 (0x85090), 2.21 168/162 (0x2e958),
+      2.22 181/175 (0x309bc), 2.30 214/207 (0x36f60), 2.31 220/213 (0x393f0),
+      2.40 239/232 (0x3f9f0), 2.51 253/247 (0x47f68), 2.52 262/256 (0x49388),
+      2.54 283/277 (0x531cc), 2.56 316/310 (0x599bc), 2.61 349/343 (0x6362c),
+      2.62 361/355 (0x657ec). Every measured name is byte-present at the pushed VMA
+      (0 bad names); the function-export addresses are distinct in every version.
+    - A base table anchors only its own exports: 2.07 has 95 export functions, so
+      target exports added later have no transferred body and are labelled
+      export-boundary (start = measured registration address, end = end rule):
+      e.g. 2.14 41/136, 2.15 52/147, 2.31 61/213, 2.62 112/355. Never invent a body
+      or a name for them.
+    - 2.21/2.22 transfer: a fuzzy window overran the next resolved function start
+      (RestartGame_body_fb30 ended 16 bytes into FileClose, 0x1044c/0x10a1c).
+      Clamped to the last decoded instruction before that start (0x1044b ret,
+      0x10a1b ret); recorded as boundary_corrections in both reports.
+
+50. MEASURED 2026-12-20 (2.56, 2.61 and 2.62 were built with a newer GCC than 2.50,
+    so sequence transfer from 2.50 collapses while the export anchors still hold):
+    - Evidence (same export, 2.50 vs 2.56): IsGamePaused ends with `leave; ret` in
+      2.50 (0x14b64/0x14b65) but `mov esp,ebp; pop ebp; ret` in 2.56 (0x19cc0-
+      0x19cc3), with `sub esp,0x8` in the body; SetTalkingColor pushes the argument
+      with `add esp,0xfffffff4` then `add esp,0x10` (0x3bbca/0x3bbd6) instead of
+      `push eax; add esp,4`. Prologue/epilogue and stack-argument sequences differ in
+      nearly every function, so exact normalised matching finds almost nothing.
+    - Measured from the 2.50 base (755 groups): 2.56 exact 119 / fuzzy 364 (261
+      export-anchor-fuzzy, 0 export-anchor-exact) / 290 unresolved; 2.61 exact 117 /
+      fuzzy 362 / 294 unresolved; 2.62 exact 117 / fuzzy 361 / 295 unresolved.
+      Exports stay 100% anchored at the measured addresses (310/310, 343/343,
+      355/355), boundaries from the end rule, so the tables are usable but are the
+      weakest of the new set.
+    - 2.54 does not show this (128 export-anchor-exact, 133 export-anchor-fuzzy,
+      29 unresolved): the compiler shift starts at 2.56.
+
+51. MEASURED 2026-12-20 (2.55, 2.70, 2.71 and 2.72 have no COFF image; recorded
+    not done in ags{255,270,271,272}/orig/ac_symbols_report.json):
+    - 2.55 (bin/ags-255/acwin.exe, 501760), 2.70 (bin/ags-27/acwin.exe, 551936) and
+      2.71 (bin/ags-271/acwin.exe, 564224) carry the UPX! marker at offset 992; there
+      is no `upx` binary in the sandbox and no unpacked image exists, so the PE
+      cannot be decompressed here.
+    - 2.72 is NOT UPX: unpacked_pe/ags-272__acwin.exe (1368064) is a native MSVC
+      Windows PE (section .text at 0x401000, image base 0x400000, 'MSVC' strings).
+      There is no DOS/DJGPP image, and the anchored pipeline + 2.50 base are
+      DJGPP-COFF, so no transfer was attempted.
+

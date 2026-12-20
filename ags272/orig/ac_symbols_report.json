@@ -1,0 +1,16 @@
+{
+ "version": "2.72",
+ "status": "not done",
+ "bin_dir": "bin/ags-272",
+ "reason": "Only a native MSVC Windows PE exists (unpacked_pe/ags-272__acwin.exe, image base 0x400000, not UPX, MSVC marker) - not a DJGPP COFF image; no DOS image exists and the anchored transfer pipeline/2.50 base are DJGPP-COFF. Not attempted; no table written.",
+ "symbols_file": null,
+ "counts": {
+  "entries": 0,
+  "distinct_starts": 0,
+  "export_functions_with_symbol_at_measured_address": 0,
+  "transferred_exact": 0,
+  "transferred_fuzzy": 0,
+  "not_reestablished_base_entries": 0
+ },
+ "note": "no ac_symbols.txt written: there is no unpackable image for this version"
+}

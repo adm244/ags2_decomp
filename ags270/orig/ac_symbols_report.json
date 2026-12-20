@@ -1,0 +1,16 @@
+{
+ "version": "2.70",
+ "status": "not done",
+ "bin_dir": "bin/ags-27",
+ "reason": "UPX-packed PE (bin/ags-27/acwin.exe, UPX! marker at 992); no upx binary in the sandbox and no unpacked image exists -> image cannot be unpacked here. No table written.",
+ "symbols_file": null,
+ "counts": {
+  "entries": 0,
+  "distinct_starts": 0,
+  "export_functions_with_symbol_at_measured_address": 0,
+  "transferred_exact": 0,
+  "transferred_fuzzy": 0,
+  "not_reestablished_base_entries": 0
+ },
+ "note": "no ac_symbols.txt written: there is no unpackable image for this version"
+}
