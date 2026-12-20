@@ -32,7 +32,10 @@ jobs:
           echo '3c7c925e28a5c88ae9f9f1a315ad07d91176b135fbe5f6f240eeee148ed176b0  dosbox.tar.xz' | sha256sum -c -
           tar xzf tc.tar.gz -C /opt
           tar xJf dosbox.tar.xz -C /opt
-          test -x "$AGS_TOOLCHAIN/bin/gcc"
+          test -f "$AGS_TOOLCHAIN/bin/gcc.exe"
+          test -f "$AGS_TOOLCHAIN/bin/g++.exe"
+          test -f "$AGS_TOOLCHAIN/bin/make.exe"
+          test -f "$AGS_TOOLCHAIN/djgpp.env"
           test -x "$AGS_DOSBOX"
 
       - name: Prepare the DOS build tree
@@ -46,6 +49,7 @@ jobs:
             --json work/sweep_gate_206.json --tsv work/sweep_gate_206.tsv \
             --version-name "$AGS_VERSION"
           python3 tools/check_gate_report.py work/sweep_gate_206.json \
+            --expected-total 616 --expected-engine-functions 299 \
             --expected-matches 299 --require-zero-mismatches
 
       - name: Preserve build and match evidence

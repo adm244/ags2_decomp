@@ -30,7 +30,13 @@ def parse_offset(value):
     return None
 
 
-def validate(report: object, expected_matches: int | None, zero_mismatches: bool):
+def validate(
+    report: object,
+    expected_matches: int | None,
+    zero_mismatches: bool,
+    expected_total: int | None = None,
+    expected_engine_functions: int | None = None,
+):
     problems = []
     if not isinstance(report, dict):
         return ["report root must be a JSON object"], {}
@@ -88,6 +94,8 @@ def validate(report: object, expected_matches: int | None, zero_mismatches: bool
         problems.append("total must be a non-negative integer")
     elif total != len(results):
         problems.append(f"total={total}, but results contain {len(results)} rows")
+    elif expected_total is not None and total != expected_total:
+        problems.append(f"expected {expected_total} total symbols, found {total}")
 
     matches = observed["match"]
     mismatches = observed["mismatch"]
@@ -98,6 +106,16 @@ def validate(report: object, expected_matches: int | None, zero_mismatches: bool
         problems.append(
             f"engine_functions={engine_functions}, but match+mismatch="
             f"{matches + mismatches}"
+        )
+    if (
+        expected_engine_functions is not None
+        and isinstance(engine_functions, int)
+        and not isinstance(engine_functions, bool)
+        and engine_functions != expected_engine_functions
+    ):
+        problems.append(
+            f"expected {expected_engine_functions} engine functions, "
+            f"found {engine_functions}"
         )
 
     if observed["error"]:
@@ -120,6 +138,8 @@ def validate(report: object, expected_matches: int | None, zero_mismatches: bool
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", help="JSON report written by tools/sweep.py")
+    parser.add_argument("--expected-total", type=int)
+    parser.add_argument("--expected-engine-functions", type=int)
     parser.add_argument("--expected-matches", type=int)
     parser.add_argument("--require-zero-mismatches", action="store_true")
     args = parser.parse_args(argv)
@@ -131,7 +151,11 @@ def main(argv=None):
         return 2
 
     problems, summary = validate(
-        report, args.expected_matches, args.require_zero_mismatches
+        report,
+        args.expected_matches,
+        args.require_zero_mismatches,
+        args.expected_total,
+        args.expected_engine_functions,
     )
     if problems:
         for problem in problems:

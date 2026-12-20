@@ -50,6 +50,16 @@ class GateReportTests(unittest.TestCase):
         self.assertTrue(any("expected 2 matches" in item for item in problems))
         self.assertTrue(any("zero mismatches" in item for item in problems))
 
+    def test_rejects_truncated_symbol_list(self):
+        report = self.report()
+        report["results"].pop()
+        report["counts"]["not_in_objects"] = 0
+        report["total"] = len(report["results"])
+        problems, _ = gate_report.validate(
+            report, 2, True, expected_total=3, expected_engine_functions=2
+        )
+        self.assertTrue(any("expected 3 total symbols" in item for item in problems))
+
     def test_rejects_inconsistent_or_duplicate_rows(self):
         report = self.report()
         report["results"][1]["name"] = "a"

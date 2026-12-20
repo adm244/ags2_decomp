@@ -18,10 +18,13 @@ provider secrets and the write token are available only to the worker script
 step, not checkout, Python setup, or package installation.
 
 The DOSBox gate uses the checksum-pinned DJGPP 2.8.1 and DOSBox-Staging assets
-and checks the measured 2.06 baseline of 299 matched functions with zero
-mismatches. It runs nightly and can also be started manually. Other engine
-versions are deliberately not included in this strict baseline: their current
-measurements include known mismatches and build blockers.
+and checks the measured 2.06 baseline of 616 symbols: 299 engine functions,
+all 299 matched, zero mismatches, and 317 symbols not present in the object
+set. CI pins all four counts so deleting symbols or changing their
+classification cannot shrink the denominator and still pass. It runs nightly
+and can also be started manually. Other engine versions are deliberately not
+included in this strict baseline: their current measurements include known
+mismatches and build blockers.
 
 The public repository currently has no rulesets, auto-merge is disabled, and
 this session cannot administer branch protection. A maintainer must configure
