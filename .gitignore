@@ -69,3 +69,21 @@ dkms.conf
 *.dwo
 __pycache__/
 *.pyc
+
+# Research / work scratch and run logs (never committed)
+*.log
+work/accept_run*.log
+work/t_*.txt
+work/targets_*.local.json
+research/tmp/
+work/val/
+work/sym/
+work/ci_verify/
+work/sim2/
+work/resolve_cache/
+work/scitech_extract/
+work/parasite_check/
+work/symtransfer_new/
+work/ags205/
+work/ags206_dump.txt
+work/ags205_functions.json
