@@ -397,3 +397,31 @@ evidence; never delete one.
     - Consequence for contributors: a "cleaner" declaration order is a
       mismatch, not a style preference. Keep the order the source has, or
       justify every reorder with the gate.
+
+52. MEASURED 2026-12-20 (2.10/2.11/2.12 from ags207 and 2.21/2.22 from ags220 ARE now MEASURED:
+    all five build under DJGPP 2.8.1 + DOSBox and sweep; the ags220 base tree compiles as of today):
+    - Scaffolds: ags210/211/212 = ags207 tree, ags221/222 = ags220 tree (Makefile*, deps, src,
+      diff_symbol.sh). orig/ac.coff copied from unpacked/ags-210|211|212/ac.coff and
+      unpacked/ags-221|222/acdos.coff. The anchored tables (bb17acf) were NOT edited.
+    - Delta applied: only the 2.10 Random change (rand()%(upto+1), CHANGES.TXT:31), carried into
+      210/211/212/221/222. The delta corpus for these versions is SCRIPT-EXPORT level only: the
+      changelog names new script functions (2.10 11, 2.12 6, 2.21 8, 2.22 8) and behaviour tweaks
+      with no body evidence. No implementation was invented for them; they stay in the targets as
+      not_in_objects (2.10/2.11 349, 2.12 355, 2.21 394, 2.22 404). 2.11 names no new function and
+      inherits the 2.10 set; its anchored table still has the same 11 extra names.
+    - Measured (tools/sweep.py --version X, repo judge, objects from make -k):
+      2.10: 309 engine / 256 matched / 53 mismatched / insn 11758/21161 / 402 targets
+      2.11: 309 / 256 / 53 / 11758/21162 / 402
+      2.12: 307 / 249 / 58 / 10309/21241 / 413
+      2.21: 330 / 188 / 142 / 6637/17155 / 536
+      2.22: 329 / 176 / 153 / 6203/17280 / 557
+      All five build with zero errors (only warnings), 10/10 objects each.
+    - ags221/ags222 built on the CURRENT ags220 src (another agent in-flight edits): ac.cpp now
+      compiles, so the 2.20 "does not build" note in HANDOFF.md is stale. 2.20 was not re-swept.
+    - DOSBox is serial and judge.py uses SHARED paths (/workspace/doswork/judge.conf, judge.bat,
+      JBUILD.LOG, jdone.txt). Another agent build was running (check /proc/PID/comm) when this work
+      started: wait for a free DOSBox before launching, or the two runs overwrite each other.
+    - sweep.py does import the REPO tools/judge.py, not the older /workspace/tools/judge.py (the
+      sys.path loop inserts _HERE last, so it ends first) - verified with sweep.J.__file__.
+    - Target files named research/targets_210.json, targets_211.json, targets_212.json,
+      targets_221.json, targets_222.json; raw sweeps work/sweep_210.json ... work/sweep_222.json.
