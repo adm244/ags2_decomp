@@ -22,7 +22,14 @@ import re
 import sys
 import time
 
-sys.path.insert(0, '/workspace/tools')
+# THE REPO TOOLS MUST WIN over /workspace/tools (TRAPS 48): the stale copy in the workspace
+# shadowed the judge of the repository (the shift1 fold was not applied in the local sweeps).
+_HERE = os.path.dirname(os.path.abspath(__file__))
+for _p in (_HERE, os.path.join(os.path.dirname(_HERE), 'tools')):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+if '/workspace/tools' not in sys.path:
+    sys.path.append('/workspace/tools')
 import judge as J          # noqa: E402
 import sweep206 as S       # noqa: E402
 

@@ -414,3 +414,46 @@ TWO DRAFTER FIXES THAT THE ADDITIVE ENTRIES NEEDED:
 - OPEN: `ac.o` does not compile in 2.20 or 2.50; 63 (2.20) and 78 (2.50) hidden bodies have no
   built object; `draw_text_centre` (2.50) needs a post-TRAPS-48 re-run.
 
+## 2026-12-19 14:30 - the shift1 class is ALMOST EMPTY, and the stale judge was shadowing five tools
+
+MEASURED (the peer, research/shift1_class.json, c251421): the one-bit shift
+explains ONE function of 2.50 (draw_text_centre, 271676-271732: one folded
+shr edx,1) and NONE of 2.20 (shift1_only 0, shift1_plus_other 0; in 2.50 the
+pure one is 1 and the mixed ones are 10). The rest are REAL code differences
+(2.20: other 135, unmeasured 389; 2.50: other 203, unmeasured 399). So the
+class does NOT deserve a counter in the sweep report: the fold stays in the
+judge (it is correct and it is reported per function) and the work moves on.
+
+THE BUG THE MEASUREMENT EXPOSED (TRAPS 48): tools/sweep.py put
+/workspace/tools LAST into sys.path AT POSITION 0, so the local sweeps
+imported the STALE /workspace/tools/judge.py instead of the judge of the
+repository - the shift1 fold was NOT applied in the local numbers. The CI
+runner was NOT affected (it has no /workspace/tools), which is why the two
+sides agreed: both were right, for different reasons. The peer fixed it
+(d78bfda).
+
+I AUDITED EVERY TOOL FOR THE SAME PATTERN AND FOUND FIVE MORE: accept_loop,
+parasite_batch, parasite_check, sweep206 and sweep207 all did
+sys.path.insert(0, '/workspace/tools'). ALL of them now put the REPO tools
+first and the workspace copy LAST (a fallback). VERIFIED: import judge
+resolves to <repo>/tools/judge.py.
+
+## 2026-12-19 14:05 - the lists MEASURED BY THE RUNNERS are the freshest ones
+
+MEASURED (the CI gate, with the repo judge and the additive tables):
+- 2.20: 524 targets, 199 matched, 135 mismatched, 63 of them the hidden
+  bodies, insn_total 18,065 (research/targets_gate_220.json, 80a599c);
+- 2.50: 612 targets, 161 matched, 213 mismatched, 79 of them the hidden
+  bodies, insn_total 20,812 (research/targets_gate_250.json, 3077847).
+Both agree EXACTLY with the local sweep of the peer with the repo judge, and
+they replace the pre-additive versions (534 and 462 targets).
+
+THE MATRIX NOW TAKES THE RUNNER-MEASURED LIST FIRST (the workflow looks for
+research/targets_gate_<version>.json before research/targets_<version>.json):
+the canonical list of the peer can be one sweep behind (it still had
+draw_text_centre, which is a MATCH now: 161 matched), and a target that is
+already a match is a wasted draft.
+
+THREE INDEPENDENT MEASUREMENTS AGREE: the peer locally with the repo judge,
+the CI runner with the repo judge, and the pre-additive state with the stale
+judge (which is the only one that differs, and only by draw_text_centre).
