@@ -461,3 +461,24 @@ evidence; never delete one.
       md5 b33d6ae85a541cfe7e8b366a926ecf48, no UPX! marker, 0 COFF headers anywhere). Its PE export cluster is
       measurable (scAdd 0x461e20, 852 registrations: 846 functions, 6 objects) but that is a Win32-PE measurement,
       not the DJGPP anchored table. No ac_symbols.txt written; ags272/orig/ac_symbols_report.json records this.
+56. MEASURED 2026-12-20 (the concurrency group of the sweep makes a dispatch WAIT, and the waiting run has
+    ZERO jobs, so it looks like a broken dispatch):
+    - The job of ags-sweep.yml has 'concurrency: {group: ags-sweep, cancel-in-progress: false}'. A second dispatch
+      does NOT run in parallel: it stays 'pending' with 0 jobs created (run 50585276022 waited 25 minutes behind run
+      50583823611, which was dispatched with the PRE-FIX drafter and share=2). The gate has the same shape, but its
+      group is per version ('ags-gate-<version>'), so the versions DO run in parallel.
+    - The fix: cancel a dispatch that is not the current configuration BEFORE the next one, and check the group with
+      GET /repos/boolforge/megadaemon/actions/runs?per_page=20 (a run with 0 jobs and status pending is waiting for
+      the group, not broken). The run of the gate is short (2-4 min); the run of the drafting is long (40 min).
+57. MEASURED 2026-12-20 (a REASONING model spends the WHOLE completion budget on reasoning and returns NO content):
+    - cerebras (qwen-3.8-27b) and nvidia (nemotron-3.5-lightning) answered 200 with the real prompt and NO content:
+      the completion budget was 4096/4096, 8192/8192 and 16384/16384 reasoning tokens, zero characters of C. The lane
+      was silently useless (one attempt wasted 2-50 s) and the crash was masked as a KeyError('content').
+    - The fix is one field: 'reasoning_effort': 'none' (cerebras: 0.4 s and 1370 chars of C; nvidia: 9 s and 1716
+      chars). groq does NOT accept 'none' (400: it wants low, medium or high), and 'low' was not measurable (the TPM
+      window was saturated).
+    - groq's limit is 8000 TOKENS PER MINUTE and the prompt of a real target is 4570 tokens: its completion budget has
+      to be 2048 (a request of 6618) or it answers 413/429.
+    - The pollinations alias 'openai-fast' resolves to 'openai/gpt-6-luna:classic', which does not exist (HTTP 400);
+      the alias 'openai' answers in 0.4 s. The keyless endpoint also answers 503 when it is saturated (a failure of
+      the LANE, not of the target).
