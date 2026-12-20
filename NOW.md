@@ -150,7 +150,7 @@ what is running right now, what is next, and what is measured.
 | 2.03 | 2.03.039 | yes | yes | 100% (upstream) |
 | 2.04 | 2.04.042 | yes | yes | 100% (upstream) |
 | 2.05 | 2.05.046 SR-2 | yes | yes | 100% (upstream) |
-| 2.06 | 2.06.054 SR-1 | yes | yes | 299/299 (27,784/27,784) = 100% - MEASURED BEFORE the TRAPS 48 judge fix: the fold can only turn a mismatch into a match and 2.06 has none left, so it stands, but it is ONE JUDGE BEHIND |
+| 2.06 | 2.06.054 SR-1 | yes | yes | 299/299 (27,784/27,784) = 100% - RE-MEASURED ON THE RUNNERS WITH THE REPOSITORY JUDGE (run 50585393082, research/targets_gate_206.json): 299 matched, 0 mismatched, 317 targets. The caveat of the TRAPS 48 fix is CLEARED |
 | 2.06.053 | 2.06.053 base | yes (recovered/) | yes | a DIFFERENT binary: a candidate for its own pass |
 | 2.07 | 2.07.073 SR-4 | yes | yes | 283/322 (87.9%) on the anchored table; the 39 mismatches are DRAFTED, the gate decides |
 | 2.10 | 2.10.088 | yes | yes | 256/309 (82.8%) (the peer, bd5e633) |
@@ -588,3 +588,25 @@ SR-1 (and 2.06.053, a DIFFERENT binary, in recovered/), 2.07.073 SR-4,
   gate is CPU-bound and needs no quota, so the two halves of the pipeline
   compete for the same runners: the gate is short (2-4 min) and the
   drafting is long (up to 40 min).
+
+
+## 2026-12-20 05:55Z - THE CAVEAT OF 2.06 IS CLEARED AND THE MATRIX WAITS BEHIND A STALE DISPATCH
+
+- 2.06 RE-MEASURED ON THE RUNNERS WITH THE JUDGE OF THE REPOSITORY (the
+  gate, run 50585393082, research/targets_gate_206.json): 317 targets, 299
+  matched, 0 MISMATCHED. The "one judge behind" caveat of the TRAPS 48 fix
+  is CLEARED: the number that was measured before the fix is confirmed by
+  the judge after it. 2.06 is closed with the current judge.
+- THE FIVE NEW VERSIONS ARE MEASURED ON THE RUNNERS (the judge of the
+  repository) and they agree EXACTLY with the sweeps of the peer: 2.10
+  256/53, 2.11 256/53, 2.12 249/58, 2.21 188/142, 2.22 176/153. The lists
+  are research/targets_gate_210/211/212/221/222.json, each with its
+  provenance (the run, the artefact and the judge).
+- THE CONCURRENCY GROUP OF THE SWEEP IS A TRAP (TRAPS 56): the group is
+  'ags-sweep' with cancel-in-progress false, so a new dispatch WAITS for the
+  previous one. The matrix of 05:02Z (12 jobs, the drafter BEFORE the
+  reasoning fix and with share=2) held the group for 25 minutes and the new
+  matrix (16 jobs, the fixed drafter) was PENDING with ZERO jobs created.
+  The stale one is cancelled (it had produced no artefact) and the new one
+  has its 16 jobs. RULE: a dispatch that is not the current configuration is
+  cancelled before the next one, and the state of the group is checked.
