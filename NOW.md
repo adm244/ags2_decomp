@@ -385,3 +385,32 @@ TWO DRAFTER FIXES THAT THE ADDITIVE ENTRIES NEEDED:
   (MEASURED: GameStruct appears twice in the list of 2.20: the two drafts
   were overwriting each other silently). The file is GameStruct@146880.c and
   GameStruct@147016.c.
+## 2026-12-20 — STATUS REFRESH: the authoritative per-version table (all 30 versions)
+
+- REWROTE `/workspace/STATUS.md` — and the fork's twin `STATUS_MEASURED.md` (same bytes) — as the
+  authoritative table for all 30 versions in `/workspace/bin`: binaries, tree, builds, engine
+  functions, matched, mismatched, not-in-objects, targets, what is missing, and the source file
+  of every number. Every value was re-read from the JSON on disk; every cell without a measured
+  value is written `— (not measured)`.
+- CURRENT MEASURED STATE: **2.06 CLOSED** — 299/299 engine functions, 27,784/27,784 instructions
+  (`work/sweep_final.json`, re-confirmed by `work/sweep_final_verify.json`). **2.07** — 322 / 283 /
+  39, 16,402 of 24,126 instructions, 338 not-in-objects. **2.20** — 334 / 199 / 135, 6,866 of
+  18,065, 389 not-in-objects, 524 targets. **2.50** — 374 / 160 / 214, 4,707 of 20,812, 399
+  not-in-objects, 613 targets (79 `*_body`).
+- TOTALS: 7 fully decompiled (2.00–2.05 per the upstream table, not re-measured here, plus 2.06
+  measured), 3 partially (2.07, 2.20, 2.50), 0 at zero, 20 untouched (binaries only, no tree).
+- CONTRADICTIONS RECORDED, NOT SMOOTHED: `research/targets_gate_220.json` says 198/136 while
+  `research/targets_220.json` says 199/135 (the gate file is older, it predates commit `32891c6`);
+  2.50 is 160/214 on disk — 161/213 is only the TRAPS 48 post-fix expectation, no such sweep is
+  on disk; `research/targets_250.json` holds 613 targets, not 612;
+  `research/targets_206.json` still holds the old 281/16 list and is stale;
+  `work/sweep_final.json` predates the TRAPS 48 judge fix (the fold only adds accepted encodings,
+  so 299/299 stands, but no post-fix re-run is on disk).
+- NOT MEASURED: 2.00–2.05 (upstream claims 100%), builds of 2.00–2.04, and all 20 binary-only
+  versions. Extra builds recovered from archived games: 2.07.064/.069/.070, 2.14.110, 2.14.118
+  (candidate), 2.15.124, 2.15.130, 2.40.311, 2.40.321, 2.50.395, 2.53.466
+  (`research/missing_builds.md`, files in `/workspace/dl/missing2/`); 2.13 absent after an
+  811-item (340 + 471) executable-level sweep.
+- OPEN: `ac.o` does not compile in 2.20 or 2.50; 63 (2.20) and 78 (2.50) hidden bodies have no
+  built object; `draw_text_centre` (2.50) needs a post-TRAPS-48 re-run.
+
