@@ -5,32 +5,38 @@
   "sorted_by_start": true,
   "out_of_text_range": 0,
   "overlapping_starts": 0,
+  "alias_range_mismatch": 0,
   "export_fns": 95,
   "export_name_and_address_present": 95,
-  "export_address_covered_by_some_symbol": 95,
-  "sampled_entries": 173,
-  "end_boundary_bad": 1,
-  "end_bad_detail": [
-   [
-    "stopmusic",
-    "0x12da0",
-    "0x12e27",
-    "last insn .byte 0x74"
-   ]
-  ],
-  "sampled_start_not_push_ebp": 1,
-  "start_detail": [
-   [
-    "_detect_80387",
-    "0xaa4e8",
-    "push esi"
-   ]
-  ],
+  "end_mnemonic_counts": {
+   "ret": 637,
+   "call": 4,
+   "iret": 1
+  },
+  "end_not_ret_jmp_call": 0,
+  "end_bad_detail": [],
+  "start_not_decoded": 0,
+  "start_bad_detail": [],
   "exact_spotcheck": 498,
-  "exact_spotcheck_sampled": 80,
-  "exact_spotcheck_mismatch": 0,
-  "mismatch_detail": [],
-  "symbols_md5": "9510ad7fdc79ac5b83902a3413bf2d6c"
+  "exact_spotcheck_sampled": 120,
+  "exact_spotcheck_mismatch": 2,
+  "mismatch_detail": [
+   [
+    "wgettextwidth",
+    "0x21b4",
+    "0x21b4",
+    44,
+    45
+   ],
+   [
+    "GetLanguageString",
+    "0x21438",
+    "0x23a54",
+    29,
+    30
+   ]
+  ],
+  "symbols_md5": "6b1709f10d31781c04bf0ffe83bce18c"
  },
  "2.20": {
   "entries": 660,
@@ -38,19 +44,23 @@
   "sorted_by_start": true,
   "out_of_text_range": 0,
   "overlapping_starts": 0,
+  "alias_range_mismatch": 0,
   "export_fns": 153,
   "export_name_and_address_present": 153,
-  "export_address_covered_by_some_symbol": 153,
-  "sampled_entries": 231,
-  "end_boundary_bad": 0,
+  "end_mnemonic_counts": {
+   "ret": 638,
+   "call": 3,
+   "iret": 1
+  },
+  "end_not_ret_jmp_call": 0,
   "end_bad_detail": [],
-  "sampled_start_not_push_ebp": 0,
-  "start_detail": [],
+  "start_not_decoded": 0,
+  "start_bad_detail": [],
   "exact_spotcheck": 440,
-  "exact_spotcheck_sampled": 80,
+  "exact_spotcheck_sampled": 120,
   "exact_spotcheck_mismatch": 0,
   "mismatch_detail": [],
-  "symbols_md5": "82fcf1a0afd26c0887c099bffd58caa1"
+  "symbols_md5": "29a89cf0674881b24e1a3a7df332846e"
  },
  "2.50": {
   "entries": 694,
@@ -58,31 +68,23 @@
   "sorted_by_start": true,
   "out_of_text_range": 0,
   "overlapping_starts": 0,
+  "alias_range_mismatch": 0,
   "export_fns": 243,
   "export_name_and_address_present": 243,
-  "export_address_covered_by_some_symbol": 243,
-  "sampled_entries": 322,
-  "end_boundary_bad": 1,
-  "end_bad_detail": [
-   [
-    "StrCaseComp",
-    "0x129070",
-    "0x129075",
-    "last insn .byte 0x8d"
-   ]
-  ],
-  "sampled_start_not_push_ebp": 1,
-  "start_detail": [
-   [
-    "StrCaseComp",
-    "0x129070",
-    "jmp 0x1347f0"
-   ]
-  ],
+  "end_mnemonic_counts": {
+   "ret": 670,
+   "jmp": 1,
+   "call": 3,
+   "iret": 1
+  },
+  "end_not_ret_jmp_call": 0,
+  "end_bad_detail": [],
+  "start_not_decoded": 0,
+  "start_bad_detail": [],
   "exact_spotcheck": 379,
-  "exact_spotcheck_sampled": 80,
+  "exact_spotcheck_sampled": 120,
   "exact_spotcheck_mismatch": 0,
   "mismatch_detail": [],
-  "symbols_md5": "91a34afca26f954bf2cc388cc5c10c32"
+  "symbols_md5": "11316c7f0f3fa900ede8dccfd0520066"
  }
 }

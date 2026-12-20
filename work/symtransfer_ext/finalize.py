@@ -1,12 +1,22 @@
 #!/usr/bin/env python3
 """Turn the three xfer.py reports into the delivered files.
 
+Also applies one post-fix: a transferred boundary inherited from the base list
+whose last instruction is not ret/jmp/call (i.e. the base record stopped
+mid-function) is re-derived with the validated end rule (last ret before the
+next function prologue), when the corrected end lands on a ret/jmp.
+
 Writes (per version):
   ags2_decomp/ags{ver}/orig/ac_symbols.txt          name;start;end (decimal VMAs)
   ags2_decomp/ags{ver}/orig/ac_symbols_report.json  per-name provenance + counts
 """
-import json, hashlib, shutil, sys
+import json, hashlib, sys
 from collections import Counter
+
+sys.path.insert(0, "/workspace/tools")
+sys.path.insert(0, "/workspace/work/symtransfer_ext")
+import symtransfer as st
+import xfer as X
 
 ROOT = "/workspace"
 WORK = ROOT + "/work/symtransfer_ext"
@@ -14,6 +24,7 @@ CHAIN = json.load(open(ROOT + "/research/export_chain.json"))["versions"]
 VERS = [("207", "2.07", "ags207", "unpacked/ags-207/ac.coff"),
         ("220", "2.20", "ags220", "unpacked/ags-22/acdos.coff"),
         ("250", "2.50", "ags250", "unpacked/ags-25/acdos.coff")]
+ALLOWED_END = ("ret", "jmp", "retf", "iret", "call")
 
 
 def md5(p):
@@ -56,11 +67,18 @@ def audit(rows):
             "range_valid": all(r["start"] <= r["end"] for r in rows)}
 
 
+def mnemonic_at(img, addr):
+    r = st.disassemble_range(img, addr, addr + 15)
+    if not r or r[0][0] != addr:
+        return None
+    return r[0][1].split()[0]
+
+
 def main():
-    prev_map = {}  # (name, start) -> origin_version
+    prev_map = {}
     summaries = {}
     for key, ver, d, img_rel in VERS:
-        img = ROOT + "/" + img_rel
+        img = ROOT + "/ags2_decomp/%s/orig/ac.coff" % d
         rep = json.load(open("%s/out_%s_report.json" % (WORK, key)))
         base_ver = rep["base_version"]
         chain = CHAIN[ver]
@@ -83,9 +101,39 @@ def main():
                 if e["kind"] == "export-boundary":
                     e["match"] = "export"
                     e["boundary_source"] = "end-rule: last ret before next prologue"
-                else:  # export-alias inherits the transferred entry's match
+                else:
                     e["match"] = "exact" if e.get("exact") else "fuzzy"
                     e["boundary_source"] = "matched instruction window"
+
+        # post-fix: inherited mid-function boundary (end instruction is not
+        # ret/jmp/call) -> re-derive with the validated end rule
+        secs = st.sections(img)
+        tsz, tvma, toff = secs[".text"]
+        corrections = []
+        by_range = {}
+        for e in entries:
+            by_range.setdefault((e["start"], e["end"]), []).append(e)
+        for (s, en), grp in sorted(by_range.items()):
+            m = mnemonic_at(img, en)
+            if m in ALLOWED_END:
+                continue
+            end2, rule = X.export_function_end(img, tvma, tsz, toff, s)
+            m2 = mnemonic_at(img, end2) if end2 >= s else None
+            if end2 > en and m2 in ("ret", "jmp", "retf", "iret"):
+                for e in grp:
+                    e["boundary_correction"] = {
+                        "from": en, "to": end2,
+                        "reason": "base boundary ended on '%s' (mid-function); corrected with %s ending on '%s'" % (m, rule, m2),
+                    }
+                    e["end"] = end2
+                    e["boundary_source"] = "end-rule correction (base boundary was mid-function)"
+                    e["note"] = (e["note"] + "; " if e["note"] else "") + \
+                        "end corrected %x -> %x (base end was '%s')" % (en, end2, m)
+                corrections.append({"start": hex(s), "from": en, "to": end2, "name": grp[0]["name"], "was": m})
+            else:
+                for e in grp:
+                    e["note"] = (e["note"] + "; " if e["note"] else "") + \
+                        "end instruction is '%s' (not ret/jmp/call), kept from base" % m
 
         # object (data) exports: measured, but they are data addresses, not functions
         obj = [{"name": r["name"], "address": r["address"], "site": r["site"], "kind": "object",
@@ -97,6 +145,21 @@ def main():
                         "kind": "object-computed",
                         "note": "computed pointer registered outside the cluster (not a function boundary)"})
 
+        # write the symbol list directly from the entries (deduped name+start)
+        seen = set()
+        out_rows = []
+        for e in sorted(entries, key=lambda x: (x["start"], x["name"])):
+            k = (e["name"], e["start"])
+            if k in seen:
+                continue
+            seen.add(k)
+            out_rows.append(e)
+        syms_path = "%s/ags2_decomp/%s/orig/ac_symbols.txt" % (ROOT, d)
+        with open(syms_path, "w") as fh:
+            for e in out_rows:
+                fh.write("%s;%d;%d\n" % (e["name"], e["start"], e["end"]))
+        after_rows = [{"name": e["name"], "start": e["start"], "end": e["end"]} for e in out_rows]
+
         # before / after audit
         before_path = "%s/before/ac_symbols_%s.txt" % (WORK, key)
         before_rows = parse_file(before_path)
@@ -104,8 +167,7 @@ def main():
                                   and int(r["address"], 16) in {x["start"] for x in before_rows})
         before_names = {x["name"] for x in before_rows}
 
-        after_syms = "%s/out_%s_symbols.txt" % (WORK, key)
-        after_rows = parse_file(after_syms)
+        # aliases must share the range of the entry they alias
         a = audit(after_rows)
         after_starts = {x["start"] for x in after_rows}
         exp_addr_present = sum(1 for r in tgt_regs if r["kind"] == "function" and int(r["address"], 16) in after_starts)
@@ -136,6 +198,7 @@ def main():
                            "bounds; exports without any transferred body get start from the registration "
                            "table and end from the end rule" % rep["fuzzy_min"]),
                 "end_rule": "last ret before the next function prologue (55 89 e5); validated 588/614 (95.8%) on the 2.06 base list",
+                "boundary_corrections": corrections,
             },
             "counts": {
                 "before": {"entries": len(before_rows), "distinct_starts": len({x["start"] for x in before_rows}),
@@ -155,6 +218,7 @@ def main():
                 "transferred_fuzzy": sum(1 for e in entries if e["kind"] == "transferred" and e["exact"] is False),
                 "export_aliases": sum(1 for e in entries if e["kind"] == "export-alias"),
                 "export_boundary_only": sum(1 for e in entries if e["kind"] == "export-boundary"),
+                "boundary_corrections": len(corrections),
                 "unresolved_base_groups": len(unresolved),
                 "unresolved_base_entries": rep["counts"]["unresolved_entries"],
                 "mislabels_dropped": rep["counts"]["mislabels_dropped"],
@@ -162,7 +226,7 @@ def main():
                 "duplicate_names": rep["counts"]["duplicate_names"],
             },
             "validation": {
-                "format_ok": all(";" in l and len(l.rstrip("\n").split(";")) == 3 for l in open(after_syms)),
+                "format_ok": all(";" in l and len(l.rstrip("\n").split(";")) == 3 for l in open(syms_path)),
                 "sorted_by_start": a["sorted_by_start"],
                 "duplicate_name_start": a["duplicate_name_start"],
                 "range_valid": a["range_valid"],
@@ -187,23 +251,20 @@ def main():
         out_rep = "%s/ags2_decomp/%s/orig/ac_symbols_report.json" % (ROOT, d)
         json.dump(report_out, open(out_rep, "w"), indent=1)
 
-        # copy the symbol list into place
-        shutil.copyfile(after_syms, "%s/ags2_decomp/%s/orig/ac_symbols.txt" % (ROOT, d))
-
-        # next stage inheritance map
         prev_map = {(e["name"], e["start"]): e["origin_version"] for e in entries}
 
         summaries[ver] = report_out
-        print("== %s: before %d entries/%d starts/%d exports-with-symbol -> after %d entries/%d starts; exports %d/%d at measured address (%d name-exact); exact %d fuzzy %d alias %d boundary %d; unresolved %d"
+        print("== %s: before %d entries/%d starts/%d exports-with-symbol -> after %d entries/%d starts; exports %d/%d at measured address (%d name-exact); exact %d fuzzy %d alias %d boundary %d; corrections %d; unresolved %d"
               % (ver, len(before_rows), len({x["start"] for x in before_rows}), before_exports_addr,
                  a["entries"], a["distinct_starts"], exp_addr_present, len(tgt_fn), exp_name_at_addr,
                  report_out["counts"]["transferred_exact"], report_out["counts"]["transferred_fuzzy"],
                  report_out["counts"]["export_aliases"], report_out["counts"]["export_boundary_only"],
-                 len(unresolved)))
+                 len(corrections), len(unresolved)))
         print("   by_method", dict(mm))
         print("   validation", {k: v for k, v in report_out["validation"].items() if k != "overlaps"})
+        if corrections:
+            print("   corrections:", corrections)
 
-    # summary for the reply / record
     with open(WORK + "/final_summary.json", "w") as fh:
         json.dump({v: {"counts": s["counts"], "validation": s["validation"],
                        "exports_without_body_evidence": s["exports_without_body_evidence"],
