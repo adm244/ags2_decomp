@@ -16,6 +16,20 @@ from collections import Counter
 KNOWN_STATUSES = {"match", "mismatch", "not_in_objects", "error"}
 
 
+def parse_offset(value):
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value if value >= 0 else None
+    if isinstance(value, str):
+        try:
+            offset = int(value, 10)
+        except ValueError:
+            return None
+        return offset if offset >= 0 else None
+    return None
+
+
 def validate(report: object, expected_matches: int | None, zero_mismatches: bool):
     problems = []
     if not isinstance(report, dict):
@@ -38,16 +52,21 @@ def validate(report: object, expected_matches: int | None, zero_mismatches: bool
         status = row.get("status")
         if not isinstance(name, str) or not name:
             problems.append(f"results[{index}].name must be a non-empty string")
-        start, end = row.get("start"), row.get("end")
-        if isinstance(name, str) and name and start is not None and end is not None:
+        start = parse_offset(row.get("start"))
+        end = parse_offset(row.get("end"))
+        if start is None or end is None or end <= start:
+            problems.append(
+                f"results[{index}].start/end must be non-negative offsets with end > start"
+            )
+        elif isinstance(name, str) and name:
             identity = (name, start, end)
             if identity in identities:
                 problems.append(
-                    f"duplicate result identity: {name} at {start!r}-{end!r}"
+                    f"duplicate result identity: {name} at {start}-{end}"
                 )
             else:
                 identities.add(identity)
-        if status not in KNOWN_STATUSES:
+        if not isinstance(status, str) or status not in KNOWN_STATUSES:
             problems.append(f"results[{index}] has unknown status: {status!r}")
         else:
             observed[status] += 1
@@ -65,7 +84,9 @@ def validate(report: object, expected_matches: int | None, zero_mismatches: bool
             )
 
     total = report.get("total")
-    if total is not None and total != len(results):
+    if not isinstance(total, int) or isinstance(total, bool) or total < 0:
+        problems.append("total must be a non-negative integer")
+    elif total != len(results):
         problems.append(f"total={total}, but results contain {len(results)} rows")
 
     matches = observed["match"]

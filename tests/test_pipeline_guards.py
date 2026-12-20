@@ -58,6 +58,23 @@ class GateReportTests(unittest.TestCase):
         problems, _ = gate_report.validate(report, None, False)
         self.assertTrue(any("duplicate result identity" in item for item in problems))
 
+    def test_rejects_malformed_types_without_crashing(self):
+        report = self.report()
+        report["total"] = True
+        report["results"][0]["start"] = []
+        report["results"][0]["status"] = {}
+        problems, _ = gate_report.validate(report, None, False)
+        self.assertTrue(any("start/end" in item for item in problems))
+        self.assertTrue(any("unknown status" in item for item in problems))
+        self.assertTrue(any("total must be" in item for item in problems))
+
+    def test_accepts_numeric_string_offsets(self):
+        report = self.report()
+        report["results"][0]["start"] = "10"
+        report["results"][0]["end"] = "11"
+        problems, _ = gate_report.validate(report, None, False)
+        self.assertEqual(problems, [])
+
 
 class SecretTransportTests(unittest.TestCase):
     def test_gemini_key_uses_header_not_url(self):

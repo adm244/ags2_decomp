@@ -6,13 +6,16 @@
 The stable aggregate check is **`repo-ci / required`**. It requires the static
 checks, actionlint workflow validation, focused pipeline tests, measured-data
 consistency validation, and—when the 2.06 sources, dependencies, symbols, or
-gate tools change—the exact DOSBox instruction gate. These checks run as
-independent Actions jobs; the aggregate job fails unless each applicable job
-succeeds.
+target/baseline data or gate tools change—the exact DOSBox instruction gate.
+These checks run as independent Actions jobs; the aggregate job fails unless
+each applicable job succeeds.
 
-The separate manual `worker-lane` workflow still publishes only to
-`worker/<lane>`, with a 40-draft cap. Its provider secrets are available only
-to the worker script step, not checkout, Python setup, or package installation.
+The separate manual `worker-lane` workflow runs only when dispatched from
+`main` and publishes only to `worker/<lane>`, with a 40-draft cap. The cap is
+validated without arithmetic overflow, and the worker branch name is checked
+with Git's ref validator. Its checkout does not persist Git credentials;
+provider secrets and the write token are available only to the worker script
+step, not checkout, Python setup, or package installation.
 
 The DOSBox gate uses the checksum-pinned DJGPP 2.8.1 and DOSBox-Staging assets
 and checks the measured 2.06 baseline of 299 matched functions with zero

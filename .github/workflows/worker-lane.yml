@@ -25,6 +25,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   worker:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -38,22 +39,23 @@ jobs:
         with:
           ref: pre250
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
       - name: validate the requested worker scope
         run: |
           set -euo pipefail
-          [[ "$WORKER_LANE" =~ ^[A-Za-z0-9._-]+$ ]] || {
+          [[ "$WORKER_LANE" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || {
             echo "Invalid lane name"
             exit 2
           }
-          [[ "$WORKER_MAX_DRAFTS" =~ ^[1-9][0-9]*$ ]] || {
-            echo "max_drafts must be a positive integer"
+          git check-ref-format "refs/heads/worker/$WORKER_LANE" || {
+            echo "Invalid worker branch name"
             exit 2
           }
-          (( WORKER_MAX_DRAFTS <= 40 )) || {
-            echo "max_drafts must not exceed 40"
+          [[ "$WORKER_MAX_DRAFTS" =~ ^([1-9]|[1-3][0-9]|40)$ ]] || {
+            echo "max_drafts must be an integer from 1 through 40"
             exit 2
           }
       - name: binutils (objdump) for the sweep

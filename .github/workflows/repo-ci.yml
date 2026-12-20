@@ -56,7 +56,7 @@ jobs:
           if [[ -n "${RANGE:-}" ]]; then
             changed_files="$(git diff --name-only "$RANGE")"
           fi
-          if grep -Eq '^(ags206/(src|deps|orig)/|tools/(djrun|judge|sweep|ci_tree|check_gate_report)\.py$|\.github/workflows/(engine-gate|repo-ci|ags-gate)\.yml$)' <<< "$changed_files"; then
+          if grep -Eq '^(ags206/|research/targets_206\.json$|research/targets_gate_206\.json$|work/sweep_final_verify\.json$|tools/(djrun|judge|sweep|sweep206|ci_tree|check_gate_report)\.py$|\.github/workflows/(engine-gate|repo-ci|ags-gate)\.yml$)' <<< "$changed_files"; then
             echo "engine_206_changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "engine_206_changed=false" >> "$GITHUB_OUTPUT"
