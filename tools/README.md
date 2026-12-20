@@ -1,5 +1,23 @@
 # Methodology kit
 
+## Where to start
+
+* **The gate**: `judge.py` is the canonical judge (normalisation, extraction,
+  comparison). It is merged into the sweep drivers; do not replace it with a
+  copy from outside the repository.
+* **The sweep**: `sweep.py` (and `sweep206.py`, `sweep207.py`) runs the full
+  tree of a version through the judge and writes the per-symbol verdicts.
+* **Traps**: `TRAPS.md` is the measured failure log - read it before acting.
+* **Per-version status**: `../STATUS_MEASURED.md` and `../work/README.md`.
+* **Research outputs**: `../research/README.md` (export chain, deltas, hidden bodies).
+* **Deduplication and accept loop**: `accept_loop.py`, `second_pass.py`,
+  `resolve_externals.py`, `parasite.py` / `parasite_bulk.py`.
+* **CI / fleet**: `ci_tree.py`, `harvest_ci.py`, `merge_ci.py`, `lanes/`
+  (`build_queue.py`, `queue_runner.py`, `gate_draft.py`, `provision_all.sh`,
+  `install_megadaemon.sh`, `fleet/`).
+
+## Pipeline
+
 These scripts reproduce the pipeline used to bring a new AGS 2.x version into
 the project: acquire the original engine, recover a usable image from it, and
 recover function identity from the previous version.
