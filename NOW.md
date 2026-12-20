@@ -560,3 +560,31 @@ number is read out of the binary itself, research/build_numbers.md):
 2.00.028, 2.01.031, 2.02.035, 2.03.039, 2.04.042, 2.05.046 SR-2, 2.06.054
 SR-1 (and 2.06.053, a DIFFERENT binary, in recovered/), 2.07.073 SR-4,
 2.10.088, 2.11.089, 2.12.097, 2.20.154, 2.21.168, 2.22.181, 2.50.390.
+
+
+## 2026-12-20 05:45Z - THE GATE ON THE RUNNERS MEASURED THE FIVE NEW VERSIONS AND AGREES WITH THE PEER
+
+- MEASURED on the runners (ags-gate.yml, the judge OF THE REPOSITORY) and
+  EXACTLY the same as the peer's local sweeps (pre250 bd5e633): 2.10 256/309
+  matched and 53 mismatched (402 targets), 2.11 256/309 and 53 (402), 2.12
+  249/307 and 58 (413), 2.21 188/330 and 142 (536). The lists are
+  research/targets_gate_210/211/212/221.json (the provenance of every one:
+  the run and the judge) and the matrix takes them FIRST, so the drafts are
+  made against the freshest list.
+- THE EXTERNALS OF A NEW VERSION CAN BE TRANSFERRED BY THE SIGNATURE OF THE
+  CALLEE, NOT BY ITS ADDRESS (tools/transfer_externals.py): the callee moves
+  independently of its caller (MEASURED: 0 of the 337 external targets of
+  2.20 land on a target of 2.21), so the body of the callee is read in the
+  base image, normalised like symtransfer does and searched in the new one.
+  MEASURED for 2.10: 348 externals transferred from 2.07 in 3.3 s, but only
+  6 of the 54 unresolved targets inside the mismatch targets are covered
+  (15 of 148 call sites): THE LIMIT IS THE BASE REPORT, which resolved 361
+  of its 1142 targets. The runner resolves the rest (the step added to
+  ags-gate.yml: the objects of the build and the libc of the toolchain are
+  the candidates).
+- THE POOL OF RUNNERS IS THE SCALAR NOW, NOT THE QUOTA: the drafting matrix
+  (16 jobs) was PENDING for minutes behind the workflows of the other
+  session (mirror, analisis, megadaemon-build) and the six gate runs. The
+  gate is CPU-bound and needs no quota, so the two halves of the pipeline
+  compete for the same runners: the gate is short (2-4 min) and the
+  drafting is long (up to 40 min).
